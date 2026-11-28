@@ -76,8 +76,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '7.2';
+const GAME_VER = '7.3';
 const WHATS_NEW = [
+  ['🏠', 'Своя мастерская (клавиша W): мебель на сетке, новые комнаты (склад, комната отдыха, второй стол, учебный класс), вывеска с цветом и значком.', 'Your own workshop (W key): furniture on a grid, new rooms (storage, rest room, second desk, classroom), a sign with colour and icon.'],
+  ['👷', 'Работники и ученики: нанимай мастеров, они чинят сами и приносят деньги; ученики растут в мастеров. Филиалы в районах города.', 'Workers and apprentices: hire techs who repair on their own and earn money; apprentices grow into techs. Branches in city districts.'],
+  ['🪴', 'Уют: растения надо поливать, рыбок кормить, мастерскую убирать (мини-игра), кофе ускоряет руки, выходной день.', 'Coziness: water plants, feed fish, clean the workshop (mini-game), coffee speeds up hands, take a day off.'],
+  ['🧑‍🔧', 'Свой мастер: лицо, причёска, борода, очки, форма.', 'Your own master: face, hair, beard, glasses, uniform.'],
   ['🛸', '36 новых устройств 12 типов: наушники, дроны, фотоаппараты, VR-шлемы, фитнес-браслеты, роутеры, геймпады, электронные книги, колонки, пауэрбанки, электросамокаты, планшеты-трансформеры.', '36 new devices of 12 types: earbuds, drones, cameras, VR headsets, fitness bands, routers, gamepads, e-readers, speakers, power banks, e-scooters, convertible tablets.'],
   ['🔬', 'Микропайка на стенде: сломанную деталь можно восстановить под микроскопом, а не покупать новую. Замена термопасты у ноутбуков.', 'Microsoldering at the bench: repair a broken part under the microscope instead of buying a new one. Thermal paste replacement for laptops.'],
   ['🪁', 'Новые поломки: погнутый пропеллер, царапина на объективе, высохшая термопаста.', 'New faults: bent rotor, scratched lens, dry thermal paste.'],
