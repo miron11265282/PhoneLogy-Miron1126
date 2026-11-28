@@ -1,5 +1,5 @@
 // ===== ENGINE: state, phones, rules =====
-const SAVE_KEY = 'phonelogy4';
+let SAVE_KEY = 'phonelogy4';
 const XP_TABLE = [0,180,480,900,1450,2150,3000,4100,5500,7300,9500,12500];
 let S = null;      // persistent save
 const R = Math.random;
@@ -47,12 +47,15 @@ function makePhone(modelId, faults, opts = {}) {
   // place faults
   for (const f of faults) {
     const kind = (m.fam === 'cl' && FAULTS[f].part === 'port') ? 'board' : faultPartKind(f, m.fam);
-    const comp = T.comps.find(c => c.kind === kind);
+    let comp = T.comps.find(c => c.kind === kind);
+    if (!comp && FAULTS[f].part === 'port') comp = T.comps.find(c => c.kind === 'board');
+    if (comp && comp.kind === 'joy' && R() < .5) comp = T.comps.filter(c => c.kind === 'joy')[1] || comp;
     if (!comp) continue;
     const it = ph.items[ph.slots[comp.id].item];
     it.faults.push(f);
     if (f === 'port_lint') for (let i = 0; i < 5; i++) it.dirt.push({ t: 'lint', edge: 1, x: .5 + (R() - .5) * .06, y: .5, r: 5 + R() * 4, hp: 1, f });
     if (f === 'spk_dust') for (let i = 0; i < 6; i++) it.dirt.push({ t: 'dust', edge: 1, x: (m.fam === 'fr' ? .72 : .78) + (R() - .5) * .16, y: .5, r: 5 + R() * 3, hp: 1, f, spk: 1 });
+    if (f === 'fan_dust') for (let i = 0; i < 9; i++) it.dirt.push({ t: 'dust', x: .15 + R() * .7, y: .15 + R() * .7, r: 10 + R() * 10, hp: 1, f });
     if (f === 'corrosion') for (let i = 0; i < 7; i++) it.dirt.push({ t: 'corr', x: .15 + R() * .7, y: .15 + R() * .7, r: 9 + R() * 12, hp: 1, f });
     if (f === 'contacts_dirty') for (let i = 0; i < 4; i++) it.dirt.push({ t: 'corr', x: .38 + R() * .24, y: .30 + R() * .06, r: 7 + R() * 6, hp: 1, f });
     if (f === 'bat_swollen') { /* drawn from faults */ }
@@ -69,7 +72,7 @@ function makePhone(modelId, faults, opts = {}) {
   }
   for (let i = 0; i < Math.floor(R() * 3); i++) {
     const spot = { t: 'grime', x: .15 + R() * .7, y: .2 + R() * .6, r: 14 + R() * 18, hp: 1 };
-    if (m.fam === 'cl') ph.shell.front.push(spot); else ph.items[ph.slots.display.item].dirt.push(spot);
+    if (m.fam === 'cl' || m.fam === 'lp') ph.shell.front.push(spot); else if (ph.slots.display) ph.items[ph.slots.display.item].dirt.push(spot);
   }
   return ph;
 }
@@ -170,14 +173,16 @@ function innerDustLeft(ph) {
 function unlockedModels() {
   const lv = S.level;
   const maxTier = lv >= 7 ? 5 : lv >= 5 ? 4 : lv >= 3 ? 3 : 2;
-  return MODELS.filter(m => m.tier <= maxTier && (m.fam !== 'fr' || lv >= 2));
+  return MODELS.filter(m => m.tier <= maxTier && (m.fam !== 'fr' || lv >= 2) && (m.fam !== 'lp' || lv >= 3) && (m.fam !== 'cn' || lv >= 2) && (m.type !== 'tablet' || lv >= 2) && (m.type !== 'fold' || lv >= 5));
 }
 function genJob(forceChar) {
   const lv = S.level;
   let ch = forceChar ? CHAR(forceChar) : null;
   if (!ch) {
-    const pool = CHARS.filter(c => c.id !== 'mih' && (c.id !== 'ten' || S.owned.laptop));
-    ch = pick(pool);
+    const named = CHARS.filter(c => !c.gen && c.id !== 'mih' && (c.id !== 'ten' || S.owned.laptop));
+    const regs = CHARS.filter(c => c.gen && S.cust && S.cust[c.id] && S.cust[c.id].v >= 1 && !S.queue.some(j => j.ch === c.id));
+    const rr0 = R();
+    ch = rr0 < .3 ? pick(named) : (rr0 < .55 && regs.length) ? pick(regs) : pick(CHARS.filter(c => c.gen && !S.queue.some(j => j.ch === c.id)));
   }
   let models = unlockedModels().filter(m => ch.fam.includes(m.fam));
   if (!models.length) models = unlockedModels();
@@ -201,7 +206,7 @@ function genJob(forceChar) {
   if (R() < .35) req.clean = 1;
   let price = 0;
   for (const f of faults) price += FAULTS[f].labor;
-  price = Math.round(price * tierMul(m.tier) * (ch.rich ? 1.4 : 1));
+  price = Math.round(price * tierMul(m.tier) * (ch.rich ? 1.4 : 1) * ((ch.trait && TRAITS[ch.trait].pay) || 1));
   if (lock) price += 50 * m.tier;
   if (req.color !== undefined) price += 30;
   if (req.clean) price += 10;

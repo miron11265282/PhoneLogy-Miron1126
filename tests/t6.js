@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message));
-  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(600);
+  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(600); await p.evaluate(() => { S.name = S.name || 'Тест'; });
   // fr phone opened: display in tray, bracket in tray, battery disconnected
   await p.evaluate(() => { S.started = true; S.tut = 1; S.level = 4; S.money = 3000; Object.assign(S.owned, { bit_pl: 1, bit_tri: 1, vinyl: 1, laptop: 1, catbed: 1, plant: 1, mug: 1, duck: 1, cactus: 1, photo: 1, lights: 1 }); newDay();
     const ph = makePhone('a13', ['screen_crack'], { owner: 'me' }); S.phones.push(ph); S.active = ph.uid;

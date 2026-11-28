@@ -20,7 +20,8 @@ function shade(hex, f) { // f -1..1
 function lum(hex) { if (hex.startsWith('grad')) hex = hex.slice(5).split(',')[0]; const c = parseInt(hex.slice(1), 16); return ((c >> 16) * .3 + (c >> 8 & 255) * .59 + (c & 255) * .11) / 255; }
 
 // phone geometry on stage
-function phoneRect(ph) { const m = MODEL(ph.model); return { x: PHC.x - m.w / 2, y: PHC.y - m.h / 2, w: m.w, h: m.h, r: m.r }; }
+function devCX(m) { return m.w > 320 ? Math.max(PHC.x, 336 + m.w / 2) : PHC.x; }
+function phoneRect(ph) { const m = MODEL(ph.model); return { x: devCX(m) - m.w / 2, y: PHC.y - m.h / 2, w: m.w, h: m.h, r: m.r }; }
 function compRect(ph, c, P) { P = P || phoneRect(ph); const r = c.r; return { x: P.x + r[0] * P.w, y: P.y + r[1] * P.h, w: (r[2] - r[0]) * P.w, h: (r[3] - r[1]) * P.h }; }
 function hingeRect(ph) { const P = phoneRect(ph); return { x: P.x + P.w + 18, y: P.y, w: P.w, h: P.h, r: P.r }; }
 function edgeRect(ph) { const P = phoneRect(ph); return { x: P.x, y: P.y + P.h + 16, w: P.w, h: 30 }; }
@@ -32,7 +33,7 @@ function buildDesk() {
   if (deskCache && deskKey === key) return;
   deskKey = key;
   const c = document.createElement('canvas'); c.width = SW; c.height = SH; const g = c.getContext('2d');
-  const base = { oak: ['#7b4f2e', '#6a4226', '#8a5b37'], birch: ['#caa673', '#b8935f', '#d8b887'], walnut: ['#4c2f1f', '#3e2518', '#5a3a27'] }[S.decor.desk || 'oak'];
+  const base = { oak: ['#7b4f2e', '#6a4226', '#8a5b37'], birch: ['#caa673', '#b8935f', '#d8b887'], walnut: ['#4c2f1f', '#3e2518', '#5a3a27'], cherry: ['#7a3a2a', '#6a3022', '#8a4632'], pine: ['#d9b07a', '#c99f68', '#e6c08a'], slate: ['#4a4f55', '#3f444a', '#555b62'] }[S.decor.desk || 'oak'];
   g.fillStyle = base[0]; g.fillRect(0, 0, SW, SH);
   const rnd = rng(7);
   for (let p = 0; p < 6; p++) {
@@ -51,14 +52,18 @@ function buildDesk() {
     g.fillStyle = 'rgba(20,10,4,.35)'; g.fillRect(0, y0 + 158, SW, 2);
   }
   // mat
-  const mc = S.decor.mat || '#2e4a4a';
+  const mc = S.decor.mat || '#c0663f'; const light = lum(mc) > .45;
   g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 22; g.shadowOffsetY = 8;
   g.fillStyle = mc; g.beginPath(); g.roundRect(MAT.x, MAT.y, MAT.w, MAT.h, 22); g.fill(); g.restore();
   const mg = g.createLinearGradient(0, MAT.y, 0, MAT.y + MAT.h); mg.addColorStop(0, 'rgba(255,255,255,.06)'); mg.addColorStop(1, 'rgba(0,0,0,.12)');
   g.fillStyle = mg; g.beginPath(); g.roundRect(MAT.x, MAT.y, MAT.w, MAT.h, 22); g.fill();
   g.save(); g.beginPath(); g.roundRect(MAT.x + 10, MAT.y + 10, MAT.w - 20, MAT.h - 20, 14); g.clip();
-  for (let x = MAT.x + 10; x < MAT.x + MAT.w; x += 20) { g.strokeStyle = `rgba(255,255,255,${(x - MAT.x - 10) % 100 ? .035 : .08})`; g.beginPath(); g.moveTo(x, MAT.y); g.lineTo(x, MAT.y + MAT.h); g.stroke(); }
-  for (let y = MAT.y + 10; y < MAT.y + MAT.h; y += 20) { g.strokeStyle = `rgba(255,255,255,${(y - MAT.y - 10) % 100 ? .035 : .08})`; g.beginPath(); g.moveTo(MAT.x, y); g.lineTo(MAT.x + MAT.w, y); g.stroke(); }
+  const gc = light ? '0,0,0' : '255,255,255';
+  for (let x = MAT.x + 10; x < MAT.x + MAT.w; x += 20) { g.strokeStyle = `rgba(${gc},${(x - MAT.x - 10) % 100 ? .05 : .1})`; g.beginPath(); g.moveTo(x, MAT.y); g.lineTo(x, MAT.y + MAT.h); g.stroke(); }
+  for (let y = MAT.y + 10; y < MAT.y + MAT.h; y += 20) { g.strokeStyle = `rgba(${gc},${(y - MAT.y - 10) % 100 ? .05 : .1})`; g.beginPath(); g.moveTo(MAT.x, y); g.lineTo(MAT.x + MAT.w, y); g.stroke(); }
+  // printed screw pockets + silhouettes
+  for (let i = 0; i < 8; i++) { g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.arc(MAT.x + 360 + i * 46, MAT.y + MAT.h - 56, 15, 0, 7); g.fill(); g.strokeStyle = `rgba(${gc},.12)`; g.lineWidth = 1.5; g.stroke(); }
+  g.strokeStyle = `rgba(${gc},.08)`; g.lineWidth = 2; g.setLineDash([6, 6]); g.beginPath(); g.roundRect(MAT.x + 700, MAT.y + 120, 120, 250, 20); g.stroke(); g.beginPath(); g.roundRect(MAT.x + 700, MAT.y + 420, 160, 100, 12); g.stroke(); g.setLineDash([]);
   g.restore();
   g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1.5; g.beginPath(); g.roundRect(MAT.x + 6, MAT.y + 6, MAT.w - 12, MAT.h - 12, 18); g.stroke();
   g.fillStyle = 'rgba(255,255,255,.22)'; g.font = '600 11px Nunito, sans-serif'; g.textAlign = 'right';
@@ -384,9 +389,11 @@ function drawScreenFront(ph, it, P, m, on) {
   if (m.front === 'notch') { rr(P.x + P.w * .27, P.y + 5, P.w * .46, 24, 12); X.fill(); X.fillRect(P.x + P.w * .27, P.y, P.w * .46, 16); }
   if (m.front === 'island') { rr(P.x + P.w * .35, P.y + 16, P.w * .3, 22, 11); X.fill(); }
   if (m.front === 'punch') { X.beginPath(); X.arc(P.x + P.w / 2, P.y + 24, 7, 0, 7); X.fill(); }
+  if (m.front === 'fold') { X.fillStyle = 'rgba(255,255,255,.06)'; X.fillRect(P.x + P.w / 2 - 2, P.y + 6, 4, P.h - 12); X.beginPath(); X.arc(P.x + P.w * .75, P.y + 22, 6, 0, 7); X.fillStyle = '#000'; X.fill(); }
+  if (m.front === 'tab') { X.beginPath(); X.arc(P.x + P.w / 2, P.y + 6, 3, 0, 7); X.fill(); }
   if (m.front === 'drop') { X.beginPath(); X.arc(P.x + P.w / 2, P.y + 14, 9, 0, 3.14); X.fill(); }
   if (home) { X.strokeStyle = '#3a3c40'; X.lineWidth = 2; X.beginPath(); X.arc(P.x + P.w / 2, P.y + P.h * .94, 18, 0, 7); X.stroke(); X.fillStyle = '#2a2b2e'; rr(P.x + P.w / 2 - 26, P.y + P.h * .05, 52, 6, 3); X.fill(); }
-  else { X.fillStyle = '#1d1f23'; rr(P.x + P.w / 2 - 22, P.y + 4, 44, 3, 2); X.fill(); }
+  else if (!['watch', 'console', 'tab', 'fold'].includes(m.front)) { X.fillStyle = '#1d1f23'; rr(P.x + P.w / 2 - 22, P.y + 4, 44, 3, 2); X.fill(); }
   if (ph.custom && ph.custom.glassTint) { }
   const g = X.createLinearGradient(P.x, P.y, P.x + P.w, P.y + P.h); g.addColorStop(0, 'rgba(255,255,255,.14)'); g.addColorStop(.4, 'rgba(255,255,255,.02)'); g.addColorStop(.41, 'rgba(255,255,255,0)'); X.fillStyle = g; X.fillRect(P.x, P.y, P.w, P.h);
   if (it.faults.includes('screen_crack')) drawCracks(P.x, P.y, P.w, P.h, ph.seed + 5);
@@ -450,7 +457,8 @@ function drawFrame(ph, P, m, side) {
   if (bat && bat.side === side) { const b = compRect(ph, bat); X.fillStyle = 'rgba(0,0,0,.28)'; rr(b.x - 3, b.y - 3, b.w + 6, b.h + 6, 8); X.fill(); X.fillStyle = 'rgba(255,255,255,.04)'; X.font = '700 10px Nunito'; X.textAlign = 'center'; X.fillText('BATTERY', b.x + b.w / 2, b.y + b.h / 2); }
   if (ph.fam === 'bk' && side === 'front') { X.fillStyle = 'rgba(0,0,0,.4)'; rr(P.x + P.w * .2, P.y + P.h * .3, P.w * .12, P.h * .03, 3); X.fill(); }
   // side buttons
-  X.fillStyle = shade(m.frame, -.15); X.fillRect(P.x + P.w - 1, P.y + P.h * .22, 3, 46); X.fillRect(P.x - 2, P.y + P.h * .18, 3, 30); X.fillRect(P.x - 2, P.y + P.h * .26, 3, 30);
+  if (!T_(ph).land && m.type !== 'watch') X.fillStyle = shade(m.frame, -.15), X.fillRect(P.x + P.w - 1, P.y + P.h * .22, 3, 46), X.fillRect(P.x - 2, P.y + P.h * .18, 3, 30), X.fillRect(P.x - 2, P.y + P.h * .26, 3, 30);
+  if (m.type === 'watch') { X.fillStyle = shade(m.frame, -.2); rr(P.x + P.w - 2, P.y + P.h * .3, 10, 34, 4); X.fill(); }
 }
 // grime on non-removable shells
 function drawShellDirt(ph, P, side) { drawDirt({ dirt: ph.shell[side] }, P, false); }
@@ -472,7 +480,9 @@ function drawPhone(ph) {
     else drawItem(ph, c, it, r, m);
     if (lift) X.restore();
   }
-  if (ph.fam === 'cl' && side === 'front') drawClFront(ph, P, m);
+  if (ph.fam === 'cl' && side === 'front') { if (m.front === 'keys' || m.front === 'flip') drawClFront(ph, P, m); else drawRetroFront(ph, P, m); }
+  if (ph.fam === 'lp' && side === 'front') drawLpFront(ph, P, m);
+  if (ph.fam === 'cn' && side === 'front') drawCnFront(ph, P, m);
   if (ph.fam === 'bk' && side === 'front' && !installed(ph, 'display')) { X.fillStyle = 'rgba(255,255,255,.25)'; X.font = '700 11px Nunito'; X.textAlign = 'center'; X.fillText(tr('Рамка дисплея', 'Display frame'), P.x + P.w / 2, P.y + P.h / 2); }
   if (ph.fam === 'fr' && side === 'back') drawShellDirt(ph, P, 'back');
   // connectors and screws
@@ -511,6 +521,7 @@ function drawClFront(ph, P, m) {
     X.fillStyle = '#e9ecef'; rr(kx, yy, P.w * .2, kh * .15, 8); X.fill(); X.fillStyle = 'rgba(0,0,0,.08)'; rr(kx, yy + kh * .1, P.w * .2, kh * .05, 6); X.fill();
     X.fillStyle = '#2b2f33'; X.font = '800 14px Nunito'; X.textAlign = 'center'; X.fillText('123456789*0#'[r0 * 3 + c0], kx + P.w * .1, yy + kh * .1);
   }
+  if (m.front === 'flip') { X.fillStyle = shade(m.col, -.4); X.fillRect(P.x + 4, P.y + P.h * .465, P.w - 8, 12); X.fillStyle = 'rgba(255,255,255,.15)'; X.fillRect(P.x + 4, P.y + P.h * .465, P.w - 8, 3); }
   drawShellDirt(ph, P, 'front');
 }
 function connRect(ph, cn, P) { P = P || phoneRect(ph); return { x: P.x + cn.p[0] * P.w - cn.w * P.w / 2, y: P.y + cn.p[1] * P.h - cn.h * P.h / 2, w: cn.w * P.w, h: cn.h * P.h }; }
@@ -554,7 +565,7 @@ function drawScrews(ph, P, side) {
       if (!screwAccessible(ph, c, i)) return;
       const p = screwPos(ph, c, i, P), hv = UI.hover && UI.hover.type === 'screw' && UI.hover.c === c.id && UI.hover.i === i;
       const sp = UI.spin && UI.spin.c === c.id && UI.spin.i === i ? UI.spin : null;
-      drawScrew(p.x, p.y, c.bit, sp ? 1 : ph.slots[c.id].screws[i], hv && UI.tool === 'driver', sp ? sp.p * 14 : 0, sp ? (sp.dir === 'out' ? sp.p : 1 - sp.p) : 0);
+      drawScrew(p.x, p.y, panelBit(ph, c), sp ? 1 : ph.slots[c.id].screws[i], hv && UI.tool === 'driver', sp ? sp.p * 14 : 0, sp ? (sp.dir === 'out' ? sp.p : 1 - sp.p) : 0);
     });
   }
 }

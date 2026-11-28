@@ -56,6 +56,7 @@ kbd{font:700 10px Nunito;background:rgba(0,0,0,.12);border-radius:5px;padding:1p
 #ticket{flex:1;min-height:0;overflow:auto;background:var(--paper);border-radius:18px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .tkh{font:900 17px Nunito;margin-bottom:6px}.tkh small{font-weight:700;color:var(--dim)}
 .sym{font-weight:700;font-style:italic;color:#6b5440;margin:4px 0;font-size:14px}
+.brow{display:flex;gap:8px}.brow .btn{flex:1;font-size:13px;padding-left:6px;padding-right:6px}.talk{display:flex;flex-direction:column;gap:6px;margin:8px 0}.talk .btn{text-align:left;white-space:normal;line-height:1.25}.reg{font-style:normal;font-size:12px;color:#c9822c;font-weight:800}.chip.offer{background:#ffe2b8}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--paper2);border-radius:10px;padding:4px 10px;margin:4px 4px 0 0;font-weight:800;font-size:13px}
 .chip.lock{background:#2b2d31;color:#9fe7b4}
 .sw{display:inline-block;width:16px;height:16px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
@@ -89,7 +90,7 @@ kbd{font:700 10px Nunito;background:rgba(0,0,0,.12);border-radius:5px;padding:1p
 #modal{position:absolute;inset:0;z-index:10;display:none;place-items:center;background:rgba(20,12,8,.55);backdrop-filter:blur(3px)}
 #modal.on{display:grid}
 .mbox{position:relative;width:min(1060px,94%);max-height:86%;overflow:auto;background:var(--paper);border-radius:22px;padding:24px 28px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.mbox h2{margin:0 0 12px;font:900 26px Nunito;display:flex;align-items:center;gap:10px}.mbox h2 small{margin-left:auto;font-size:18px;color:var(--good)}
+.mbox h2{margin:0 0 12px;font:900 26px Nunito;display:flex;align-items:center;gap:10px}.mbox h2{padding-right:48px}.mbox h2 small{margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%;font-size:18px;color:var(--good)}
 .mbox h3{margin:16px 0 6px;font-size:17px}
 .mx{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:0;background:var(--paper2);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
 .tabs{display:flex;gap:6px;margin-bottom:14px}.tab{border:0;border-radius:12px;padding:9px 16px;font:800 14px Nunito;background:var(--paper2);cursor:pointer;color:var(--ink)}.tab.on{background:var(--acc);color:#fff}
@@ -144,11 +145,31 @@ input[type=text],#bName{font:700 15px Nunito;padding:8px 10px;border-radius:10px
 .tcard .sub{font-weight:800;color:var(--dim);margin:8px 0 18px;font-size:17px}
 .tcard p{font-size:16px;line-height:1.5;margin:0 0 20px}
 .tcard .btn{width:100%;margin-top:10px;font-size:18px;padding:14px}
-.tcard .row3{display:flex;gap:10px}.tcard .row3 .btn{font-size:15px;padding:10px}
+.tcard .row3,.mbox .row3{display:flex;gap:10px;align-items:center;margin-top:10px}.tcard .row3 .btn{font-size:15px;padding:10px}
 .win0{position:absolute;right:210px;top:40px;width:230px;height:230px;border-radius:120px 120px 14px 14px;background:linear-gradient(#1b2546,#3b3a6a 70%,#6a4a6a);box-shadow:inset 0 0 0 12px #6b4428,0 10px 30px rgba(0,0,0,.5);overflow:hidden}
 .win0 .st{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;opacity:.8}
 #tMoon{position:absolute;left:130px;top:60px;width:56px;height:56px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 35%,#fffbe6,#f2e2a8);box-shadow:0 0 30px #f2e2a8;cursor:pointer}
 .credit{position:absolute;right:70px;bottom:24px;color:#d8c6aa;font-weight:700;font-size:13px}
+
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 40%,#3a281e,#140c08);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .6s}
+#splash.out{opacity:0;pointer-events:none}
+.sp-in{text-align:center;color:#f5ead8;font-family:Nunito,sans-serif}
+.sp-ico{animation:spPop 1s cubic-bezier(.2,1.6,.4,1) both}.sp-scr{transform-origin:60px 55px;animation:spSpin 1.6s .5s ease-in-out both}
+.sp-by{opacity:0;animation:spFade .8s .9s forwards;letter-spacing:3px;text-transform:uppercase;font-weight:800;font-size:14px;color:#c9a27a;margin-top:10px}
+#splash h1{font:900 84px/1 Nunito;margin:8px 0 0;opacity:0;animation:spUp .9s 1.2s cubic-bezier(.2,1.4,.4,1) forwards}#splash h1 i{font-style:normal;color:#f39a5c}
+.sp-sub{opacity:0;animation:spFade .8s 1.6s forwards;font-weight:700;font-size:20px;color:#d9c7b0}
+.sp-go{margin-top:40px;opacity:0;animation:spFade .6s 2.2s forwards,spPulse 1.4s 2.8s infinite;font-weight:800;font-size:18px;background:#e8743b;color:#fff;display:inline-block;padding:12px 28px;border-radius:30px}
+@keyframes spPop{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}@keyframes spSpin{from{transform:rotate(0)}to{transform:rotate(720deg)}}@keyframes spFade{to{opacity:1}}@keyframes spUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}@keyframes spPulse{50%{transform:scale(1.06)}}
+.jbody{max-height:560px;overflow:auto;padding-right:6px}
+.task{background:var(--paper2);border-radius:12px;padding:10px 14px;margin-bottom:8px}.task.done{opacity:.6}.task b{display:block}.task span{font-size:13px;color:var(--dim)}
+.pb{height:8px;background:rgba(0,0,0,.1);border-radius:5px;margin:6px 0;overflow:hidden}.pb i{display:block;height:100%;background:var(--acc);border-radius:5px}
+.rev{background:var(--paper2);border-radius:12px;padding:8px 12px;margin-bottom:6px;display:grid}.rev b{color:#e0a020}.rev b i{color:rgba(0,0,0,.15);font-style:normal}.rev small{color:var(--dim)}
+.coll{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.coll span{font-size:12px;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.06);color:var(--dim);font-weight:700}.coll span.have{background:#cfe9d4;color:#24563a}
+.album{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.album figure{margin:0;background:var(--paper2);border-radius:12px;padding:8px;text-align:center}.album img{height:110px}.album figcaption{font-size:12px}.album b{display:block}
+.enc{display:grid;grid-template-columns:1fr 1fr;gap:6px}.enc div{background:var(--paper2);border-radius:10px;padding:8px 10px;font-size:13px}.enc b{display:block}
+.stt{width:100%;border-collapse:collapse}.stt td{padding:6px 8px;border-bottom:1px dashed rgba(0,0,0,.12)}.stt kbd{background:var(--paper2);border-radius:6px;padding:2px 8px;font-weight:800}
+.lot{display:flex;gap:16px;align-items:center;background:var(--paper2);border-radius:14px;padding:12px;margin-bottom:12px}.lot img{height:130px}.lot b{font-size:20px;display:block}.lot span{display:block;color:var(--dim)}.lot .bid{margin-top:8px;font-size:18px}
+.picker{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-height:520px;overflow:auto}.picker button{border:0;background:var(--paper2);border-radius:12px;padding:8px;cursor:pointer;font:700 12px Nunito}.picker button:hover{background:#ffe2b8}.picker img{height:90px;display:block;margin:0 auto 4px}
 </style></head>
 <body>
 <div id="stage">
@@ -161,7 +182,7 @@ input[type=text],#bName{font:700 15px Nunito;padding:8px 10px;border-radius:10px
   <div class="pill" id="day">1</div>
   <div class="sp"></div>
   <div id="np"></div>
-  <button class="tb" id="bShop" title="Shop"></button><button class="tb" id="bFlea" title="Flea"></button><button class="tb" id="bShelf" title="Phones"></button><button class="tb" id="bRadio" title="Radio"></button><button class="tb" id="bAch" title="Achievements"></button><button class="tb" id="bBoard" title="Leaderboard"></button><button class="tb" id="bSet" title="Settings"></button><button class="tb" id="bHelp" title="Help"></button>
+  <button class="tb" id="bJournal" title="Journal (J)"></button><button class="tb" id="bShop" title="Shop"></button><button class="tb" id="bFlea" title="Flea"></button><button class="tb" id="bShelf" title="Phones"></button><button class="tb" id="bRadio" title="Radio"></button><button class="tb" id="bAch" title="Achievements"></button><button class="tb" id="bBoard" title="Leaderboard"></button><button class="tb" id="bSet" title="Settings"></button><button class="tb" id="bHelp" title="Help"></button><button class="tb" id="bFull" title="Fullscreen"></button>
  </div>
  <div id="rail"></div>
  <div id="hint"></div>
@@ -180,7 +201,7 @@ input[type=text],#bName{font:700 15px Nunito;padding:8px 10px;border-radius:10px
    <div class="sub" data-i18n="Уютная мастерская по ремонту телефонов|A cozy phone repair workshop"></div>
    <p data-i18n="Михалыч оставил тебе мастерскую. Разбирай телефоны слой за слоем, меняй детали, чисти, украшай и возвращай их счастливым хозяевам. Без таймеров — только ты, стол, лампа и кот.|Mikhalych left you his workshop. Take phones apart layer by layer, swap parts, clean, decorate and return them to their happy owners. No timers — just you, the desk, a lamp and a cat."></p>
    <button class="btn pri" id="tPlay"></button>
-   <div class="row3"><button class="btn" id="tNew" data-i18n="Новая игра|New game"></button><button class="btn" id="tLang">RU / EN</button></div>
+   <div class="row3"><button class="btn" id="tNew" data-i18n="Новая игра|New game"></button><button class="btn" id="tSand" data-i18n="Песочница|Sandbox"></button><button class="btn" id="tLang">RU / EN</button></div>
   </div>
   <div class="credit">Miron1126PhoneLogy · <span data-i18n="мышь и клавиши 1–0, F, T|mouse and keys 1–0, F, T"></span></div>
  </div>

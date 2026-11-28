@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message));
-  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(600);
+  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(600); await p.evaluate(() => { S.name = S.name || 'Тест'; });
   await p.evaluate(() => { S.started = true; S.tut = 1; S.tutI = 99; S.set.voice = false; S.owned.bit_pl = 1; S.owned.bit_tri = 1; });
   await p.click('#tPlay'); await p.waitForTimeout(300);
   await p.evaluate(() => { S.counter = null; const ph = makePhone('s9', ['spk_dead'], { owner: 'me' }); S.phones.push(ph); S.active = ph.uid; const g = ph.slots.backglass; ph.tray.push(g.item); g.item = null; setTool('driver'); refreshPanel(); });

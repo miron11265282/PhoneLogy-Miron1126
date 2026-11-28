@@ -8,7 +8,7 @@ function fit() {
   const st = $('#stage'); const w = innerWidth, h = innerHeight;
   SCALE = Math.min(w / SW, h / SH);
   st.style.transform = `translate(${(w - SW * SCALE) / 2}px,${(h - SH * SCALE) / 2}px) scale(${SCALE})`;
-  DPR = Math.min(2.5, (devicePixelRatio || 1) * SCALE);
+  DPR = Math.min(3, Math.max(1.5, (devicePixelRatio || 1) * SCALE));
   cv.width = Math.round(SW * DPR); cv.height = Math.round(SH * DPR);
 }
 
@@ -62,7 +62,7 @@ function ctxMenu(cx, cy, ph, it, inTray) {
 }
 document.addEventListener('mousedown', e => { if (!e.target.closest('#ctx')) $('#ctx').style.display = 'none'; }, true);
 function buyPart(ph, kind) {
-  const m = MODEL(ph.model), pr = partPrice(kind, m);
+  const m = MODEL(ph.model), pr = Math.round(partPrice(kind, m) * (1 - .08 * ((S.skills && S.skills.biz) || 0)));
   if (S.money < pr) { toast(tr('Не хватает денег', 'Not enough money')); SFX.nope(); return; }
   if (ph.tray.length >= 14) { toast(tr('Лоток полон — сдай что-нибудь в утиль', 'Tray full — scrap something')); return; }
   const c = T_(ph).comps.find(x => x.kind === kind);
@@ -89,7 +89,7 @@ function refreshPanel() {
   const side = $('#side'); if (!side) return;
   const c = S.counter, ph = PH();
   const ch = panelChar(); if (!c) $('#bubble').classList.remove('on');
-  $('#pname').innerHTML = ch ? `<b>${esc(L(ch))}</b><span>${esc(L(ch.bio))}</span>` : `<b>${tr('Никого', 'Nobody here')}</b><span>${tr('Колокольчик над дверью молчит', 'The door bell is quiet')}</span>`;
+  $('#pname').innerHTML = ch ? `<b>${esc(L(ch))}${isRegular(ch.id) ? ` <em class="reg">★ ${tr('постоянный клиент', 'regular')}</em>` : ''}</b><span>${esc(L(ch.bio))}</span>` : `<b>${tr('Никого', 'Nobody here')}</b><span>${tr('Колокольчик над дверью молчит', 'The door bell is quiet')}</span>`;
   const tk = $('#ticket'), bt = $('#pbtns');
   let h = '', b = '';
   if (c && c.result) {
@@ -99,21 +99,25 @@ function refreshPanel() {
       ${r.tip ? `<div class="row"><span>${tr('Чаевые', 'Tip')}</span><b>${money(r.tip)}</b></div>` : ''}
       ${r.refund ? `<div class="row"><span>${tr('Возврат неисп. деталей', 'Unused parts refund')}</span><b>${money(r.refund)}</b></div>` : ''}
       ${r.scrap ? `<div class="row"><span>${tr('Утиль', 'Scrap')}</span><b>${money(r.scrap)}</b></div>` : ''}
+      ${r.extra ? `<div class="row"><span>${tr('Доплата', 'Extra')}</span><b>${money(r.extra)}</b></div>` : ''}
       ${r.notes.map(n => `<div class="note">${esc(n)}</div>`).join('')}</div>`;
     b = `<button class="btn pri" id="bNext">${tr('Дальше', 'Next')}</button>`;
   } else if (c && !c.accepted) {
     const m = MODEL(c.model);
     h = `<div class="tk"><div class="tkh">${esc(m.name)}</div>${c.lock ? `<div class="chip lock">${svgUI('lock', 14)} ${tr('Забыт пароль', 'Forgotten passcode')}</div>` : ''}
-      ${c.faults.map(f => `<div class="sym">«${esc(L(c.says[f]))}»</div>`).join('')}
+      ${c.faults.filter(f => c.says[f]).map(f => `<div class="sym">«${esc(L(c.says[f]))}»</div>`).join('')}
+      ${ticketExtras(c)}
       ${c.req.color !== undefined ? `<div class="chip">${tr('Хочет плёнку', 'Wants wrap')}: <i class="sw" style="background:${WRAPS[c.req.color][0].startsWith('grad') ? 'linear-gradient(90deg,' + WRAPS[c.req.color][0].slice(5) + ')' : WRAPS[c.req.color][0]}"></i> ${esc(S.lang === 'en' ? WRAPS[c.req.color][2] : WRAPS[c.req.color][1])}</div>` : ''}
       ${c.req.clean ? `<div class="chip">${tr('Просит почистить', 'Asks for a clean')}</div>` : ''}
       <div class="row big"><span>${tr('Заплатит', 'Will pay')}</span><b>${money(c.price)}</b></div></div>`;
-    b = `<button class="btn pri" id="btnAccept">${tr('Взять в работу', 'Take the job')}</button><button class="btn" id="bDecline">${tr('Отказаться', 'Decline')}</button>`;
+    if (c.offer) b = `<button class="btn pri" id="bOfferOk">${tr('Согласиться', 'Accept')} ${money(c.offer)}</button><button class="btn" id="bFirm">${tr('Цена твёрдая', 'Price is firm')} ${money(c.price)}</button>`;
+    else b = `<button class="btn pri" id="btnAccept">${tr('Взять в работу', 'Take the job')}</button><div class="brow">${!c.hag && !c.tut ? `<button class="btn" id="bHaggle">💰 ${tr('Поднять цену', 'Ask more')}</button>` : ''}${!c.chat && !c.tut ? `<button class="btn" id="bChat">💬 ${tr('Поболтать', 'Chat')}</button>` : ''}<button class="btn" id="bDecline">✕ ${tr('Отказ', 'Decline')}</button></div>`;
   } else if (c && c.accepted) {
     const jp = S.phones.find(p => p.uid === c.phone);
     const m = MODEL(c.model);
     h = `<div class="tk"><div class="tkh">${esc(m.name)} <small>${tr('заказ', 'order')}</small></div>
-      ${c.faults.map(f => `<div class="sym">«${esc(L(c.says[f]))}»</div>`).join('')}
+      ${c.faults.filter(f => c.says[f]).map(f => `<div class="sym">«${esc(L(c.says[f]))}»</div>`).join('')}
+      ${ticketExtras(c)}
       ${c.lock ? `<div class="chip lock">${svgUI('lock', 14)} ${jp && !jp.locked ? tr('Разблокирован ✓', 'Unlocked ✓') : tr('Нужно разблокировать', 'Needs unlocking')}</div>` : ''}
       ${c.req.color !== undefined ? `<div class="chip">${tr('Плёнка', 'Wrap')}: <i class="sw" style="background:${WRAPS[c.req.color][0].startsWith('grad') ? 'linear-gradient(90deg,' + WRAPS[c.req.color][0].slice(5) + ')' : WRAPS[c.req.color][0]}"></i> ${esc(S.lang === 'en' ? WRAPS[c.req.color][2] : WRAPS[c.req.color][1])}</div>` : ''}
       ${c.req.clean ? `<div class="chip">${tr('Почистить корпус', 'Clean the body')} ${jp ? Math.round((1 - grimeLeft(jp, true)) * 100) + '%' : ''}</div>` : ''}
@@ -133,7 +137,7 @@ function refreshPanel() {
   }
   tk.innerHTML = h; bt.innerHTML = b;
   const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
-  on('btnAccept', acceptJob); on('bDecline', declineJob); on('bReturn', returnJob); on('bNext', () => { S.counter = null; UI.diag = null; save(); refreshPanel(); });
+  on('btnAccept', acceptJob); on('bOfferOk', acceptOffer); on('bFirm', firmPrice); on('bHaggle', haggleUp); on('bChat', smallTalk); bindTicketExtras(); on('bDecline', declineJob); on('bReturn', returnJob); on('bNext', () => { S.counter = null; UI.diag = null; save(); refreshPanel(); });
   on('bCall', () => callCustomer(0)); on('bEndDay', endDay); on('bCustom', openCustomize); on('bHack', openHack);
   on('bToDesk', () => { S.active = c.phone; UI.diag = null; save(); refreshPanel(); });
   tk.querySelectorAll('.qi').forEach(q => q.onclick = () => callCustomer(+q.dataset.i));
@@ -147,11 +151,12 @@ function say(text, ch, mood) {
 function callCustomer(i) {
   const j = S.queue.splice(i, 1)[0]; if (!j) return;
   j.says = {}; for (const f of j.faults) j.says[f] = pick(FAULTS[f].say);
-  S.counter = j; SFX.bell();
-  const ch = CHAR(j.ch);
-  let line = L(pick(LINES.greet[j.ch] || LINES.greet.lesha));
+  S.counter = j; SFX.bell(); onCustomerArrive(j);
+  const ch = CHAR(j.ch); const f0 = j.faults.find(f => j.says[f]);
+  let line = ch.gen ? TL('greet', ch) : L(pick(LINES.greet[j.ch] || LINES.greet.lesha));
   if (j.lock) line += ' ' + L(pick(LINES.lock[j.ch] || LINES.lock._));
-  if (j.faults.length) line += ' ' + L(j.says[j.faults[0]]);
+  if (f0) line += ' ' + L(j.says[f0]);
+  if (j.offer) line += ' ' + TL('haggle', ch).replace('{p}', money(j.offer));
   if (j.req.color !== undefined) line += ' ' + L(pick(LINES.custom[j.ch] || LINES.custom._)).replace('{c}', S.lang === 'en' ? WRAPS[j.req.color][2] : WRAPS[j.req.color][1]);
   if (j.req.clean) line += ' ' + L(pick(LINES.clean._));
   if (j.tut) line = tr('Ну здравствуй, наследник! Мастерская теперь твоя. Вот мой старый «Кирпич» — садится за час. И протри его, будь добр. Я подскажу, что делать.', 'Well hello, heir! The shop is yours now. Here is my old "Brick" — the battery dies in an hour. Give it a wipe too. I will guide you.');
@@ -188,8 +193,9 @@ function returnJob() {
   let refund = 0, scrap = 0;
   for (const u of ph.tray) { const it = ph.items[u]; if (it.isNew) refund += it.paid || 0; else scrap += 2; }
   if (af.length > unfixed.length) notes.push(tr('Остались и другие поломки — клиент не заметил', 'Other faults remained — the customer did not notice'));
-  const total = pay + tip + refund + scrap;
-  S.money += total; S.earned += pay + tip;
+  const res0 = { stars, pay, tip, refund, scrap, notes }; onJobReturn(c, ph, res0); tip = res0.tip; const extra = res0.extra || 0;
+  const total = pay + tip + refund + scrap + extra;
+  S.money += total; S.earned += pay + tip + extra;
   S.stats.stars.push(stars); S.stats.dayStars.push(stars);
   if (!unfixed.length) { S.stats.fixed++; S.stats.fam[ph.fam] = 1; }
   addXP(Math.round(pay / 3 + stars * 6));
@@ -200,9 +206,9 @@ function returnJob() {
   const hr = new Date().getHours(); if (hr < 5) unlock('night');
   S.today = S.today || { earned: 0, served: 0 }; S.today.earned += total; S.today.served++;
   S.phones = S.phones.filter(p => p.uid !== ph.uid); if (S.active === ph.uid) S.active = null;
-  c.result = { stars, pay, tip, refund, scrap, notes };
+  c.result = { stars, pay, tip, refund, scrap, notes, extra };
   const ch = CHAR(c.ch);
-  say(L(pick(stars >= 4 ? (LINES.thanks[c.ch] || LINES.thanks._) : LINES.sad._)), ch, stars >= 4 ? 'happy' : 'sad');
+  say(ch.gen ? TL(stars >= 4 ? 'thanks' : 'sad', ch) : L(pick(stars >= 4 ? (LINES.thanks[c.ch] || LINES.thanks._) : LINES.sad._)), ch, stars >= 4 ? 'happy' : 'sad');
   if (c.tut) { S.tut = 1; toast(tr('Обучение пройдено! Дальше — сам. Подсказки: клавиша H', 'Tutorial complete! Hints toggle: H')); }
   SFX.cash(); fxText(1380, 600, '+' + money(total), '#bff0c8'); UI.diag = null;
   save(); refreshPanel(); submitScore();
@@ -216,7 +222,7 @@ function endDay() {
    ${perfect ? `<p class="good">${tr('Идеальный день! Все довольны.', 'A perfect day! Everyone is happy.')}</p>` : ''}
    <p class="dim">${tr('Винтик зевает. Свет гаснет. Завтра будет новый день.', 'Vintik yawns. The lights go out. Tomorrow is a new day.')}</p>
    <button class="btn pri" id="mNext">${tr('Новый день', 'New day')}</button>`);
-  $('#mNext').onclick = () => { S.day++; S.today = { earned: 0, served: 0 }; newDay(); closeModal(); save(); refreshPanel(); setTimeout(showLetter, 300); };
+  $('#mNext').onclick = () => { S.day++; S.today = { earned: 0, served: 0 }; newDay(); closeModal(); save(); refreshPanel(); setTimeout(() => { showLetter(); dayIntro(); }, 300); };
 }
 function showLetter() {
   const l = LETTERS.find(x => x.day === S.day && !S.lettersRead[x.day]); if (!l) return;
@@ -314,6 +320,9 @@ function openSettings() {
    <div class="set"><label>${tr('Язык', 'Language')}</label><div><button class="btn sm ${S.lang === 'ru' ? 'pri' : ''}" data-l="ru">Русский</button><button class="btn sm ${S.lang === 'en' ? 'pri' : ''}" data-l="en">English</button></div></div>
    <div class="set"><label>${tr('Музыка', 'Music')}</label><input type="range" min="0" max="1" step=".05" value="${S.set.music}" id="sMus"></div>
    <div class="set"><label>${tr('Звуки', 'Sounds')}</label><input type="range" min="0" max="1" step=".05" value="${S.set.sfx}" id="sSfx"></div>
+   <div class="set"><label>${tr('Звуки дождя и улицы', 'Rain & street ambience')}</label><input type="range" min="0" max="1" step=".05" value="${S.set.amb ?? .5}" id="sAmb"></div>
+   <div class="set"><label>${tr('Полный экран при запуске', 'Fullscreen on start')}</label><button class="btn sm ${S.set.fs !== false ? 'pri' : ''}" id="sFs">${S.set.fs !== false ? tr('Вкл', 'On') : tr('Выкл', 'Off')}</button></div>
+   <div class="set"><label>${tr('Название мастерской', 'Workshop name')}</label><button class="btn sm" id="sName">${esc(S.name || '—')}</button></div>
    <div class="set"><label>${tr('Озвучка клиентов', 'Customer voices')}</label><button class="btn sm ${S.set.voice ? 'pri' : ''}" id="sVoice">${S.set.voice ? tr('Вкл', 'On') : tr('Выкл', 'Off')}</button></div>
    <div class="set"><label>${tr('Подсказки (H)', 'Hints (H)')}</label><button class="btn sm ${S.set.hints ? 'pri' : ''}" id="sHint">${S.set.hints ? tr('Вкл', 'On') : tr('Выкл', 'Off')}</button></div>
    <div class="set" id="instRow" style="display:none"><label>${tr('Приложение', 'App')}</label><button class="btn sm pri" id="sInst">${tr('Установить на компьютер', 'Install on computer')}</button></div>
@@ -322,6 +331,9 @@ function openSettings() {
     $('#sMus').oninput = e => { S.set.music = +e.target.value; Radio.vol(); save(); };
     $('#sSfx').oninput = e => { S.set.sfx = +e.target.value; save(); SFX.click(); };
     $('#sVoice').onclick = () => { S.set.voice = !S.set.voice; if (!S.set.voice) speechSynthesis && speechSynthesis.cancel(); save(); openSettings(); };
+    $('#sAmb').oninput = e => { S.set.amb = +e.target.value; Amb.on = '?'; save(); };
+    $('#sFs').onclick = () => { S.set.fs = S.set.fs === false; save(); if (S.set.fs) goFull(); openSettings(); };
+    $('#sName').onclick = () => askWorkshopName();
     $('#sHint').onclick = () => { S.set.hints = !S.set.hints; save(); openSettings(); };
     let armed = 0; $('#sReset').onclick = e => { if (!armed) { armed = 1; e.target.textContent = tr('Точно? Нажми ещё раз', 'Sure? Click again'); return; } localStorage.removeItem(SAVE_KEY); location.reload(); };
     desktopInstallRow();

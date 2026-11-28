@@ -3,7 +3,7 @@ const MODEL_ID = process.argv[2] || 's9', FAULTS = (process.argv[3] || 'back_cra
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !m.text().includes('404')) errs.push('CE ' + m.text()); });
-  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(600);
+  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(600); await p.evaluate(() => { S.name = S.name || 'Тест'; });
   await p.evaluate(([mid, fs]) => { S.started = true; S.tut = 1; S.day = 3; S.level = 4; S.money = 2000; Object.assign(S.owned, { bit_pl: 1, bit_tri: 1, vinyl: 1, laptop: 1 }); newDay(); const ph = makePhone(mid, fs, { owner: 'me' }); S.phones.push(ph); S.active = ph.uid; }, [MODEL_ID, FAULTS]);
   await p.click('#tPlay'); await p.waitForTimeout(600);
   const M = p.mouse, tag = MODEL_ID, sh = n => p.screenshot({ path: `shots/${tag}_${n}.png` });

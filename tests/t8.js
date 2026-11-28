@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message));
-  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(800);
+  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(800); await p.evaluate(() => { S.name = S.name || 'Тест'; });
   const shot = n => p.screenshot({ path: 'site/img/' + n + '.jpg', type: 'jpeg', quality: 84 });
   await p.evaluate(() => {
     S.lang = 'ru'; applyLang(); S.started = true; S.tut = 1; S.day = 6; S.level = 5; S.money = 1840; S.xp = 1500; S.set.voice = false; S.stats.stars = [5, 5, 4, 5, 5];

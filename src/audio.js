@@ -67,9 +67,9 @@ function speak(text, ch, onend) {
     const u = new SpeechSynthesisUtterance(text.replace(/[«»—]/g, ' '));
     const lang = S.lang === 'en' ? 'en' : 'ru';
     const vs = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang));
-    if (vs.length) { const male = ch && ch.male; const pref = vs.find(v => male ? /male|dmitri|pavel|yuri|daniel|alex|david|george|maxim/i.test(v.name) && !/female/i.test(v.name) : /female|irina|milena|anna|elena|samantha|zira|karen|victoria|svetlana/i.test(v.name)); u.voice = pref || vs[0]; }
+    if (vs.length) { const male = ch && ch.male; const rx = male ? /male|dmitri|pavel|yuri|daniel|alex|david|george|maxim|guy|fred|ralph|tom|aaron|arthur/i : /female|irina|milena|anna|elena|samantha|zira|karen|victoria|svetlana|susan|kate|moira|tessa|fiona|ekaterina|daria/i; const gv = vs.filter(v => rx.test(v.name) && !(male && /female/i.test(v.name))); const pool = gv.length ? gv : vs; const pref0 = ch && ch.voiceSeed !== undefined ? pool[ch.voiceSeed % pool.length] : null; const pref = pref0 || vs.find(v => male ? /male|dmitri|pavel|yuri|daniel|alex|david|george|maxim/i.test(v.name) && !/female/i.test(v.name) : /female|irina|milena|anna|elena|samantha|zira|karen|victoria|svetlana/i.test(v.name)); u.voice = pref || vs[0]; }
     u.lang = S.lang === 'en' ? 'en-US' : 'ru-RU';
-    u.pitch = ch ? ch.pitch : 1; u.rate = (ch ? ch.rate : 1) * (S.set.vrate || 1); u.volume = .9;
+    u.pitch = ch ? ch.pitch : 1; u.rate = (ch ? ch.rate : 1) * (S.set.vrate || 1); u.volume = (ch && ch.vol) || .9;
     u.onend = () => onend && onend();
     speechSynthesis.speak(u);
   } catch (e) { if (onend) onend(); }

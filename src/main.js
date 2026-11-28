@@ -2,12 +2,13 @@
 let lastTs = 0;
 function frame(ts) {
   const dt = Math.min(.1, (ts - lastTs) / 1000 || 0); lastTs = ts; tNow = ts;
-  try { render(dt); } catch (e) { console.error(e); }
+  frame.n = (frame.n || 0) + 1;
+  if (!(UI.modal || (typeof HK !== 'undefined' && HK)) || frame.n % 6 === 0) { try { render(dt); } catch (e) { console.error(e); } }
   requestAnimationFrame(frame);
 }
 function render(dt) {
   const ph = UI.screen === 'game' ? PH() : demoPhone();
-  if (UI.screen === 'game') { tickSpin(dt); tickHeat(dt); }
+  if (UI.screen === 'game') { tickSpin(dt); tickHeat(dt); } tickExtra(dt);
   if (!(UI.tool === 'heat' && UI.mouse.down && UI.screen === 'game')) { if (Audio0._hissOn) SFX.hiss(false); UI.heatInfo = null; }
   X.setTransform(DPR, 0, 0, DPR, 0, 0);
   buildDesk(); X.drawImage(deskCache, 0, 0, SW, SH);
@@ -103,11 +104,12 @@ function showTitle() {
 }
 function startGame(fresh) {
   if (fresh) { const lang = S.lang; S = newSave(); S.lang = lang; }
-  if (!S.started) { S.started = true; newDay(); S.today = { earned: 0, served: 0 }; }
+  if (!S.started) { S.started = true; S.today = { earned: 0, served: 0 }; newDay(); }
   UI.screen = 'game'; $('#title').classList.remove('on'); Audio0.unlock();
   if (!Radio.playing && S.set.music > 0) Radio.play();
   save(); applyLang(); refreshPanel();
-  if (S.day === 1 && !S.counter && S.queue.length && S.queue[0].tut) setTimeout(() => callCustomer(0), 600);
+  const go = () => { if (S.day === 1 && !S.counter && S.queue.length && S.queue[0].tut) setTimeout(() => callCustomer(0), 600); dayIntro(); };
+  if (!S.name) askWorkshopName(go); else go();
 }
 
 // ---------- boot ----------
@@ -120,7 +122,7 @@ function boot() {
   $('#rail').innerHTML = TOOLS.map(t => `<button class="tool ${t.id === 'hand' ? 'on' : ''}" data-t="${t.id}">${svgTool(t.id)}<span></span><kbd>${t.key}</kbd></button>`).join('');
   document.querySelectorAll('.tool').forEach(b => b.onclick = () => setTool(b.dataset.t));
   // top buttons
-  const tb = [['bShop', 'shop', () => openShop()], ['bFlea', 'flea', openFlea], ['bShelf', 'shelf', openShelf], ['bRadio', 'radio', openRadio], ['bAch', 'trophy', openAch], ['bBoard', 'chart', openBoard], ['bSet', 'gear', openSettings], ['bHelp', 'help', openHelp]];
+  const tb = [['bJournal', 'book', () => openJournal()], ['bFull', 'full', toggleFull], ['bShop', 'shop', () => openShop()], ['bFlea', 'flea', openFlea], ['bShelf', 'shelf', openShelf], ['bRadio', 'radio', openRadio], ['bAch', 'trophy', openAch], ['bBoard', 'chart', openBoard], ['bSet', 'gear', openSettings], ['bHelp', 'help', openHelp]];
   for (const [id, ic, f] of tb) { const b = $('#' + id); b.innerHTML = svgUI(ic, 22); b.onclick = () => { Audio0.unlock(); SFX.click(); f(); }; }
   $('#bBoard').style.display = 'none';
   $('#bFlip').innerHTML = svgUI('flip', 20) + '<span data-i18n="Перевернуть|Flip"></span><kbd>F</kbd>'; $('#bFlip').onclick = flipPhone;
@@ -135,7 +137,8 @@ function boot() {
   $('#tLang').onclick = () => { S.lang = S.lang === 'ru' ? 'en' : 'ru'; save(); applyLang(); showTitle(); };
   $('#tMoon').onclick = () => { S.stats.moon++; SFX.ding(); if (S.stats.moon >= 7) unlock('moon'); save(); };
   Radio.init().then(updRadio);
-  applyLang(); showTitle(); updTop();
+  applyLang(); showTitle(); updTop(); if (!navigator.webdriver || location.search.includes('splash')) showSplash();
+  $('#tSand').onclick = startSandbox;
   requestAnimationFrame(frame);
   initCloud();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/claude|claudeusercontent/.test(location.host)) navigator.serviceWorker.register('sw.js').catch(() => {});

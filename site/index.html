@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhoneLogy — уютная мастерская телефонов</title>
+<link rel="artifact-thumbnail" href="img/hero.jpg">
+<style>
+:root{--bg:#2b1d16;--wood:#3a281e;--cream:#f5ead8;--paper:#efe2cc;--ink:#3b2a20;--mut:#8a7362;--or:#e8743b;--or2:#f39a5c;--gr:#3e6b5c;--gold:#f2c14e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--cream);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.5px}.logo b{color:var(--or2)}
+.lang{background:none;border:2px solid rgba(245,234,216,.25);color:var(--cream);border-radius:20px;padding:6px 14px;font:inherit;font-weight:800;cursor:pointer}
+.hero{display:grid;grid-template-columns:1fr 1.35fr;gap:48px;align-items:center;padding:40px 0 70px}
+h1{font-size:54px;line-height:1.05;font-weight:900;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--or2)}
+.lead{font-size:19px;color:#d9c7b0;margin:20px 0 30px;max-width:460px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:16px;padding:16px 28px;font:inherit;font-size:18px;font-weight:900;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.play{background:var(--or);color:#fff;box-shadow:0 6px 0 #b4532a}
+.btn.dl{background:var(--cream);color:var(--ink);box-shadow:0 6px 0 #c9b597}
+.btn.sm{padding:10px 18px;font-size:15px}
+.note{font-size:14px;color:var(--mut);margin-top:16px;min-height:21px}
+.shot{border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 8px var(--wood);transform:rotate(1.2deg)}
+.shot img{display:block;width:100%}
+section{padding:70px 0}
+h2{font-size:36px;font-weight:900;margin-bottom:28px;letter-spacing:-.5px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--cream);color:var(--ink);border-radius:20px;padding:24px}
+.card .i{font-size:30px}
+.card h3{font-size:19px;margin:8px 0 6px}
+.card p{color:#6b5646;font-size:15px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.gal figure{background:var(--wood);border-radius:16px;overflow:hidden}
+.gal img{display:block;width:100%}
+.gal figcaption{padding:12px 16px;font-weight:800;font-size:15px;color:#d9c7b0}
+.dlbox{background:var(--gr);border-radius:26px;padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.dlbox ol{padding-left:20px;color:#e3efe9}.dlbox li{margin:6px 0}
+.dlbox h3{font-size:20px;margin-bottom:10px}
+.small{font-size:14px;color:#cfe0d8;margin-top:14px}
+footer{padding:40px 0 60px;color:var(--mut);font-size:14px;text-align:center}
+footer b{color:var(--cream)}
+@media(max-width:900px){.hero,.dlbox{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.gal{grid-template-columns:1fr}h1{font-size:40px}}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:-30px}
+.st{background:var(--wood);border-radius:18px;padding:18px;text-align:center}.st b{display:block;font-size:34px;font-weight:900;color:var(--or2)}.st span{font-size:14px;color:#d9c7b0}
+.feat{grid-template-columns:repeat(4,1fr)}
+.log{background:var(--wood);border-radius:20px;padding:26px}.log h3{color:var(--or2);margin:12px 0 6px}.log li{margin:4px 0 4px 20px;color:#d9c7b0}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">Phone<b>Logy</b></div><button class="lang" id="lang">EN</button></nav>
+
+<div class="hero">
+ <div>
+  <h1 data-ru="Уютная мастерская <em>по ремонту телефонов</em>" data-en="A cozy <em>phone repair</em> workshop"></h1>
+  <p class="lead" data-ru="Разбирай телефоны слой за слоем: винты, фен, присоска, шлейфы. Чини, чисти, кастомизируй и взламывай. Клиенты приходят со своими историями, а за окном играет тёплое радио." data-en="Take phones apart layer by layer: screws, heat gun, suction cup, flex cables. Repair, clean, customize and unlock them. Customers bring their stories while warm radio plays."></p>
+  <div class="btns">
+   <a class="btn play" id="bPlay" href="https://claude.ai/artifact/CfF4Qfq7kq7ktJezkn16Jq" target="_blank" rel="noopener">▶ <span data-ru="Играть" data-en="Play"></span></a>
+   <button class="btn dl" id="bDl">⬇ <span data-ru="Скачать для ПК" data-en="Download for PC"></span></button>
+  </div>
+  <p class="note" id="note" data-ru="Бесплатно · ПК, мышь · RU / EN · без таймера" data-en="Free · PC, mouse · RU / EN · no timers"></p>
+ </div>
+ <div class="shot"><img src="img/hero.jpg" alt="PhoneLogy"></div>
+</div>
+<div class="stats"><div class="st"><b>175</b><span data-ru="устройств" data-en="devices"></span></div><div class="st"><b>245</b><span data-ru="клиентов" data-en="customers"></span></div><div class="st"><b>19</b><span data-ru="поломок" data-en="faults"></span></div><div class="st"><b>10</b><span data-ru="инструментов" data-en="tools"></span></div><div class="st"><b>48</b><span data-ru="достижений" data-en="achievements"></span></div><div class="st"><b>2</b><span data-ru="языка" data-en="languages"></span></div></div>
+<section><h2 data-ru="Что внутри" data-en="What's inside"></h2><div class="feat"><div class="card"><div class="i">🔧</div><h3 data-ru="Глубокий ремонт" data-en="Deep repair"></h3><p data-ru="Винты, фен, присоска, шлейфы, пайка, чистка, вода и коррозия. Ошибки имеют последствия: перегрев, трещины, искры." data-en="Screws, heat gun, suction, cables, cleaning, water damage. Mistakes matter: overheating, cracks, sparks."></p></div><div class="card"><div class="i">📱</div><h3 data-ru="175 устройств" data-en="175 devices"></h3><p data-ru="Смартфоны, кнопочные, раскладушки, складные, планшеты, часы, ноутбуки, консоли и ретро." data-en="Smartphones, feature phones, flips, foldables, tablets, watches, laptops, consoles and retro."></p></div><div class="card"><div class="i">🗣️</div><h3 data-ru="245 клиентов" data-en="245 customers"></h3><p data-ru="Разные лица и голоса: темп, громкость, тембр. Хитрецы, торгаши, ворчуны, постоянные." data-en="Different faces and voices. Tricksters, hagglers, grumps and regulars."></p></div><div class="card"><div class="i">💬</div><h3 data-ru="Диалоги и торг" data-en="Talk & haggle"></h3><p data-ru="Болтай, торгуйся, поднимай цену. Настроение клиента влияет на чаевые и отзыв." data-en="Chat, haggle, raise the price. Mood changes tips and reviews."></p></div><div class="card"><div class="i">🔍</div><h3 data-ru="Диагностика" data-en="Diagnostics"></h3><p data-ru="Мультиметр, лупа, скрытые поломки, которые клиенты не упомянули." data-en="Multimeter, loupe and hidden faults customers did not mention."></p></div><div class="card"><div class="i">🏦</div><h3 data-ru="Экономика" data-en="Economy"></h3><p data-ru="Магазин, барахолка, аукцион, кредит в банке, помощник, полка на продажу." data-en="Shop, flea market, auction, bank loans, a helper, a resale shelf."></p></div><div class="card"><div class="i">🌦️</div><h3 data-ru="Живой мир" data-en="Living world"></h3><p data-ru="Утро, день, вечер, ночь, дождь и снег за окном. Праздники, кот, пёс и попугай." data-en="Day and night, rain and snow, holidays, a cat, a dog and a parrot."></p></div><div class="card"><div class="i">📒</div><h3 data-ru="Журнал" data-en="Journal"></h3><p data-ru="Задания дня, навыки, отзывы, коллекция, фотоальбом, энциклопедия и статистика." data-en="Daily tasks, skills, reviews, collection, photo album, encyclopedia, stats."></p></div><div class="card"><div class="i">🎨</div><h3 data-ru="Кастомизация" data-en="Customization"></h3><p data-ru="Плёнки, наклейки, 3 стола, 6 ковриков и декор мастерской со своим названием." data-en="Wraps, stickers, desks, mats and decor in a workshop you name."></p></div><div class="card"><div class="i">💻</div><h3 data-ru="Взлом с выбором" data-en="Hacking with a choice"></h3><p data-ru="Терминал SHADOW//UNLOCK. Без чека можно взяться за мутный заказ, но штраф рядом." data-en="SHADOW//UNLOCK terminal. Shady jobs pay but risk a fine."></p></div><div class="card"><div class="i">🏆</div><h3 data-ru="Достижения" data-en="Achievements"></h3><p data-ru="48 достижений и общий рейтинг игроков." data-en="48 achievements and a shared leaderboard."></p></div><div class="card"><div class="i">🧪</div><h3 data-ru="Песочница" data-en="Sandbox"></h3><p data-ru="Любое устройство, любая поломка, без денег и клиентов." data-en="Any device, any fault, no money, no customers."></p></div></div></section>
+<section><h2 data-ru="Скриншоты" data-en="Screenshots"></h2><div class="gal"><figure><img src="img/devices.jpg" alt="" loading="lazy"><figcaption data-ru="Ноутбуки, консоли, часы, ретро" data-en="Laptops, consoles, watches, retro"></figcaption></figure><figure><img src="img/faces.jpg" alt="" loading="lazy"><figcaption data-ru="245 разных клиентов" data-en="245 different customers"></figcaption></figure><figure><img src="img/aifone.jpg" alt="" loading="lazy"><figcaption data-ru="Экран на петле и шлейфы" data-en="Hinged screen and cables"></figcaption></figure><figure><img src="img/laptop.jpg" alt="" loading="lazy"><figcaption data-ru="Ноутбук на коврике, кот и попугай" data-en="Laptop on the mat, cat and parrot"></figcaption></figure><figure><img src="img/journal.jpg" alt="" loading="lazy"><figcaption data-ru="Журнал: отзывы клиентов" data-en="Journal: customer reviews"></figcaption></figure><figure><img src="img/auction.jpg" alt="" loading="lazy"><figcaption data-ru="Аукцион дня" data-en="Auction of the day"></figcaption></figure><figure><img src="img/custom.jpg" alt="" loading="lazy"><figcaption data-ru="Плёнки и наклейки" data-en="Wraps and stickers"></figcaption></figure><figure><img src="img/hack.jpg" alt="" loading="lazy"><figcaption data-ru="Терминал взлома" data-en="Unlock terminal"></figcaption></figure></div></section>
+<section><h2 data-ru="Что нового" data-en="Changelog"></h2><div class="log">
+<h3>v5</h3><ul><li data-ru="Зум колёсиком, закручивание винтов проведением мыши, новый стол и коврик" data-en="Wheel zoom, sweep screw driving, new desk and mat"></li><li data-ru="175 устройств девяти типов, 245 клиентов с голосами" data-en="175 devices of nine kinds, 245 voiced customers"></li><li data-ru="Торг, болтовня, отзывы, постоянные клиенты, скрытые поломки" data-en="Haggling, small talk, reviews, regulars, hidden faults"></li><li data-ru="Название мастерской, заставка, погода, день и ночь, праздники, питомцы" data-en="Workshop name, splash screen, weather, day and night, holidays, pets"></li><li data-ru="Журнал, навыки, задания, аукцион, банк, помощник, песочница" data-en="Journal, skills, tasks, auction, bank, helper, sandbox"></li></ul>
+<h3>v4</h3><ul><li data-ru="Разборка по слоям, 14 моделей, магазин, взлом, обучение" data-en="Layered disassembly, 14 models, shop, hacking, tutorial"></li></ul>
+<p style="margin-top:16px"><a href="https://github.com/miron11265282/PhoneLogy-Miron1126" target="_blank" rel="noopener" data-ru="Исходный код на GitHub →" data-en="Source code on GitHub →"></a></p></div></section>
+<section id="download">
+ <div class="dlbox">
+  <div>
+   <h2 data-ru="Скачать игру" data-en="Download the game"></h2>
+   <ol>
+    <li data-ru="Нажми «Скачать для ПК» и сохрани PhoneLogy.zip." data-en="Click “Download for PC” and save PhoneLogy.zip."></li>
+    <li data-ru="Распакуй архив в любую папку." data-en="Unzip it anywhere."></li>
+    <li data-ru="Открой index.html в Chrome или Edge. Игра работает без интернета." data-en="Open index.html in Chrome or Edge. It works offline."></li>
+    <li data-ru="Чтобы поставить как приложение: в Chrome/Edge открой онлайн-версию, затем Настройки → «Установить как приложение»." data-en="To install as an app: open the online version, then Settings → “Install as an app”."></li>
+   </ol>
+  </div>
+  <div>
+   <h3 data-ru="Windows / macOS / Linux" data-en="Windows / macOS / Linux"></h3>
+   <button class="btn dl" id="bDl2">⬇ PhoneLogy.zip · ~10 MB</button>
+   <p class="small" id="note2"></p>
+   <p class="small" data-ru="Музыка в игре своя и бесплатная (CC0). В радио можно добавить свои mp3 с компьютера, они остаются только у тебя." data-en="The in-game music is original and free (CC0). You can add your own mp3s to the radio; they stay on your computer."></p>
+  </div>
+ </div>
+</section>
+
+<footer><b>Miron1126PhoneLogy</b> · PhoneLogy © 2026 · <span data-ru="Все модели телефонов вымышлены, без логотипов." data-en="All phone models are fictional, no logos."></span></footer>
+</div>
+
+<script>
+let lang = localStorage.getItem('plSiteLang') || 'ru';
+function apply() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-ru]').forEach(e => e.innerHTML = e.dataset[lang]);
+  document.getElementById('lang').textContent = lang === 'ru' ? 'EN' : 'RU';
+}
+document.getElementById('lang').onclick = () => { lang = lang === 'ru' ? 'en' : 'ru'; localStorage.setItem('plSiteLang', lang); apply(); };
+apply();
+const T = (ru, en) => lang === 'ru' ? ru : en;
+function msg(t) { document.getElementById('note').textContent = t; document.getElementById('note2').textContent = t; }
+let dl = null, busy = false;
+(async () => { try { if (window.claude && claude.use) dl = await claude.use('downloads'); } catch (e) {} })();
+async function download() {
+  if (busy) return; busy = true;
+  try {
+    msg(T('Готовлю архив…', 'Preparing the archive…'));
+    const blob = await (await fetch(window.claude ? '/_blob/cb4cd410abb3360462a1b98cfdc91f62' : 'PhoneLogy.zip')).blob();
+    if (dl) {
+      await dl.save({ filename: 'PhoneLogy.zip', data: blob });
+      msg(T('Готово! Распакуй архив и открой index.html.', 'Done! Unzip and open index.html.'));
+    } else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'PhoneLogy.zip'; document.body.appendChild(a); a.click(); a.remove();
+      msg(T('Загрузка началась.', 'Download started.'));
+    }
+  } catch (e) {
+    msg(T('Не удалось скачать. Попробуй ещё раз или играй онлайн.', 'Download failed. Try again or play online.'));
+  }
+  busy = false;
+}
+document.getElementById('bDl').onclick = download;
+document.getElementById('bDl2').onclick = download;
+</script>
+</body>
+</html>

@@ -34,6 +34,8 @@ function hitAll(p) {
   for (let i = 0; i < 14; i++) if (inR(p, trayCell(i))) { if (ph && ph.tray[i]) out.push({ type: 'tray', idx: i, uid: ph.tray[i] }); break; }
   if (S.owned.catbed && Math.hypot(p.x - CAT.x, p.y - CAT.y) < 60) out.push({ type: 'cat' });
   if (S.owned.duck && Math.hypot(p.x - 780, p.y - 842) < 24) out.push({ type: 'duck' });
+  if (S.owned.dog && Math.hypot(p.x - PET.dog.x - 10, p.y - PET.dog.y) < 50) out.push({ type: 'dog' });
+  if (S.owned.parrot && Math.hypot(p.x - PET.parrot.x, p.y - PET.parrot.y) < 30) out.push({ type: 'parrot' });
   if (!ph) return out;
   if (!inR(p, CLIP) || inPanel(p)) return out;
   p = toPh(p);
@@ -82,7 +84,7 @@ function hitAll(p) {
 function primaryHit(p) {
   const hs = hitAll(p), t = UI.tool;
   const by = k => hs.find(h => h.type === k);
-  if (by('cat')) return by('cat'); if (by('duck')) return by('duck');
+  if (by('cat')) return by('cat'); if (by('duck')) return by('duck'); if (by('dog')) return by('dog'); if (by('parrot')) return by('parrot');
   if (by('tray')) return by('tray');
   if (t === 'driver') return by('screw') || by('comp') || by('edge') || null;
   if (t === 'pick') return by('conn') || by('comp') || by('hinge') || null;
@@ -120,6 +122,8 @@ function onDown(e) {
   const pp = toPh(p); UI.pm = pp;
   const h = primaryHit(p); const ph = PH(); const t = UI.tool;
   if (h && h.type === 'cat') return petCat();
+  if (h && h.type === 'dog') { dogWag = 2.5; tone(320, .12, 'triangle', .12, 80); S.stats.dog = (S.stats.dog || 0) + 1; if (S.stats.dog >= 10) unlock('dog'); fxText(PET.dog.x, PET.dog.y - 40, '❤', '#ff8fa3'); return; }
+  if (h && h.type === 'parrot') { tone(1900, .07, 'square', .06); tone(2300, .09, 'square', .06, 0, .09); toast('🦜 ' + pick([tr('Кеша умный!', 'Kesha smart!'), tr('Чинить! Чинить!', 'Fix! Fix!'), tr('Пр-ривет!', 'Hel-lo!')])); return; }
   if (h && h.type === 'duck') { SFX.squeak(); S.stats.duck++; if (S.stats.duck >= 5) unlock('duck'); fxText(780, 810, tr('Кря!', 'Quack!'), '#ffd23f'); return; }
   if (!ph) return;
   if (h && h.type === 'tray') {
@@ -234,7 +238,8 @@ function installItem(ph, it) {
 function bitOwned(b) { return S.owned['bit_' + b]; }
 function startSpin(ph, cid, i, quiet) {
   const c = compDef(ph, cid), sl = ph.slots[cid];
-  if (!bitOwned(c.bit)) { toast(tr('Нужна бита ', 'You need a ') + L(BITS[c.bit]) + tr(' — купи в магазине', ' bit — buy it in the shop')); unlock('wrong'); SFX.nope(); return; }
+  const bit = panelBit(ph, c);
+  if (!bitOwned(bit)) { toast(tr('Нужна бита ', 'You need a ') + L(BITS[bit]) + tr(' — купи в магазине', ' bit — buy it in the shop')); unlock('wrong'); SFX.nope(); return; }
   const dir = sl.screws[i] ? 'out' : 'in';
   if (dir === 'in' && c.hinge && sl.hinged) { if (!quiet) toast(tr('Сначала закрой дисплей', 'Close the display first')); return; }
   UI.spin = { c: cid, i, p: 0, dir }; UI.sweep = dir; SFX.tick();
@@ -251,7 +256,7 @@ function tickSpin(dt) {
       sl.screws[s.i] = 0; S.stats.screws++; if (S.stats.screws >= 100) unlock('screws100'); if (S.stats.screws >= 1000) unlock('screws1000');
       const k = T_(ph).comps.filter(x => x.screws).indexOf(c); const cw = (ORG.w - 24) / 2, chh = (ORG.h - 20) / 4;
       const tx = ORG.x + 8 + (k % 2) * (cw + 8) + 30, ty = ORG.y + 4 + Math.floor(k / 2) * (chh + 4) + 30;
-      const ps = fromPh(pos); fxFly(ps.x, ps.y, tx, ty, (x, y) => drawScrew(x, y, c.bit, 1, false, tNow / 100));
+      const ps = fromPh(pos); fxFly(ps.x, ps.y, tx, ty, (x, y) => drawScrew(x, y, panelBit(ph, c), 1, false, tNow / 100));
       SFX.screwOut();
     } else { sl.screws[s.i] = 1; SFX.screwIn(); }
     UI.spin = null; checkTut(); save(); refreshPanel0();
@@ -265,9 +270,11 @@ function toggleConn(ph, id) {
   if (!installed(ph, cn.link)) { toast(tr('Сначала поставь деталь: ', 'Install the part first: ') + connLabel(ph, cn)); return; }
   if (ph.conns[id]) {
     if (cn.link !== 'battery' && T_(ph).conns.some(c => c.link === 'battery' && ph.conns[c.id])) {
-      toast(tr('Сначала отключи аккумулятор — иначе можно что-нибудь спалить!', 'Disconnect the battery first — or you might fry something!')); SFX.nope();
-      if (cn.link === 'display') unlock('nobat');
-      return;
+      const it = itemOf(ph, cn.link), FX0 = { display: 'screen_lines', camera: 'cam_dead', port: 'port_broken', subboard: 'port_broken', flex: 'flex_torn', fan: 'fan_dead', joy: 'stick_drift', speaker: 'spk_dead', taptic: 'taptic_dead' };
+      const f = it && FX0[it.kind];
+      fxSpark(UI.mouse.x, UI.mouse.y, '#9fd8ff', 16); SFX.crack(); unlock('nobat'); S.stats.mistakes = (S.stats.mistakes || 0) + 1;
+      if (f && FAULTS[f] && !it.faults.includes(f) && R() < .7) { it.faults.push(f); toast(tr('ИСКРА! Батарея была подключена — ', 'SPARK! The battery was connected — ') + L(KINDS[it.kind]) + tr(' сгорел(а). Всегда сначала отключай батарею!', ' is fried. Always disconnect the battery first!')); }
+      else toast(tr('Искра! Повезло, ничего не сгорело. Сначала отключай батарею!', 'Spark! Lucky, nothing burned. Disconnect the battery first!'));
     }
     ph.conns[id] = false; SFX.pop(); ph.powered = false;
   } else { ph.conns[id] = true; SFX.snap(); }
@@ -289,10 +296,13 @@ function tickHeat(dt) {
   SFX.hiss(true);
   if (!c) { if (tNow - heatWarn > 1500) { const h = hitAll(UI.mouse).find(x => x.type === 'comp'); if (h) toast(tr('Эта деталь не на клею — греть не нужно', 'This part is not glued — no need to heat')); heatWarn = tNow; } return; }
   const r = compRect(ph, c), sl = ph.slots[c.id]; sl._idle = 0;
-  const rate = (S.owned.heat2 ? 2.8 : 1.5) * dt;
+  const rate = (S.owned.heat2 ? 2.8 : 1.5) * (1 + .2 * ((S.skills && S.skills.heat) || 0)) * dt;
   for (let i = 0; i < 18; i++) { const cx = r.x + (i % 3 + .5) * r.w / 3, cy = r.y + (Math.floor(i / 3) + .5) * r.h / 6; const d = Math.hypot(p.x - cx, p.y - cy); if (d < r.w / 3) sl.heat[i] = Math.min(1, sl.heat[i] + rate * (1 - d / (r.w / 3)) * 1.6); }
   const avg = sl.heat.reduce((a, b) => a + b, 0) / 18;
   UI.heatInfo = { c: c.id, avg };
+  if (avg > .97) { sl._over = (sl._over || 0) + dt; if (sl._over > 1.4 && !sl._ow) { sl._ow = 1; toast(tr('Осторожно! Ещё чуть-чуть — и перегреешь деталь', 'Careful! A bit more and you will overheat it')); SFX.nope(); }
+    if (sl._over > 3.2) { sl._over = 0; sl._ow = 0; const it = itemOf(ph, c.id); const f = c.kind === 'display' ? 'screen_lines' : null; if (it && f && !it.faults.includes(f)) { it.faults.push(f); toast(tr('Перегрел! Экран пошёл полосами — придётся менять.', 'Overheated! The screen now shows lines — it needs replacing.')); fxSpark(UI.mouse.x, UI.mouse.y, '#ff8a5c', 14); SFX.crack(); S.stats.mistakes = (S.stats.mistakes || 0) + 1; unlock('oops'); } } }
+  else { sl._over = 0; sl._ow = 0; }
   if (avg >= .8 && !sl._warmed) { sl._warmed = 1; toast(tr('Клей размягчился! Возьми присоску (4)', 'Adhesive is soft! Take the suction cup (4)')); SFX.ding(); checkTut(); }
 }
 function startPull(ph, h, p) {
@@ -312,6 +322,7 @@ function pickComp(ph, id, p) {
   const c = compDef(ph, id), sl = ph.slots[id];
   if (c.glue === 'snap' && !sl.free) {
     if (!exposed(ph, id)) return;
+    if (!screwsOut(ph, id)) { toast(tr('Сначала открути винты (2)', 'Remove the screws first (2)')); SFX.nope(); return; }
     sl.free = true; sl.sealed = false; SFX.snap(); fxText(UI.mouse.x, UI.mouse.y - 20, tr('Защёлка!', 'Unclipped!')); toast(tr('Крышка отщёлкнута — сними её рукой (1)', 'Cover unclipped — remove it by hand (1)')); checkTut(); save(); return;
   }
   if (c.glue === 'pry' && !sl.free && !sl.gap) { toast(tr('Медиатору нужна щель: нагрей (3) и потяни присоской (4)', 'The pick needs a gap: heat (3) and pull with suction (4)')); return; }
@@ -329,6 +340,7 @@ function pryMove(p, d) {
       const segLen = (i < 3 || (i >= 6 && i < 9)) ? r.w / 3 : r.h / 3;
       const horiz = (i < 3 || (i >= 6 && i < 9));
       const near = horiz ? Math.abs(p.y - s.y) < 22 && Math.abs(p.x - s.x) < segLen / 2 : Math.abs(p.x - s.x) < 22 && Math.abs(p.y - s.y) < segLen / 2;
+      if (near && sl.pry[i] < 1 && !sl._cracked && sl.heat.reduce((a, b) => a + b, 0) / 18 < .4 && R() < d * .006) { sl._cracked = 1; const it = itemOf(ph, c.id); const f = c.kind === 'display' ? 'screen_crack' : c.kind === 'backglass' ? 'back_crack' : null; if (it && f && !it.faults.includes(f)) { it.faults.push(f); SFX.crack(); toast(tr('Хрусь! Клей остыл, и стекло треснуло. Грей перед медиатором!', 'Crack! The adhesive cooled and the glass cracked. Heat before prying!')); S.stats.mistakes = (S.stats.mistakes || 0) + 1; unlock('oops'); } }
       if (near && sl.pry[i] < 1) { sl.pry[i] = Math.min(1, sl.pry[i] + d / (segLen * .6)); if (sl.pry[i] >= 1) { SFX.crack(); const q = fromPh(s); fxSpark(q.x, q.y, '#fff', 4); } }
     }
     if (sl.pry.every(v => v >= 1)) {
@@ -361,7 +373,7 @@ function glueAt(ph, h) {
 function scrub(p, d) {
   const ph = PH(); if (!ph) return;
   const t = UI.tool; let hit = false;
-  const power = (S.owned.ultra ? 2.2 : 1);
+  const power = (S.owned.ultra ? 2.2 : 1) * (1 + .2 * ((S.skills && S.skills.clean) || 0));
   const work = (dirt, x, y, rad) => {
     if (dirt.hp <= 0) return;
     if (Math.hypot(p.x - x, p.y - y) > rad + 14) return;
@@ -416,6 +428,10 @@ function measure(ph, it) {
   else if (k === 'port' || k === 'subboard') { const bad = f.includes('port_broken'); rd = T(tr('Разъём, прозвонка VBUS', 'Port, VBUS continuity'), bad ? 'O.L' : '0.3Ω', tr('Норма: < 1 Ом', 'Norm: < 1 Ω'), !bad); }
   else if (k === 'flex') { const bad = f.includes('flex_torn'); rd = T(tr('Шлейф, прозвонка', 'Flex, continuity'), bad ? 'O.L' : '0.2Ω', tr('Норма: < 1 Ом', 'Norm: < 1 Ω'), !bad); }
   else if (k === 'display') { const bad = f.includes('screen_lines'); rd = T(tr('Дисплей, линия подсветки', 'Display, backlight rail'), bad ? '3.1V~' : '5.6V', tr('Норма: 5–6 В, ровно', 'Norm: 5–6 V, steady'), !bad); }
+  else if (k === 'fan') { const bad = f.includes('fan_dead'); rd = T(tr('Кулер, обмотка', 'Fan, winding'), bad ? 'O.L' : '18Ω', tr('Норма: 10–30 Ом', 'Norm: 10–30 Ω'), !bad); }
+  else if (k === 'ssd') { const bad = f.includes('ssd_dead'); rd = T(tr('SSD, линия 3.3 В', 'SSD, 3.3 V rail'), bad ? '0.4V' : '3.30V', tr('Норма: 3.3 В', 'Norm: 3.3 V'), !bad); }
+  else if (k === 'ram') { const bad = f.includes('ram_bad'); rd = T(tr('Память, тест', 'RAM, test'), bad ? 'ERR 0x1F' : 'PASS', tr('Норма: PASS', 'Norm: PASS'), !bad); }
+  else if (k === 'joy') { const bad = f.includes('stick_drift'); rd = T(tr('Стик, ось X в покое', 'Stick, X axis at rest'), bad ? '-0.31' : '0.00', tr('Норма: 0.00 ± 0.05', 'Norm: 0.00 ± 0.05'), !bad); }
   else if (k === 'board') { const bad = f.includes('corrosion'); rd = T(tr('Плата, утечка', 'Board, leakage'), bad ? '1.2mA' : '0.0mA', tr('Норма: 0', 'Norm: 0'), !bad); }
   else rd = T(L(KINDS[k]), '—', tr('Тут нечего мерить', 'Nothing to measure'), true);
   UI.meter = rd; it.known = true; SFX.beep(rd.ok); checkTut(); refreshHint();
@@ -423,7 +439,7 @@ function measure(ph, it) {
 function inspect(ph, it) {
   if (!it) return;
   const lines = [];
-  for (const f of it.faults) { const v = FAULTS[f].vis; if (v === 'look' || v === 'open' || v === 'edge' || S.owned.micro) { lines.push(L(FAULTS[f].sym)); it.known = true; } }
+  for (const f of it.faults) { const v = FAULTS[f].vis; if (v === 'look' || v === 'open' || v === 'edge' || S.owned.micro || (S.skills && S.skills.eye)) { lines.push(L(FAULTS[f].sym)); it.known = true; } }
   if (it.dirt.some(d => d.hp > 0 && d.t !== 'grime')) lines.push(tr('есть пыль/налёт', 'dusty'));
   toast(L(KINDS[it.kind]) + ': ' + (lines.length ? lines.join(', ') : tr('на вид в порядке', 'looks fine')));
   SFX.click();
@@ -461,7 +477,10 @@ function diagnose(ph) {
     ['cam', tr('Камера', 'Camera'), ['cam_dead']],
     ['vib', tr('Вибрация', 'Vibration'), ['taptic_dead']],
     ['mic', tr('Микрофон', 'Microphone'), ['flex_torn']],
-    ['sys', tr('Стабильность', 'Stability'), ['corrosion', 'contacts_dirty']],
+    ['sys', tr('Стабильность', 'Stability'), ['corrosion', 'contacts_dirty', 'ram_bad']],
+    ['cool', tr('Охлаждение', 'Cooling'), ['fan_dust', 'fan_dead']],
+    ['disk', tr('Загрузка с диска', 'Boot disk'), ['ssd_dead']],
+    ['ctl', tr('Управление', 'Controls'), ['stick_drift']],
   ];
   const famHas = new Set(FAM_FAULTS[fam]);
   return G.filter(g => g[2].some(f => famHas.has(f))).map(g => { const bad = g[2].filter(f => af.includes(f)); return { name: g[1], ok: !bad.length, detail: bad.length && full ? bad.map(f => L(KINDS[faultPartKind(f, fam)] || KINDS[FAULTS[f].part])).join(', ') : '' }; });
@@ -479,6 +498,7 @@ function onKey(e) {
   if (e.key === 't' || e.key === 'T' || e.key === 'е' || e.key === 'Е') powerTest();
   if (e.key === 'h' || e.key === 'H' || e.key === 'р' || e.key === 'Р') { S.set.hints = !S.set.hints; refreshHint(); }
   if (e.key === 'z' || e.key === 'Z' || e.key === 'я' || e.key === 'Я') resetView();
+  if (e.key === 'j' || e.key === 'J' || e.key === 'о' || e.key === 'О') openJournal();
   if (e.key === '=' || e.key === '+') zoomAt(UI.mouse.in && inR(UI.mouse, CLIP) ? UI.mouse : PHC, 1.15);
   if (e.key === '-' || e.key === '_') zoomAt(UI.mouse.in && inR(UI.mouse, CLIP) ? UI.mouse : PHC, 1 / 1.15);
   if (e.key === ' ') { UI.space = true; e.preventDefault(); }
