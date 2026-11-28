@@ -2,9 +2,10 @@
 
 Уютная мастерская по ремонту телефонов (RU/EN). A cozy phone repair workshop game.
 
-- ▶ Играть / Play: https://claude.ai/artifact/CfF4Qfq7kq7ktJezkn16Jq
-- 🌐 Сайт / Site: https://claude.ai/artifact/G3JeNDCDPBztK6125hYhCN
-- 💾 Офлайн / Offline: открой `play/index.html` в Chrome / Edge.
+- 🌐 Сайт / Site: https://miron11265282.github.io/PhoneLogy-Miron1126/
+- ▶ Играть / Play: https://miron11265282.github.io/PhoneLogy-Miron1126/play/
+- ⬇ Скачать / Download: [PhoneLogy.zip](https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest/download/PhoneLogy.zip)
+- Сайт лежит в `docs/` (GitHub Pages: main → /docs).
 
 ## v5
 - 175 устройств: смартфоны, кнопочные, раскладушки, складные, планшеты, часы, ноутбуки, консоли, ретро
