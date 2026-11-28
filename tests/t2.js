@@ -1,0 +1,27 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
+  const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !m.text().includes('404')) errs.push('CE ' + m.text()); });
+  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(800);
+  await p.click('#tPlay'); await p.waitForTimeout(1000);
+  await p.click('#btnAccept'); await p.waitForTimeout(500);
+  const M = p.mouse, sh = n => p.screenshot({ path: 'shots/' + n + '.png' });
+  const drag = async (a, b2) => { await M.move(a[0], a[1]); await M.down(); for (let i = 1; i <= 12; i++) await M.move(a[0] + (b2[0] - a[0]) * i / 12, a[1] + (b2[1] - a[1]) * i / 12); await M.up(); await p.waitForTimeout(200); };
+  const hint = async () => console.log('HINT:', await p.textContent('#hint'), '| TOAST:', await p.textContent('#toast'));
+  await sh('10accepted'); await hint();
+  await p.keyboard.press('5'); await M.click(480, 600); await p.waitForTimeout(300); await hint();
+  await p.keyboard.press('1'); await drag([480, 452], [1004, 168]); await hint(); await sh('11coveroff');
+  await p.keyboard.press('8'); await M.click(480, 442); await p.waitForTimeout(300); await hint(); await sh('12meter');
+  await p.keyboard.press('1'); await drag([480, 442], [1108, 168]); await hint();
+  await M.click(1108, 168, { button: 'right' }); await p.waitForTimeout(300); await sh('13ctx');
+  await p.click('#ctx button'); await p.waitForTimeout(300); await hint();
+  await drag([1004, 275], [480, 442]); await hint(); await sh('14newbat');
+  await drag([1004, 168], [480, 452]); await M.click(480, 452); await p.waitForTimeout(300); await hint();
+  await p.keyboard.press('6'); await M.move(370, 200); await M.down();
+  for (let y = 190; y < 720; y += 22) for (let x = (y % 44 ? 370 : 590); x >= 370 && x <= 590; x += (y % 44 ? 24 : -24)) await M.move(x, y);
+  await M.up(); await hint(); await sh('15clean');
+  await p.keyboard.press('t'); await p.waitForTimeout(500); await hint(); await sh('16power');
+  await p.click('#bReturn'); await p.waitForTimeout(800); await sh('17return'); await hint();
+  console.log(errs.join('\n') || 'no errors');
+  await b.close();
+})();

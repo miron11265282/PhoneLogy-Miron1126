@@ -1,0 +1,41 @@
+// ===== ICONS (tip at top-left so they work as cursors) =====
+const ICO = {
+ hand:`<path d="M9 6c2-1 4 0 4.6 2l3 9 .3-6c.2-2 3.6-2.2 4 0l.6 7 1.2-5c.5-2 3.8-1.6 3.7.6l-.5 6 1.6-3.5c.8-1.8 3.8-.9 3.3 1.2L28 30c-1.3 6-5 10-11 11-5 .5-8.5-2.4-10-7L3.4 21c-.6-2 2.2-3.4 3.6-1.6l3.4 4.6L7 9.4C6.6 8 7.5 6.6 9 6z" fill="#f6d2b3" stroke="#6b4a32" stroke-width="2" stroke-linejoin="round"/><path d="M14 29c3 2 7 2 10 0" stroke="#c99a76" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+ driver:`<path d="M4 4l3 1 13 13-2 2L5 7z" fill="#c9ced6" stroke="#55595f" stroke-width="1.4" stroke-linejoin="round"/><path d="M17 21l4-4 22 22c1.6 1.6 1.6 4 0 5.6-1.6 1.6-4 1.6-5.6 0z" fill="#e8893a" stroke="#7a3f12" stroke-width="2" stroke-linejoin="round"/><path d="M26 30l4-4M30 34l4-4M34 38l4-4" stroke="#7a3f12" stroke-width="1.6" stroke-linecap="round"/><path d="M19 19l2-2 3 3-2 2z" fill="#2c2f33"/>`,
+ heat:`<path d="M3 5l6-2 14 14-6 6L3 9z" fill="#9aa1aa" stroke="#4a4f56" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 22l9-9c3-3 8-3 11 0l5 5c3 3 3 8 0 11l-6 6-4-4-6 6-5-5 4-4z" fill="#d6453d" stroke="#6b1d18" stroke-width="2" stroke-linejoin="round"/><path d="M27 35l6 9 6-4-6-9" fill="#2f3237" stroke="#16181b" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="21" r="3" fill="#ffd27a"/>`,
+ suction:`<circle cx="13" cy="13" r="10" fill="#8fd0f0" fill-opacity=".85" stroke="#2f6f96" stroke-width="2"/><circle cx="13" cy="13" r="4" fill="#2f6f96"/><path d="M16 16l16 16" stroke="#2f6f96" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="36" r="7" fill="none" stroke="#3a87b6" stroke-width="4"/>`,
+ pick:`<path d="M4 4c8-1 18 3 22 10 2 3 0 8-4 10-6 4-12 2-15-4C3 14 2 8 4 4z" fill="#5bc0be" stroke="#1f5e5d" stroke-width="2" stroke-linejoin="round"/><path d="M22 22l20 20" stroke="#3b3f45" stroke-width="5" stroke-linecap="round"/><path d="M22 22l20 20" stroke="#6c727a" stroke-width="2" stroke-linecap="round"/>`,
+ brush:`<path d="M3 3l11 3 6 6-8 8-6-6z" fill="#efe2c4" stroke="#7a6a4a" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 5l9 9M8 4l8 8M4 8l8 8" stroke="#b8a37a" stroke-width="1"/><path d="M13 19l6-6 3 3-6 6z" fill="#b9bec5" stroke="#55595f" stroke-width="1.5"/><path d="M19 22l3-3 20 20c1 1 1 2.6 0 3.6-1 1-2.6 1-3.6 0z" fill="#9b6b3d" stroke="#4e321b" stroke-width="2" stroke-linejoin="round"/>`,
+ ipa:`<path d="M4 4l6 2-2 2-2-2z" fill="#e9eef2" stroke="#55595f" stroke-width="1.4"/><path d="M7 9l3-3 6 6-3 3z" fill="#e9eef2" stroke="#55595f" stroke-width="1.4"/><rect x="18" y="14" width="16" height="28" rx="4" transform="rotate(-45 26 28)" fill="#d6eef5" stroke="#2f6f96" stroke-width="2"/><rect x="21" y="23" width="10" height="10" rx="1.5" transform="rotate(-45 26 28)" fill="#2f6f96"/><text x="26" y="31" font-size="5" font-family="sans-serif" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-45 26 28)">IPA</text>`,
+ meter:`<path d="M4 4l3 2 8 8-2 2-8-8z" fill="#d0d4da" stroke="#4a4f56" stroke-width="1.3"/><path d="M12 14l3-3 9 9-3 3z" fill="#d63b3b" stroke="#6b1414" stroke-width="1.6"/><path d="M22 22c6 6 6 12 14 14s8 6 8 8" fill="none" stroke="#d63b3b" stroke-width="3" stroke-linecap="round"/>`,
+ loupe:`<circle cx="15" cy="15" r="11" fill="#cfe9ff" fill-opacity=".45" stroke="#2c2f33" stroke-width="3.5"/><path d="M10 10a7 7 0 0 1 7-3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M23 23l17 17" stroke="#7a4a2a" stroke-width="7" stroke-linecap="round"/><path d="M23 23l4 4" stroke="#2c2f33" stroke-width="7" stroke-linecap="round"/>`,
+ glue:`<path d="M3 3l6 1 4 4-4 4-4-4z" fill="#f2f2f2" stroke="#55595f" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 13l4-4 4 4-4 4z" fill="#3b82c4" stroke="#1d4c78" stroke-width="1.4"/><path d="M16 15l3-3 20 20c2 2 2 5 0 7-2 2-5 2-7 0L12 19z" fill="#f4c542" stroke="#8a6a10" stroke-width="2" stroke-linejoin="round"/><path d="M22 26l6-6" stroke="#8a6a10" stroke-width="1.5"/>`,
+};
+// UI icons (centered)
+const UIC = {
+ flip:`<path d="M8 16a12 12 0 0 1 21-6l3-3v9h-9l3.4-3.4A8 8 0 0 0 12 16z" fill="currentColor"/><path d="M32 24a12 12 0 0 1-21 6l-3 3v-9h9l-3.4 3.4A8 8 0 0 0 28 24z" fill="currentColor"/>`,
+ power:`<path d="M20 6v13" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M12 11a11 11 0 1 0 16 0" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ shop:`<path d="M7 14h26l-2 18H9z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M14 14a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="3"/>`,
+ radio:`<rect x="5" y="13" width="30" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="23" r="5" fill="currentColor"/><path d="M23 19h8M23 23h8M23 27h6M10 13l18-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>`,
+ trophy:`<path d="M12 7h16v8a8 8 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 10H6a5 5 0 0 0 6 6M28 10h6a5 5 0 0 1-6 6M20 23v6M13 33h14" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ gear:`<circle cx="20" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 5v5M20 30v5M5 20h5M30 20h5M9.4 9.4l3.5 3.5M27.1 27.1l3.5 3.5M9.4 30.6l3.5-3.5M27.1 12.9l3.5-3.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`,
+ chart:`<path d="M8 32V20M16 32V10M24 32V16M32 32V6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`,
+ flea:`<path d="M6 16l4-8h20l4 8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M8 16v16h24V16M16 32v-9h8v9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`,
+ shelf:`<rect x="11" y="5" width="18" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 30h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`,
+ help:`<circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15.5 16a4.5 4.5 0 1 1 6.5 4c-1.4.8-2 1.6-2 3.2" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="28.5" r="2" fill="currentColor"/>`,
+ brushc:`<path d="M10 30l10-10M22 8l10 10-8 8-10-10z" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M6 34c2-4 4-4 8-4" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ check:`<path d="M8 21l8 8 16-17" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ lock:`<rect x="9" y="17" width="22" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 17v-4a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="3"/>`,
+ play:`<path d="M13 9l18 11-18 11z" fill="currentColor"/>`, pause:`<path d="M12 9h6v22h-6zM22 9h6v22h-6z" fill="currentColor"/>`,
+ next:`<path d="M9 9l14 11-14 11zM26 9h5v22h-5z" fill="currentColor"/>`, prev:`<path d="M31 9L17 20l14 11zM9 9h5v22H9z" fill="currentColor"/>`,
+ mail:`<rect x="5" y="10" width="30" height="21" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 12l14 11 14-11" fill="none" stroke="currentColor" stroke-width="3"/>`,
+ moon:`<path d="M26 6a14 14 0 1 0 8 22A12 12 0 0 1 26 6z" fill="currentColor"/>`,
+ door:`<path d="M10 35V6h20v29M6 35h28" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="25" cy="21" r="2" fill="currentColor"/>`,
+ x:`<path d="M10 10l20 20M30 10L10 30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`,
+ sound:`<path d="M6 15h7l8-7v24l-8-7H6z" fill="currentColor"/><path d="M26 14a8 8 0 0 1 0 12M30 10a14 14 0 0 1 0 20" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+};
+const svgTool = id => `<svg viewBox="0 0 48 48" width="40" height="40">${ICO[id]}</svg>`;
+const svgUI = (id, s = 22) => `<svg viewBox="0 0 40 40" width="${s}" height="${s}" aria-hidden="true">${UIC[id]}</svg>`;
+function loadToolImages() {
+  for (const k in ICO) { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96">${ICO[k]}</svg>`); TOOL_IMG[k] = im; }
+}
