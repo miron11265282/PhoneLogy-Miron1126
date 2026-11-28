@@ -1,5 +1,5 @@
 import re, json, shutil, os, zipfile
-order=['data','engine','content','social','draw','draw2','icons','portrait','input','audio','hack','ui','extra','main']
+order=['data','engine','content','social','draw','draw2','icons','portrait','input','audio','hack','ui','extra','phoneos','main']
 js='\n'.join(open(f'src/{n}.js').read() for n in order)
 html=open('src/shell.html').read()
 fonts=open('fonts/fonts.css').read()

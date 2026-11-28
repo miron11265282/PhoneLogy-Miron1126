@@ -1,17 +1,43 @@
-const { app, BrowserWindow, Menu, shell } = require('electron');
+const { app, BrowserWindow, Menu, shell, dialog } = require('electron');
 const path = require('path');
+let autoUpdater = null;
+try { autoUpdater = require('electron-updater').autoUpdater; } catch (e) {}
 Menu.setApplicationMenu(null);
+let win;
 function create() {
-  const w = new BrowserWindow({
-    width: 1600, height: 900, fullscreen: true, backgroundColor: '#2b1d16', title: 'PhoneLogy',
+  win = new BrowserWindow({
+    width: 1600, height: 900, fullscreen: true, backgroundColor: '#2b1d16', title: 'PhoneLogy ' + app.getVersion(),
     icon: path.join(__dirname, 'app', 'icon-512.png'),
     webPreferences: { contextIsolation: true, backgroundThrottling: false }
   });
-  w.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
-  w.webContents.on('before-input-event', (e, i) => {
-    if (i.type === 'keyDown' && i.key === 'F11') { w.setFullScreen(!w.isFullScreen()); e.preventDefault(); }
+  win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
+  win.webContents.on('before-input-event', (e, i) => {
+    if (i.type === 'keyDown' && i.key === 'F11') { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); }
   });
-  w.loadFile(path.join(__dirname, 'app', 'index.html'));
+  win.loadFile(path.join(__dirname, 'app', 'index.html'));
 }
-app.whenReady().then(create);
+function toast(text) {
+  if (!win) return;
+  const js = `(()=>{const d=document.createElement('div');d.textContent=${JSON.stringify(text)};d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b1d16;color:#f5ead8;padding:12px 20px;border-radius:14px;font:700 16px Nunito,sans-serif;z-index:99999;box-shadow:0 6px 20px rgba(0,0,0,.4)';document.body.appendChild(d);setTimeout(()=>d.remove(),6000)})()`;
+  win.webContents.executeJavaScript(js).catch(() => {});
+}
+function setupUpdates() {
+  // portable exe cannot self-update; only the installed version does
+  if (!autoUpdater || !app.isPackaged || process.env.PORTABLE_EXECUTABLE_FILE) return;
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on('update-available', i => toast('Найдено обновление ' + i.version + ', скачиваю… / Update ' + i.version + ' found, downloading…'));
+  autoUpdater.on('update-downloaded', async i => {
+    const r = await dialog.showMessageBox(win, {
+      type: 'info', buttons: ['Обновить сейчас / Update now', 'Позже / Later'], defaultId: 0, cancelId: 1,
+      title: 'PhoneLogy', message: 'Обновление ' + i.version + ' готово', detail: 'Игра перезапустится, прогресс сохранится.\nThe game will restart, your progress is kept.'
+    });
+    if (r.response === 0) autoUpdater.quitAndInstall(true, true);
+  });
+  autoUpdater.on('error', () => {});
+  const check = () => autoUpdater.checkForUpdates().catch(() => {});
+  setTimeout(check, 4000);
+  setInterval(check, 30 * 60 * 1000);
+}
+app.whenReady().then(() => { create(); setupUpdates(); });
 app.on('window-all-closed', () => app.quit());

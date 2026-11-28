@@ -312,6 +312,8 @@ const ACH = [
  ['console1','Геймерский спаситель','Gamer saviour','Почини приставку','Fix a handheld console'],
  ['retro1','Машина времени','Time machine','Почини ретро-устройство','Fix a retro device'],
  ['watch1','Часовщик','Watchmaker','Почини умные часы','Fix a smartwatch'],
+ ['tester','Тестировщик','Tester','Проведи 50 тестов в сервисном меню','Run 50 tests in the service menu'],
+ ['privacy','Не моё дело','Not my business','10 раз не стал смотреть личные фото клиента','Skip peeking at private data 10 times'],
  ['dog','Хороший мальчик','Good boy','Погладь Бублика 10 раз','Pet Bublik 10 times'],
  ['haggle','Акула торга','Haggle shark','Удачно подними цену 10 раз','Raise the price successfully 10 times'],
  ['chatty','Душа компании','Life of the party','Поболтай с клиентами 25 раз','Chat with customers 25 times'],

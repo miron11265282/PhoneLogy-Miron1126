@@ -2,7 +2,7 @@ name: Windows EXE
 on:
   workflow_dispatch:
     inputs:
-      tag: { description: 'Release tag', default: 'v5.1' }
+      tag: { description: 'Release tag', default: 'v5.2.0' }
 permissions:
   contents: write
 jobs:
@@ -32,5 +32,7 @@ jobs:
           make_latest: true
           files: |
             desktop/dist/PhoneLogy-Setup.exe
+            desktop/dist/PhoneLogy-Setup.exe.blockmap
+            desktop/dist/latest.yml
             desktop/dist/PhoneLogy-Portable.exe
             PhoneLogy-Web.zip
