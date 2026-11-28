@@ -76,8 +76,10 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '6.4';
+const GAME_VER = '7.0';
 const WHATS_NEW = [
+  ['✨', 'Новая графика: настоящий ремонтный коврик, деревянный стол с текстурой, мягкие тени под деталями, блики на стекле, дым от фена, пылинки в свете лампы.', 'New graphics: a real repair mat, textured wooden desk, soft shadows under parts, glass reflections, heat gun smoke, dust motes in the lamp light.'],
+  ['🌐', 'Онлайн: живой рейтинг игроков, живой турнир недели, общий чат, обмен деталями и подарки, гости в мастерских, трансляция своего ремонта.', 'Online: live leaderboard, live weekly tournament, global chat, part trading and gifts, workshop visits, stream your repair.'],
   ['🎨', 'Темы оформления (Тёплая, Ночная, Неон, Пастель, Лес, Контраст) и размер текста — в Настройках.', 'Themes (Warm, Night, Neon, Pastel, Forest, Contrast) and text size in Settings.'],
   ['🎮', 'Геймпад: стик — курсор, A — клик, B — назад, X — включить, Y — перевернуть, LB/RB — инструменты.', 'Gamepad: stick = cursor, A = click, B = back, X = power, Y = flip, LB/RB = tools.'],
   ['👤', 'Профиль мастера (P): аватар, статистика, карточка для друзей.', 'Master profile (P): avatar, stats, a card to share.'],

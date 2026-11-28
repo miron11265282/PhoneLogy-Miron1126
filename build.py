@@ -1,5 +1,5 @@
 import re, json, shutil, os, zipfile
-order=['data','engine','content','social','draw','draw2','variants','icons','portrait','input','audio','hack','ui','extra','people','phoneos','phoneos2','assist','bench','city','ui6','main']
+order=['data','engine','content','social','draw','draw2','variants','icons','portrait','input','audio','hack','ui','extra','people','phoneos','phoneos2','assist','bench','city','ui6','gfx','online','main']
 js='\n'.join(open(f'src/{n}.js').read() for n in order)
 html=open('src/shell.html').read()
 fonts=open('fonts/fonts.css').read()
@@ -11,10 +11,10 @@ man={"name":"PhoneLogy — мастерская телефонов","short_name"
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
 open('out/manifest.webmanifest','w').write(json.dumps(man,ensure_ascii=False,indent=1))
 tracks=sorted(os.listdir('out/music'))
-sw="""const C='phonelogy-v4';const F=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png',%s];
+sw="""const C='phonelogy-v7';const F=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png',%s];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp));return n;}).catch(()=>caches.match('./index.html'))));});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;const html=e.request.mode==='navigate'||u.pathname.endsWith('.html')||u.pathname.endsWith('/');if(html){e.respondWith(fetch(e.request).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp));return n;}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))));return;}e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp));return n;})));});
 """ % ','.join("'./music/%s'"%t for t in tracks)
 open('out/sw.js','w').write(sw)
 readme="""PhoneLogy — уютная мастерская по ремонту телефонов (Miron1126PhoneLogy)

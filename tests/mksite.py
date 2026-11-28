@@ -1,15 +1,15 @@
 import json,sys,html,re
 d=json.load(open(sys.argv[1])); out=sys.argv[2]
 E=html.escape
-CSS=""":root{--bg:#2b1d16;--wood:#3a281e;--cream:#f5ead8;--paper:#efe2cc;--ink:#3b2a20;--mut:#a89380;--or:#e8743b;--or2:#f39a5c}
+CSS=""":root{--bg:#f7f1e7;--wood:#ffffff;--cream:#22302c;--paper:#efe6d6;--ink:#22302c;--mut:#6c776f;--or:#e8743b;--or2:#e8743b}
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Nunito,system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--cream);line-height:1.5}
 a{color:var(--or2)}.wrap{max-width:1180px;margin:0 auto;padding:0 28px}nav{display:flex;align-items:center;gap:22px;padding:22px 0}.logo{font-weight:900;font-size:26px;text-decoration:none;color:var(--cream)}.logo b{color:var(--or2)}
-nav .sp{flex:1}nav a.l{text-decoration:none;font-weight:800;opacity:.85}nav a.l.on{color:var(--or2);opacity:1}.lang{background:var(--wood);color:var(--cream);border:0;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer}
+nav .sp{flex:1}nav a.l{text-decoration:none;font-weight:800;opacity:.85}nav a.l.on{color:var(--or2);opacity:1}.lang{background:#fff;box-shadow:0 2px 10px rgba(34,48,44,.1);color:var(--cream);border:0;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer}
 h1{font-size:40px;margin:10px 0 6px}h2{margin:34px 0 12px;font-size:26px}p.mut{color:var(--mut)}
-input.q{width:100%;padding:14px 18px;border-radius:14px;border:0;background:var(--wood);color:var(--cream);font:700 17px Nunito,system-ui;margin:18px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.c{background:var(--wood);border-radius:14px;padding:12px 14px}.c b{display:block}.c span{color:var(--mut);font-size:14px}
-.tag{display:inline-block;background:#ffffff14;border-radius:8px;padding:1px 8px;font-size:12px;margin:4px 4px 0 0;color:var(--cream)}
-.rel{background:var(--wood);border-radius:16px;padding:18px 22px;margin:12px 0}.rel h3{color:var(--or2);margin-bottom:6px}.rel li{margin:4px 0 4px 18px}
+input.q{width:100%;padding:14px 18px;border-radius:999px;border:0;box-shadow:0 6px 20px rgba(34,48,44,.08);background:#fff;color:var(--cream);font:700 17px Nunito,system-ui;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.c{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 6px 20px rgba(34,48,44,.06)}.c b{display:block}.c span{color:var(--mut);font-size:14px}
+.tag{display:inline-block;background:#eef5f2;border-radius:8px;padding:1px 8px;font-size:12px;margin:4px 4px 0 0;color:var(--cream)}
+.rel{background:#fff;box-shadow:0 6px 20px rgba(34,48,44,.06);border-radius:16px;padding:18px 22px;margin:12px 0}.rel h3{color:var(--or2);margin-bottom:6px}.rel li{margin:4px 0 4px 18px}
 footer{color:var(--mut);padding:40px 0;text-align:center}"""
 def page(title,active,body):
     nav=f'<nav><a class="logo" href="./">Phone<b>Logy</b></a><span class="sp"></span><a class="l" href="./">{T("Главная","Home")}</a><a class="l {"on" if active=="wiki" else ""}" href="wiki.html">{T("Вики","Wiki")}</a><a class="l {"on" if active=="notes" else ""}" href="patch-notes.html">{T("Обновления","Updates")}</a><a class="l" href="play/">▶ {T("Играть","Play")}</a><button class="lang" id="lang">EN</button></nav>'

@@ -5,51 +5,49 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PhoneLogy — уютная мастерская телефонов</title>
 <link rel="artifact-thumbnail" href="img/hero.jpg">
-<style>
-:root{--bg:#2b1d16;--wood:#3a281e;--cream:#f5ead8;--paper:#efe2cc;--ink:#3b2a20;--mut:#8a7362;--or:#e8743b;--or2:#f39a5c;--gr:#3e6b5c;--gold:#f2c14e}
+<style>:root{--bg:#f7f1e7;--wood:#ffffff;--cream:#22302c;--paper:#efe6d6;--ink:#22302c;--mut:#6c776f;--or:#e8743b;--or2:#e8743b;--gr:#2f6157;--gold:#f2c14e}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--cream);line-height:1.5}
+body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;background-image:radial-gradient(900px 500px at 85% -10%,#cfe5dc 0,transparent 60%),radial-gradient(700px 400px at -10% 30%,#fbe0cc 0,transparent 60%)}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.logo{font-weight:900;font-size:26px;letter-spacing:-.5px}.logo b{color:var(--or2)}
-.lang{background:none;border:2px solid rgba(245,234,216,.25);color:var(--cream);border-radius:20px;padding:6px 14px;font:inherit;font-weight:800;cursor:pointer}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.5px}.logo b{color:var(--or)}
+.lang{background:#fff;border:0;box-shadow:0 2px 10px rgba(34,48,44,.1);color:var(--ink);border-radius:20px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
 .hero{display:grid;grid-template-columns:1fr 1.35fr;gap:48px;align-items:center;padding:40px 0 70px}
-h1{font-size:54px;line-height:1.05;font-weight:900;letter-spacing:-1px}
-h1 em{font-style:normal;color:var(--or2)}
-.lead{font-size:19px;color:#d9c7b0;margin:20px 0 30px;max-width:460px}
+h1{font-size:58px;line-height:1.02;font-weight:900;letter-spacing:-1.5px}
+h1 em{font-style:normal;color:var(--gr)}
+.lead{font-size:19px;color:var(--mut);margin:20px 0 30px;max-width:470px}
 .btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:16px;padding:16px 28px;font:inherit;font-size:18px;font-weight:900;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:999px;padding:16px 30px;font:inherit;font-size:18px;font-weight:900;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn.play{background:var(--or);color:#fff;box-shadow:0 6px 0 #b4532a}
-.btn.dl{background:var(--cream);color:var(--ink);box-shadow:0 6px 0 #c9b597}
+.btn.play{background:var(--or);color:#fff;box-shadow:0 10px 24px rgba(232,116,59,.35)}
+.btn.dl{background:var(--gr);color:#fff;box-shadow:0 10px 24px rgba(47,97,87,.3)}
 .btn.sm{padding:10px 18px;font-size:15px}
 .note{font-size:14px;color:var(--mut);margin-top:16px;min-height:21px}
-.shot{border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 8px var(--wood);transform:rotate(1.2deg)}
+.shot{border-radius:22px;overflow:hidden;box-shadow:0 40px 80px rgba(34,48,44,.28);border:6px solid #fff;transform:perspective(1400px) rotateY(-6deg) rotateX(2deg)}
 .shot img{display:block;width:100%}
 section{padding:70px 0}
-h2{font-size:36px;font-weight:900;margin-bottom:28px;letter-spacing:-.5px}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:var(--cream);color:var(--ink);border-radius:20px;padding:24px}
-.card .i{font-size:30px}
-.card h3{font-size:19px;margin:8px 0 6px}
-.card p{color:#6b5646;font-size:15px}
+h2{font-size:38px;font-weight:900;margin-bottom:28px;letter-spacing:-.8px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 8px 30px rgba(34,48,44,.07);transition:transform .2s}.card:hover{transform:translateY(-4px)}
+.card .i{font-size:30px;width:54px;height:54px;border-radius:16px;background:#eef5f2;display:grid;place-items:center}
+.card h3{font-size:19px;margin:12px 0 6px}
+.card p{color:var(--mut);font-size:15px}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.gal figure{background:var(--wood);border-radius:16px;overflow:hidden}
+.gal figure{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 30px rgba(34,48,44,.08)}
 .gal img{display:block;width:100%}
-.gal figcaption{padding:12px 16px;font-weight:800;font-size:15px;color:#d9c7b0}
-.dlbox{background:var(--gr);border-radius:26px;padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.gal figcaption{padding:14px 18px;font-weight:800;font-size:15px;color:var(--ink)}
+.dlbox{background:linear-gradient(135deg,#2f6157,#3f7d6d);color:#fff;border-radius:30px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;box-shadow:0 30px 60px rgba(47,97,87,.3)}
+.dlbox .btn.dl{background:#fff;color:var(--gr)}
 .dlbox ol{padding-left:20px;color:#e3efe9}.dlbox li{margin:6px 0}
 .dlbox h3{font-size:20px;margin-bottom:10px}
 .small{font-size:14px;color:#cfe0d8;margin-top:14px}
 footer{padding:40px 0 60px;color:var(--mut);font-size:14px;text-align:center}
-footer b{color:var(--cream)}
-@media(max-width:900px){.hero,.dlbox{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.gal{grid-template-columns:1fr}h1{font-size:40px}}
+footer b{color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:-30px}
-.st{background:var(--wood);border-radius:18px;padding:18px;text-align:center}.st b{display:block;font-size:34px;font-weight:900;color:var(--or2)}.st span{font-size:14px;color:#d9c7b0}
-.feat{grid-template-columns:repeat(4,1fr)}
-.log{background:var(--wood);border-radius:20px;padding:26px}.log h3{color:var(--or2);margin:12px 0 6px}.log li{margin:4px 0 4px 20px;color:#d9c7b0}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+.st{background:#fff;border-radius:20px;padding:18px;text-align:center;box-shadow:0 8px 30px rgba(34,48,44,.07)}.st b{display:block;font-size:34px;font-weight:900;color:var(--gr)}.st span{font-size:14px;color:var(--mut)}
+.log{background:#fff;border-radius:22px;padding:26px;box-shadow:0 8px 30px rgba(34,48,44,.07)}.log h3{color:var(--or);margin:12px 0 6px}.log li{margin:4px 0 4px 20px;color:var(--mut)}
+@media(max-width:900px){.hero,.dlbox{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr}h1{font-size:40px}.stats{grid-template-columns:repeat(2,1fr)}.shot{transform:none}}
 </style>
 </head>
 <body>
@@ -69,10 +67,11 @@ footer b{color:var(--cream)}
  <div class="shot"><img src="img/hero.jpg" alt="PhoneLogy"></div>
 </div>
 <div class="stats" id="live" style="grid-template-columns:repeat(3,1fr);margin:0 0 14px"></div>
-<div class="stats" style="margin-top:0"><div class="st"><b>175</b><span data-ru="устройств" data-en="devices"></span></div><div class="st"><b>245</b><span data-ru="клиентов" data-en="customers"></span></div><div class="st"><b>19</b><span data-ru="поломок" data-en="faults"></span></div><div class="st"><b>10</b><span data-ru="инструментов" data-en="tools"></span></div><div class="st"><b>48</b><span data-ru="достижений" data-en="achievements"></span></div><div class="st"><b>2</b><span data-ru="языка" data-en="languages"></span></div></div>
+<div class="stats" style="margin-top:0"><div class="st"><b>175</b><span data-ru="устройств" data-en="devices"></span></div><div class="st"><b>245</b><span data-ru="клиентов" data-en="customers"></span></div><div class="st"><b>28</b><span data-ru="поломок" data-en="faults"></span></div><div class="st"><b>10</b><span data-ru="инструментов" data-en="tools"></span></div><div class="st"><b>70+</b><span data-ru="достижений" data-en="achievements"></span></div><div class="st"><b>22</b><span data-ru="мини-игры" data-en="mini-games"></span></div></div>
 <section><h2 data-ru="Что внутри" data-en="What's inside"></h2><div class="feat"><div class="card"><div class="i">🔧</div><h3 data-ru="Глубокий ремонт" data-en="Deep repair"></h3><p data-ru="Винты, фен, присоска, шлейфы, пайка, чистка, вода и коррозия. Ошибки имеют последствия: перегрев, трещины, искры." data-en="Screws, heat gun, suction, cables, cleaning, water damage. Mistakes matter: overheating, cracks, sparks."></p></div><div class="card"><div class="i">📱</div><h3 data-ru="175 устройств" data-en="175 devices"></h3><p data-ru="Смартфоны, кнопочные, раскладушки, складные, планшеты, часы, ноутбуки, консоли и ретро." data-en="Smartphones, feature phones, flips, foldables, tablets, watches, laptops, consoles and retro."></p></div><div class="card"><div class="i">🗣️</div><h3 data-ru="245 клиентов" data-en="245 customers"></h3><p data-ru="Разные лица и голоса: темп, громкость, тембр. Хитрецы, торгаши, ворчуны, постоянные." data-en="Different faces and voices. Tricksters, hagglers, grumps and regulars."></p></div><div class="card"><div class="i">💬</div><h3 data-ru="Диалоги и торг" data-en="Talk & haggle"></h3><p data-ru="Болтай, торгуйся, поднимай цену. Настроение клиента влияет на чаевые и отзыв." data-en="Chat, haggle, raise the price. Mood changes tips and reviews."></p></div><div class="card"><div class="i">🔍</div><h3 data-ru="Диагностика" data-en="Diagnostics"></h3><p data-ru="Мультиметр, лупа, скрытые поломки, которые клиенты не упомянули." data-en="Multimeter, loupe and hidden faults customers did not mention."></p></div><div class="card"><div class="i">🏦</div><h3 data-ru="Экономика" data-en="Economy"></h3><p data-ru="Магазин, барахолка, аукцион, кредит в банке, помощник, полка на продажу." data-en="Shop, flea market, auction, bank loans, a helper, a resale shelf."></p></div><div class="card"><div class="i">🌦️</div><h3 data-ru="Живой мир" data-en="Living world"></h3><p data-ru="Утро, день, вечер, ночь, дождь и снег за окном. Праздники, кот, пёс и попугай." data-en="Day and night, rain and snow, holidays, a cat, a dog and a parrot."></p></div><div class="card"><div class="i">📒</div><h3 data-ru="Журнал" data-en="Journal"></h3><p data-ru="Задания дня, навыки, отзывы, коллекция, фотоальбом, энциклопедия и статистика." data-en="Daily tasks, skills, reviews, collection, photo album, encyclopedia, stats."></p></div><div class="card"><div class="i">🎨</div><h3 data-ru="Кастомизация" data-en="Customization"></h3><p data-ru="Плёнки, наклейки, 3 стола, 6 ковриков и декор мастерской со своим названием." data-en="Wraps, stickers, desks, mats and decor in a workshop you name."></p></div><div class="card"><div class="i">💻</div><h3 data-ru="Взлом с выбором" data-en="Hacking with a choice"></h3><p data-ru="Терминал SHADOW//UNLOCK. Без чека можно взяться за мутный заказ, но штраф рядом." data-en="SHADOW//UNLOCK terminal. Shady jobs pay but risk a fine."></p></div><div class="card"><div class="i">🏆</div><h3 data-ru="Достижения" data-en="Achievements"></h3><p data-ru="48 достижений и общий рейтинг игроков." data-en="48 achievements and a shared leaderboard."></p></div><div class="card"><div class="i">🧪</div><h3 data-ru="Песочница" data-en="Sandbox"></h3><p data-ru="Любое устройство, любая поломка, без денег и клиентов." data-en="Any device, any fault, no money, no customers."></p></div></div></section>
 <section><h2 data-ru="Скриншоты" data-en="Screenshots"></h2><div class="gal"><figure><img src="img/devices.jpg" alt="" loading="lazy"><figcaption data-ru="Ноутбуки, консоли, часы, ретро" data-en="Laptops, consoles, watches, retro"></figcaption></figure><figure><img src="img/faces.jpg" alt="" loading="lazy"><figcaption data-ru="245 разных клиентов" data-en="245 different customers"></figcaption></figure><figure><img src="img/aifone.jpg" alt="" loading="lazy"><figcaption data-ru="Экран на петле и шлейфы" data-en="Hinged screen and cables"></figcaption></figure><figure><img src="img/laptop.jpg" alt="" loading="lazy"><figcaption data-ru="Ноутбук на коврике, кот и попугай" data-en="Laptop on the mat, cat and parrot"></figcaption></figure><figure><img src="img/journal.jpg" alt="" loading="lazy"><figcaption data-ru="Журнал: отзывы клиентов" data-en="Journal: customer reviews"></figcaption></figure><figure><img src="img/auction.jpg" alt="" loading="lazy"><figcaption data-ru="Аукцион дня" data-en="Auction of the day"></figcaption></figure><figure><img src="img/custom.jpg" alt="" loading="lazy"><figcaption data-ru="Плёнки и наклейки" data-en="Wraps and stickers"></figcaption></figure><figure><img src="img/hack.jpg" alt="" loading="lazy"><figcaption data-ru="Терминал взлома" data-en="Unlock terminal"></figcaption></figure></div></section>
 <section><h2 data-ru="Что нового" data-en="Changelog"></h2><div class="log">
+<h3>v7.0</h3><ul><li data-ru="Новая графика: коврик, стол, тени, блики, дым" data-en="New graphics: mat, desk, shadows, reflections, smoke"></li><li data-ru="Онлайн: рейтинг, турнир, чат, обмен, гости, трансляции" data-en="Online: leaderboard, tournament, chat, trading, visits, streams"></li><li data-ru="Новый стиль сайта" data-en="New site style"></li></ul>
 <h3>v6.4</h3><ul><li data-ru="Город: выезды, свалка, конкуренты, реклама, налоги, новости, карма" data-en="City: house calls, junkyard, rivals, ads, taxes, news, karma"></li><li data-ru="Темы, геймпад, профиль, турнир недели, испытание дня" data-en="Themes, gamepad, profile, weekly tournament, daily challenge"></li><li data-ru="Вики и история обновлений на сайте" data-en="Wiki and update history on the site"></li></ul>
 <h3>v6.2</h3><ul><li data-ru="Тепловизор: неисправные детали светятся" data-en="Thermal camera: faulty parts glow"></li><li data-ru="Стенд: осциллограф, реболл чипа, перепайка разъёма, калибровка" data-en="Bench: oscilloscope, chip reball, port resolder, calibration"></li><li data-ru="Копии деталей и износ инструментов" data-en="Copied parts and tool wear"></li></ul>
 <h3>v6.1</h3><ul><li data-ru="Живые лица: эмоции, моргание, слёзы, одежда, возраст" data-en="Living faces: emotions, blinking, tears, clothes, age"></li><li data-ru="10 выдуманных звёзд-пародий" data-en="10 fictional celebrity parodies"></li><li data-ru="Сюжетные клиенты Аня, Петрович, Олег возвращаются" data-en="Story customers Anya, Petrovich, Oleg return"></li><li data-ru="Гарантийные жалобы при плохом ремонте" data-en="Warranty complaints after bad repairs"></li></ul>
