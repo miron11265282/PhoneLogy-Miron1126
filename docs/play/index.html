@@ -240,6 +240,22 @@ input[type=text],#bName{font:700 15px Nunito;padding:8px 10px;border-radius:10px
 .tool .wear{position:absolute;left:10px;right:10px;bottom:3px;height:3px;border-radius:2px;background:rgba(0,0,0,.15);overflow:hidden}.tool .wear b{display:block;height:100%;background:#5dbb63}.tool .wear.low b{background:#e5533d}
 .bnT{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.bnT .btn{padding:6px 10px;font-size:13px}.bnB{min-height:220px}.bnB canvas{display:block;width:100%;max-width:520px;border-radius:12px;margin:8px auto}.bnL{display:flex;flex-wrap:wrap;gap:5px;max-height:96px;overflow:auto}.bnL .btn{padding:4px 9px;font-size:12px}.bnB .bad{color:#e5533d}
 .calr{display:flex;align-items:center;gap:10px;margin:8px 0}.calr b{width:170px}.calb{flex:1;height:10px;border-radius:5px;background:rgba(0,0,0,.12);overflow:hidden}.calb i{display:block;height:100%;width:0;background:#5dbb63}
+.cmap{width:100%;max-height:44vh;display:block;border-radius:16px;margin:6px 0}.cspot{cursor:pointer}.cspot:hover circle:first-child,.cspot.on circle:first-child{stroke:#e8743b;stroke-width:5}
+.cityP{min-height:120px}.crow{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;margin:4px 0;background:rgba(0,0,0,.04)}.crow span{flex:1}.crow.me{background:rgba(232,116,59,.15)}
+.piles{display:flex;gap:10px;margin:10px 0}.pile{font-size:34px;width:64px;height:64px;border-radius:14px;border:0;background:#e3d6bd;cursor:pointer}.pile:disabled{opacity:.5;cursor:default}.pile.on{opacity:1;outline:3px solid #e8743b}
+.tvbox{background:#1d2230;color:#e8ecf5;border-radius:12px;padding:10px 14px;border:6px solid #3a3f4d}.tvbox p{margin:4px 0}
+body[data-theme=dark]{--paper:#2a2e3b;--paper2:#232733;--ink:#eef1f8;--dim:#9aa3b8;--acc:#7c8cff;color-scheme:dark}
+body[data-theme=neon]{--paper:#1c1426;--paper2:#251a33;--ink:#fbe9ff;--dim:#b49cc8;--acc:#ff3fa4;--teal:#25e0c8;color-scheme:dark}
+body[data-theme=pastel]{--paper:#fbf6f0;--paper2:#f1e9f5;--ink:#4a4060;--dim:#988caa;--acc:#e98fb3;--teal:#6cb9ab}
+body[data-theme=forest]{--paper:#eef2e2;--paper2:#dfe7cc;--ink:#2c3a24;--dim:#6f7f5f;--acc:#5b9a5b;--teal:#3f7d6d}
+body[data-theme=mono]{--paper:#ffffff;--paper2:#eeeeee;--ink:#000000;--dim:#333333;--acc:#000000;--teal:#000;--bad:#b00000;--good:#006000}
+body[data-theme=dark] #top{background:linear-gradient(#151823ee,#151823cc)}body[data-theme=neon] #top{background:linear-gradient(#12081cee,#12081ccc);box-shadow:0 2px 18px #ff3fa455}body[data-theme=forest] #top{background:linear-gradient(#1f2b1aee,#1f2b1acc)}body[data-theme=mono] #top{background:#000}
+body[data-theme=dark] .btn,body[data-theme=neon] .btn{color:var(--ink)}
+.mbox{zoom:var(--uiz,1)}
+.thm{display:flex;flex-wrap:wrap;gap:5px}.thm i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+#gpCur{position:fixed;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#e8743f;border:3px solid #fff;box-shadow:0 2px 8px #0008;pointer-events:none;z-index:99999;display:none}
+.prof{display:flex;gap:18px;align-items:center}.pava{font-size:64px;width:96px;height:96px;border-radius:24px;background:var(--paper2);display:grid;place-items:center}.avs{display:flex;flex-wrap:wrap;gap:4px}.avs button{font-size:22px;border:0;background:var(--paper2);border-radius:10px;width:40px;height:40px;cursor:pointer}.avs button.on{outline:3px solid var(--acc)}
+.prs{display:grid!important;grid-template-columns:repeat(5,1fr);margin:14px 0}body[data-theme] .sum div{background:var(--paper2);color:var(--ink)}
 </style></head>
 <body>
 <div id="stage">
@@ -4702,8 +4718,17 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '6.2';
+const GAME_VER = '6.4';
 const WHATS_NEW = [
+  ['🎨', 'Темы оформления (Тёплая, Ночная, Неон, Пастель, Лес, Контраст) и размер текста — в Настройках.', 'Themes (Warm, Night, Neon, Pastel, Forest, Contrast) and text size in Settings.'],
+  ['🎮', 'Геймпад: стик — курсор, A — клик, B — назад, X — включить, Y — перевернуть, LB/RB — инструменты.', 'Gamepad: stick = cursor, A = click, B = back, X = power, Y = flip, LB/RB = tools.'],
+  ['👤', 'Профиль мастера (P): аватар, статистика, карточка для друзей.', 'Master profile (P): avatar, stats, a card to share.'],
+  ['🏆', 'Турнир недели с призами и испытание дня.', 'Weekly tournament with prizes and a daily challenge.'],
+  ['📜', 'История версий в игре и вики на сайте.', 'Patch notes in game and a wiki on the site.'],
+  ['🏙', 'Город (клавиша M): карта с мастерской, выездами, свалкой, конкурентами, рекламой, телецентром и налоговой.', 'City (key M): a map with your workshop, house calls, junkyard, rivals, advertising, TV center and tax office.'],
+  ['🚗', 'Выезды к клиентам: платят в 1.6 раза больше. Свалка: раз в день ищи сломанные устройства.', 'House calls pay 1.6×. Junkyard: dig for broken devices once a day.'],
+  ['📺', 'Утренние новости меняют день: ливни, жара, гололёд, распродажи, фестивали.', 'Morning news changes the day: rain, heat, ice, sales, festivals.'],
+  ['🏪', 'Конкуренты с рейтингом, реклама, налог 10% раз в неделю, карма влияет на поток клиентов.', 'Rivals with ratings, advertising, 10% weekly tax, karma affects how many customers come.'],
   ['🌡', 'Тепловизор (клавиша I): включи устройство — неисправные детали светятся горячими пятнами.', 'Thermal camera (key I): power the device on and faulty parts glow as hot spots.'],
   ['〰', 'Стенд мастера (клавиша B): осциллограф показывает сигнал каждой детали.', 'Repair bench (key B): the oscilloscope shows the signal of every part.'],
   ['🔥', 'Реболл чипа и перепайка разъёма: новые поломки «отвал чипа» и «разъём шатается» можно починить без замены платы.', 'Chip reballing and port resoldering: new faults (cracked BGA, loose port) can be fixed without replacing the board.'],
@@ -4937,6 +4962,274 @@ addEventListener('keydown', e => {
   if ('bBиИ'.includes(e.key)) openBench();
   if ('iIшШ'.includes(e.key)) toggleThermal();
 });
+
+// ===== v6.3 CITY & ECONOMY: map, house calls, junkyard, competitors, ads, taxes, TV news, events, karma =====
+ACH.push(['housecall', 'На выезде', 'House call', 'Выполни выезд к клиенту', 'Complete a house call'],
+  ['junk', 'Сокровища свалки', 'Junk treasure', 'Найди устройство на свалке', 'Find a device at the junkyard'],
+  ['ads', 'Сарафанное радио', 'Word of mouth', 'Запусти рекламу', 'Run an ad'],
+  ['taxes', 'Честный бизнес', 'Honest business', 'Заплати налоги', 'Pay your taxes'],
+  ['rival', 'Лучший в городе', 'Best in town', 'Обгони всех конкурентов по рейтингу', 'Beat every rival in rating'],
+  ['saint', 'Добрый мастер', 'Kind master', 'Набери 15 кармы', 'Reach 15 karma']);
+const CITY0 = () => ({ ads: [], e0: S.earned || 0, rivals: [{ n: ['ФиксМастер Олега', "Oleg's FixMaster"], r: 4.2, p: 1.1 }, { n: ['Сервис «Молния»', 'Lightning Service'], r: 3.8, p: .9 }, { n: ['Ремонт у Ашота', "Ashot's Repairs"], r: 4.5, p: 1 }], calls: [], junk: 0, news: [], fx: null });
+const CITY = () => S.city || (S.city = CITY0());
+const ADS = [
+  { id: 'fly', ic: '📄', price: 40, days: 3, add: 1, ru: 'Листовки у метро', en: 'Flyers at the metro' },
+  { id: 'radio', ic: '📻', price: 120, days: 3, add: 2, ru: 'Ролик на радио', en: 'Radio spot' },
+  { id: 'blog', ic: '🎥', price: 300, days: 2, add: 2, star: 1, ru: 'Обзор у блогера', en: 'Blogger review' },
+  { id: 'map', ic: '📍', price: 60, days: 7, add: 0, rate: 1, ru: 'Карточка на картах', en: 'Map listing' },
+];
+const NEWS_FX = [
+  { id: 'rain', ru: 'Ливни на всю неделю: синоптики советуют прятать телефоны', en: 'Heavy rain all week: forecasters say hide your phones', f: 'corrosion' },
+  { id: 'heat', ru: 'Аномальная жара: аккумуляторы вздуваются', en: 'Heat wave: batteries are swelling', f: 'bat_swollen' },
+  { id: 'ice', ru: 'Гололёд! Травмпункты и сервисы переполнены', en: 'Black ice! Clinics and repair shops are full', f: 'screen_crack' },
+  { id: 'sale', ru: 'Распродажа на складе запчастей: детали дешевле на 20%', en: 'Parts warehouse sale: parts 20% cheaper' },
+  { id: 'fest', ru: 'В городе фестиваль: людей на улицах вдвое больше', en: 'City festival: twice as many people downtown' },
+  { id: 'release', ru: 'Вышел новый флагман: все несут старые телефоны готовить к продаже', en: 'A new flagship is out: everyone wants their old phone fixed up to sell', pay: 1.15 },
+  { id: 'fair', ru: 'Ярмарка электроники: на барахолке скидки', en: 'Electronics fair: flea market discounts' },
+];
+const NEWS_FLUFF = [['Кот мэра спас голубя', "Mayor's cat saves a pigeon"], ['Учёные: смартфон лучше держать двумя руками', 'Scientists: hold your phone with both hands'], ['Местная бабушка освоила стикеры', 'Local granny mastered stickers'], ['Курс доллара не изменился, все удивлены', 'Exchange rate unchanged, everyone surprised'], ['В парке открыли зону без Wi-Fi. Очередей нет', 'Park opens a Wi-Fi free zone. No queues'], ['Самокаты научились парковаться сами', 'Scooters learned to park themselves'], ['Школьник собрал робота из трёх калькуляторов', 'A kid built a robot from three calculators'], ['Найден телефон, пролежавший в озере 2 года. Работает', 'Phone found after 2 years in a lake. It works']];
+
+const _newDayC = newDay;
+newDay = function () {
+  _newDayC.apply(this, arguments);
+  const C = CITY(), notes = [];
+  // taxes every 7 days
+  if (S.day > 1 && S.day % 7 === 1) { const base = Math.max(0, (S.earned || 0) - C.e0), tax = Math.round(base * .1); C.e0 = S.earned || 0; if (tax > 0) { S.money -= tax; C.lastTax = tax; notes.push(tr('Налоговая списала 10% за неделю: ', 'The tax office took 10% for the week: ') + money(tax)); unlock('taxes'); } }
+  // news & effect
+  C.fx = R() < .7 ? pick(NEWS_FX).id : null; const fx = NEWS_FX.find(n => n.id === C.fx);
+  C.news = [...(fx ? [L(fx)] : []), ...[...NEWS_FLUFF].sort(() => R() - .5).slice(0, 2).map(x => tr(x[0], x[1]))];
+  if (C.fx === 'fest') S.queue.push(genJob());
+  if (C.fx === 'fair' && S.flea) S.flea.forEach(o => o.price = Math.round(o.price * .7));
+  // ads
+  for (const a of C.ads) { const d = ADS.find(x => x.id === a.id); for (let i = 0; i < d.add; i++) S.queue.push(genJob()); a.days--; }
+  C.ads = C.ads.filter(a => a.days > 0);
+  // karma
+  const k = S.karma || 0;
+  if (k <= -5 && S.queue.length > 2) { S.queue.pop(); notes.push(tr('Про мастерскую ходят плохие слухи — клиентов меньше.', 'Bad rumours about the workshop: fewer customers.')); }
+  if (k >= 10) S.queue.push(genJob());
+  if (k >= 15) unlock('saint');
+  // rivals
+  const st = S.stats.stars.slice(-20), my = st.length ? st.reduce((a, b) => a + b, 0) / st.length : 4;
+  C.rivals.forEach(r => r.r = clamp(r.r + (R() - .5) * .3, 3, 4.95));
+  const best = C.rivals.reduce((a, b) => a.r > b.r ? a : b);
+  if (my + (C.ads.some(a => a.id === 'map') ? .3 : 0) < best.r - .2 && S.queue.length > 2 && R() < .5) { S.queue.pop(); notes.push(tr('Один клиент ушёл к конкуренту: ', 'A customer went to a rival: ') + tr(...best.n)); }
+  if (st.length >= 5 && C.rivals.every(r => my > r.r)) unlock('rival');
+  // house calls
+  C.calls = S.level >= 2 ? Array.from({ length: 1 + (R() < .4 ? 1 : 0) }, () => { let j = genJob(); for (let t = 0; t < 6 && (j.story || j.warranty || j.lock); t++) j = genJob(); j.house = true; j.price = Math.round(j.price * 1.6); j.addr = pick(['ул. Ленина, 5', 'пр. Мира, 12', 'ул. Садовая, 3', 'пер. Тихий, 8', 'ул. Речная, 21']); return j; }) : [];
+  C.notes = notes;
+};
+const _genJobC = genJob;
+genJob = function () {
+  const j = _genJobC.apply(this, arguments), fx = S.city && NEWS_FX.find(n => n.id === S.city.fx);
+  if (fx && fx.f && !j.warranty && !j.lock && R() < .35 && faultsFor(MODEL(j.model)).includes(fx.f) && !j.faults.includes(fx.f)) { j.faults.push(fx.f); j.price += FAULTS[fx.f].labor; j.says = j.says || {}; j.says[fx.f] = pick(FAULTS[fx.f].say); }
+  if (fx && fx.pay) j.price = Math.round(j.price * fx.pay);
+  return j;
+};
+const _partPriceC = partPrice;
+partPrice = function () { const p = _partPriceC.apply(this, arguments); return S.city && S.city.fx === 'sale' ? Math.round(p * .8) : p; };
+const _dayIntroC = dayIntro;
+dayIntro = function () {
+  _dayIntroC.apply(this, arguments); const C = CITY();
+  if (C.news && C.news[0]) setTimeout(() => toast('📺 ' + C.news[0]), 2800);
+  (C.notes || []).forEach((n, i) => setTimeout(() => toast(n), 5600 + i * 2800)); C.notes = [];
+};
+const _onRetH = onJobReturn;
+onJobReturn = function (c, ph, res) {
+  _onRetH.apply(this, arguments);
+  if (c.house) { res.notes.push(tr('Выезд: −$10 на такси, но клиент доволен сервисом', 'House call: −$10 for the taxi, but the customer loved the service')); res.extra = (res.extra || 0) - 10; if (res.stars >= 4) unlock('housecall'); }
+  if (res.stars >= 5 && R() < .25) S.karma = (S.karma || 0) + 1;
+};
+const _tExtrasC = ticketExtras;
+ticketExtras = function (c) { let h = _tExtrasC(c); if (c.house) h = `<div class="chip offer">🚗 ${tr('Выезд', 'House call')} · ${esc(c.addr || '')}</div>` + h; return h; };
+
+// ---- city map modal (key M) ----
+const SPOTS = [
+  { id: 'home', ic: '🔧', x: 300, y: 165, ru: 'Твоя мастерская', en: 'Your workshop' },
+  { id: 'calls', ic: '🏠', x: 120, y: 80, ru: 'Выезды', en: 'House calls' },
+  { id: 'junk', ic: '🗑', x: 520, y: 245, ru: 'Свалка', en: 'Junkyard' },
+  { id: 'rivals', ic: '🏪', x: 470, y: 70, ru: 'Конкуренты', en: 'Rivals' },
+  { id: 'ads', ic: '📣', x: 130, y: 240, ru: 'Реклама', en: 'Advertising' },
+  { id: 'tv', ic: '📺', x: 330, y: 50, ru: 'Телецентр', en: 'TV center' },
+  { id: 'tax', ic: '🏛', x: 560, y: 150, ru: 'Налоговая', en: 'Tax office' },
+];
+function cityMapSvg(sel) {
+  const roads = '<path d="M0 165H640M300 0V330M0 60Q200 110 640 40M90 330Q160 200 300 165T640 280" stroke="#cdbb9a" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M0 165H640M300 0V330" stroke="#fff6" stroke-width="2" stroke-dasharray="10 10" fill="none"/>';
+  const blocks = [[20, 90, 90, 50], [190, 190, 80, 110], [340, 190, 110, 40], [400, 90, 60, 50], [30, 190, 60, 30], [480, 180, 60, 40], [200, 20, 70, 30], [560, 60, 60, 60]].map(b => `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="8" fill="#e3d6bd"/>`).join('');
+  const park = '<ellipse cx="420" cy="275" rx="60" ry="30" fill="#b9d8a4"/><circle cx="400" cy="270" r="9" fill="#8fbf7a"/><circle cx="440" cy="280" r="11" fill="#8fbf7a"/><path d="M560 300q40-30 80-10v40h-80z" fill="#9cc7e0"/>';
+  return `<svg viewBox="0 0 640 330" class="cmap"><rect width="640" height="330" rx="16" fill="#efe4cf"/>${park}${blocks}${roads}${SPOTS.map(s => `<g class="cspot ${s.id === sel ? 'on' : ''}" data-sp="${s.id}" transform="translate(${s.x} ${s.y})"><circle r="24" fill="${s.id === 'home' ? '#e8743b' : '#fff'}" stroke="#3a2a22" stroke-width="3"/><text y="8" text-anchor="middle" font-size="22">${s.ic}</text><text y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#3a2a22">${esc(L(s))}</text>${s.id === 'calls' && CITY().calls.length ? `<circle cx="18" cy="-18" r="9" fill="#e5533d"/><text x="18" y="-14" text-anchor="middle" font-size="11" fill="#fff" font-weight="900">${CITY().calls.length}</text>` : ''}</g>`).join('')}</svg>`;
+}
+function openCity(sel) {
+  const C = CITY(); sel = sel || 'home';
+  modal(`<h2>🏙 ${tr('Город', 'City')} <small>${money(S.money)} · ${tr('карма', 'karma')} ${S.karma || 0}</small></h2>${cityMapSvg(sel)}<div id="cityP" class="cityP"></div>`, () => {
+    document.querySelectorAll('[data-sp]').forEach(g => g.onclick = () => openCity(g.dataset.sp));
+    const el = $('#cityP'), f = CITY_P[sel]; f(el, C);
+  });
+}
+const CITY_P = {
+  home: (el, C) => { const st = S.stats.stars.slice(-20), my = st.length ? (st.reduce((a, b) => a + b, 0) / st.length).toFixed(1) : '—', k = S.karma || 0; el.innerHTML = `<h3>${tr('Твоя мастерская', 'Your workshop')}</h3><p>★ ${my} · ${tr('карма', 'karma')} <b>${k}</b> — ${k >= 10 ? tr('тебя обожают, клиентов больше', 'people love you, more customers') : k <= -5 ? tr('ходят слухи, клиентов меньше', 'rumours spread, fewer customers') : tr('нормальная репутация', 'normal reputation')}. ${tr('Слава', 'Fame')}: ${S.fame || 0}</p><p class="dim">${tr('Щёлкай по точкам на карте. Клавиша M — открыть город.', 'Click the map pins. Key M opens the city.')}</p>`; },
+  calls: (el, C) => {
+    if (S.level < 2) { el.innerHTML = `<p class="dim">${tr('Выезды открываются на 2 уровне.', 'House calls open at level 2.')}</p>`; return; }
+    el.innerHTML = `<h3>🏠 ${tr('Заявки на выезд', 'House call requests')}</h3>` + (C.calls.length ? C.calls.map((j, i) => `<div class="crow"><b>${esc(CHAR(j.ch).ru && L(CHAR(j.ch)) || '')}</b><span>${esc(MODEL(j.model).name)} · ${esc(j.addr)} · ${j.faults.map(f => L(FAULTS[f].sym)).join(', ')}</span><b>${money(j.price)}</b><button class="btn pri" data-hc="${i}">${tr('Взять', 'Take')}</button></div>`).join('') : `<p class="dim">${tr('Сегодня заявок больше нет', 'No more requests today')}</p>`) + `<p class="dim">${tr('Выезд платит в 1.6 раза больше, такси −$10. Клиент встанет первым в очередь.', 'House calls pay 1.6×, taxi −$10. The customer goes first in the queue.')}</p>`;
+    el.querySelectorAll('[data-hc]').forEach(b => b.onclick = () => { const j = C.calls.splice(+b.dataset.hc, 1)[0]; S.queue.unshift(j); SFX.ding(); toast(tr('Выезд принят: клиент в очереди', 'House call accepted: the customer is in the queue')); save(); refreshPanel(); openCity('calls'); });
+  },
+  junk: (el, C) => {
+    const done = C.junk === S.day;
+    el.innerHTML = `<h3>🗑 ${tr('Свалка', 'Junkyard')}</h3><p>${tr('Вход $15, раз в день. Выбери кучу — там может быть сломанное устройство, детали на продажу или ничего.', 'Entry $15, once a day. Pick a pile: a broken device, parts to sell, or nothing.')}</p><div class="piles">${[0, 1, 2, 3, 4, 5].map(i => `<button class="pile" data-pl="${i}" ${done ? 'disabled' : ''}>${['🗑', '📦', '🧺', '🛢', '🗃', '🪣'][i]}</button>`).join('')}</div><p id="jkT" class="dim">${done ? tr('Сегодня ты уже копался. Приходи завтра.', 'You already dug today. Come back tomorrow.') : ''}</p>`;
+    el.querySelectorAll('[data-pl]').forEach(b => b.onclick = () => {
+      if (S.money < 15) { toast(tr('Не хватает денег', 'Not enough money')); return; }
+      S.money -= 15; C.junk = S.day; updTop(); el.querySelectorAll('.pile').forEach(x => x.disabled = true); b.classList.add('on');
+      const r = R(), T = $('#jkT');
+      if (r < .4) { const m = pick(unlockedModels()), fs = faultsFor(m).sort(() => R() - .5).slice(0, 2 + Math.floor(R() * 2)); const ph = makePhone(m.id, fs, { owner: 'me', grime: 6 }); ph.bought = 15; S.phones.push(ph); unlock('junk'); T.innerHTML = `<b class="good">${tr('Находка: ', 'Found: ')}${esc(m.name)}!</b> ${tr('Он на полке. Почини и продай.', 'It is on your shelf. Fix and sell it.')}`; SFX.ding(); }
+      else if (r < .8) { const v = 10 + Math.floor(R() * 40); S.money += v; T.innerHTML = `<b class="good">${tr('Детали на продажу: ', 'Parts to sell: ')}+${money(v)}</b>`; SFX.cash(); }
+      else { T.textContent = tr('Только ржавые гвозди и банановая кожура.', 'Only rusty nails and a banana peel.'); SFX.nope(); }
+      updTop(); save();
+    });
+  },
+  rivals: (el, C) => {
+    const st = S.stats.stars.slice(-20), my = st.length ? st.reduce((a, b) => a + b, 0) / st.length : 0;
+    const rows = [...C.rivals.map(r => ({ n: tr(...r.n), r: r.r, p: r.p })), { n: tr('Ты', 'You'), r: my, me: 1 }].sort((a, b) => b.r - a.r);
+    el.innerHTML = `<h3>🏪 ${tr('Рейтинг сервисов города', 'City repair shop rating')}</h3>${rows.map((r, i) => `<div class="crow ${r.me ? 'me' : ''}"><b>${i + 1}.</b><span>${esc(r.n)}</span><b>★ ${r.r ? r.r.toFixed(2) : '—'}</b><span class="dim">${r.me ? '' : tr('цены ', 'prices ') + (r.p > 1 ? tr('выше', 'higher') : r.p < 1 ? tr('ниже', 'lower') : tr('как у тебя', 'like yours'))}</span></div>`).join('')}<p class="dim">${tr('Если твой рейтинг ниже лучшего конкурента, клиенты иногда уходят к нему. Карточка на картах даёт +0.3.', 'If your rating is below the best rival, customers sometimes leave. A map listing gives +0.3.')}</p>`;
+  },
+  ads: (el, C) => {
+    el.innerHTML = `<h3>📣 ${tr('Реклама', 'Advertising')}</h3>${ADS.map(a => { const on = C.ads.find(x => x.id === a.id); return `<div class="crow"><b>${a.ic} ${esc(L(a))}</b><span>${a.add ? '+' + a.add + tr(' клиент(а) в день', ' customer(s) a day') : tr('+0.3 к рейтингу против конкурентов', '+0.3 rating vs rivals')} · ${a.days} ${tr('дн.', 'days')}</span>${on ? `<span class="good">${tr('идёт, ещё ', 'running, ')}${on.days} ${tr('дн.', 'd')}</span>` : `<button class="btn" data-ad="${a.id}">${money(a.price)}</button>`}</div>`; }).join('')}`;
+    el.querySelectorAll('[data-ad]').forEach(b => b.onclick = () => { const a = ADS.find(x => x.id === b.dataset.ad); if (S.money < a.price) { toast(tr('Не хватает денег', 'Not enough money')); return; } S.money -= a.price; C.ads.push({ id: a.id, days: a.days }); if (a.star) S.fame = (S.fame || 0) + 1; for (let i = 0; i < a.add; i++) S.queue.push(genJob()); unlock('ads'); updTop(); SFX.cash(); save(); refreshPanel(); openCity('ads'); });
+  },
+  tv: (el, C) => { el.innerHTML = `<h3>📺 ${tr('Утренние новости', 'Morning news')} · ${tr('день', 'day')} ${S.day}</h3><div class="tvbox">${(C.news.length ? C.news : [tr('Новостей пока нет — начни новый день', 'No news yet: start a new day')]).map((n, i) => `<p>${i === 0 && C.fx ? '🔴 ' : '• '}${esc(n)}</p>`).join('')}</div><p class="dim">${tr('Важные новости влияют на день: больше залитых или разбитых телефонов, скидки на детали, толпы клиентов.', 'Big news affects the day: more water damage or cracks, parts discounts, crowds of customers.')}</p>`; },
+  tax: (el, C) => { const base = Math.max(0, (S.earned || 0) - C.e0); const left = 7 - ((S.day - 1) % 7); el.innerHTML = `<h3>🏛 ${tr('Налоговая', 'Tax office')}</h3><p>${tr('Налог 10% с заработка за неделю, списывается автоматически.', '10% tax on weekly earnings, taken automatically.')}</p><p>${tr('Заработано за неделю: ', 'Earned this week: ')}<b>${money(base)}</b> → ${tr('налог', 'tax')} <b>${money(Math.round(base * .1))}</b> ${tr('через', 'in')} ${left} ${tr('дн.', 'd')}</p>${C.lastTax ? `<p class="dim">${tr('Прошлый налог: ', 'Last tax: ')}${money(C.lastTax)}</p>` : ''}`; },
+};
+addEventListener('keydown', e => { if (UI.screen !== 'game' || UI.modal || (e.target && e.target.tagName === 'INPUT')) return; if ('mMьЬ'.includes(e.key)) openCity(); });
+setInterval(() => { const j = document.getElementById('bJournal'); if (j && !document.getElementById('bCity')) { j.insertAdjacentHTML('beforebegin', '<button class="tb" id="bCity" title="City (M)" style="font-size:20px">🏙</button>'); document.getElementById('bCity').onclick = () => { if (UI.screen === 'game' && !UI.modal) openCity(); }; } }, 800);
+
+// ===== v6.4 INTERFACE & ONLINE: themes, text size, gamepad, profile, weekly tournament, daily challenge, patch notes =====
+ACH.push(['theme', 'Свой стиль', 'Own style', 'Смени тему оформления', 'Change the theme'],
+  ['pad', 'Геймер', 'Gamer', 'Поиграй с геймпадом', 'Play with a gamepad'],
+  ['tourn', 'Чемпион недели', 'Champion of the week', 'Займи 1 место в турнире недели', 'Take 1st place in the weekly tournament'],
+  ['daily', 'Каждый день', 'Every day', 'Выполни ежедневное испытание', 'Complete a daily challenge']);
+// ---- themes & text size ----
+const THEMES = [['warm', 'Тёплая', 'Warm', '#e8743f'], ['dark', 'Ночная', 'Night', '#7c8cff'], ['neon', 'Неон', 'Neon', '#ff3fa4'], ['pastel', 'Пастель', 'Pastel', '#9fd3c7'], ['forest', 'Лес', 'Forest', '#5b9a5b'], ['mono', 'Контраст', 'Contrast', '#000000']];
+function applyTheme() { document.body.dataset.theme = (S.set && S.set.theme) || 'warm'; document.documentElement.style.setProperty('--uiz', (S.set && S.set.uiz) || 1); }
+setInterval(() => { if (typeof S !== 'undefined' && S.set && document.body.dataset.theme !== (S.set.theme || 'warm')) applyTheme(); }, 700);
+const _openSettings6 = openSettings;
+openSettings = function () {
+  _openSettings6.apply(this, arguments);
+  const box = document.querySelector('.mbox'); if (!box) return;
+  const rows = `<div class="set"><label>${tr('Тема', 'Theme')}</label><div class="thm">${THEMES.map(t => `<button class="btn sm ${(S.set.theme || 'warm') === t[0] ? 'pri' : ''}" data-th="${t[0]}"><i style="background:${t[3]}"></i>${tr(t[1], t[2])}</button>`).join('')}</div></div>
+   <div class="set"><label>${tr('Размер текста в окнах', 'Window text size')}</label><input type="range" min=".85" max="1.3" step=".05" value="${S.set.uiz || 1}" id="sUiz"></div>
+   <div class="set"><label>${tr('Помощь при сборке', 'Assembly assist')}</label><button class="btn sm ${S.set.assist !== false ? 'pri' : ''}" id="sAsm">${S.set.assist !== false ? tr('Вкл', 'On') : tr('Выкл', 'Off')}</button></div>
+   <div class="set"><label>${tr('Геймпад', 'Gamepad')}</label><span class="dim">${GP.on ? '🎮 ' + tr('подключён', 'connected') : tr('подключи и нажми любую кнопку', 'connect and press any button')}</span></div>`;
+  const anchor = box.querySelector('#instRow') || box.lastElementChild; anchor.insertAdjacentHTML('beforebegin', rows);
+  box.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { S.set.theme = b.dataset.th; applyTheme(); unlock('theme'); save(); openSettings(); });
+  $('#sUiz').oninput = e => { S.set.uiz = +e.target.value; applyTheme(); save(); };
+  $('#sAsm').onclick = () => { S.set.assist = S.set.assist === false; save(); openSettings(); };
+};
+// ---- gamepad ----
+const GP = { on: false, x: 800, y: 450, prev: [], down: false };
+addEventListener('gamepadconnected', () => { GP.on = true; unlock('pad'); toast('🎮 ' + tr('Геймпад: стик — курсор, A — клик, B — назад, X — включить, Y — перевернуть, LB/RB — инструменты', 'Gamepad: stick = cursor, A = click, B = back, X = power, Y = flip, LB/RB = tools')); });
+addEventListener('gamepaddisconnected', () => { GP.on = false; const c = document.getElementById('gpCur'); if (c) c.remove(); });
+function gpClient() { const r = $('#stage').getBoundingClientRect(); return { cx: r.left + GP.x * SCALE, cy: r.top + GP.y * SCALE }; }
+function gpFire(type, btn) {
+  const { cx, cy } = gpClient(), el = document.elementFromPoint(cx, cy); if (!el) return;
+  const o = { clientX: cx, clientY: cy, button: btn || 0, bubbles: true, cancelable: true };
+  if (UI.modal || UI.screen !== 'game') { if (type === 'mouseup' && !btn) el.click(); return; }
+  el.dispatchEvent(new MouseEvent(type, o)); if (type === 'mousedown' && btn === 2) el.dispatchEvent(new MouseEvent('contextmenu', o));
+}
+function gpLoop(ts) {
+  requestAnimationFrame(gpLoop);
+  const pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : []; const g = pads[0]; if (!g) return;
+  GP.on = true; const dt = Math.min(.05, (ts - (GP.t || ts)) / 1000); GP.t = ts;
+  const dz = v => Math.abs(v) < .15 ? 0 : v, ax = dz(g.axes[0] || 0), ay = dz(g.axes[1] || 0), ry = dz(g.axes[3] || 0);
+  if (ax || ay) { GP.x = clamp(GP.x + ax * 900 * dt, 0, 1600); GP.y = clamp(GP.y + ay * 900 * dt, 0, 900); gpFire('mousemove'); }
+  if (ry && UI.screen === 'game' && !UI.modal) zoomAt({ x: GP.x, y: GP.y }, ry < 0 ? 1 + .9 * dt : 1 / (1 + .9 * dt));
+  let c = document.getElementById('gpCur'); if (!c) { document.body.insertAdjacentHTML('beforeend', '<div id="gpCur"></div>'); c = document.getElementById('gpCur'); }
+  const { cx, cy } = gpClient(); c.style.transform = `translate(${cx}px,${cy}px)`; c.style.display = UI.modal || UI.screen !== 'game' ? 'block' : 'none';
+  const b = g.buttons.map(x => x.pressed), was = i => GP.prev[i], hit = i => b[i] && !was(i), rel = i => !b[i] && was(i);
+  if (hit(0)) gpFire('mousedown'); if (rel(0)) gpFire('mouseup');
+  if (hit(1)) { if (UI.modal) closeModal(); else gpFire('mousedown', 2); }
+  const key = k => dispatchEvent(new KeyboardEvent('keydown', { key: k }));
+  if (hit(2)) key('t'); if (hit(3)) key('f'); if (hit(9)) key('j'); if (hit(8)) key('c');
+  if (hit(4) || hit(5)) { const i = TOOLS.findIndex(t => t.id === UI.tool), n = (i + (hit(5) ? 1 : -1) + TOOLS.length) % TOOLS.length; setTool(TOOLS[n].id); }
+  if (hit(12)) key('o'); if (hit(13)) key('b'); if (hit(14)) key('i'); if (hit(15)) key('m');
+  GP.prev = b;
+}
+requestAnimationFrame(gpLoop);
+// ---- play time ----
+setInterval(() => { if (typeof S !== 'undefined' && UI.screen === 'game' && !document.hidden) S.playT = (S.playT || 0) + 10; }, 10000);
+// ---- profile ----
+const AVAS = ['🧑‍🔧', '👩‍🔧', '🦊', '🐱', '🐼', '🤖', '👾', '🦉', '🐸', '🐧', '🦄', '🐙'];
+function openProfile() {
+  const st = S.stats, all = ACH.length, got = Object.keys(S.ach || {}).length, five = st.stars.filter(s => s === 5).length, h = Math.floor((S.playT || 0) / 3600), m = Math.floor((S.playT || 0) % 3600 / 60);
+  const tiles = [[tr('Уровень', 'Level'), S.level], [tr('День', 'Day'), S.day], [tr('Починено', 'Fixed'), st.fixed], [tr('Заработано', 'Earned'), money(S.earned || 0)], [tr('Оценок 5★', '5★ ratings'), five], [tr('Достижения', 'Achievements'), got + '/' + all], [tr('Карма', 'Karma'), S.karma || 0], [tr('Слава', 'Fame'), S.fame || 0], [tr('Рекордов в мини-играх', 'Mini-game records'), Object.keys(S.mg || {}).length], [tr('В игре', 'Played'), h + tr(' ч ', 'h ') + m + tr(' мин', 'm')]];
+  modal(`<h2>👤 ${tr('Профиль мастера', 'Master profile')}</h2><div class="prof"><div class="pava">${S.ava || AVAS[0]}</div><div><h3>${esc(S.name || '—')}</h3><div class="avs">${AVAS.map(a => `<button data-av="${a}" class="${a === S.ava ? 'on' : ''}">${a}</button>`).join('')}</div></div></div>
+   <div class="sum prs">${tiles.map(t => `<div><b>${t[1]}</b><span>${t[0]}</span></div>`).join('')}</div>
+   <div class="row3"><button class="btn pri" id="pCopy">📋 ${tr('Скопировать карточку', 'Copy profile card')}</button><button class="btn" id="pTour">🏆 ${tr('Турнир недели', 'Weekly tournament')}</button><button class="btn" id="pNotes">📜 ${tr('История версий', 'Patch notes')}</button></div>`, () => {
+    document.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { S.ava = b.dataset.av; save(); openProfile(); });
+    $('#pCopy').onclick = () => { const t = `${S.ava || AVAS[0]} ${S.name} · PhoneLogy\n` + tiles.map(x => x[0] + ': ' + x[1]).join('\n') + '\nhttps://miron11265282.github.io/PhoneLogy-Miron1126/'; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(tr('Скопировано!', 'Copied!'))).catch(() => toast(tr('Не удалось скопировать', 'Copy failed'))); };
+    $('#pTour').onclick = openTournament; $('#pNotes').onclick = openPatchNotes;
+  });
+}
+// ---- weekly tournament (seeded rivals) + daily challenge ----
+const weekNo = () => Math.floor((Date.now() / 864e5 + 3) / 7);
+function seeded(s) { return () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
+const TOUR_NAMES = [['Ашот', 'Ashot'], ['Олег', 'Oleg'], ['Света-паяльник', 'Sveta the Iron'], ['Дед Макар', 'Grandpa Makar'], ['Кибер-Лёша', 'Cyber Lyosha'], ['Мастер Ли', 'Master Li'], ['Зина', 'Zina']];
+function tourState() {
+  const w = weekNo(); if (!S.tour || S.tour.w !== w) { if (S.tour && S.tour.w === w - 1) tourPrize(S.tour); S.tour = { w, pts: 0, paid: 0 }; }
+  return S.tour;
+}
+function tourTable(T) {
+  const rnd = seeded(T.w * 977), prog = clamp(((Date.now() / 864e5 + 3) / 7 - T.w), 0, 1);
+  const rows = TOUR_NAMES.map(n => ({ n: tr(n[0], n[1]), p: Math.round((60 + rnd() * 340) * (.15 + .85 * prog)) }));
+  rows.push({ n: (S.ava || AVAS[0]) + ' ' + (S.name || tr('Ты', 'You')), p: T.pts, me: 1 });
+  return rows.sort((a, b) => b.p - a.p);
+}
+function tourPrize(T) { const place = tourTable(T).findIndex(r => r.me) + 1; const prize = [0, 500, 250, 120][place] || 0; if (prize) { S.money += prize; S.pendingTour = tr(`Итоги турнира: ${place} место, приз ${money(prize)}!`, `Tournament results: place ${place}, prize ${money(prize)}!`); if (place === 1) unlock('tourn'); } }
+const CHALLENGES = [
+  { id: 'five3', ru: 'Получи три оценки 5★', en: 'Get three 5★ ratings', n: 3, ev: 'five' },
+  { id: 'earn', ru: 'Заработай $400', en: 'Earn $400', n: 400, ev: 'earn' },
+  { id: 'clean', ru: 'Верни 2 идеально чистых устройства', en: 'Return 2 spotless devices', n: 2, ev: 'clean' },
+  { id: 'serve4', ru: 'Обслужи 4 клиентов', en: 'Serve 4 customers', n: 4, ev: 'serve' },
+  { id: 'tests', ru: 'Проведи 10 тестов в сервисном меню', en: 'Run 10 service menu tests', n: 10, ev: 'test' },
+];
+function dailyCh() { const d = Math.floor(Date.now() / 864e5); if (!S.daily || S.daily.d !== d) S.daily = { d, id: CHALLENGES[d % CHALLENGES.length].id, v: 0, done: 0 }; return S.daily; }
+function dailyEv(ev, v) {
+  const D = dailyCh(), C = CHALLENGES.find(c => c.id === D.id); if (D.done || C.ev !== ev) return;
+  D.v += v || 1; if (D.v >= C.n) { D.done = 1; S.money += 150; addXP(40); unlock('daily'); toast('✅ ' + tr('Испытание дня выполнено! +$150', 'Daily challenge complete! +$150')); SFX.ding(); }
+}
+const _onRet64 = onJobReturn;
+onJobReturn = function (c, ph, res) {
+  _onRet64.apply(this, arguments);
+  const T = tourState(); T.pts += res.stars * 10 + (res.stars === 5 ? 15 : 0) + Math.max(0, Math.round((res.pay || 0) / 20));
+  dailyEv('serve'); if (res.stars === 5) dailyEv('five'); dailyEv('earn', (res.pay || 0) + (res.tip || 0)); if (grimeLeft(ph) < .02) dailyEv('clean');
+};
+const _osResult6 = typeof osResult === 'function' ? osResult : null;
+if (_osResult6) osResult = function () { dailyEv('test'); return _osResult6.apply(this, arguments); };
+function openTournament() {
+  const T = tourState(), rows = tourTable(T), D = dailyCh(), C = CHALLENGES.find(c => c.id === D.id);
+  const left = Math.ceil((1 - clamp(((Date.now() / 864e5 + 3) / 7 - T.w), 0, 1)) * 7);
+  modal(`<h2>🏆 ${tr('Турнир недели', 'Weekly tournament')} <small>#${T.w % 1000} · ${tr('осталось', 'left')} ${left} ${tr('дн.', 'd')}</small></h2>
+   <p class="dim">${tr('Очки: звёзды ×10, бонус за 5★ и за выручку. Призы: 1 место $500, 2 — $250, 3 — $120.', 'Points: stars ×10, bonus for 5★ and revenue. Prizes: 1st $500, 2nd $250, 3rd $120.')}</p>
+   ${rows.map((r, i) => `<div class="crow ${r.me ? 'me' : ''}"><b>${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'}</b><span>${esc(r.n)}</span><b>${r.p}</b></div>`).join('')}
+   <h3 style="margin-top:14px">📅 ${tr('Испытание дня', 'Daily challenge')}</h3><div class="crow"><span>${esc(L(C))}</span><b>${D.done ? '✅' : Math.min(D.v, C.n) + ' / ' + C.n}</b><span class="dim">+$150</span></div>`);
+}
+// ---- patch notes ----
+const PATCH = [
+  ['6.4', 'Темы оформления, размер текста, геймпад, профиль, турнир недели, испытание дня, история версий, вики на сайте.', 'Themes, text size, gamepad, profile, weekly tournament, daily challenge, patch notes, wiki on the site.'],
+  ['6.3', 'Город: выезды, свалка, конкуренты, реклама, налоги, утренние новости, карма.', 'City: house calls, junkyard, rivals, ads, taxes, morning news, karma.'],
+  ['6.2', 'Стенд: тепловизор, осциллограф, реболл, пайка, калибровка, копии деталей, износ инструментов.', 'Bench: thermal camera, oscilloscope, reball, soldering, calibration, fake parts, tool wear.'],
+  ['6.1', 'Живые лица, одежда, звёзды-пародии, сюжетные клиенты, гарантия.', 'Living faces, clothes, celebrity parodies, story customers, warranty.'],
+  ['6.0', 'Проверка сборки, ОС марок, пароль клиента, 22 мини-игры.', 'Assembly check, brand OSes, customer passcode, 22 mini-games.'],
+  ['5.3', 'Свои внутренности у каждой модели, 10 новых деталей.', 'Unique internals per model, 10 new parts.'],
+  ['5.2', 'Сервисное меню телефона, новые портреты, автообновление.', 'Phone service menu, new portraits, auto-update.'],
+  ['5.0', '175 устройств, 245 клиентов, город, погода, питомцы, аукцион, банк.', '175 devices, 245 customers, weather, pets, auction, bank.'],
+  ['4.0', 'Вид сверху, разборка по слоям, магазин, взлом, достижения.', 'Top-down view, layered disassembly, shop, hacking, achievements.'],
+];
+function openPatchNotes() { modal(`<h2>📜 ${tr('История версий', 'Patch notes')}</h2><div class="wn">${PATCH.map(p => `<div><span>v${p[0]}</span><p>${esc(tr(p[1], p[2]))}</p></div>`).join('')}</div>`); }
+// ---- top bar buttons + tournament results ----
+setInterval(() => {
+  const j = document.getElementById('bJournal');
+  if (j && !document.getElementById('bProf')) { j.insertAdjacentHTML('beforebegin', '<button class="tb" id="bProf" title="Profile (P)" style="font-size:19px">👤</button><button class="tb" id="bTour" title="Tournament" style="font-size:19px">🏆</button>'); $('#bProf').onclick = () => { if (UI.screen === 'game' && !UI.modal) openProfile(); }; $('#bTour').onclick = () => { if (UI.screen === 'game' && !UI.modal) openTournament(); }; }
+  if (typeof S !== 'undefined' && S.name && UI.screen === 'game' && !UI.modal) { tourState(); if (S.pendingTour) { const t = S.pendingTour; S.pendingTour = null; save(); toast('🏆 ' + t); } }
+}, 900);
+addEventListener('keydown', e => { if (UI.screen !== 'game' || UI.modal || (e.target && e.target.tagName === 'INPUT')) return; if ('pPзЗ'.includes(e.key)) openProfile(); });
 
 // ===== MAIN =====
 let lastTs = 0;

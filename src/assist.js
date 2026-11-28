@@ -76,8 +76,17 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '6.2';
+const GAME_VER = '6.4';
 const WHATS_NEW = [
+  ['🎨', 'Темы оформления (Тёплая, Ночная, Неон, Пастель, Лес, Контраст) и размер текста — в Настройках.', 'Themes (Warm, Night, Neon, Pastel, Forest, Contrast) and text size in Settings.'],
+  ['🎮', 'Геймпад: стик — курсор, A — клик, B — назад, X — включить, Y — перевернуть, LB/RB — инструменты.', 'Gamepad: stick = cursor, A = click, B = back, X = power, Y = flip, LB/RB = tools.'],
+  ['👤', 'Профиль мастера (P): аватар, статистика, карточка для друзей.', 'Master profile (P): avatar, stats, a card to share.'],
+  ['🏆', 'Турнир недели с призами и испытание дня.', 'Weekly tournament with prizes and a daily challenge.'],
+  ['📜', 'История версий в игре и вики на сайте.', 'Patch notes in game and a wiki on the site.'],
+  ['🏙', 'Город (клавиша M): карта с мастерской, выездами, свалкой, конкурентами, рекламой, телецентром и налоговой.', 'City (key M): a map with your workshop, house calls, junkyard, rivals, advertising, TV center and tax office.'],
+  ['🚗', 'Выезды к клиентам: платят в 1.6 раза больше. Свалка: раз в день ищи сломанные устройства.', 'House calls pay 1.6×. Junkyard: dig for broken devices once a day.'],
+  ['📺', 'Утренние новости меняют день: ливни, жара, гололёд, распродажи, фестивали.', 'Morning news changes the day: rain, heat, ice, sales, festivals.'],
+  ['🏪', 'Конкуренты с рейтингом, реклама, налог 10% раз в неделю, карма влияет на поток клиентов.', 'Rivals with ratings, advertising, 10% weekly tax, karma affects how many customers come.'],
   ['🌡', 'Тепловизор (клавиша I): включи устройство — неисправные детали светятся горячими пятнами.', 'Thermal camera (key I): power the device on and faulty parts glow as hot spots.'],
   ['〰', 'Стенд мастера (клавиша B): осциллограф показывает сигнал каждой детали.', 'Repair bench (key B): the oscilloscope shows the signal of every part.'],
   ['🔥', 'Реболл чипа и перепайка разъёма: новые поломки «отвал чипа» и «разъём шатается» можно починить без замены платы.', 'Chip reballing and port resoldering: new faults (cracked BGA, loose port) can be fixed without replacing the board.'],
