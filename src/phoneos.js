@@ -33,7 +33,7 @@ function osResult(ph, app, bad, text) {
   if (first) {
     if (bad.length) { SFX.nope && SFX.nope(); toast(tr('Найдено: ', 'Found: ') + bad.map(f => L(FAULTS[f].sym)).join(', ')); addXP(4); }
     S.stats.osTests = (S.stats.osTests || 0) + 1; if (S.stats.osTests >= 50) unlock('tester');
-    if (app.id !== 'gal' && app.id !== 'notes' && osApps(ph).filter(a => !a.priv).every(a => a.id in ph.os)) { toast(tr('Все тесты пройдены ✓', 'All tests done ✓')); addXP(10); }
+    if (app.id !== 'gal' && app.id !== 'notes' && osApps(ph).filter(a => !a.priv && !SVC_APPS.has(a.id)).every(a => a.id in ph.os)) { toast(tr('Все тесты пройдены ✓', 'All tests done ✓')); addXP(10); }
   }
   osDrawHome(true);
 }
@@ -49,7 +49,7 @@ function openPhoneOS() {
 function osDrawHome(keepApp) {
   const ph = PH(); if (!ph) return; ph.os = ph.os || {};
   const list = document.getElementById('osList'); if (!list) return;
-  list.innerHTML = osApps(ph).filter(a => !a.priv).map(a => `<div class="osli">${a.id in ph.os ? (ph.os[a.id] ? '<b class="ok">✓</b>' : '<b class="bad">✗</b>') : '<b>·</b>'} ${a.ic} ${tr(...a.n)}</div>`).join('');
+  list.innerHTML = osApps(ph).filter(a => !a.priv && !SVC_APPS.has(a.id)).map(a => `<div class="osli">${a.id in ph.os ? (ph.os[a.id] ? '<b class="ok">✓</b>' : '<b class="bad">✗</b>') : '<b>·</b>'} ${a.ic} ${tr(...a.n)}</div>`).join('');
   if (keepApp && OS.app) return;
   const scr = document.getElementById('osScr');
   scr.innerHTML = `<div class="osgrid">${osApps(ph).map(a => `<button class="osapp" data-app="${a.id}"><span>${a.ic}</span><i>${tr(...a.n)}</i></button>`).join('')}</div>`;

@@ -489,6 +489,7 @@ function drawPhone(ph) {
   drawConns(ph, P, side);
   drawScrews(ph, P, side);
   drawGlueFx(ph, P, side);
+  drawAssist(ph, P, side);
   // hinged display
   if (ph.fam === 'fr' && side === 'front' && ph.slots.display.hinged && ph.slots.display.item) drawHinged(ph);
   drawEdge(ph);

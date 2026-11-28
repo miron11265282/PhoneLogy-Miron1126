@@ -314,6 +314,8 @@ const ACH = [
  ['watch1','Часовщик','Watchmaker','Почини умные часы','Fix a smartwatch'],
  ['tester','Тестировщик','Tester','Проведи 50 тестов в сервисном меню','Run 50 tests in the service menu'],
  ['privacy','Не моё дело','Not my business','10 раз не стал смотреть личные фото клиента','Skip peeking at private data 10 times'],
+ ['mgames','Игрок на работе','Gaming on the job','Сыграй 10 мини-игр на телефонах клиентов','Play 10 mini-games on customer phones'],
+ ['asm','Ничего не забыл','Nothing forgotten','Проверь сборку клавишей C','Check the assembly with C'],
  ['dog','Хороший мальчик','Good boy','Погладь Бублика 10 раз','Pet Bublik 10 times'],
  ['haggle','Акула торга','Haggle shark','Удачно подними цену 10 раз','Raise the price successfully 10 times'],
  ['chatty','Душа компании','Life of the party','Поболтай с клиентами 25 раз','Chat with customers 25 times'],

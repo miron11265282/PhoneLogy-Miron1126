@@ -20,8 +20,8 @@ const { chromium } = require('playwright');
       for (const id of ['osPlay', 'osRec', 'osVib', 'osCh']) { const e = await p.$('#' + id); if (e) await e.click(); }
       for (const k of await p.$$('[data-key]')) await k.click();
       if (a === 'sens') for (let i = 0; i < 70; i++) await p.mouse.move(box.x + 20 + i * 3, box.y + 50 + i * 3);
-      if (a === 'gal') await p.click('#osPeek');
-      if (a === 'notes') await p.click('#osNo');
+      if (a === 'gal' && await p.$('#osPeek')) await p.click('#osPeek');
+      if (a === 'notes' && await p.$('#osNo')) await p.click('#osNo');
       await p.waitForTimeout(2600);
       if (['cam', 'snd', 'touch', 'gal', 'bat', 'fan', 'stick'].includes(a)) await p.screenshot({ path: 'shots/os_' + tag + '_' + a + '.png' });
     }

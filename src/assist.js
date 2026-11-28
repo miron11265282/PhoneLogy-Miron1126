@@ -1,0 +1,95 @@
+// ===== ASSEMBLY ASSIST: never forget a cable or a screw =====
+// issues under/at a component: unscrewed screws and unplugged cables whose both ends are installed
+function looseItems(ph, onlyComps) {
+  const T = T_(ph), out = [];
+  for (const c of T.comps) {
+    if (onlyComps && !onlyComps.has(c.id)) continue;
+    if (!installed(ph, c.id) || !c.screws || ph.slots[c.id].hinged) continue;
+    c.screws.forEach((s, i) => { if (!ph.slots[c.id].screws[i]) out.push({ t: 'screw', c: c.id, i, side: c.side }); });
+  }
+  for (const cn of T.conns) {
+    if (ph.conns[cn.id] || !installed(ph, cn.host) || !installed(ph, cn.link)) continue;
+    if (onlyComps && !onlyComps.has(cn.host) && !onlyComps.has(cn.link)) continue;
+    out.push({ t: 'conn', id: cn.id, side: compDef(ph, cn.host).side });
+  }
+  return out;
+}
+function coveredBy(ph, cid) { // all comps (recursively) that this comp covers
+  const T = T_(ph), set = new Set(), walk = id => { for (const c of T.comps) if (c.cov.includes(id) && !set.has(c.id)) { set.add(c.id); walk(c.id); } };
+  walk(cid); return set;
+}
+function flashIssues(items, sec) { UI.flash = { items, until: performance.now() + (sec || 5) * 1000 }; }
+function issueText(ph, items) {
+  const s = items.filter(x => x.t === 'screw').length, c = items.filter(x => x.t === 'conn');
+  const parts = []; if (s) parts.push(tr('винтов не закручено: ', 'screws not driven: ') + s);
+  if (c.length) parts.push(tr('не защёлкнут: ', 'not connected: ') + c.map(x => connLabel(ph, T_(ph).conns.find(k => k.id === x.id))).join(', '));
+  return parts.join(' · ');
+}
+// block closing a part over forgotten screws/cables
+const _installItemA = installItem;
+installItem = function (ph, it) {
+  const c = compDef(ph, it.comp);
+  if (S.set.assist !== false && !c.hinge && c.side === ph.side && !installBlockers(ph, c.id).length) {
+    const under = coveredBy(ph, c.id), bad = looseItems(ph, under);
+    if (bad.length) { flashIssues(bad, 6); toast('⚠ ' + tr('Под деталью остались проблемы — ', 'Something is left underneath: ') + issueText(ph, bad)); SFX.nope(); return; }
+  }
+  ph.asm = true; _installItemA(ph, it);
+};
+const _dropDragA = dropDrag;
+dropDrag = function (ph, p0, p) { if (ph && UI.drag && UI.drag.from === 'phone' && !(inR(p0, CLIP) && inR(p, phoneRect(ph), 10))) ph.asm = false; return _dropDragA(ph, p0, p); };
+const _powerTestA = powerTest;
+powerTest = function () {
+  const ph = PH();
+  if (ph && !ph.powered && !canPower(ph)) { const bad = looseItems(ph); if (bad.length) flashIssues(bad, 6); }
+  return _powerTestA.apply(this, arguments);
+};
+function checkAssembly() {
+  const ph = PH(); if (!ph) return; const bad = looseItems(ph), iss = assemblyIssues(ph);
+  unlock('asm'); if (!bad.length && !iss.length) { toast('✓ ' + tr('Сборка в порядке, можно включать (T)', 'Assembly OK, you can power on (T)')); SFX.ding(); return; }
+  flashIssues(bad, 6); toast('⚠ ' + (bad.length ? issueText(ph, bad) : iss[0]));
+  const sides = new Set(bad.map(b => b.side)); if (bad.length && !sides.has(ph.side)) toast(tr('Проблемы на другой стороне — переверни (F)', 'Issues are on the other side — flip (F)'));
+}
+addEventListener('keydown', e => { if (UI.screen !== 'game' || UI.modal || (e.target && e.target.tagName === 'INPUT')) return; if (e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') checkAssembly(); });
+// drawing (called from drawPhone after screws)
+function drawAssist(ph, P, side) {
+  const now = performance.now(), fl = UI.flash && UI.flash.until > now ? UI.flash.items : null;
+  const soft = ph.asm && S.set.assist !== false ? looseItems(ph) : [];
+  const list = fl ? fl : soft; if (!list.length) return;
+  const strong = !!fl, pulse = .5 + .5 * Math.sin(now / (strong ? 120 : 260));
+  for (const x of list) {
+    if (x.side !== side) continue;
+    let cx, cy, rad;
+    if (x.t === 'screw') { const c = compDef(ph, x.c); if (!screwAccessible(ph, c, x.i)) continue; const p = screwPos(ph, c, x.i, P); cx = p.x; cy = p.y; rad = 13; }
+    else { const cn = T_(ph).conns.find(k => k.id === x.id); if (!cn) continue; const host = compDef(ph, cn.host); if (pointCovered(ph, side, cn.p[0], cn.p[1], host.z + 5)) continue; const r = connRect(ph, cn, P); cx = r.x + r.w / 2; cy = r.y + r.h / 2; rad = Math.max(r.w, r.h) / 2 + 8; }
+    X.save(); X.strokeStyle = x.t === 'conn' ? `rgba(255,70,60,${.45 + .55 * pulse})` : `rgba(255,190,40,${.45 + .55 * pulse})`; X.lineWidth = strong ? 4 : 2.5;
+    X.beginPath(); X.arc(cx, cy, rad + pulse * (strong ? 6 : 3), 0, 7); X.stroke();
+    if (strong || x.t === 'conn') { X.fillStyle = x.t === 'conn' ? '#ff463c' : '#ffbe28'; X.beginPath(); X.arc(cx + rad, cy - rad, 8, 0, 7); X.fill(); X.fillStyle = '#fff'; X.font = '900 12px Nunito'; X.textAlign = 'center'; X.fillText('!', cx + rad, cy - rad + 4); }
+    X.restore();
+  }
+  // legend
+  if (strong || soft.length) { const s = soft.length ? soft : list; const txt = issueText(ph, s); if (txt) { X.save(); X.font = '800 13px Nunito'; const w = X.measureText(txt).width + 30; X.fillStyle = 'rgba(40,20,15,.85)'; rr(P.x + P.w / 2 - w / 2, P.y - 44, w, 28, 14); X.fill(); X.fillStyle = '#ffd27a'; X.textAlign = 'center'; X.fillText('⚠ ' + txt, P.x + P.w / 2, P.y - 25); X.restore(); } }
+}
+const _closeBlockersA = closeBlockers;
+closeBlockers = function (ph, cid) {
+  const out = _closeBlockersA(ph, cid);
+  if (S.set.assist !== false) { const bad = looseItems(ph, coveredBy(ph, cid)); if (bad.length) { flashIssues(bad, 6); out.push(issueText(ph, bad)); } }
+  return out;
+};
+// ---- what's new window ----
+const GAME_VER = '6.0';
+const WHATS_NEW = [
+  ['⚠', 'Проверка сборки: незакрученные винты и незащёлкнутые шлейфы подсвечиваются, крышку не закрыть поверх них. Клавиша C — проверить всё.', 'Assembly check: loose screws and unplugged cables glow, you cannot close a cover over them. Press C to check everything.'],
+  ['📱', 'Своя ОС у каждой марки: экран блокировки, пароль клиента, сервисный код *#0*#.', 'Every brand has its own OS: lock screen, customer password, service code *#0*#.'],
+  ['💬', 'Личные фото, переписки и заметки клиентов (можно не смотреть — так честнее).', 'Customers\' private photos, chats and notes (you may choose not to look).'],
+  ['🧪', 'Новые тесты: Wi-Fi и Bluetooth, GPS, отпечаток, график батареи, кабели, антивирус, прошивка, сброс, звонок, мелодии.', 'New tests: Wi-Fi & Bluetooth, GPS, fingerprint, battery graph, cables, antivirus, firmware, reset, test call, ringtones.'],
+  ['🎮', '22 мини-игры прямо на телефонах клиентов.', '22 mini-games right on customers\' phones.'],
+];
+function showWhatsNew() {
+  modal(`<h2>✨ ${tr('Что нового', "What's new")} <small>v${GAME_VER}</small></h2><div class="wn">${WHATS_NEW.map(w => `<div><span>${w[0]}</span><p>${esc(tr(w[1], w[2]))}</p></div>`).join('')}</div><button class="btn pri" id="wnOk" style="margin-top:14px;width:100%">${tr('Круто, играть!', 'Cool, let me play!')}</button>`, () => { $('#wnOk').onclick = closeModal; });
+}
+setInterval(() => {
+  if (typeof UI === 'undefined' || UI.screen !== 'game' || UI.modal || !S || !S.name) return;
+  if (S.seenVer === GAME_VER) return;
+  if (navigator.webdriver && !location.search.includes('whatsnew')) return;
+  S.seenVer = GAME_VER; save(); showWhatsNew();
+}, 1500);
