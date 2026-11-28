@@ -76,8 +76,11 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '7.0';
+const GAME_VER = '7.2';
 const WHATS_NEW = [
+  ['🛸', '36 новых устройств 12 типов: наушники, дроны, фотоаппараты, VR-шлемы, фитнес-браслеты, роутеры, геймпады, электронные книги, колонки, пауэрбанки, электросамокаты, планшеты-трансформеры.', '36 new devices of 12 types: earbuds, drones, cameras, VR headsets, fitness bands, routers, gamepads, e-readers, speakers, power banks, e-scooters, convertible tablets.'],
+  ['🔬', 'Микропайка на стенде: сломанную деталь можно восстановить под микроскопом, а не покупать новую. Замена термопасты у ноутбуков.', 'Microsoldering at the bench: repair a broken part under the microscope instead of buying a new one. Thermal paste replacement for laptops.'],
+  ['🪁', 'Новые поломки: погнутый пропеллер, царапина на объективе, высохшая термопаста.', 'New faults: bent rotor, scratched lens, dry thermal paste.'],
   ['✨', 'Новая графика: настоящий ремонтный коврик, деревянный стол с текстурой, мягкие тени под деталями, блики на стекле, дым от фена, пылинки в свете лампы.', 'New graphics: a real repair mat, textured wooden desk, soft shadows under parts, glass reflections, heat gun smoke, dust motes in the lamp light.'],
   ['🌐', 'Онлайн: живой рейтинг игроков, живой турнир недели, общий чат, обмен деталями и подарки, гости в мастерских, трансляция своего ремонта.', 'Online: live leaderboard, live weekly tournament, global chat, part trading and gifts, workshop visits, stream your repair.'],
   ['🎨', 'Темы оформления (Тёплая, Ночная, Неон, Пастель, Лес, Контраст) и размер текста — в Настройках.', 'Themes (Warm, Night, Neon, Pastel, Forest, Contrast) and text size in Settings.'],

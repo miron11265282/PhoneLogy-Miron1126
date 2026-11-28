@@ -101,11 +101,12 @@ function toggleThermal() {
 function benchItems(ph) { const out = []; for (const c of T_(ph).comps) { const it = itemOf(ph, c.id); if (it) out.push([it, 1]); } for (const u of ph.tray) out.push([ph.items[u], 0]); return out; }
 function openBench(tab) {
   const ph = PH(); tab = tab || UI.benchTab || 'scope'; UI.benchTab = tab;
-  const T = [['scope', '〰', tr('Осциллограф', 'Oscilloscope')], ['bga', '🔥', tr('Реболл', 'Reball')], ['sol', '🪛', tr('Пайка разъёма', 'Port solder')], ['cal', '🎯', tr('Калибровка', 'Calibration')], ['tools', '🔧', tr('Инструменты', 'Tools')]];
+  const T = [['scope', '〰', tr('Осциллограф', 'Oscilloscope')], ['bga', '🔥', tr('Реболл', 'Reball')], ['sol', '🪛', tr('Пайка разъёма', 'Port solder')], ['cal', '🎯', tr('Калибровка', 'Calibration')], ['micro', '🔬', tr('Микропайка', 'Microsolder')], ['tools', '🔧', tr('Инструменты', 'Tools')]];
   modal(`<h2>🛠 ${tr('Стенд мастера', 'Repair bench')}</h2><div class="bnT">${T.map(t => `<button class="btn ${t[0] === tab ? 'pri' : ''}" data-bt="${t[0]}">${t[1]} ${t[2]}</button>`).join('')}</div><div id="bnB" class="bnB"></div>`, () => {
     document.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => openBench(b.dataset.bt));
     const el = $('#bnB');
     if (tab === 'tools') return benchTools(el);
+    if (tab === 'micro') return ph ? benchMicro(el, ph) : (el.innerHTML = `<p class="dim">${tr('Положи устройство на стол', 'Put a device on the desk')}</p>`);
     if (!ph) { el.innerHTML = `<p class="dim">${tr('Положи устройство на стол', 'Put a device on the desk')}</p>`; return; }
     if (tab === 'scope') return benchScope(el, ph);
     if (tab === 'bga') return benchBGA(el, ph);
@@ -205,3 +206,41 @@ addEventListener('keydown', e => {
   if ('bBиИ'.includes(e.key)) openBench();
   if ('iIшШ'.includes(e.key)) toggleThermal();
 });
+
+// ---- v7.2: repair parts instead of replacing (microsolder) + thermal paste ----
+Object.assign(FAULTS, { paste_dry: { part: 'pipe', fix: 'bench', vis: 'power', labor: 30, sym: { ru: 'Высохла термопаста', en: 'Dry thermal paste' }, say: [{ ru: 'Ноутбук горячий, как сковородка, и тормозит.', en: 'The laptop is hot as a frying pan and slow.' }] } });
+NEWK_FAULTS.push('paste_dry');
+const MICRO_OK = ['spk_dead', 'cam_dead', 'taptic_dead', 'flex_torn', 'port_broken', 'motor_dead', 'wheel_dead', 'fan_dead', 'rotor_bent', 'no_signal', 'hinge_flex'];
+function benchMicro(el, ph) {
+  if (needOwn(el, 'micro')) return;
+  const its = ph.tray.map(u => ph.items[u]).filter(it => it.faults.some(f => MICRO_OK.includes(f) || f === 'paste_dry'));
+  if (!its.length) { el.innerHTML = `<p class="dim">${tr('Сними сломанную деталь в лоток. Под микроскопом можно восстановить дорожку вместо покупки новой (динамик, камера, шлейф, разъём, моторы, кулер…). Высохшую термопасту меняют здесь же.', 'Move a broken part to the tray. Under the microscope you can repair a trace instead of buying a new part (speaker, camera, flex, port, motors, fan…). Dry thermal paste is replaced here too.')}</p>`; return; }
+  el.innerHTML = `<div class="bnL">${its.map((it, i) => `<button class="btn" data-mi="${i}">${esc(L(KINDS[it.kind]))}</button>`).join('')}</div><div id="miG"></div>`;
+  el.querySelectorAll('[data-mi]').forEach(b => b.onclick = () => { const it = its[+b.dataset.mi]; it.faults.includes('paste_dry') ? pasteGame(it, $('#miG')) : traceGame(it, $('#miG')); });
+}
+function traceGame(it, g) {
+  g.innerHTML = `<p>${tr('Зажми мышь в зелёной точке и веди паяльником по разорванной дорожке до красной. Не съезжай!', 'Hold the mouse on the green dot and trace the broken track to the red one. Stay on it!')}</p><canvas id="trCv" width="520" height="240" style="cursor:crosshair"></canvas><p id="trT" class="dim"></p>`;
+  const cv = $('#trCv'), x = cv.getContext('2d'), pts = []; cv._pts = pts; let k = 0, on = false, done = false;
+  for (let i = 0; i <= 8; i++) pts.push([40 + i * 55, 120 + (i % 2 ? -1 : 1) * (30 + R() * 50) * (i && i < 8 ? 1 : 0)]);
+  const pos = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * 520 / b.width, (e.clientY - b.top) * 240 / b.height]; };
+  const segD = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy), 0, 1); return [Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy), t]; };
+  const draw = mp => {
+    x.fillStyle = '#123524'; x.fillRect(0, 0, 520, 240); x.globalAlpha = .25; x.fillStyle = '#fff'; for (let i = 0; i < 60; i++) x.fillRect((i * 97) % 520, (i * 53) % 240, 2, 2); x.globalAlpha = 1;
+    x.lineCap = 'round'; x.strokeStyle = '#c8873a'; x.lineWidth = 10; x.setLineDash([26, 14]); x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.stroke(); x.setLineDash([]);
+    x.strokeStyle = '#e8eaf0'; x.lineWidth = 7; x.beginPath(); for (let i = 0; i <= k && i < pts.length; i++) i ? x.lineTo(...pts[i]) : x.moveTo(...pts[i]); if (mp && on) x.lineTo(...mp); x.stroke();
+    x.fillStyle = '#5dff9a'; x.beginPath(); x.arc(...pts[0], 9, 0, 7); x.fill(); x.fillStyle = '#ff5a4a'; x.beginPath(); x.arc(...pts[pts.length - 1], 9, 0, 7); x.fill();
+    const r = x.createRadialGradient(260, 120, 150, 260, 120, 300); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,.85)'); x.fillStyle = r; x.fillRect(0, 0, 520, 240);
+  };
+  draw();
+  cv.onmousedown = e => { const p = pos(e); if (!done && Math.hypot(p[0] - pts[0][0], p[1] - pts[0][1]) < 16) { on = true; k = 0; } };
+  cv.onmousemove = e => { if (!on || done) return; const p = pos(e); const [d, t] = segD(p, pts[k], pts[k + 1]); if (d > 14) { on = false; k = 0; SFX.nope(); $('#trT').textContent = tr('Съехал с дорожки, начни заново', 'Slipped off the track, start again'); draw(); return; } if (t > .95) { k++; tone(900 + k * 60, .04, 'sine', .04); if (k >= pts.length - 1) { done = true; on = false; const f = it.faults.find(f => MICRO_OK.includes(f)); it.faults = it.faults.filter(z => z !== f); S.money -= 4; updTop(); addXP(20); unlock('solder'); SFX.ding(); $('#trT').innerHTML = `<b class="good">${tr('Дорожка восстановлена! Деталь снова рабочая. Припой −$4.', 'Track restored! The part works again. Solder −$4.')}</b>`; save(); } } draw(p); };
+  addEventListener('mouseup', () => { on = false; });
+}
+function pasteGame(it, g) {
+  g.innerHTML = `<p>${tr('Щёлкай по кристаллу, чтобы нанести пасту. Покрой не меньше 75%, но не заляпай плату вокруг.', 'Click the die to apply paste. Cover at least 75%, do not smear the board around it.')}</p><canvas id="paCv" width="520" height="240" style="cursor:pointer"></canvas><p id="paT" class="dim"></p>`;
+  const cv = $('#paCv'), x = cv.getContext('2d'), blobs = [], D = { x: 200, y: 60, w: 120, h: 120 }; let done = false;
+  const cover = () => { let n = 0, out = 0, t = 0; for (let i = 0; i < 24; i++) for (let j = 0; j < 24; j++) { const px = D.x - 20 + i * (D.w + 40) / 24, py = D.y - 20 + j * (D.h + 40) / 24, ins = px >= D.x && px <= D.x + D.w && py >= D.y && py <= D.y + D.h, hit = blobs.some(b => Math.hypot(b[0] - px, b[1] - py) < b[2]); if (ins) { t++; if (hit) n++; } else if (hit) out++; } return [n / t, out]; };
+  const draw = () => { x.fillStyle = '#1d3b2a'; x.fillRect(0, 0, 520, 240); x.fillStyle = '#2b2d33'; x.fillRect(D.x - 14, D.y - 14, D.w + 28, D.h + 28); x.fillStyle = '#8a8f99'; x.fillRect(D.x, D.y, D.w, D.h); x.fillStyle = 'rgba(200,205,215,.95)'; blobs.forEach(b => { x.beginPath(); x.arc(b[0], b[1], b[2], 0, 7); x.fill(); }); const [c, o] = cover(); x.fillStyle = '#fff'; x.font = '800 14px Nunito'; x.fillText(Math.round(c * 100) + '%', 20, 30); return [c, o]; };
+  draw();
+  cv.onclick = e => { if (done) return; const b = cv.getBoundingClientRect(); blobs.push([(e.clientX - b.left) * 520 / b.width, (e.clientY - b.top) * 240 / b.height, 22]); tone(300, .05, 'sine', .04); const [c, o] = draw(); if (o > 70) { blobs.length = 0; draw(); $('#paT').textContent = tr('Заляпал плату! Стёр и начинай заново.', 'You smeared the board! Wiped it, try again.'); SFX.nope(); return; } if (c >= .75) { done = true; it.faults = it.faults.filter(f => f !== 'paste_dry'); S.money -= 3; updTop(); addXP(15); SFX.ding(); $('#paT').innerHTML = `<b class="good">${tr('Термопаста нанесена! −$3', 'Thermal paste applied! −$3')}</b>`; save(); } };
+}

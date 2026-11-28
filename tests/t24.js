@@ -1,0 +1,22 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1600, height: 900 }, serviceWorkers: 'block' })).newPage();
+  const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !m.text().includes('Failed to load')) errs.push(m.text()); });
+  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(700);
+  await p.evaluate(() => { S.name = 'Т'; S.tut = 1; S.started = true; S.set.voice = false; S.lang = 'ru'; applyLang(); S.owned.micro = 1; S.money = 500; });
+  await p.click('#tPlay'); await p.waitForTimeout(400);
+  await p.evaluate(() => { const ph = makePhone('s9', ['spk_dead'], { owner: 'me', grime: 0 }); S.phones.push(ph); S.active = ph.uid; const it = Object.values(ph.items).find(i => i.faults.length); const sl = ph.slots[it.comp]; ph.tray.push(sl.item); sl.item = null; openBench('micro'); });
+  await p.click('[data-mi="0"]'); await p.waitForTimeout(100);
+  const bb = await (await p.$('#trCv')).boundingBox(); const pts = await p.evaluate(() => document.getElementById('trCv')._pts);
+  const S = (q) => [bb.x + q[0] * bb.width / 520, bb.y + q[1] * bb.height / 240];
+  await p.mouse.move(...S(pts[0])); await p.mouse.down();
+  for (let i = 0; i < pts.length - 1; i++) for (let t = 0; t <= 1; t += .1) await p.mouse.move(...S([pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t]));
+  await p.mouse.up(); await p.waitForTimeout(200); await p.screenshot({ path: 'shots/micro.png' });
+  console.log('micro', await p.evaluate(() => document.getElementById('trT').textContent), await p.evaluate(() => JSON.stringify(PH().tray.map(u => PH().items[u].faults))));
+  const lp = await p.evaluate(() => MODELS.find(m => m.fam === 'lp').id);
+  await p.evaluate(lp => { closeModal(); S.phones = []; const ph = makePhone(lp, ['paste_dry'], { owner: 'me', grime: 0 }); S.phones.push(ph); S.active = ph.uid; const it = Object.values(ph.items).find(i => i.faults.length); const sl = ph.slots[it.comp]; ph.tray.push(sl.item); sl.item = null; openBench('micro'); }, lp);
+  await p.click('[data-mi="0"]'); await p.waitForTimeout(100); const pb = await (await p.$('#paCv')).boundingBox();
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) await p.mouse.click(pb.x + (222 + i * 19) * pb.width / 520, pb.y + (82 + j * 19) * pb.height / 240);
+  await p.screenshot({ path: 'shots/paste.png' }); console.log('paste', await p.evaluate(() => document.getElementById('paT').textContent));
+  console.log(errs.length ? errs : 'no errors'); await b.close();
+})();
