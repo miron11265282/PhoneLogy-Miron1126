@@ -16,6 +16,8 @@ jobs:
           zip -r ../../PhoneLogy.zip . -x '*.DS_Store'
       - uses: softprops/action-gh-release@v2
         with:
-          name: PhoneLogy ${{ github.ref_name }}
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v5.0' }}
+          target_commitish: main
+          name: PhoneLogy ${{ github.ref_type == 'tag' && github.ref_name || 'v5.0' }}
           body_path: RELEASE_NOTES.md
           files: PhoneLogy.zip
