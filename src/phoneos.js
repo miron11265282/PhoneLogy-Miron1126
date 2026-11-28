@@ -1,17 +1,20 @@
 // ===== PHONE OS: power on the customer's device and run tests inside its UI =====
 const OS_APPS = [
-  { id: 'disp', ic: '🎨', n: ['Экран', 'Display'], f: ['screen_crack', 'screen_lines'], fam: '*' },
+  { id: 'disp', ic: '🎨', n: ['Экран', 'Display'], f: ['screen_crack', 'screen_lines', 'hinge_flex'], fam: '*' },
   { id: 'touch', ic: '👆', n: ['Тачскрин', 'Touch'], f: ['corrosion'], fam: 'phone' },
   { id: 'snd', ic: '🔊', n: ['Динамик', 'Speaker'], f: ['spk_dead', 'spk_dust'], fam: 'phone' },
   { id: 'mic', ic: '🎙️', n: ['Микрофон', 'Microphone'], f: ['flex_torn'], fam: 'phone' },
   { id: 'cam', ic: '📷', n: ['Камера', 'Camera'], f: ['cam_dead'], fam: 'phone' },
   { id: 'vib', ic: '📳', n: ['Вибрация', 'Vibration'], f: ['taptic_dead'], fam: 'phone' },
-  { id: 'btn', ic: '🔘', n: ['Кнопки', 'Buttons'], f: ['corrosion'], fam: '*' },
+  { id: 'btn', ic: '🔘', n: ['Кнопки', 'Buttons'], f: ['corrosion', 'keypad_dirty', 'wheel_dead'], fam: '*' },
+  { id: 'net', ic: '📶', n: ['Сеть', 'Network'], f: ['no_signal'], fam: 'x' },
+  { id: 'cart', ic: '🎮', n: ['Картридж', 'Cartridge'], f: ['cart_dirty'], fam: 'x' },
+  { id: 'motor', ic: '💿', n: ['Привод', 'Drive'], f: ['motor_dead'], fam: 'x' },
   { id: 'sens', ic: '🧭', n: ['Датчики', 'Sensors'], f: ['corrosion'], fam: 'phone' },
   { id: 'bat', ic: '🔋', n: ['Батарея', 'Battery'], f: ['bat_worn', 'bat_swollen'], fam: '*' },
   { id: 'chg', ic: '⚡', n: ['Зарядка', 'Charging'], f: ['port_lint', 'port_broken', 'flex_torn'], fam: '*' },
   { id: 'fan', ic: '🌀', n: ['Кулер', 'Fan'], f: ['fan_dust', 'fan_dead'], fam: 'lp' },
-  { id: 'disk', ic: '💽', n: ['Диск', 'Disk'], f: ['ssd_dead'], fam: 'lp' },
+  { id: 'disk', ic: '💽', n: ['Диск', 'Disk'], f: ['ssd_dead', 'hdd_click'], fam: 'x' },
   { id: 'ram', ic: '🧮', n: ['Память', 'Memory'], f: ['ram_bad'], fam: 'lp' },
   { id: 'stick', ic: '🕹️', n: ['Стики', 'Sticks'], f: ['stick_drift'], fam: 'cn' },
   { id: 'gal', ic: '🖼️', n: ['Галерея', 'Gallery'], f: [], fam: '*', priv: 1 },
@@ -19,8 +22,8 @@ const OS_APPS = [
 ];
 const OS = { app: null, t: 0, raf: 0, st: {} };
 function osApps(ph) {
-  const fam = ph.fam, phoneLike = !['lp', 'cn', 'cl'].includes(fam) || false;
-  return OS_APPS.filter(a => a.fam === '*' || (a.fam === 'phone' && phoneLike) || a.fam === fam);
+  const fam = ph.fam, phoneLike = !['lp', 'cn', 'cl'].includes(fam), pool = new Set(faultsFor(MODEL(ph.model)));
+  return OS_APPS.filter(a => a.fam === '*' || (a.fam === 'phone' && phoneLike) || a.fam === fam || (a.fam === 'x' && a.f.some(f => pool.has(f))));
 }
 function osHas(ph, faults) { const af = activeFaults(ph); return faults.filter(f => af.includes(f)); }
 function osResult(ph, app, bad, text) {
@@ -147,9 +150,19 @@ function osOpen(id) {
     setTimeout(() => osResult(ph, app, bad, bad.includes('fan_dead') ? tr('Кулер стоит, перегрев', 'Fan stopped, overheating') : bad.length ? tr('Кулер воет — пыль', 'Fan howls, dust') : tr('Охлаждение в норме', 'Cooling OK')), 1200);
     return;
   }
+  if (id === 'net' || id === 'cart' || id === 'motor') {
+    const ic = { net: '📶', cart: '🎮', motor: '💿' }[id];
+    scr.innerHTML = head + `<div class="osbig" id="osIc">${ic}</div>${B(tr('Проверить', 'Test'), 'osGo')}<div class="osstat" id="osSt"></div>`;
+    document.getElementById('osGo').onclick = () => { const st = document.getElementById('osSt'); st.textContent = tr('Проверяю…', 'Testing…'); SFX.click();
+      if (id === 'motor' && !bad.length) document.getElementById('osIc').classList.add('spin'), document.getElementById('osIc').style.animationDuration = '.6s';
+      if (id === 'motor') noiseHit(1, bad.length ? 120 : 600, bad.length ? 4 : 1, .12, 'bandpass');
+      setTimeout(() => { const ok = !bad.length; st.textContent = id === 'net' ? (ok ? '▂▄▆█ ' + tr('4 деления', '4 bars') : tr('Нет сети', 'No service')) : id === 'cart' ? (ok ? tr('Картридж прочитан ✓', 'Cartridge read ✓') : tr('Ошибка чтения', 'Read error')) : (ok ? '600 RPM' : tr('Мотор жужжит, но не крутит', 'Motor buzzes, does not spin'));
+        osResult(ph, app, bad, id === 'net' ? (ok ? tr('Сеть ловит', 'Signal OK') : tr('Антенна оторвана', 'Antenna is broken')) : id === 'cart' ? (ok ? tr('Слот чистый', 'Slot is clean') : tr('Контакты слота грязные', 'Slot contacts are dirty')) : (ok ? tr('Привод крутит', 'Drive spins') : tr('Мотор привода мёртв', 'Spindle motor is dead'))); }, 1000); };
+    return;
+  }
   if (id === 'disk' || id === 'ram') {
     scr.innerHTML = head + `<div class="osterm" id="osT"></div>`; const T = document.getElementById('osT'); const lines = id === 'disk' ? ['SMART…', 'Read 0–25%', 'Read 25–50%', 'Read 50–100%'] : ['Pass 1/4', 'Pass 2/4', 'Pass 3/4', 'Pass 4/4']; let k = 0;
-    const step = () => { if (OS.app !== id) return; if (k < lines.length) { const err = bad.length && k === 2; T.innerHTML += `<div class="${err ? 'bad' : ''}">${lines[k]} ${err ? (id === 'disk' ? 'I/O ERROR' : '0x7F3A FAIL') : 'OK'}</div>`; k++; setTimeout(step, 350); } else osResult(ph, app, bad, bad.length ? (id === 'disk' ? tr('Диск сыпется', 'Disk failing') : tr('Ошибки памяти', 'Memory errors')) : tr('Без ошибок', 'No errors')); };
+    const step = () => { if (OS.app !== id) return; if (k < lines.length) { const err = bad.length && k === 2; if (err && bad.includes('hdd_click')) { noiseHit(.05, 3000, 1, .3); noiseHit(.05, 3000, 1, .3, 'bandpass', .3); } T.innerHTML += `<div class="${err ? 'bad' : ''}">${lines[k]} ${err ? (id === 'disk' ? (bad.includes('hdd_click') ? 'CLICK… CLICK…' : 'I/O ERROR') : '0x7F3A FAIL') : 'OK'}</div>`; k++; setTimeout(step, 350); } else osResult(ph, app, bad, bad.length ? (id === 'disk' ? tr('Диск сыпется', 'Disk failing') : tr('Ошибки памяти', 'Memory errors')) : tr('Без ошибок', 'No errors')); };
     step(); return;
   }
   if (id === 'stick') {

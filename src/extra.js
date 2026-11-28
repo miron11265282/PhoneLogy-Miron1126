@@ -155,7 +155,7 @@ function dayIntro() {
 const BIDDERS = [['Скупщик Жора', 'Dealer George'], ['Коллекционер Ада', 'Collector Ada'], ['Перекуп Стас', 'Flipper Stan'], ['Магазин «Б/У»', 'Used Store']];
 function makeLot() {
   const ms = unlockedModels().filter(m => m.tier >= 2); const m = pick(ms.length ? ms : MODELS);
-  let fs = FAM_FAULTS[m.fam].slice(), faults = []; const k = 1 + Math.floor(R() * 3);
+  let fs = faultsFor(m), faults = []; const k = 1 + Math.floor(R() * 3);
   for (let j = 0; j < k; j++) { fs = fs.filter(f => !faults.some(g => FAULTS[g].part === FAULTS[f].part)); if (fs.length) faults.push(pick(fs)); }
   return { model: m.id, faults, bid: Math.round(m.val * .12 / 5) * 5, who: null, cap: Math.round(m.val * (.25 + R() * .25)), open: 1 };
 }
@@ -308,7 +308,7 @@ function openPicker(type) {
   modal(`<h2>🧰 ${tr('Выбери устройство', 'Pick a device')}</h2><div class="tabs">${Object.keys(TYPES).map(t => `<button class="tab ${t === type ? 'on' : ''}" data-pt="${t}">${esc(L(TYPES[t]))}</button>`).join('')}</div>
     <div class="picker">${MODELS.filter(m => m.type === type).map(m => `<button data-pm="${m.id}"><img src="${phoneThumb(m.id)}" alt=""><span>${esc(m.name)}</span></button>`).join('')}</div>`, () => {
     document.querySelectorAll('[data-pt]').forEach(b => b.onclick = () => openPicker(b.dataset.pt));
-    document.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => { const m = MODEL(b.dataset.pm); const fs = FAM_FAULTS[m.fam].filter(() => R() < .3).slice(0, 2); const ph = makePhone(m.id, fs, { owner: 'me' }); S.phones = S.phones.filter(p => p.owner !== 'me' || p.uid === S.active && false); S.phones.push(ph); S.active = ph.uid; resetView(); closeModal(); save(); refreshPanel(); });
+    document.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => { const m = MODEL(b.dataset.pm); const fs = faultsFor(m).filter(() => R() < .3).slice(0, 2); const ph = makePhone(m.id, fs, { owner: 'me' }); S.phones = S.phones.filter(p => p.owner !== 'me' || p.uid === S.active && false); S.phones.push(ph); S.active = ph.uid; resetView(); closeModal(); save(); refreshPanel(); });
   });
 }
 const _refreshPanel0 = refreshPanel; refreshPanel = function () {

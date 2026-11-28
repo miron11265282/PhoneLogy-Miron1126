@@ -34,8 +34,8 @@ function tierMul(t) { return 1 + .4 * (t - 1); }
 function partPrice(kind, model) { return Math.round(KINDS[kind].price * tierMul(model.tier)); }
 
 function makePhone(modelId, faults, opts = {}) {
-  const m = MODEL(modelId), T = TPL[m.fam];
-  const ph = { uid: uid(), model: modelId, fam: m.fam, side: T.view, slots: {}, conns: {}, items: {}, tray: [],
+  const m = MODEL(modelId), T = tplV(modelId);
+  const ph = { tv: 2, uid: uid(), model: modelId, fam: m.fam, side: T.view, slots: {}, conns: {}, items: {}, tray: [],
     shell: { back: [], front: [] }, custom: null, faults: faults.slice(), owner: opts.owner || 'me', job: opts.job || null, locked: !!opts.locked, seed: Math.floor(R() * 1e6) };
   for (const c of T.comps) {
     const it = { uid: uid(), kind: c.kind, comp: c.id, faults: [], dirt: [], isNew: false };
@@ -58,6 +58,8 @@ function makePhone(modelId, faults, opts = {}) {
     if (f === 'fan_dust') for (let i = 0; i < 9; i++) it.dirt.push({ t: 'dust', x: .15 + R() * .7, y: .15 + R() * .7, r: 10 + R() * 10, hp: 1, f });
     if (f === 'corrosion') for (let i = 0; i < 7; i++) it.dirt.push({ t: 'corr', x: .15 + R() * .7, y: .15 + R() * .7, r: 9 + R() * 12, hp: 1, f });
     if (f === 'contacts_dirty') for (let i = 0; i < 4; i++) it.dirt.push({ t: 'corr', x: .38 + R() * .24, y: .30 + R() * .06, r: 7 + R() * 6, hp: 1, f });
+    if (f === 'keypad_dirty') for (let i = 0; i < 5; i++) it.dirt.push({ t: 'grime', x: .15 + R() * .7, y: .15 + R() * .7, r: 10 + R() * 8, hp: 1, f });
+    if (f === 'cart_dirty') for (let i = 0; i < 4; i++) it.dirt.push({ t: 'dust', x: .15 + R() * .7, y: .5, r: 8 + R() * 6, hp: 1, f });
     if (f === 'bat_swollen') { /* drawn from faults */ }
   }
   // inner dust (bonus cleaning)
@@ -79,7 +81,7 @@ function makePhone(modelId, faults, opts = {}) {
 
 // ---------- queries ----------
 const PH = () => S.phones.find(p => p.uid === S.active) || null;
-const T_ = ph => TPL[ph.fam];
+const T_ = ph => ph.tv === 2 ? tplV(ph.model) : TPL[ph.fam];
 const compDef = (ph, id) => T_(ph).comps.find(c => c.id === id);
 const itemOf = (ph, cid) => ph.items[ph.slots[cid].item] || null;
 const installed = (ph, cid) => !!ph.slots[cid].item;
@@ -190,7 +192,7 @@ function genJob(forceChar) {
   const fam = m.fam;
   let lock = false;
   if (S.owned.laptop && lv >= 3 && (ch.hack || (ch.lock && R() < .7) || R() < .12)) lock = true;
-  let pool = FAM_FAULTS[fam].slice();
+  let pool = faultsFor(m);
   const n = lock ? (R() < .5 ? 0 : 1) : clamp(1 + Math.floor(R() * (1 + lv / 3)), 1, 3);
   const faults = [];
   const weight = f => (ch.water && f === 'corrosion' ? 6 : 1) * (ch.lint && f === 'port_lint' ? 6 : 1) * (ch.sound && f.startsWith('spk') ? 6 : 1) *
@@ -224,7 +226,7 @@ function newDay() {
   const ms = unlockedModels();
   for (let i = 0; i < 3; i++) {
     const m = pick(ms);
-    let fs = FAM_FAULTS[m.fam].slice(), faults = [];
+    let fs = faultsFor(m), faults = [];
     const k = 1 + Math.floor(R() * 3);
     for (let j = 0; j < k; j++) { fs = fs.filter(f => !faults.some(g => FAULTS[g].part === FAULTS[f].part)); if (fs.length) faults.push(pick(fs)); }
     S.flea.push({ id: uid(), model: m.id, faults, price: Math.round(m.val * (.18 + R() * .12)) });

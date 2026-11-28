@@ -480,9 +480,13 @@ function diagnose(ph) {
     ['sys', tr('Стабильность', 'Stability'), ['corrosion', 'contacts_dirty', 'ram_bad']],
     ['cool', tr('Охлаждение', 'Cooling'), ['fan_dust', 'fan_dead']],
     ['disk', tr('Загрузка с диска', 'Boot disk'), ['ssd_dead']],
-    ['ctl', tr('Управление', 'Controls'), ['stick_drift']],
+    ['ctl', tr('Управление', 'Controls'), ['stick_drift', 'wheel_dead']],
+    ['keys', tr('Клавиатура', 'Keypad'), ['keypad_dirty']],
+    ['net', tr('Сеть', 'Network'), ['no_signal']],
+    ['hinge', tr('Петля', 'Hinge'), ['hinge_flex']],
+    ['media', tr('Носитель', 'Media'), ['hdd_click', 'cart_dirty', 'motor_dead']],
   ];
-  const famHas = new Set(FAM_FAULTS[fam]);
+  const famHas = new Set(faultsFor(MODEL(ph.model)));
   return G.filter(g => g[2].some(f => famHas.has(f))).map(g => { const bad = g[2].filter(f => af.includes(f)); return { name: g[1], ok: !bad.length, detail: bad.length && full ? bad.map(f => L(KINDS[faultPartKind(f, fam)] || KINDS[FAULTS[f].part])).join(', ') : '' }; });
 }
 
