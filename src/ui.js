@@ -52,7 +52,7 @@ function refreshHint() {
 // ---------- context menu ----------
 function ctxMenu(cx, cy, ph, it, inTray) {
   const m = MODEL(ph.model), pr = partPrice(it.kind, m);
-  const items = [[tr('Купить новую', 'Buy new') + ' — ' + money(pr), () => buyPart(ph, it.kind)]];
+  const items = [[tr('Купить новую', 'Buy new') + ' — ' + money(pr), () => buyPart(ph, it.kind)], [tr('Купить копию', 'Buy a copy') + ' — ' + money(Math.round(pr * .45)), () => buyFake(ph, it.kind)]];
   if (inTray && !it.isNew) items.push([tr('Сдать в утиль (+$2)', 'Scrap it (+$2)'), () => { ph.tray = ph.tray.filter(u => u !== it.uid); delete ph.items[it.uid]; S.money += 2; updTop(); save(); }]);
   items.push([tr('Осмотреть', 'Inspect'), () => inspect(ph, it)]);
   const el = $('#ctx'); el.innerHTML = items.map((x, i) => `<button data-i="${i}">${esc(x[0])}</button>`).join('');
@@ -61,8 +61,8 @@ function ctxMenu(cx, cy, ph, it, inTray) {
   el.querySelectorAll('button').forEach(b => b.onclick = () => { el.style.display = 'none'; items[+b.dataset.i][1](); });
 }
 document.addEventListener('mousedown', e => { if (!e.target.closest('#ctx')) $('#ctx').style.display = 'none'; }, true);
-function buyPart(ph, kind) {
-  const m = MODEL(ph.model), pr = Math.round(partPrice(kind, m) * (1 - .08 * ((S.skills && S.skills.biz) || 0)));
+function buyPart(ph, kind, mul) {
+  const m = MODEL(ph.model), pr = Math.round(partPrice(kind, m) * (mul || 1) * (1 - .08 * ((S.skills && S.skills.biz) || 0)));
   if (S.money < pr) { toast(tr('Не хватает денег', 'Not enough money')); SFX.nope(); return; }
   if (ph.tray.length >= 14) { toast(tr('Лоток полон — сдай что-нибудь в утиль', 'Tray full — scrap something')); return; }
   const c = T_(ph).comps.find(x => x.kind === kind);
@@ -193,7 +193,7 @@ function returnJob() {
   let refund = 0, scrap = 0;
   for (const u of ph.tray) { const it = ph.items[u]; if (it.isNew) refund += it.paid || 0; else scrap += 2; }
   if (af.length > unfixed.length) notes.push(tr('Остались и другие поломки — клиент не заметил', 'Other faults remained — the customer did not notice'));
-  const res0 = { stars, pay, tip, refund, scrap, notes }; onJobReturn(c, ph, res0); tip = res0.tip; const extra = res0.extra || 0;
+  const res0 = { stars, pay, tip, refund, scrap, notes }; onJobReturn(c, ph, res0); tip = res0.tip; stars = res0.stars; const extra = res0.extra || 0;
   const total = pay + tip + refund + scrap + extra;
   S.money += total; S.earned += pay + tip + extra;
   S.stats.stars.push(stars); S.stats.dayStars.push(stars);

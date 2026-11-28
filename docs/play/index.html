@@ -237,6 +237,9 @@ input[type=text],#bName{font:700 15px Nunito;padding:8px 10px;border-radius:10px
 .osdial{font:300 22px Nunito;margin:40px 0 20px}.mgcv{width:100%;border-radius:10px;cursor:pointer;background:#000}.osgrid.mg .osapp span{font-size:22px;width:44px;height:44px}
 .wn div{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed rgba(0,0,0,.12)}.wn span{font-size:26px}.wn p{margin:0;font-weight:700}
 #osList{columns:2;column-gap:16px}#osList .osli{break-inside:avoid;font-size:13px}
+.tool .wear{position:absolute;left:10px;right:10px;bottom:3px;height:3px;border-radius:2px;background:rgba(0,0,0,.15);overflow:hidden}.tool .wear b{display:block;height:100%;background:#5dbb63}.tool .wear.low b{background:#e5533d}
+.bnT{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.bnT .btn{padding:6px 10px;font-size:13px}.bnB{min-height:220px}.bnB canvas{display:block;width:100%;max-width:520px;border-radius:12px;margin:8px auto}.bnL{display:flex;flex-wrap:wrap;gap:5px;max-height:96px;overflow:auto}.bnL .btn{padding:4px 9px;font-size:12px}.bnB .bad{color:#e5533d}
+.calr{display:flex;align-items:center;gap:10px;margin:8px 0}.calr b{width:170px}.calb{flex:1;height:10px;border-radius:5px;background:rgba(0,0,0,.12);overflow:hidden}.calb i{display:block;height:100%;width:0;background:#5dbb63}
 </style></head>
 <body>
 <div id="stage">
@@ -3033,12 +3036,12 @@ function diagnose(ph) {
   const G = [
     ['disp', tr('Экран', 'Display'), ['screen_crack', 'screen_lines']],
     ['bat', tr('Аккумулятор', 'Battery'), ['bat_worn', 'bat_swollen']],
-    ['chg', tr('Зарядка', 'Charging'), ['port_lint', 'port_broken', 'flex_torn']],
+    ['chg', tr('Зарядка', 'Charging'), ['port_lint', 'port_broken', 'port_pin', 'flex_torn']],
     ['snd', tr('Звук', 'Sound'), ['spk_dead', 'spk_dust']],
     ['cam', tr('Камера', 'Camera'), ['cam_dead']],
     ['vib', tr('Вибрация', 'Vibration'), ['taptic_dead']],
     ['mic', tr('Микрофон', 'Microphone'), ['flex_torn']],
-    ['sys', tr('Стабильность', 'Stability'), ['corrosion', 'contacts_dirty', 'ram_bad']],
+    ['sys', tr('Стабильность', 'Stability'), ['corrosion', 'contacts_dirty', 'ram_bad', 'chip_ball']],
     ['cool', tr('Охлаждение', 'Cooling'), ['fan_dust', 'fan_dead']],
     ['disk', tr('Загрузка с диска', 'Boot disk'), ['ssd_dead']],
     ['ctl', tr('Управление', 'Controls'), ['stick_drift', 'wheel_dead']],
@@ -3394,7 +3397,7 @@ function refreshHint() {
 // ---------- context menu ----------
 function ctxMenu(cx, cy, ph, it, inTray) {
   const m = MODEL(ph.model), pr = partPrice(it.kind, m);
-  const items = [[tr('Купить новую', 'Buy new') + ' — ' + money(pr), () => buyPart(ph, it.kind)]];
+  const items = [[tr('Купить новую', 'Buy new') + ' — ' + money(pr), () => buyPart(ph, it.kind)], [tr('Купить копию', 'Buy a copy') + ' — ' + money(Math.round(pr * .45)), () => buyFake(ph, it.kind)]];
   if (inTray && !it.isNew) items.push([tr('Сдать в утиль (+$2)', 'Scrap it (+$2)'), () => { ph.tray = ph.tray.filter(u => u !== it.uid); delete ph.items[it.uid]; S.money += 2; updTop(); save(); }]);
   items.push([tr('Осмотреть', 'Inspect'), () => inspect(ph, it)]);
   const el = $('#ctx'); el.innerHTML = items.map((x, i) => `<button data-i="${i}">${esc(x[0])}</button>`).join('');
@@ -3403,8 +3406,8 @@ function ctxMenu(cx, cy, ph, it, inTray) {
   el.querySelectorAll('button').forEach(b => b.onclick = () => { el.style.display = 'none'; items[+b.dataset.i][1](); });
 }
 document.addEventListener('mousedown', e => { if (!e.target.closest('#ctx')) $('#ctx').style.display = 'none'; }, true);
-function buyPart(ph, kind) {
-  const m = MODEL(ph.model), pr = Math.round(partPrice(kind, m) * (1 - .08 * ((S.skills && S.skills.biz) || 0)));
+function buyPart(ph, kind, mul) {
+  const m = MODEL(ph.model), pr = Math.round(partPrice(kind, m) * (mul || 1) * (1 - .08 * ((S.skills && S.skills.biz) || 0)));
   if (S.money < pr) { toast(tr('Не хватает денег', 'Not enough money')); SFX.nope(); return; }
   if (ph.tray.length >= 14) { toast(tr('Лоток полон — сдай что-нибудь в утиль', 'Tray full — scrap something')); return; }
   const c = T_(ph).comps.find(x => x.kind === kind);
@@ -3535,7 +3538,7 @@ function returnJob() {
   let refund = 0, scrap = 0;
   for (const u of ph.tray) { const it = ph.items[u]; if (it.isNew) refund += it.paid || 0; else scrap += 2; }
   if (af.length > unfixed.length) notes.push(tr('Остались и другие поломки — клиент не заметил', 'Other faults remained — the customer did not notice'));
-  const res0 = { stars, pay, tip, refund, scrap, notes }; onJobReturn(c, ph, res0); tip = res0.tip; const extra = res0.extra || 0;
+  const res0 = { stars, pay, tip, refund, scrap, notes }; onJobReturn(c, ph, res0); tip = res0.tip; stars = res0.stars; const extra = res0.extra || 0;
   const total = pay + tip + refund + scrap + extra;
   S.money += total; S.earned += pay + tip + extra;
   S.stats.stars.push(stars); S.stats.dayStars.push(stars);
@@ -4063,7 +4066,7 @@ function openJournal(tab = 'tasks') {
     body = al.length ? `<div class="album">${al.map(a => { const ch = CHAR(a.ch); return `<figure><img src="${phoneThumb(a.m, a.cu)}" alt=""><figcaption><b>${esc(MODEL(a.m).name)}</b>${esc(ch ? L(ch) : '')} · ${tr('день', 'day')} ${a.d}</figcaption></figure>`; }).join('')}</div>` : `<p class="dim">${tr('Сюда попадают фото устройств, за которые клиенты поставили 5★.', 'Photos of devices that earned 5★ land here.')}</p>`;
   } else if (tab === 'enc') {
     body = `<h3>${tr('Инструменты', 'Tools')}</h3><div class="enc">${TOOLS.map(t => `<div><b>${t.key} · ${esc(L(t))}</b><span>${esc(L(t.tip))}</span></div>`).join('')}</div>
-      <h3>${tr('Поломки', 'Faults')}</h3><div class="enc">${Object.entries(FAULTS).map(([id, f]) => `<div><b>${esc(L(f.sym))}</b><span>${tr('Деталь', 'Part')}: ${esc(L(KINDS[f.part] || KINDS.board))} · ${f.fix === 'clean' ? tr('чистить', 'clean it') : tr('менять', 'replace it')} · ${f.vis === 'meter' ? tr('видно мультиметром', 'multimeter shows it') : f.vis === 'power' ? tr('видно при включении', 'shows on power-up') : f.vis === 'edge' ? tr('видно на торце', 'visible on the edge') : tr('видно глазами', 'visible to the eye')}</span></div>`).join('')}</div>
+      <h3>${tr('Поломки', 'Faults')}</h3><div class="enc">${Object.entries(FAULTS).map(([id, f]) => `<div><b>${esc(L(f.sym))}</b><span>${tr('Деталь', 'Part')}: ${esc(L(KINDS[f.part] || KINDS.board))} · ${f.fix === 'clean' ? tr('чистить', 'clean it') : f.fix === 'bench' ? tr('стенд (B) или замена', 'bench (B) or replace') : tr('менять', 'replace it')} · ${f.vis === 'meter' ? tr('видно мультиметром', 'multimeter shows it') : f.vis === 'power' ? tr('видно при включении', 'shows on power-up') : f.vis === 'edge' ? tr('видно на торце', 'visible on the edge') : tr('видно глазами', 'visible to the eye')}</span></div>`).join('')}</div>
       <h3>${tr('Типы устройств', 'Device types')}</h3><div class="enc"><div><b>${tr('Стеклянная спинка', 'Glass back')}</b><span>${tr('Греть → присоска → медиатор по краям → винты → шлейфы (батарея первой!).', 'Heat → suction → pick around → screws → cables (battery first!).')}</span></div><div><b>${tr('Экран на петле', 'Hinged screen')}</b><span>${tr('Нижние винты → нагрев → медиатор → экран открывается книжкой → защита → батарея.', 'Bottom screws → heat → pick → screen opens like a book → bracket → battery.')}</span></div><div><b>${tr('Классика и ретро', 'Classic & retro')}</b><span>${tr('Защёлка медиатором → батарея руками → винты Torx.', 'Pick the clip → battery by hand → Torx screws.')}</span></div><div><b>${tr('Ноутбук', 'Laptop')}</b><span>${tr('10 винтов на дне → защёлки → батарея → кулер, SSD, память.', '10 bottom screws → clips → battery → fan, SSD, RAM.')}</span></div><div><b>${tr('Приставка', 'Console')}</b><span>${tr('Tri-point винты → крышка → батарея на клеевых язычках → стики и кулер.', 'Tri-point screws → shell → battery pull tabs → sticks and fan.')}</span></div></div>`;
   } else if (tab === 'stats') {
     const st = S.stats, avg = st.stars.length ? (st.stars.reduce((a, b) => a + b, 0) / st.stars.length).toFixed(2) : '—';
@@ -4699,8 +4702,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '6.1';
+const GAME_VER = '6.2';
 const WHATS_NEW = [
+  ['🌡', 'Тепловизор (клавиша I): включи устройство — неисправные детали светятся горячими пятнами.', 'Thermal camera (key I): power the device on and faulty parts glow as hot spots.'],
+  ['〰', 'Стенд мастера (клавиша B): осциллограф показывает сигнал каждой детали.', 'Repair bench (key B): the oscilloscope shows the signal of every part.'],
+  ['🔥', 'Реболл чипа и перепайка разъёма: новые поломки «отвал чипа» и «разъём шатается» можно починить без замены платы.', 'Chip reballing and port resoldering: new faults (cracked BGA, loose port) can be fixed without replacing the board.'],
+  ['🎯', 'Калибровка: после замены экрана, батареи или стиков откалибруй их на стенде, иначе минус звезда.', 'Calibration: after replacing a screen, battery or sticks, calibrate them at the bench or lose a star.'],
+  ['🧩', 'Копии деталей: в 2 раза дешевле, но бывают с браком, и клиент может заметить. Лупа находит подделки.', 'Copied parts: half the price, but some are faulty and customers may notice. The loupe spots fakes.'],
+  ['🔧', 'Износ инструментов: полоска под иконкой, обслуживание на стенде.', 'Tool wear: a bar under each icon, service tools at the bench.'],
   ['🙂', 'Живые лица: плавное моргание, эмоции (злость, грусть со слезой, радость), покачивание головы, одежда: рубашки, пиджаки, свитера, худи, платья, костюмы.', 'Living faces: smooth blinking, emotions (anger, sadness with a tear, joy), head sway, clothes: shirts, jackets, sweaters, hoodies, dresses, suits.'],
   ['⭐', '10 вымышленных звёзд-пародий: поп-король, рэпер, блогерша, стример, телеповар и другие. Платят щедро и прибавляют славу.', '10 fictional celebrity parodies: a pop king, a rapper, a blogger, a streamer, a TV chef and more. They pay well and add fame.'],
   ['📖', 'Сюжетные клиенты: студентка Аня, дед Петрович и конкурент Олег возвращаются с продолжением истории.', 'Story customers: student Anya, Grandpa Petrovich and rival Oleg come back to continue their stories.'],
@@ -4720,6 +4729,214 @@ setInterval(() => {
   if (navigator.webdriver && !location.search.includes('whatsnew')) return;
   S.seenVer = GAME_VER; save(); showWhatsNew();
 }, 1500);
+
+// ===== v6.2 REPAIR BENCH: thermal camera, oscilloscope, reballing, port resolder, calibration, counterfeit parts, tool wear =====
+Object.assign(FAULTS, {
+  chip_ball: { part: 'board', fix: 'bench', vis: 'power', labor: 70, sym: { ru: 'Отвал чипа: перезагрузки', en: 'Cracked BGA: reboots' },
+    say: [{ ru: 'Сам перезагружается каждые пять минут, а иногда вообще не включается.', en: 'It reboots by itself every five minutes, sometimes it will not start at all.' }, { ru: 'Греется и виснет на логотипе.', en: 'It gets hot and freezes on the logo.' }] },
+  port_pin: { part: 'port', fix: 'bench', vis: 'meter', labor: 30, sym: { ru: 'Разъём шатается', en: 'Loose charging port' },
+    say: [{ ru: 'Зарядка работает, только если держать провод под углом.', en: 'It only charges if I hold the cable at an angle.' }] },
+});
+NEWK_FAULTS.push('chip_ball', 'port_pin');
+ACH.push(['thermal', 'Горячо!', 'Hot spot', 'Найди неисправность тепловизором', 'Find a fault with the thermal camera'],
+  ['reball', 'Шарик к шарику', 'Ball by ball', 'Сделай реболл чипа', 'Reball a chip'],
+  ['solder', 'Паяльник в руке', 'Iron in hand', 'Перепаяй разъём', 'Resolder a port'],
+  ['fakefind', 'Подделка!', 'Counterfeit!', 'Найди копию детали лупой', 'Spot a fake part with the loupe'],
+  ['toolcare', 'Береги инструмент', 'Tool care', 'Обслужи инструмент на стенде', 'Service a tool at the bench']);
+UPG.splice(UPG.findIndex(u => u.id === 'micro') + 1, 0,
+  { id: 'thermal', cat: 'tool', price: 340, lvl: 3, ru: 'Тепловизор', en: 'Thermal camera', d: { ru: 'Клавиша I: горячие точки на включённом устройстве', en: 'Key I: hot spots on a powered device' } },
+  { id: 'scope', cat: 'tool', price: 290, lvl: 3, ru: 'Осциллограф', en: 'Oscilloscope', d: { ru: 'Стенд (B): форма сигнала каждой детали', en: 'Bench (B): signal of every part' } },
+  { id: 'bga', cat: 'tool', price: 520, lvl: 4, ru: 'Паяльная станция BGA', en: 'BGA rework station', d: { ru: 'Реболл чипов и перепайка разъёмов', en: 'Chip reballing and port resoldering' } });
+
+const HOT = ['bat_worn', 'bat_swollen', 'port_broken', 'port_pin', 'flex_torn', 'spk_dead', 'cam_dead', 'corrosion', 'taptic_dead', 'screen_lines', 'fan_dust', 'fan_dead', 'ssd_dead', 'ram_bad', 'chip_ball', 'no_signal', 'hinge_flex', 'hdd_click', 'motor_dead', 'wheel_dead', 'stick_drift'];
+const WEAR_T = { driver: [.25, 25], heat: [.6, 30], suction: [1.2, 15], pick: [.5, 10] }; // [wear per use, service price]
+const wearOf = id => { S.wear = S.wear || {}; return S.wear[id] === undefined ? 100 : S.wear[id]; };
+function useTool(id) {
+  const w = WEAR_T[id]; if (!w) return true;
+  S.wear = S.wear || {}; const v = wearOf(id); S.wear[id] = Math.max(0, v - w[0]);
+  if (v > 25 && S.wear[id] <= 25) toast('🔧 ' + tr('Инструмент изношен: ', 'Tool is worn: ') + L(TOOLS.find(t => t.id === id)) + tr(' — обслужи на стенде (B)', ' — service it at the bench (B)'));
+  updWear();
+  if (v <= 0 && R() < .4) { toast(tr('Инструмент сорвался — он совсем стёрся. Стенд (B) → Инструменты', 'The tool slipped, it is worn out. Bench (B) → Tools')); SFX.nope(); return false; }
+  return true;
+}
+function updWear() { document.querySelectorAll('.tool').forEach(b => { if (!WEAR_T[b.dataset.t]) return; let i = b.querySelector('.wear'); if (!i) { b.insertAdjacentHTML('beforeend', '<i class="wear"><b></b></i>'); i = b.querySelector('.wear'); } const v = wearOf(b.dataset.t); i.firstChild.style.width = v + '%'; i.className = 'wear' + (v <= 25 ? ' low' : ''); }); }
+setInterval(() => { if (UI.screen === 'game' && !document.querySelector('.tool .wear')) updWear(); }, 1000);
+const _startSpinW = startSpin; startSpin = function (ph, cid, i, quiet) { if (!useTool('driver')) return; return _startSpinW.apply(this, arguments); };
+const _startPullW = startPull; startPull = function (ph, h, p) { if (h && !useTool('suction')) return; return _startPullW.apply(this, arguments); };
+const _pickCompW = pickComp; pickComp = function () { if (!useTool('pick')) return; return _pickCompW.apply(this, arguments); };
+let _heatAcc = 0; setInterval(() => { if (UI.screen === 'game' && UI.tool === 'heat' && UI.mouse.down && PH()) { _heatAcc++; if (_heatAcc % 5 === 0) useTool('heat'); } }, 200);
+
+// ---- counterfeit parts ----
+function fakeFaultFor(ph, kind) { const fs = faultsFor(MODEL(ph.model)).filter(f => FAULTS[f].fix === 'replace' && faultPartKind(f, ph.fam) === kind); return fs.length ? pick(fs) : null; }
+function buyFake(ph, kind) {
+  const n0 = ph.tray.length; buyPart(ph, kind, .45); if (ph.tray.length === n0) return;
+  const it = ph.items[ph.tray[ph.tray.length - 1]]; it.fake = true;
+  if (R() < .3) { const f = fakeFaultFor(ph, kind); if (f) it.faults.push(f); }
+  toast(tr('Пришла копия: ', 'A copy arrived: ') + L(KINDS[kind]) + tr(' — дёшево, но кто знает…', ' — cheap, but who knows…'));
+}
+const _makePhoneF = makePhone;
+makePhone = function (modelId, faults, opts = {}) {
+  const ph = _makePhoneF.apply(this, arguments);
+  if (opts.owner && opts.owner !== 'me' && R() < .12) { const its = Object.values(ph.items).filter(it => ['display', 'battery', 'camera', 'speaker', 'backglass'].includes(it.kind)); if (its.length) pick(its).fake = 'old'; }
+  return ph;
+};
+const _inspectF = inspect;
+inspect = function (ph, it) {
+  _inspectF.apply(this, arguments);
+  if (it && it.fake) { setTimeout(() => toast('🔍 ' + L(KINDS[it.kind]) + ': ' + (it.fake === 'old' ? tr('КОПИЯ — кто-то до тебя поставил подделку', 'COPY — someone before you installed a fake') : tr('копия, без маркировки', 'a copy, no markings'))), 900); if (it.fake === 'old' && !it.spotted) { it.spotted = 1; addXP(10); unlock('fakefind'); } }
+};
+
+// ---- calibration ----
+const CALN = { display: ['Тачскрин', 'Touch'], battery: ['Контроллер батареи', 'Battery gauge'], joy: ['Стики', 'Sticks'] }, CAL_K = new Proxy({}, { get: (o, k) => CALN[k] && tr(CALN[k][0], CALN[k][1]) });
+const _installItemC = installItem;
+installItem = function (ph, it) {
+  const was = ph.slots[it.comp] && ph.slots[it.comp].item;
+  _installItemC.apply(this, arguments);
+  if (!was && ph.slots[it.comp].item === it.uid && it.isNew && CALN[it.kind]) { ph.cal = ph.cal || {}; ph.cal[it.kind] = 1; }
+};
+const _onRetC = onJobReturn;
+onJobReturn = function (c, ph, res) {
+  _onRetC.apply(this, arguments);
+  const need = Object.keys(ph.cal || {});
+  if (need.length) { res.stars = Math.max(1, res.stars - 1); res.notes.push(tr('Не откалибровано: ', 'Not calibrated: ') + need.map(k => CAL_K[k]).join(', ')); }
+  const fakes = T_(ph).comps.map(cc => itemOf(ph, cc.id)).filter(it => it && it.fake === true);
+  if (fakes.length && R() < .5) { res.stars = Math.max(1, res.stars - 1); res.notes.push(tr('Клиент заметил копию детали', 'The customer noticed a copied part')); S.karma = (S.karma || 0) - 1; }
+};
+
+// ---- thermal camera (key I) ----
+const _drawAssistT = drawAssist;
+drawAssist = function (ph, P, side) {
+  _drawAssistT.apply(this, arguments);
+  if (!UI.thermal || !S.owned.thermal) return;
+  X.save(); X.fillStyle = 'rgba(10,10,60,.72)'; rr(P.x - 8, P.y - 8, P.w + 16, P.h + 16, 30); X.fill();
+  if (!ph.powered) { X.fillStyle = '#9fb3ff'; X.font = '800 16px Nunito'; X.textAlign = 'center'; X.fillText(tr('Тепловизор: включи устройство (T)', 'Thermal: power the device on (T)'), P.x + P.w / 2, P.y + P.h / 2); X.restore(); return; }
+  const now = performance.now();
+  for (const c of T_(ph).comps) {
+    const it = itemOf(ph, c.id); if (!it) continue;
+    const r = compRect(ph, c, P), hot = it.faults.some(f => HOT.includes(f)), fake = it.fake;
+    const base = ['board', 'battery', 'subboard', 'ssd', 'ram'].includes(it.kind) ? .35 : .15;
+    const t = hot ? .95 + .05 * Math.sin(now / 150) : fake ? .6 : base, rad = Math.max(r.w, r.h) * (hot ? .7 : .5);
+    const g = X.createRadialGradient(r.x + r.w / 2, r.y + r.h / 2, 2, r.x + r.w / 2, r.y + r.h / 2, rad);
+    const col = t > .8 ? '255,250,200' : t > .5 ? '255,120,40' : t > .3 ? '200,40,120' : '80,40,160';
+    X.globalCompositeOperation = 'lighter'; g.addColorStop(0, `rgba(${col},${.35 + t * .65})`); if (hot) g.addColorStop(.35, 'rgba(255,90,20,.75)'); g.addColorStop(1, 'rgba(0,0,0,0)'); X.fillStyle = g; X.fillRect(r.x - rad, r.y - rad, r.w + rad * 2, r.h + rad * 2); X.globalCompositeOperation = 'source-over';
+    if (hot && !it.known) { it.known = true; unlock('thermal'); fxText(r.x + r.w / 2, r.y, tr('Горячо!', 'Hot!'), '#ffe27a'); }
+  }
+  X.fillStyle = '#fff'; X.font = '800 13px Nunito'; X.textAlign = 'left'; X.fillText('🌡 ' + tr('Тепловизор · I — выключить', 'Thermal · I to turn off'), P.x, P.y - 14);
+  X.restore();
+};
+function toggleThermal() {
+  if (!S.owned.thermal) { toast(tr('Тепловизор продаётся в магазине (с ур. 3)', 'The thermal camera is in the shop (level 3)')); return; }
+  UI.thermal = !UI.thermal; SFX.click();
+}
+
+// ---- bench modal (key B) ----
+function benchItems(ph) { const out = []; for (const c of T_(ph).comps) { const it = itemOf(ph, c.id); if (it) out.push([it, 1]); } for (const u of ph.tray) out.push([ph.items[u], 0]); return out; }
+function openBench(tab) {
+  const ph = PH(); tab = tab || UI.benchTab || 'scope'; UI.benchTab = tab;
+  const T = [['scope', '〰', tr('Осциллограф', 'Oscilloscope')], ['bga', '🔥', tr('Реболл', 'Reball')], ['sol', '🪛', tr('Пайка разъёма', 'Port solder')], ['cal', '🎯', tr('Калибровка', 'Calibration')], ['tools', '🔧', tr('Инструменты', 'Tools')]];
+  modal(`<h2>🛠 ${tr('Стенд мастера', 'Repair bench')}</h2><div class="bnT">${T.map(t => `<button class="btn ${t[0] === tab ? 'pri' : ''}" data-bt="${t[0]}">${t[1]} ${t[2]}</button>`).join('')}</div><div id="bnB" class="bnB"></div>`, () => {
+    document.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => openBench(b.dataset.bt));
+    const el = $('#bnB');
+    if (tab === 'tools') return benchTools(el);
+    if (!ph) { el.innerHTML = `<p class="dim">${tr('Положи устройство на стол', 'Put a device on the desk')}</p>`; return; }
+    if (tab === 'scope') return benchScope(el, ph);
+    if (tab === 'bga') return benchBGA(el, ph);
+    if (tab === 'sol') return benchSolder(el, ph);
+    if (tab === 'cal') return benchCal(el, ph);
+  });
+}
+const needOwn = (el, id) => { if (S.owned[id]) return false; const u = UPG.find(x => x.id === id); el.innerHTML = `<p class="dim">${tr('Нужно купить в магазине: ', 'Buy it in the shop: ')}<b>${esc(L(u))}</b> — ${money(u.price)} (${tr('ур. ', 'lv ')}${u.lvl})</p>`; return true; };
+function benchScope(el, ph) {
+  if (needOwn(el, 'scope')) return;
+  const its = benchItems(ph);
+  el.innerHTML = `<div class="bnL">${its.map(([it, ins], i) => `<button class="btn" data-si="${i}">${esc(L(KINDS[it.kind]))}${ins ? '' : ' ⤓'}</button>`).join('')}</div><canvas id="scCv" width="520" height="200"></canvas><p id="scT" class="dim">${tr('Выбери деталь — щуп на контрольную точку', 'Pick a part to probe its test point')}</p>`;
+  const cv = $('#scCv'), g = cv.getContext('2d'); let cur = null, t0 = performance.now();
+  el.querySelectorAll('[data-si]').forEach(b => b.onclick = () => { cur = its[+b.dataset.si][0]; const bad = cur.faults.some(f => HOT.includes(f)); cur.known = cur.known || bad; $('#scT').innerHTML = esc(L(KINDS[cur.kind])) + ': ' + (bad ? `<b class="bad">${tr('сигнал искажён — неисправна', 'distorted signal — faulty')}</b>` : cur.fake ? tr('сигнал шумный, но рабочий (копия?)', 'noisy but working (a copy?)') : `<b class="good">${tr('сигнал чистый', 'clean signal')}</b>`); SFX.beep(!bad); });
+  const draw = () => {
+    if (!document.getElementById('scCv')) return; const t = (performance.now() - t0) / 1000;
+    g.fillStyle = '#04160c'; g.fillRect(0, 0, 520, 200); g.strokeStyle = 'rgba(80,255,140,.12)'; g.lineWidth = 1;
+    for (let x = 0; x <= 520; x += 52) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 200); g.stroke(); } for (let y = 0; y <= 200; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(520, y); g.stroke(); }
+    g.strokeStyle = '#5dff9a'; g.lineWidth = 2.5; g.shadowColor = '#5dff9a'; g.shadowBlur = 8; g.beginPath();
+    const bad = cur && cur.faults.some(f => HOT.includes(f)), fake = cur && cur.fake, k = cur ? (cur.kind.length * 7) % 5 : 0;
+    for (let x = 0; x < 520; x += 2) {
+      const ph0 = x / 40 + t * 3; let y = 0;
+      if (cur) { y = k % 2 ? Math.sin(ph0) * 55 : (Math.sin(ph0) > 0 ? 50 : -50); if (fake) y += (Math.random() - .5) * 16; if (bad) { y = clamp(y * 1.8, -40, 70) + (Math.random() - .5) * 50; if (Math.sin(ph0 * .37) > .6) y = 0; } }
+      x ? g.lineTo(x, 100 - y) : g.moveTo(x, 100 - y);
+    }
+    g.stroke(); g.shadowBlur = 0; requestAnimationFrame(draw);
+  }; draw();
+}
+function trayPick(el, ph, kinds, faults, label, run) {
+  const its = ph.tray.map(u => ph.items[u]).filter(it => kinds.includes(it.kind));
+  if (!its.length) { el.innerHTML = `<p class="dim">${label}</p>`; return; }
+  el.innerHTML = `<div class="bnL">${its.map((it, i) => `<button class="btn" data-ti="${i}">${esc(L(KINDS[it.kind]))}${it.faults.some(f => faults.includes(f)) && it.known ? ' ⚠' : ''}</button>`).join('')}</div><div id="bnG"></div>`;
+  el.querySelectorAll('[data-ti]').forEach(b => b.onclick = () => run(its[+b.dataset.ti], $('#bnG')));
+}
+function benchBGA(el, ph) {
+  if (needOwn(el, 'bga')) return;
+  trayPick(el, ph, ['board', 'subboard'], ['chip_ball'], tr('Сними плату и положи в лоток — реболл делается на столе', 'Remove the board to the tray: reballing is done on the bench'), (it, g) => {
+    g.innerHTML = `<p>${tr('1) Держи нагрев в зелёной зоне 220–245°C, пока шкала не заполнится. 2) Ставь шарики на пустые площадки.', '1) Hold heat in the green 220–245°C zone until the bar fills. 2) Place balls on empty pads.')}</p><canvas id="bgCv" width="520" height="230" style="cursor:pointer"></canvas><p id="bgT" class="dim"></p>`;
+    const cv = $('#bgCv'), x = cv.getContext('2d'); let temp = 25, prog = 0, hold = false, stage = 1, burnt = false;
+    const pads = []; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) pads.push({ x: 190 + i * 28, y: 40 + j * 28, on: R() < .35 });
+    cv.onmousedown = e => { const b = cv.getBoundingClientRect(), mx = (e.clientX - b.left) * 520 / b.width, my = (e.clientY - b.top) * 230 / b.height; if (stage === 1) hold = true; else if (stage === 2) { const p = pads.find(p => !p.on && Math.hypot(p.x - mx, p.y - my) < 12); if (p) { p.on = true; tone(1200, .04, 'sine', .05); if (pads.every(p => p.on)) finish(); } } };
+    addEventListener('mouseup', () => hold = false);
+    const finish = () => { stage = 3; it.faults = it.faults.filter(f => f !== 'chip_ball'); S.money -= 8; updTop(); addXP(25); unlock('reball'); SFX.ding(); $('#bgT').innerHTML = `<b class="good">${tr('Чип перекатан! Расходники −$8. Ставь плату обратно.', 'Chip reballed! Supplies −$8. Put the board back.')}</b>`; save(); };
+    const loop = () => {
+      if (!document.getElementById('bgCv')) return; cv.dataset.t = Math.round(temp); cv.dataset.s = stage;
+      const nw = performance.now(), dt = Math.min(.1, (nw - (loop.l || nw)) / 1000); loop.l = nw;
+      if (stage === 1) { temp += (hold ? (S.owned.heat2 ? 150 : 105) : -70) * dt; temp = clamp(temp, 25, 300); if (temp >= 220 && temp <= 245) prog += .36 * dt; if (temp > 275 && !burnt) { burnt = true; prog = Math.max(0, prog - .4); toast(tr('Перегрев! Плату чуть не спалил.', 'Overheat! You almost cooked the board.')); unlock('oops'); } if (temp < 260) burnt = false; if (prog >= 1) { stage = 2; SFX.pop(); } }
+      x.fillStyle = '#1c3a2a'; x.fillRect(0, 0, 520, 230); x.fillStyle = '#2b2b30'; x.fillRect(175, 25, 170, 170);
+      for (const p of pads) { x.fillStyle = p.on ? '#d9dde4' : '#b8862f'; x.beginPath(); x.arc(p.x, p.y, p.on ? 8 : 6, 0, 7); x.fill(); }
+      if (stage === 1) { x.fillStyle = `rgba(255,${200 - temp * .5},40,${clamp((temp - 60) / 300, 0, .5)})`; x.fillRect(175, 25, 170, 170); }
+      x.fillStyle = '#333'; x.fillRect(30, 30, 24, 170); x.fillStyle = '#3c6'; x.fillRect(30, 200 - 245 / 300 * 170, 24, 25 / 300 * 170);
+      x.fillStyle = temp > 260 ? '#f44' : '#ffb84a'; x.fillRect(26, 200 - temp / 300 * 170 - 2, 32, 4);
+      x.fillStyle = '#fff'; x.font = '800 14px Nunito'; x.fillText(Math.round(temp) + '°C', 20, 20);
+      x.fillStyle = '#333'; x.fillRect(380, 200, 120, 10); x.fillStyle = '#5dff9a'; x.fillRect(380, 200, 120 * clamp(prog, 0, 1), 10);
+      if (stage < 3) $('#bgT').textContent = stage === 1 ? tr('Зажми мышь на плате, чтобы греть', 'Hold the mouse on the board to heat') : tr('Кликай по пустым медным площадкам', 'Click the empty copper pads');
+      requestAnimationFrame(loop);
+    }; loop();
+  });
+}
+function benchSolder(el, ph) {
+  if (needOwn(el, 'bga')) return;
+  trayPick(el, ph, ['port', 'subboard', 'board'], ['port_broken', 'port_pin'], tr('Сними разъём (или плату с ним) в лоток', 'Remove the port (or its board) to the tray'), (it, g) => {
+    if (!it.faults.some(f => f === 'port_broken' || f === 'port_pin')) { g.innerHTML = `<p class="dim">${tr('Разъём на этой детали целый', 'The port on this part is fine')}</p>`; return; }
+    g.innerHTML = `<p>${tr('Паяй контакты по порядку: щёлкай по подсвеченному, пока он горит.', 'Solder the pins in order: click the lit one while it glows.')}</p><canvas id="soCv" width="520" height="160" style="cursor:pointer"></canvas><p id="soT" class="dim"></p>`;
+    const cv = $('#soCv'), x = cv.getContext('2d'); let n = 0, lit = 0, t = 0, done = false; const N = 10, dn = new Array(N).fill(0);
+    const next = () => { lit = Math.floor(R() * N); while (dn[lit] && dn.some(v => !v)) lit = (lit + 1) % N; t = 1.1; };
+    next();
+    cv.onclick = e => { if (done) return; const b = cv.getBoundingClientRect(), mx = (e.clientX - b.left) * 520 / b.width; const i = Math.floor((mx - 60) / 40); if (i === lit && t > 0) { dn[i] = 1; n++; tone(700, .06, 'square', .04); if (n >= N) { done = true; it.faults = it.faults.filter(f => f !== 'port_broken' && f !== 'port_pin'); S.money -= 3; updTop(); addXP(15); unlock('solder'); SFX.ding(); $('#soT').innerHTML = `<b class="good">${tr('Разъём перепаян! Припой −$3.', 'Port resoldered! Solder −$3.')}</b>`; save(); } else next(); } else { SFX.nope(); } };
+    let last = performance.now();
+    const loop = () => {
+      if (!document.getElementById('soCv')) return; const now = performance.now(); t -= (now - last) / 1000; last = now; if (t <= 0 && !done) next();
+      x.fillStyle = '#1d2b3a'; x.fillRect(0, 0, 520, 160); x.fillStyle = '#c9ccd4'; x.fillRect(50, 40, 420, 70);
+      for (let i = 0; i < N; i++) { x.fillStyle = dn[i] ? '#e8eaf0' : i === lit && !done ? `rgba(255,${150 + 100 * Math.max(0, t)},60,1)` : '#b8862f'; x.fillRect(64 + i * 40, 60, 24, 32); }
+      $('#soT').textContent = done ? $('#soT').textContent : n + ' / ' + N; requestAnimationFrame(loop);
+    }; loop();
+  });
+}
+function benchCal(el, ph) {
+  const need = Object.keys(ph.cal || {});
+  if (!need.length) { el.innerHTML = `<p class="good">✓ ${tr('Калибровка не нужна. После замены экрана, батареи или стиков сюда нужно зайти.', 'No calibration needed. Come here after replacing a screen, battery or sticks.')}</p>`; return; }
+  if (!ph.powered) { el.innerHTML = `<p class="dim">${tr('Нужна калибровка: ', 'Needs calibration: ')}${need.map(k => CAL_K[k]).join(', ')}. ${tr('Собери и включи устройство (T).', 'Assemble and power the device on (T).')}</p>`; return; }
+  el.innerHTML = need.map(k => `<div class="calr"><b>${CAL_K[k]}</b><div class="calb"><i id="cb_${k}"></i></div><button class="btn pri" data-ck="${k}">${tr('Калибровать', 'Calibrate')}</button></div>`).join('');
+  el.querySelectorAll('[data-ck]').forEach(b => b.onclick = () => { b.disabled = true; const k = b.dataset.ck, bar = $('#cb_' + k); let p = 0; const iv = setInterval(() => { p += 4; if (bar) bar.style.width = p + '%'; if (p >= 100) { clearInterval(iv); delete ph.cal[k]; SFX.ding(); addXP(5); save(); if (document.getElementById('bnB')) openBench('cal'); } }, 60); });
+}
+function benchTools(el) {
+  el.innerHTML = Object.keys(WEAR_T).map(id => { const v = Math.round(wearOf(id)), pr = Math.round(WEAR_T[id][1] * (1 - v / 100)) + 2; return `<div class="calr"><b>${esc(L(TOOLS.find(t => t.id === id)))}</b><div class="calb"><i style="width:${v}%;background:${v <= 25 ? '#e5533d' : '#5dbb63'}"></i></div><span>${v}%</span><button class="btn" data-tw="${id}" ${v >= 100 ? 'disabled' : ''}>${tr('Обслужить', 'Service')} ${money(pr)}</button></div>`; }).join('') + `<p class="dim">${tr('Инструменты стираются от работы. Изношенный инструмент может сорваться.', 'Tools wear out with use. A worn tool may slip.')}</p>`;
+  el.querySelectorAll('[data-tw]').forEach(b => b.onclick = () => { const id = b.dataset.tw, pr = Math.round(WEAR_T[id][1] * (1 - wearOf(id) / 100)) + 2; if (S.money < pr) { toast(tr('Не хватает денег', 'Not enough money')); return; } S.money -= pr; S.wear[id] = 100; updTop(); updWear(); unlock('toolcare'); SFX.cash(); save(); benchTools(el); });
+}
+const _refreshPanelB = refreshPanel;
+refreshPanel = function () {
+  _refreshPanelB.apply(this, arguments);
+  const ph = PH(), d = document.getElementById('pbtns');
+  if (ph && d && !document.getElementById('bBench')) { d.insertAdjacentHTML('beforeend', `<button class="btn" id="bBench">🛠 ${tr('Стенд', 'Bench')}${ph.cal && Object.keys(ph.cal).length ? ' · ' + tr('калибровка!', 'calibrate!') : ''} <span class="k">B</span></button>`); document.getElementById('bBench').onclick = () => openBench(); }
+};
+addEventListener('keydown', e => {
+  if (UI.screen !== 'game' || UI.modal || (e.target && e.target.tagName === 'INPUT')) return;
+  if ('bBиИ'.includes(e.key)) openBench();
+  if ('iIшШ'.includes(e.key)) toggleThermal();
+});
 
 // ===== MAIN =====
 let lastTs = 0;

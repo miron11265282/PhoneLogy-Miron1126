@@ -76,8 +76,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '6.1';
+const GAME_VER = '6.2';
 const WHATS_NEW = [
+  ['🌡', 'Тепловизор (клавиша I): включи устройство — неисправные детали светятся горячими пятнами.', 'Thermal camera (key I): power the device on and faulty parts glow as hot spots.'],
+  ['〰', 'Стенд мастера (клавиша B): осциллограф показывает сигнал каждой детали.', 'Repair bench (key B): the oscilloscope shows the signal of every part.'],
+  ['🔥', 'Реболл чипа и перепайка разъёма: новые поломки «отвал чипа» и «разъём шатается» можно починить без замены платы.', 'Chip reballing and port resoldering: new faults (cracked BGA, loose port) can be fixed without replacing the board.'],
+  ['🎯', 'Калибровка: после замены экрана, батареи или стиков откалибруй их на стенде, иначе минус звезда.', 'Calibration: after replacing a screen, battery or sticks, calibrate them at the bench or lose a star.'],
+  ['🧩', 'Копии деталей: в 2 раза дешевле, но бывают с браком, и клиент может заметить. Лупа находит подделки.', 'Copied parts: half the price, but some are faulty and customers may notice. The loupe spots fakes.'],
+  ['🔧', 'Износ инструментов: полоска под иконкой, обслуживание на стенде.', 'Tool wear: a bar under each icon, service tools at the bench.'],
   ['🙂', 'Живые лица: плавное моргание, эмоции (злость, грусть со слезой, радость), покачивание головы, одежда: рубашки, пиджаки, свитера, худи, платья, костюмы.', 'Living faces: smooth blinking, emotions (anger, sadness with a tear, joy), head sway, clothes: shirts, jackets, sweaters, hoodies, dresses, suits.'],
   ['⭐', '10 вымышленных звёзд-пародий: поп-король, рэпер, блогерша, стример, телеповар и другие. Платят щедро и прибавляют славу.', '10 fictional celebrity parodies: a pop king, a rapper, a blogger, a streamer, a TV chef and more. They pay well and add fame.'],
   ['📖', 'Сюжетные клиенты: студентка Аня, дед Петрович и конкурент Олег возвращаются с продолжением истории.', 'Story customers: student Anya, Grandpa Petrovich and rival Oleg come back to continue their stories.'],
