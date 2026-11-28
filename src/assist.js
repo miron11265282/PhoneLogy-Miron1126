@@ -76,8 +76,11 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '7.3';
+const GAME_VER = '7.4';
 const WHATS_NEW = [
+  ['📖', 'Сюжетная кампания «Тени района» (клавиша K): 8 глав, выборы, три концовки. Капитан полиции, хакер Ноль и барыга Шрам.', 'Story campaign "Shadows of the district" (K key): 8 chapters, choices, three endings. A police captain, the hacker Zero and the fence Scar.'],
+  ['💻', 'Новые взломы: сканер портов, дешифратор, файрвол. Три уровня сложности, тренировка в журнале.', 'New hacks: port scanner, decryptor, firewall. Three difficulty levels, practice in the journal.'],
+  ['📵', 'Краденые телефоны: проверяй IMEI, сдавай полиции или чини молча, но тогда может прийти проверка.', 'Stolen phones: check the IMEI, report to the police or fix quietly, but an inspection may come.'],
   ['🏠', 'Своя мастерская (клавиша W): мебель на сетке, новые комнаты (склад, комната отдыха, второй стол, учебный класс), вывеска с цветом и значком.', 'Your own workshop (W key): furniture on a grid, new rooms (storage, rest room, second desk, classroom), a sign with colour and icon.'],
   ['👷', 'Работники и ученики: нанимай мастеров, они чинят сами и приносят деньги; ученики растут в мастеров. Филиалы в районах города.', 'Workers and apprentices: hire techs who repair on their own and earn money; apprentices grow into techs. Branches in city districts.'],
   ['🪴', 'Уют: растения надо поливать, рыбок кормить, мастерскую убирать (мини-игра), кофе ускоряет руки, выходной день.', 'Coziness: water plants, feed fish, clean the workshop (mini-game), coffee speeds up hands, take a day off.'],
