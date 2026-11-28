@@ -1,7 +1,7 @@
 {
   "name": "phonelogy",
   "productName": "PhoneLogy",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "description": "PhoneLogy — cozy phone repair workshop",
   "author": "Miron1126",
   "main": "main.js",

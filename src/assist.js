@@ -76,8 +76,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '6.0';
+const GAME_VER = '6.1';
 const WHATS_NEW = [
+  ['🙂', 'Живые лица: плавное моргание, эмоции (злость, грусть со слезой, радость), покачивание головы, одежда: рубашки, пиджаки, свитера, худи, платья, костюмы.', 'Living faces: smooth blinking, emotions (anger, sadness with a tear, joy), head sway, clothes: shirts, jackets, sweaters, hoodies, dresses, suits.'],
+  ['⭐', '10 вымышленных звёзд-пародий: поп-король, рэпер, блогерша, стример, телеповар и другие. Платят щедро и прибавляют славу.', '10 fictional celebrity parodies: a pop king, a rapper, a blogger, a streamer, a TV chef and more. They pay well and add fame.'],
+  ['📖', 'Сюжетные клиенты: студентка Аня, дед Петрович и конкурент Олег возвращаются с продолжением истории.', 'Story customers: student Anya, Grandpa Petrovich and rival Oleg come back to continue their stories.'],
+  ['🛡️', 'Жалобы и гарантия: после плохого ремонта клиент может вернуться — чини бесплатно.', 'Complaints & warranty: after a bad repair a customer may return; fix it for free.'],
   ['⚠', 'Проверка сборки: незакрученные винты и незащёлкнутые шлейфы подсвечиваются, крышку не закрыть поверх них. Клавиша C — проверить всё.', 'Assembly check: loose screws and unplugged cables glow, you cannot close a cover over them. Press C to check everything.'],
   ['📱', 'Своя ОС у каждой марки: экран блокировки, пароль клиента, сервисный код *#0*#.', 'Every brand has its own OS: lock screen, customer password, service code *#0*#.'],
   ['💬', 'Личные фото, переписки и заметки клиентов (можно не смотреть — так честнее).', 'Customers\' private photos, chats and notes (you may choose not to look).'],
