@@ -5,15 +5,42 @@
   "description": "PhoneLogy — cozy phone repair workshop",
   "author": "Miron1126",
   "main": "main.js",
-  "scripts": { "dist": "electron-builder --win nsis portable --x64 --publish never" },
-  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" },
+  "scripts": {
+    "dist": "electron-builder --win nsis portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
   "build": {
     "appId": "com.miron1126.phonelogy",
     "productName": "PhoneLogy",
-    "files": ["main.js", "app/**/*"],
-    "directories": { "output": "dist", "buildResources": "build" },
-    "win": { "icon": "build/icon.png", "target": ["nsis", "portable"] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "PhoneLogy", "artifactName": "PhoneLogy-Setup.exe" },
-    "portable": { "artifactName": "PhoneLogy-Portable.exe" }
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PhoneLogy",
+      "artifactName": "PhoneLogy-Setup.exe"
+    },
+    "portable": {
+      "artifactName": "PhoneLogy-Portable.exe"
+    },
+    "compression": "store"
   }
 }

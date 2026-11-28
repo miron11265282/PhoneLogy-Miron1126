@@ -62,7 +62,7 @@ footer b{color:var(--cream)}
   <p class="lead" data-ru="Разбирай телефоны слой за слоем: винты, фен, присоска, шлейфы. Чини, чисти, кастомизируй и взламывай. Клиенты приходят со своими историями, а за окном играет тёплое радио." data-en="Take phones apart layer by layer: screws, heat gun, suction cup, flex cables. Repair, clean, customize and unlock them. Customers bring their stories while warm radio plays."></p>
   <div class="btns">
    <a class="btn play" id="bPlay" href="play/">▶ <span data-ru="Играть" data-en="Play"></span></a>
-   <button class="btn dl" id="bDl">⬇ <span data-ru="Скачать для ПК" data-en="Download for PC"></span></button>
+   <button class="btn dl" id="bDl">⬇ <span data-ru="Скачать для Windows" data-en="Download for Windows"></span></button>
   </div>
   <p class="note" id="note" data-ru="Бесплатно · ПК, мышь · RU / EN · без таймера" data-en="Free · PC, mouse · RU / EN · no timers"></p>
  </div>
@@ -81,15 +81,15 @@ footer b{color:var(--cream)}
   <div>
    <h2 data-ru="Скачать игру" data-en="Download the game"></h2>
    <ol>
-    <li data-ru="Нажми «Скачать для ПК» и сохрани PhoneLogy.zip." data-en="Click “Download for PC” and save PhoneLogy.zip."></li>
-    <li data-ru="Распакуй архив в любую папку." data-en="Unzip it anywhere."></li>
-    <li data-ru="Открой index.html в Chrome или Edge. Игра работает без интернета." data-en="Open index.html in Chrome or Edge. It works offline."></li>
-    <li data-ru="Чтобы поставить как приложение: открой «Играть» в Chrome/Edge и нажми значок установки в адресной строке." data-en="To install as an app: open Play in Chrome/Edge and click the install icon in the address bar."></li>
+    <li data-ru="Нажми «Скачать для Windows» и запусти PhoneLogy-Setup.exe." data-en="Click “Download for Windows” and run PhoneLogy-Setup.exe."></li>
+    <li data-ru="Если Windows предупредит, нажми «Подробнее» → «Выполнить в любом случае»." data-en="If Windows warns you, click “More info” → “Run anyway”."></li>
+    <li data-ru="Ярлык PhoneLogy появится на рабочем столе. Игра открывается на весь экран, F11 — окно." data-en="A PhoneLogy shortcut appears on the desktop. The game opens fullscreen; F11 toggles windowed mode."></li>
+    <li data-ru="Без установки: <a href='https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest/download/PhoneLogy-Portable.exe'>Portable.exe</a> · для браузера: <a href='https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest/download/PhoneLogy-Web.zip'>Web.zip</a>" data-en="No install: <a href='https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest/download/PhoneLogy-Portable.exe'>Portable.exe</a> · browser: <a href='https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest/download/PhoneLogy-Web.zip'>Web.zip</a>"></li>
    </ol>
   </div>
   <div>
-   <h3 data-ru="Windows / macOS / Linux" data-en="Windows / macOS / Linux"></h3>
-   <button class="btn dl" id="bDl2">⬇ PhoneLogy.zip · ~10 MB</button>
+   <h3 data-ru="Windows 10 / 11" data-en="Windows 10 / 11"></h3>
+   <button class="btn dl" id="bDl2">⬇ PhoneLogy-Setup.exe</button>
    <p class="small" id="note2"></p>
    <p class="small" data-ru="Музыка в игре своя и бесплатная (CC0). В радио можно добавить свои mp3 с компьютера, они остаются только у тебя." data-en="The in-game music is original and free (CC0). You can add your own mp3s to the radio; they stay on your computer."></p>
   </div>
@@ -110,8 +110,8 @@ document.getElementById('lang').onclick = () => { lang = lang === 'ru' ? 'en' : 
 apply();
 const T = (ru, en) => lang === 'ru' ? ru : en;
 function msg(t) { document.getElementById('note').textContent = t; document.getElementById('note2').textContent = t; }
-const ZIP='https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest/download/PhoneLogy.zip';
-function download(){ msg(T('Загрузка началась. Распакуй архив и открой index.html.','Download started. Unzip and open index.html.')); location.href=ZIP; }
+const ZIP='https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest/download/PhoneLogy-Setup.exe';
+function download(){ msg(T('Загрузка началась. Запусти PhoneLogy-Setup.exe.','Download started. Run PhoneLogy-Setup.exe.')); location.href=ZIP; }
 (async()=>{try{const r=await (await fetch('https://api.github.com/repos/miron11265282/PhoneLogy-Miron1126/releases')).json();let n=0,v='';for(const x of r){for(const a of x.assets)n+=a.download_count;v=v||x.tag_name;}
 const g=await (await fetch('https://api.github.com/repos/miron11265282/PhoneLogy-Miron1126')).json();
 document.getElementById('live').innerHTML=`<div class="st"><b>${n}</b><span>${T('скачиваний','downloads')}</span></div><div class="st"><b>${g.stargazers_count||0}</b><span>${T('звёзд на GitHub','GitHub stars')}</span></div><div class="st"><b>${v||'v5'}</b><span>${T('версия','version')}</span></div>`;}catch(e){}})();

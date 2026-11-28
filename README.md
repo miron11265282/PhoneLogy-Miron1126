@@ -4,7 +4,8 @@
 
 - 🌐 Сайт / Site: https://miron11265282.github.io/PhoneLogy-Miron1126/
 - ▶ Играть / Play: https://miron11265282.github.io/PhoneLogy-Miron1126/play/
-- ⬇ Скачать / Download: [PhoneLogy.zip](https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest/download/PhoneLogy.zip)
+- ⬇ Скачать для Windows / Download: [PhoneLogy-Setup.exe](https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest/download/PhoneLogy-Setup.exe) · [Portable.exe](https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest/download/PhoneLogy-Portable.exe)
+- Сборка exe: `desktop/` (Electron), workflow «Windows EXE».
 - Сайт лежит в `docs/` (GitHub Pages: main → /docs).
 
 ## v5
