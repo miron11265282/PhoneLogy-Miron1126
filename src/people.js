@@ -58,7 +58,7 @@ function nextStory() {
 // ---- job generation ----
 const _genJob6 = genJob;
 genJob = function (forceChar) {
-  if (!forceChar && S.started && !S.tut) {
+  if (!forceChar && S.started && S.tut) {
     S.complaints = S.complaints || [];
     const cp = S.complaints.find(x => !S.queue.some(j => j.ch === x.ch));
     if (cp && R() < .5) { S.complaints = S.complaints.filter(x => x !== cp); const j = _genJob6(cp.ch); j.model = cp.model; j.faults = cp.faults.filter(f => faultsFor(MODEL(cp.model)).includes(f)); if (!j.faults.length) j.faults = [faultsFor(MODEL(cp.model))[0]]; j.price = 0; j.warranty = 1; j.lock = false; j.offer = null; return j; }

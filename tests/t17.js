@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(700);
-  await p.evaluate(() => { S.name = 'Тест'; S.tut = 0; S.started = true; S.set.voice = false; S.lang = 'ru'; applyLang(); S.level = 4; S.dayN = 10; });
+  await p.evaluate(() => { S.name = 'Тест'; S.tut = 1; S.started = true; S.set.voice = false; S.lang = 'ru'; applyLang(); S.level = 4; S.dayN = 10; });
   await p.click('#tPlay'); await p.waitForTimeout(300);
   const out = await p.evaluate(() => {
     const r = [];

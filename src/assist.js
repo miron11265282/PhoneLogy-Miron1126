@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '7.4';
+const GAME_VER = '7.5';
 const WHATS_NEW = [
+  ['🧩', 'Окно «Удобство» (клавиша U): 3 слота сохранений, сохранение в файл и обратно, переназначение клавиш, три уровня сложности.', 'Comfort window (U key): 3 save slots, save to a file and back, key rebinding, three difficulty levels.'],
+  ['↶', 'Ctrl+Z отменяет последнее действие с устройством. F2 — фоторежим, снимок стола в PNG.', 'Ctrl+Z undoes your last action on a device. F2 is photo mode: saves the desk as a PNG.'],
+  ['✏️', 'Редакторы: создай своё устройство (основа, название, цвета) и своего клиента (внешность, характер, приветствие). Они начнут приходить в мастерскую.', 'Editors: create your own device (base, name, colours) and your own customer (look, personality, greeting). They will start visiting your shop.'],
+  ['📦', 'Моды: выгрузи свои творения в файл и поделись с другом, загрузи чужой мод.', 'Mods: export your creations to a file and share them, load a friend\'s mod.'],
+  ['🐞', 'Исправлено: сюжетные клиенты, звёзды и жалобы по гарантии теперь приходят и после обучения.', 'Fixed: story customers, stars and warranty complaints now show up after the tutorial too.'],
   ['📖', 'Сюжетная кампания «Тени района» (клавиша K): 8 глав, выборы, три концовки. Капитан полиции, хакер Ноль и барыга Шрам.', 'Story campaign "Shadows of the district" (K key): 8 chapters, choices, three endings. A police captain, the hacker Zero and the fence Scar.'],
   ['💻', 'Новые взломы: сканер портов, дешифратор, файрвол. Три уровня сложности, тренировка в журнале.', 'New hacks: port scanner, decryptor, firewall. Three difficulty levels, practice in the journal.'],
   ['📵', 'Краденые телефоны: проверяй IMEI, сдавай полиции или чини молча, но тогда может прийти проверка.', 'Stolen phones: check the IMEI, report to the police or fix quietly, but an inspection may come.'],

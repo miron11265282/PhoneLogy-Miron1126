@@ -211,6 +211,6 @@ newDay = function () {
 const _dayIntroS = dayIntro;
 dayIntro = function () { _dayIntroS.apply(this, arguments); const C = CAMP(); if (C.note) { const t = C.note; C.note = null; setTimeout(() => toast(t), 6000); } };
 // auto-open a ready chapter when the player is free
-setInterval(() => { if (typeof S === 'undefined' || UI.screen !== 'game' || UI.modal || S.counter || S.tut || !S.started) return; const b = document.getElementById('bStory'); const c = campReady(); if (b) b.classList.toggle('glow', !!c); if (c && S.phones.every(p => p.owner === 'me')) openChapter(); }, 2500);
+setInterval(() => { if (typeof S === 'undefined' || UI.screen !== 'game' || UI.modal || S.counter || !S.tut || !S.started) return; const b = document.getElementById('bStory'); const c = campReady(); if (b) b.classList.toggle('glow', !!c); if (c && S.phones.every(p => p.owner === 'me')) openChapter(); }, 2500);
 addEventListener('keydown', e => { if (UI.screen !== 'game' || UI.modal || (e.target && e.target.tagName === 'INPUT')) return; if ('kKлЛ'.includes(e.key)) openStory(); });
 setInterval(() => { const j = document.getElementById('bJournal'); if (j && !document.getElementById('bStory')) { j.insertAdjacentHTML('beforebegin', '<button class="tb" id="bStory" title="Story (K)" style="font-size:19px">📖</button>'); document.getElementById('bStory').onclick = () => campReady() ? openChapter() : openStory(); } }, 1000);
