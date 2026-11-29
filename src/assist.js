@@ -76,8 +76,11 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '11.0';
+const GAME_VER = '11.1';
 const WHATS_NEW = [
+  ["⏱", "Замедление при пайке: держи Пробел или Shift на стенде (пайка разъёма, реболл, микропайка). Запас фокуса восстанавливается", "Slow motion while soldering: hold Space or Shift on the bench (port solder, reball, microsolder). Focus refills"],
+  ["🔬", "На платах появились мелкие детали: резисторы, конденсаторы, тестовые площадки, переходные отверстия, дорожки, кварц, экран, маркировка", "Boards now show fine detail: resistors, capacitors, test pads, vias, traces, a crystal, a shield can and silkscreen labels"],
+  ["🙂", "Лица красивее: глаза с радужкой и вторым бликом, складка века, блик на носу и губах, мягкие тени без резких краёв", "Nicer faces: detailed irises with a second catchlight, lid crease, nose and lip highlights, soft shadows"],
   ["🧰", "Инструменты теперь панелью снизу, как на настоящем коврике (можно вернуть слева в Настройках)", "Tools now sit in a bottom dock like a real bench mat (switch back in Settings)"],
   ["🔔", "Уведомления в аккуратном углу, мелочи (погода, письма) уходят в колокольчик", "Notifications in a tidy corner; small stuff (weather, letters) goes to the bell"],
   ["✅", "Чек-лист заказа переехал в правую панель и больше не закрывает телефон", "Order checklist moved to the side panel, no longer covers the phone"],

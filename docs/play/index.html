@@ -2604,7 +2604,7 @@ function drawPortrait(g, ch, mood, talking, t) {
   g.fillStyle = skin; headPath(); g.fill();
   g.save(); headPath(); g.clip();
   const hl = g.createRadialGradient(cx - 30, 140, 10, cx, 180, 150); hl.addColorStop(0, 'rgba(255,240,220,.28)'); hl.addColorStop(.6, 'rgba(255,240,220,0)'); hl.addColorStop(1, 'rgba(60,30,20,.18)'); g.fillStyle = hl; g.fillRect(cx - 120, 50, 240, 270);
-  g.fillStyle = 'rgba(70,35,20,.08)'; g.beginPath(); g.ellipse(cx + 70, 200, 40, 110, 0, 0, 7); g.fill();
+  { const SG = g.createLinearGradient(cx + 20, 0, cx + 110, 0); SG.addColorStop(0, 'rgba(70,35,20,0)'); SG.addColorStop(1, 'rgba(70,35,20,.14)'); g.fillStyle = SG; g.fillRect(cx + 20, 60, 100, 260); }
   g.restore();
   // ---- hair front ----
   g.save(); g.shadowColor = 'rgba(40,20,10,.28)'; g.shadowBlur = 14; g.shadowOffsetY = 7;
@@ -2636,8 +2636,10 @@ function drawPortrait(g, ch, mood, talking, t) {
       g.fillStyle = '#fbf7f1'; almond(); g.fill();
       g.save(); almond(); g.clip();
       const ix = x + look, iy = ey + 1, IG = g.createRadialGradient(ix, iy, 1, ix, iy, pr); IG.addColorStop(0, shadeC(L0.eyeC || '#3b2a1e', .35)); IG.addColorStop(1, shadeC(L0.eyeC || '#3b2a1e', -.25));
-      g.fillStyle = IG; g.beginPath(); g.arc(ix, iy, pr, 0, 7); g.fill(); g.fillStyle = '#120c08'; g.beginPath(); g.arc(ix, iy, pr * .45, 0, 7); g.fill();
-      g.fillStyle = '#fff'; g.beginPath(); g.arc(ix + pr * .35, iy - pr * .4, pr * .28, 0, 7); g.fill();
+      g.fillStyle = IG; g.beginPath(); g.arc(ix, iy, pr, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = .9; g.beginPath(); for (let k = 0; k < 14; k++) { const a = k / 14 * 6.283; g.moveTo(ix + Math.cos(a) * pr * .5, iy + Math.sin(a) * pr * .5); g.lineTo(ix + Math.cos(a) * pr * .88, iy + Math.sin(a) * pr * .88); } g.stroke();
+      g.strokeStyle = 'rgba(15,8,4,.55)'; g.lineWidth = 1.6; g.beginPath(); g.arc(ix, iy, pr - .8, 0, 7); g.stroke();
+      g.fillStyle = '#120c08'; g.beginPath(); g.arc(ix, iy, pr * .45, 0, 7); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(ix + pr * .35, iy - pr * .4, pr * .28, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(ix - pr * .38, iy + pr * .36, pr * .13, 0, 7); g.fill();
       g.fillStyle = 'rgba(60,30,20,.18)'; g.fillRect(x - ew, ey - eh * 1.5, ew * 2, eh * .6);
       { const lid = Math.max(bl, L0.eye === 'sleepy' ? .45 : 0), top = ey - eh * 1.6, Hh = eh * 2.8, xin = x - s * ew * 1.2, xout = x + s * ew * 1.2;
         let yin = top + Hh * lid, yout = yin; if (mood === 'angry') { yin = top + Hh * (lid + .42); yout = top + Hh * (lid + .12); } if (mood === 'sad') { yin = top + Hh * (lid + .1); yout = top + Hh * (lid + .38); }
@@ -2647,6 +2649,7 @@ function drawPortrait(g, ch, mood, talking, t) {
       g.strokeStyle = '#2b2018'; g.lineWidth = fem ? 3.6 : 2.8; g.lineCap = 'round'; g.beginPath();
       if (L0.eye === 'sleepy') { g.moveTo(x - ew, ey - 1); g.quadraticCurveTo(x, ey - 4, x + ew, ey - 2); } else { g.moveTo(x - ew, ey + 1); g.quadraticCurveTo(x - ew * .2, ey - eh * 1.45, x + ew, ey - 1); }
       g.stroke();
+      g.strokeStyle = 'rgba(80,40,30,.26)'; g.lineWidth = 1.7; g.beginPath(); g.moveTo(x - ew * .8, ey - eh * 1.2); g.quadraticCurveTo(x, ey - eh * 2.05, x + ew * .9, ey - eh * 1.05); g.stroke(); g.strokeStyle = '#2b2018'; g.lineWidth = fem ? 3.6 : 2.8;
       if (fem) { const ox = s > 0 ? x + ew : x - ew; g.lineWidth = 2.4; g.beginPath(); for (let k = 0; k < 3; k++) { g.moveTo(ox - s * k * 5, ey - 2 - k * 3); g.lineTo(ox - s * k * 5 + s * 7, ey - 8 - k * 4); } g.stroke(); }
       g.strokeStyle = 'rgba(60,30,20,.25)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x - ew * .8, ey + eh * .8); g.quadraticCurveTo(x, ey + eh * 1.2, x + ew * .8, ey + eh * .6); g.stroke();
     }
@@ -2663,6 +2666,7 @@ function drawPortrait(g, ch, mood, talking, t) {
     g.strokeStyle = dk2; g.lineWidth = 2.5; g.lineCap = 'round';
     const nl = L0.nose === 'big' ? 1.3 : L0.nose === 'small' ? .75 : 1;
     g.fillStyle = 'rgba(90,45,30,.12)'; g.beginPath(); g.moveTo(cx + 6, 196); g.quadraticCurveTo(cx + 16, 214 * 1, cx + 14 * nl, 228); g.lineTo(cx + 2, 230); g.quadraticCurveTo(cx + 8, 214, cx + 2, 196); g.fill();
+    g.fillStyle = 'rgba(255,248,236,.22)'; g.beginPath(); g.ellipse(cx - 3, 206, 3, 13, 0, 0, 7); g.fill(); g.beginPath(); g.arc(cx - 2, 224, 4, 0, 7); g.fill();
     if (L0.nose === 'button') { g.fillStyle = shadeC(skin, -.08); g.beginPath(); g.ellipse(cx, 224, 12, 9, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.3)'; g.beginPath(); g.arc(cx - 3, 221, 3.5, 0, 7); g.fill(); }
     else { g.beginPath(); g.moveTo(cx - 12 * nl, 226); g.quadraticCurveTo(cx - 14 * nl, 234, cx - 4, 233); g.moveTo(cx + 12 * nl, 226); g.quadraticCurveTo(cx + 14 * nl, 234, cx + 4, 233); g.stroke(); }
     g.fillStyle = 'rgba(60,25,20,.4)'; g.beginPath(); g.ellipse(cx - 6, 232, 3.5, 2, .3, 0, 7); g.ellipse(cx + 6, 232, 3.5, 2, -.3, 0, 7); g.fill();
@@ -2680,11 +2684,12 @@ function drawPortrait(g, ch, mood, talking, t) {
       const curve = mood === 'sad' ? -7 : mood === 'angry' ? 0 : mood === 'happy' ? 9 : 5;
       if (L0.lip) { g.fillStyle = L0.lip; g.beginPath(); g.moveTo(cx - mw, my - curve * .3); g.quadraticCurveTo(cx - mw * .4, my - 6, cx, my - 3); g.quadraticCurveTo(cx + mw * .4, my - 6, cx + mw, my - curve * .3); g.quadraticCurveTo(cx, my + curve + 8, cx - mw, my - curve * .3); g.fill(); }
       else { g.fillStyle = shadeC(skin, -.12); g.beginPath(); g.ellipse(cx, my + 9, mw * .5, 4, 0, 0, 7); g.fill(); }
+      { const LG = g.createRadialGradient(cx, my + 6, 1, cx, my + 6, mw * .7); LG.addColorStop(0, L0.lip ? 'rgba(255,255,255,.35)' : 'rgba(200,90,80,.22)'); LG.addColorStop(1, 'rgba(200,90,80,0)'); g.fillStyle = LG; g.beginPath(); g.ellipse(cx, my + 6, mw * .7, 6, 0, 0, 7); g.fill(); }
       g.strokeStyle = '#5a2626'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - mw, my - curve * .3); g.quadraticCurveTo(cx, my + curve, cx + mw, my - curve * .3); g.stroke();
       if (mood === 'happy') { g.lineWidth = 2; g.strokeStyle = dk2; g.beginPath(); g.arc(cx - mw - 3, my - curve * .3 - 3, 4, 1.2, 2.6); g.arc(cx + mw + 3, my - curve * .3 - 3, 4, .5, 1.9); g.stroke(); }
     }
     // chin shade
-    g.fillStyle = 'rgba(90,45,30,.08)'; g.beginPath(); g.ellipse(cx, 282, 26, 8, 0, 0, 7); g.fill();
+    { const CG = g.createRadialGradient(cx, 282, 2, cx, 282, 30); CG.addColorStop(0, 'rgba(90,45,30,.1)'); CG.addColorStop(1, 'rgba(90,45,30,0)'); g.fillStyle = CG; g.beginPath(); g.ellipse(cx, 282, 30, 10, 0, 0, 7); g.fill(); }
     if (L0.mus) { const G = hairFill(232, 252); g.fillStyle = L0.mus === hc ? G : L0.mus; g.beginPath(); g.moveTo(cx, 238); g.bezierCurveTo(cx + 20, 232, cx + 38, 238, cx + 42, 252); g.quadraticCurveTo(cx + 22, 244, cx, 248); g.quadraticCurveTo(cx - 22, 244, cx - 42, 252); g.bezierCurveTo(cx - 38, 238, cx - 20, 232, cx, 238); g.fill(); }
     if (L0.beard) { const G = g.createLinearGradient(0, 200, 0, 310); G.addColorStop(0, shadeC(L0.beard, .05)); G.addColorStop(1, shadeC(L0.beard, -.18)); g.fillStyle = G; g.beginPath(); g.moveTo(cx - 97, 196); g.bezierCurveTo(cx - 92, 250, cx - 70, 300, cx, 312); g.bezierCurveTo(cx + 70, 300, cx + 92, 250, cx + 97, 196); g.bezierCurveTo(cx + 82, 232, cx + 58, 244, cx + 34, 246); g.quadraticCurveTo(cx + 26, 270, cx, 272); g.quadraticCurveTo(cx - 26, 270, cx - 34, 246); g.bezierCurveTo(cx - 58, 244, cx - 82, 232, cx - 97, 196); g.fill();
       g.strokeStyle = shadeC(L0.beard, .25); g.globalAlpha = .4; g.lineWidth = 1.5; for (let i = 0; i < 14; i++) { const x = cx - 78 + i * 12; g.beginPath(); g.moveTo(x, 246 + Math.abs(i - 6.5) * -2); g.lineTo(x + 2, 262 + (7 - Math.abs(i - 6.5)) * 5); g.stroke(); } g.globalAlpha = 1;
@@ -4837,8 +4842,11 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '11.0';
+const GAME_VER = '11.1';
 const WHATS_NEW = [
+  ["⏱", "Замедление при пайке: держи Пробел или Shift на стенде (пайка разъёма, реболл, микропайка). Запас фокуса восстанавливается", "Slow motion while soldering: hold Space or Shift on the bench (port solder, reball, microsolder). Focus refills"],
+  ["🔬", "На платах появились мелкие детали: резисторы, конденсаторы, тестовые площадки, переходные отверстия, дорожки, кварц, экран, маркировка", "Boards now show fine detail: resistors, capacitors, test pads, vias, traces, a crystal, a shield can and silkscreen labels"],
+  ["🙂", "Лица красивее: глаза с радужкой и вторым бликом, складка века, блик на носу и губах, мягкие тени без резких краёв", "Nicer faces: detailed irises with a second catchlight, lid crease, nose and lip highlights, soft shadows"],
   ["🧰", "Инструменты теперь панелью снизу, как на настоящем коврике (можно вернуть слева в Настройках)", "Tools now sit in a bottom dock like a real bench mat (switch back in Settings)"],
   ["🔔", "Уведомления в аккуратном углу, мелочи (погода, письма) уходят в колокольчик", "Notifications in a tidy corner; small stuff (weather, letters) goes to the bell"],
   ["✅", "Чек-лист заказа переехал в правую панель и больше не закрывает телефон", "Order checklist moved to the side panel, no longer covers the phone"],
@@ -5164,7 +5172,7 @@ function benchBGA(el, ph) {
     const finish = () => { stage = 3; it.faults = it.faults.filter(f => f !== 'chip_ball'); S.money -= 8; updTop(); addXP(25); unlock('reball'); SFX.ding(); $('#bgT').innerHTML = `<b class="good">${tr('Чип перекатан! Расходники −$8. Ставь плату обратно.', 'Chip reballed! Supplies −$8. Put the board back.')}</b>`; save(); };
     const loop = () => {
       if (!document.getElementById('bgCv')) return; cv.dataset.t = Math.round(temp); cv.dataset.s = stage;
-      const nw = performance.now(), dt = Math.min(.1, (nw - (loop.l || nw)) / 1000); loop.l = nw;
+      const nw = performance.now(), dt = Math.min(.1, (nw - (loop.l || nw)) / 1000) * (typeof slow11 === 'function' ? slow11('bgCv') : 1); loop.l = nw;
       if (stage === 1) { temp += (hold ? (S.owned.heat2 ? 150 : 105) : -70) * dt; temp = clamp(temp, 25, 300); if (temp >= 220 && temp <= 245) prog += .36 * dt; if (temp > 275 && !burnt) { burnt = true; prog = Math.max(0, prog - .4); toast(tr('Перегрев! Плату чуть не спалил.', 'Overheat! You almost cooked the board.')); unlock('oops'); } if (temp < 260) burnt = false; if (prog >= 1) { stage = 2; SFX.pop(); } }
       x.fillStyle = '#1c3a2a'; x.fillRect(0, 0, 520, 230); x.fillStyle = '#2b2b30'; x.fillRect(175, 25, 170, 170);
       for (const p of pads) { x.fillStyle = p.on ? '#d9dde4' : '#b8862f'; x.beginPath(); x.arc(p.x, p.y, p.on ? 8 : 6, 0, 7); x.fill(); }
@@ -5189,7 +5197,7 @@ function benchSolder(el, ph) {
     cv.onclick = e => { if (done) return; const b = cv.getBoundingClientRect(), mx = (e.clientX - b.left) * 520 / b.width; const i = Math.floor((mx - 60) / 40); if (i === lit && t > 0) { dn[i] = 1; n++; tone(700, .06, 'square', .04); if (n >= N) { done = true; it.faults = it.faults.filter(f => f !== 'port_broken' && f !== 'port_pin'); S.money -= 3; updTop(); addXP(15); unlock('solder'); SFX.ding(); $('#soT').innerHTML = `<b class="good">${tr('Разъём перепаян! Припой −$3.', 'Port resoldered! Solder −$3.')}</b>`; save(); } else next(); } else { SFX.nope(); } };
     let last = performance.now();
     const loop = () => {
-      if (!document.getElementById('soCv')) return; const now = performance.now(); t -= (now - last) / 1000; last = now; if (t <= 0 && !done) next();
+      if (!document.getElementById('soCv')) return; const now = performance.now(); t -= (now - last) / 1000 * (typeof slow11 === 'function' ? slow11('soCv') : 1); last = now; if (t <= 0 && !done) next();
       x.fillStyle = '#1d2b3a'; x.fillRect(0, 0, 520, 160); x.fillStyle = '#c9ccd4'; x.fillRect(50, 40, 420, 70);
       for (let i = 0; i < N; i++) { x.fillStyle = dn[i] ? '#e8eaf0' : i === lit && !done ? `rgba(255,${150 + 100 * Math.max(0, t)},60,1)` : '#b8862f'; x.fillRect(64 + i * 40, 60, 24, 32); }
       $('#soT').textContent = done ? $('#soT').textContent : n + ' / ' + N; requestAnimationFrame(loop);
@@ -5245,7 +5253,7 @@ function traceGame(it, g) {
   };
   draw();
   cv.onmousedown = e => { const p = pos(e); if (!done && Math.hypot(p[0] - pts[0][0], p[1] - pts[0][1]) < 16) { on = true; k = 0; } };
-  cv.onmousemove = e => { if (!on || done) return; const p = pos(e); const [d, t] = segD(p, pts[k], pts[k + 1]); if (d > 14) { on = false; k = 0; SFX.nope(); $('#trT').textContent = tr('Съехал с дорожки, начни заново', 'Slipped off the track, start again'); draw(); return; } if (t > .95) { k++; tone(900 + k * 60, .04, 'sine', .04); if (k >= pts.length - 1) { done = true; on = false; const f = it.faults.find(f => MICRO_OK.includes(f)); it.faults = it.faults.filter(z => z !== f); S.money -= 4; updTop(); addXP(20); unlock('solder'); SFX.ding(); $('#trT').innerHTML = `<b class="good">${tr('Дорожка восстановлена! Деталь снова рабочая. Припой −$4.', 'Track restored! The part works again. Solder −$4.')}</b>`; save(); } } draw(p); };
+  cv.onmousemove = e => { if (!on || done) return; const p = pos(e); const [d, t] = segD(p, pts[k], pts[k + 1]); const sl = typeof slow11 === 'function' && slow11('trCv') < 1; if (d > (sl ? 22 : 14)) { on = false; k = 0; SFX.nope(); $('#trT').textContent = tr('Съехал с дорожки, начни заново', 'Slipped off the track, start again'); draw(); return; } if (t > .95) { k++; tone(900 + k * 60, .04, 'sine', .04); if (k >= pts.length - 1) { done = true; on = false; const f = it.faults.find(f => MICRO_OK.includes(f)); it.faults = it.faults.filter(z => z !== f); S.money -= 4; updTop(); addXP(20); unlock('solder'); SFX.ding(); $('#trT').innerHTML = `<b class="good">${tr('Дорожка восстановлена! Деталь снова рабочая. Припой −$4.', 'Track restored! The part works again. Solder −$4.')}</b>`; save(); } } draw(p); };
   addEventListener('mouseup', () => { on = false; });
 }
 function pasteGame(it, g) {
@@ -8773,6 +8781,42 @@ const _updTop11 = updTop; updTop = function () { _updTop11.apply(this, arguments
   if (Math.abs(d) >= 5) { const chip = document.createElement('span'); chip.className = 'mc11 ' + (d > 0 ? 'up' : 'dn'); chip.textContent = (d > 0 ? '+' : '−') + money(Math.abs(d)); el.appendChild(chip); setTimeout(() => chip.remove(), 1400); }
   const step = now => { const k = Math.min(1, (now - t0) / 500), v = Math.round(from + d * (1 - Math.pow(1 - k, 3))); el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.textContent = money(v) : el.insertBefore(document.createTextNode(money(v)), el.firstChild); if (k < 1) monA11 = requestAnimationFrame(step); }; monA11 = requestAnimationFrame(step); };
 document.head.insertAdjacentHTML('beforeend', `<style>#money{position:relative}.mc11{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:900 13px Nunito;padding:2px 8px;border-radius:10px;pointer-events:none;animation:mc11 1.4s ease-out forwards;white-space:nowrap}.mc11.up{background:#3f9a5e;color:#fff}.mc11.dn{background:#c9472a;color:#fff}@keyframes mc11{from{opacity:0;transform:translate(-50%,-6px)}15%{opacity:1;transform:translate(-50%,4px)}to{opacity:0;transform:translate(-50%,14px)}}</style>`);
+
+// ===== v11.1: slow motion while soldering, fine board details =====
+// ---- slow motion: hold Space or Shift during bench soldering / reballing; a focus bar limits it ----
+const SLOW11 = { on: false, f: 1, key: false, last: 0 };
+addEventListener('keydown', e => { if ((e.code === 'Space' || e.key === 'Shift') && (document.getElementById('soCv') || document.getElementById('bgCv') || document.getElementById('trCv'))) { SLOW11.key = true; if (e.code === 'Space') e.preventDefault(); } }, true);
+addEventListener('keyup', e => { if (e.code === 'Space' || e.key === 'Shift') SLOW11.key = false; }, true);
+function slow11(id) { const now = performance.now(), dt = Math.min(.1, (now - (SLOW11.last || now)) / 1000); SLOW11.last = now; const want = SLOW11.key && SLOW11.f > 0;
+  if (want !== SLOW11.on) { SLOW11.on = want; try { tone(want ? 220 : 330, .18, 'sine', .05); } catch (e) {} if (typeof duck10 === 'function') try { duck10(want); } catch (e) {} }
+  SLOW11.f = clamp(SLOW11.f + (want ? -dt / 3 : dt / 6), 0, 1);
+  const cv = document.getElementById(id); if (cv) { cv.style.filter = want ? 'saturate(.55) contrast(1.15) brightness(1.08)' : ''; cv.style.transition = 'filter .2s'; let b = document.getElementById('sl11'); if (!b) { cv.insertAdjacentHTML('afterend', `<div id="sl11" class="sl11"><span>${tr('Пробел или Shift — замедление', 'Space or Shift: slow motion')}</span><i><b></b></i></div>`); b = document.getElementById('sl11'); } b.classList.toggle('on', want); b.querySelector('b').style.width = Math.round(SLOW11.f * 100) + '%'; }
+  return want ? .3 : 1; }
+document.head.insertAdjacentHTML('beforeend', `<style>.sl11{display:flex;align-items:center;gap:10px;margin:6px 0;font:700 12px Nunito;color:#7a6a58}.sl11 i{flex:1;max-width:180px;height:8px;border-radius:4px;background:#e6dac4;overflow:hidden}.sl11 b{display:block;height:100%;background:#7fb3d5;transition:width .1s}.sl11.on{color:#2f6157}.sl11.on b{background:#3f9a5e}</style>`);
+
+// ---- fine board details: SMD resistors and capacitors, test pads, vias, silkscreen labels, a crystal, shields ----
+const BRD11 = (ph, c, it, P, small) => {
+  if (P.w < 60 || P.h < 60) return; const rd = rng(((ph && ph.seed) || 7) + (c ? c.length || 0 : 0) * 13 + (small ? 99 : 0)); X.save(); rr(P.x, P.y, P.w, P.h, 6); X.clip();
+  const sc = Math.max(.7, Math.min(1.4, P.w / 220));
+  // copper traces
+  X.strokeStyle = 'rgba(214,170,90,.22)'; X.lineWidth = 1.2 * sc; for (let i = 0; i < 10; i++) { let x = P.x + rd() * P.w, y = P.y + rd() * P.h; X.beginPath(); X.moveTo(x, y); for (let k = 0; k < 3; k++) { if (k % 2) y += (rd() - .5) * P.h * .4; else x += (rd() - .5) * P.w * .4; X.lineTo(x, y); } X.stroke(); }
+  // vias
+  X.fillStyle = 'rgba(230,200,130,.45)'; for (let i = 0; i < 26; i++) { X.beginPath(); X.arc(P.x + rd() * P.w, P.y + rd() * P.h, 1.4 * sc, 0, 7); X.fill(); }
+  // SMD clusters
+  const lab = ['R', 'C', 'L', 'U', 'Q', 'D', 'FB'];
+  for (let cl = 0; cl < (small ? 2 : 4); cl++) { const bx = P.x + 10 + rd() * (P.w - 50), by = P.y + 10 + rd() * (P.h - 40), n = 3 + Math.floor(rd() * 5), vert = rd() < .5;
+    for (let i = 0; i < n; i++) { const w = (rd() < .5 ? 7 : 5) * sc, h = 3.4 * sc, x = bx + (vert ? 0 : i * (w + 3 * sc)), y = by + (vert ? i * (h + 3 * sc) : 0), cap = rd() < .5;
+      X.fillStyle = cap ? '#b98a5a' : '#1f1f22'; X.fillRect(x, y, w, h); X.fillStyle = '#d9dde4'; X.fillRect(x, y, 1.3 * sc, h); X.fillRect(x + w - 1.3 * sc, y, 1.3 * sc, h); }
+    if (sc > .85) { X.fillStyle = 'rgba(255,255,255,.55)'; X.font = `700 ${Math.round(6 * sc)}px Nunito`; X.textAlign = 'left'; X.fillText(lab[Math.floor(rd() * lab.length)] + (1 + Math.floor(rd() * 40)), bx, by - 2); } }
+  // test pads
+  for (let i = 0; i < 5; i++) { const x = P.x + 8 + rd() * (P.w - 16), y = P.y + 8 + rd() * (P.h - 16); X.fillStyle = '#e0b85a'; X.beginPath(); X.arc(x, y, 2.6 * sc, 0, 7); X.fill(); X.fillStyle = 'rgba(255,255,255,.4)'; X.beginPath(); X.arc(x - .8, y - .8, 1 * sc, 0, 7); X.fill(); }
+  if (!small) { // crystal and a little shield can
+    const x = P.x + P.w * (.2 + rd() * .5), y = P.y + P.h * (.15 + rd() * .6); X.fillStyle = '#c9ccd2'; rr(x, y, 12 * sc, 7 * sc, 2); X.fill(); X.fillStyle = 'rgba(0,0,0,.25)'; X.fillRect(x + 2, y + 2, 8 * sc, 1);
+    if (sc > .9) { const sx = P.x + P.w * (.08 + rd() * .3), sy = P.y + P.h * (.55 + rd() * .3), sw = 34 * sc, sh = 24 * sc; X.fillStyle = 'rgba(200,205,212,.85)'; rr(sx, sy, sw, sh, 3); X.fill(); X.fillStyle = 'rgba(0,0,0,.18)'; for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { X.beginPath(); X.arc(sx + 6 * sc + i * 7 * sc, sy + 6 * sc + j * 6 * sc, 1.1 * sc, 0, 7); X.fill(); } } }
+  if (sc > .9) { X.fillStyle = 'rgba(255,255,255,.35)'; X.font = `800 ${Math.round(6.5 * sc)}px Nunito`; X.textAlign = 'right'; X.fillText('PL-' + (100 + Math.floor(rd() * 899)) + ' REV' + (1 + Math.floor(rd() * 4)), P.x + P.w - 6, P.y + P.h - 6); }
+  X.restore(); };
+{ const _b11 = DR.board; DR.board = (ph, c, it, P, m) => { _b11(ph, c, it, P, m); try { BRD11(ph, c, it, P, false); } catch (e) {} }; }
+if (DR.subboard) { const _sb11 = DR.subboard; DR.subboard = (ph, c, it, P, m) => { _sb11(ph, c, it, P, m); try { BRD11(ph, c, it, P, true); } catch (e) {} }; }
 
 // ===== MAIN =====
 let lastTs = 0;

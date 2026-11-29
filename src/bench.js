@@ -152,7 +152,7 @@ function benchBGA(el, ph) {
     const finish = () => { stage = 3; it.faults = it.faults.filter(f => f !== 'chip_ball'); S.money -= 8; updTop(); addXP(25); unlock('reball'); SFX.ding(); $('#bgT').innerHTML = `<b class="good">${tr('Чип перекатан! Расходники −$8. Ставь плату обратно.', 'Chip reballed! Supplies −$8. Put the board back.')}</b>`; save(); };
     const loop = () => {
       if (!document.getElementById('bgCv')) return; cv.dataset.t = Math.round(temp); cv.dataset.s = stage;
-      const nw = performance.now(), dt = Math.min(.1, (nw - (loop.l || nw)) / 1000); loop.l = nw;
+      const nw = performance.now(), dt = Math.min(.1, (nw - (loop.l || nw)) / 1000) * (typeof slow11 === 'function' ? slow11('bgCv') : 1); loop.l = nw;
       if (stage === 1) { temp += (hold ? (S.owned.heat2 ? 150 : 105) : -70) * dt; temp = clamp(temp, 25, 300); if (temp >= 220 && temp <= 245) prog += .36 * dt; if (temp > 275 && !burnt) { burnt = true; prog = Math.max(0, prog - .4); toast(tr('Перегрев! Плату чуть не спалил.', 'Overheat! You almost cooked the board.')); unlock('oops'); } if (temp < 260) burnt = false; if (prog >= 1) { stage = 2; SFX.pop(); } }
       x.fillStyle = '#1c3a2a'; x.fillRect(0, 0, 520, 230); x.fillStyle = '#2b2b30'; x.fillRect(175, 25, 170, 170);
       for (const p of pads) { x.fillStyle = p.on ? '#d9dde4' : '#b8862f'; x.beginPath(); x.arc(p.x, p.y, p.on ? 8 : 6, 0, 7); x.fill(); }
@@ -177,7 +177,7 @@ function benchSolder(el, ph) {
     cv.onclick = e => { if (done) return; const b = cv.getBoundingClientRect(), mx = (e.clientX - b.left) * 520 / b.width; const i = Math.floor((mx - 60) / 40); if (i === lit && t > 0) { dn[i] = 1; n++; tone(700, .06, 'square', .04); if (n >= N) { done = true; it.faults = it.faults.filter(f => f !== 'port_broken' && f !== 'port_pin'); S.money -= 3; updTop(); addXP(15); unlock('solder'); SFX.ding(); $('#soT').innerHTML = `<b class="good">${tr('Разъём перепаян! Припой −$3.', 'Port resoldered! Solder −$3.')}</b>`; save(); } else next(); } else { SFX.nope(); } };
     let last = performance.now();
     const loop = () => {
-      if (!document.getElementById('soCv')) return; const now = performance.now(); t -= (now - last) / 1000; last = now; if (t <= 0 && !done) next();
+      if (!document.getElementById('soCv')) return; const now = performance.now(); t -= (now - last) / 1000 * (typeof slow11 === 'function' ? slow11('soCv') : 1); last = now; if (t <= 0 && !done) next();
       x.fillStyle = '#1d2b3a'; x.fillRect(0, 0, 520, 160); x.fillStyle = '#c9ccd4'; x.fillRect(50, 40, 420, 70);
       for (let i = 0; i < N; i++) { x.fillStyle = dn[i] ? '#e8eaf0' : i === lit && !done ? `rgba(255,${150 + 100 * Math.max(0, t)},60,1)` : '#b8862f'; x.fillRect(64 + i * 40, 60, 24, 32); }
       $('#soT').textContent = done ? $('#soT').textContent : n + ' / ' + N; requestAnimationFrame(loop);
@@ -233,7 +233,7 @@ function traceGame(it, g) {
   };
   draw();
   cv.onmousedown = e => { const p = pos(e); if (!done && Math.hypot(p[0] - pts[0][0], p[1] - pts[0][1]) < 16) { on = true; k = 0; } };
-  cv.onmousemove = e => { if (!on || done) return; const p = pos(e); const [d, t] = segD(p, pts[k], pts[k + 1]); if (d > 14) { on = false; k = 0; SFX.nope(); $('#trT').textContent = tr('Съехал с дорожки, начни заново', 'Slipped off the track, start again'); draw(); return; } if (t > .95) { k++; tone(900 + k * 60, .04, 'sine', .04); if (k >= pts.length - 1) { done = true; on = false; const f = it.faults.find(f => MICRO_OK.includes(f)); it.faults = it.faults.filter(z => z !== f); S.money -= 4; updTop(); addXP(20); unlock('solder'); SFX.ding(); $('#trT').innerHTML = `<b class="good">${tr('Дорожка восстановлена! Деталь снова рабочая. Припой −$4.', 'Track restored! The part works again. Solder −$4.')}</b>`; save(); } } draw(p); };
+  cv.onmousemove = e => { if (!on || done) return; const p = pos(e); const [d, t] = segD(p, pts[k], pts[k + 1]); const sl = typeof slow11 === 'function' && slow11('trCv') < 1; if (d > (sl ? 22 : 14)) { on = false; k = 0; SFX.nope(); $('#trT').textContent = tr('Съехал с дорожки, начни заново', 'Slipped off the track, start again'); draw(); return; } if (t > .95) { k++; tone(900 + k * 60, .04, 'sine', .04); if (k >= pts.length - 1) { done = true; on = false; const f = it.faults.find(f => MICRO_OK.includes(f)); it.faults = it.faults.filter(z => z !== f); S.money -= 4; updTop(); addXP(20); unlock('solder'); SFX.ding(); $('#trT').innerHTML = `<b class="good">${tr('Дорожка восстановлена! Деталь снова рабочая. Припой −$4.', 'Track restored! The part works again. Solder −$4.')}</b>`; save(); } } draw(p); };
   addEventListener('mouseup', () => { on = false; });
 }
 function pasteGame(it, g) {
