@@ -76,8 +76,33 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '12.1';
+const GAME_VER = '12.2';
 const WHATS_NEW = [
+  ["🧾", "Чек после ремонта: работа, чаевые, доплата, время, звёзды", "Receipt after a repair: labor, tip, extra, time, stars"],
+  ["🏅", "Личные рекорды скорости для каждого типа устройств", "Personal speed records for each device type"],
+  ["🔥", "Серия довольных клиентов (4★+), каждые 5 подряд +$15", "Happy streak (4★+), +$15 for every 5 in a row"],
+  ["🎁", "Постоянные клиенты иногда приносят подарки", "Regulars sometimes bring gifts"],
+  ["🪴", "Полка подарков", "Gift shelf"],
+  ["🌻", "Альбом из 24 наклеек: новая наклейка за каждые 5 ремонтов", "Album of 24 stickers: one every 5 repairs"],
+  ["📱", "В очереди видно тип устройства", "The queue shows the device type"],
+  ["♥", "Постоянные клиенты отмечены сердечком", "Regulars are marked with a heart"],
+  ["●", "Точки сложности у каждого заказа", "Difficulty dots on each order"],
+  ["⇅", "Сортировка очереди: сначала постоянные, потом простые", "Queue sorting: regulars first, then easy"],
+  ["🗂", "В заказе видно, сколько раз клиент приходил и его средняя оценка", "The order shows visits and average rating"],
+  ["🗞️", "Итоги недели каждые 7 дней", "A week report every 7 days"],
+  ["📊", "Статистика: график ремонтов за 7 дней, время работы, самый частый гость, рекорды", "Stats: 7-day repairs chart, time at work, top guest, records"],
+  ["🎵", "Маленькая мелодия за 5 звёзд", "A little tune for 5 stars"],
+  ["🪙", "Звон монет при оплате", "Coin clink on payment"],
+  ["🖱️", "Крупный курсор (настройки)", "Big cursor (settings)"],
+  ["💡", "Яркость лампы 80–130% (настройки)", "Lamp brightness 80–130% (settings)"],
+  ["🧾", "Чек можно выключить", "The receipt can be turned off"],
+  ["📸", "На стене фото теперь значок нужного устройства", "The photo wall shows the right device icon"],
+  ["🏆", "Достижение «Все довольны»", "Achievement Everyone is happy"],
+  ["🏆", "Достижение «Любимый мастер»", "Achievement Beloved fixer"],
+  ["🏆", "Достижение «Коллекционер наклеек»", "Achievement Sticker collector"],
+  ["📋", "Новая плитка меню «Статистика, подарки, наклейки» и кнопка 📊", "New menu tile and a 📊 button"],
+  ["🪟", "Чек не перекрывает окна: ждёт, пока окно закроется", "The receipt waits until windows close"],
+  ["⏱️", "Время за работой считается в статистике", "Time at work is counted in stats"],
   ["🕯️", "Новое меню «Уютный уголок» (кнопка 🕯️): чай, заметки, письма, фото, звуки", "New Cozy corner menu (🕯️): tea, notes, letters, photos, sounds"],
   ["☕", "Чайная пауза: 4 напитка, после чая следующий клиент даёт +10% чаевых", "Tea break: 4 drinks, the next customer tips +10%"],
   ["📝", "Стикеры на стол: до 6 заметок, можно двигать мышкой, сохраняются", "Desk sticky notes: up to 6, draggable, saved"],

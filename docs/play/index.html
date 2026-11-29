@@ -4842,8 +4842,33 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '12.1';
+const GAME_VER = '12.2';
 const WHATS_NEW = [
+  ["🧾", "Чек после ремонта: работа, чаевые, доплата, время, звёзды", "Receipt after a repair: labor, tip, extra, time, stars"],
+  ["🏅", "Личные рекорды скорости для каждого типа устройств", "Personal speed records for each device type"],
+  ["🔥", "Серия довольных клиентов (4★+), каждые 5 подряд +$15", "Happy streak (4★+), +$15 for every 5 in a row"],
+  ["🎁", "Постоянные клиенты иногда приносят подарки", "Regulars sometimes bring gifts"],
+  ["🪴", "Полка подарков", "Gift shelf"],
+  ["🌻", "Альбом из 24 наклеек: новая наклейка за каждые 5 ремонтов", "Album of 24 stickers: one every 5 repairs"],
+  ["📱", "В очереди видно тип устройства", "The queue shows the device type"],
+  ["♥", "Постоянные клиенты отмечены сердечком", "Regulars are marked with a heart"],
+  ["●", "Точки сложности у каждого заказа", "Difficulty dots on each order"],
+  ["⇅", "Сортировка очереди: сначала постоянные, потом простые", "Queue sorting: regulars first, then easy"],
+  ["🗂", "В заказе видно, сколько раз клиент приходил и его средняя оценка", "The order shows visits and average rating"],
+  ["🗞️", "Итоги недели каждые 7 дней", "A week report every 7 days"],
+  ["📊", "Статистика: график ремонтов за 7 дней, время работы, самый частый гость, рекорды", "Stats: 7-day repairs chart, time at work, top guest, records"],
+  ["🎵", "Маленькая мелодия за 5 звёзд", "A little tune for 5 stars"],
+  ["🪙", "Звон монет при оплате", "Coin clink on payment"],
+  ["🖱️", "Крупный курсор (настройки)", "Big cursor (settings)"],
+  ["💡", "Яркость лампы 80–130% (настройки)", "Lamp brightness 80–130% (settings)"],
+  ["🧾", "Чек можно выключить", "The receipt can be turned off"],
+  ["📸", "На стене фото теперь значок нужного устройства", "The photo wall shows the right device icon"],
+  ["🏆", "Достижение «Все довольны»", "Achievement Everyone is happy"],
+  ["🏆", "Достижение «Любимый мастер»", "Achievement Beloved fixer"],
+  ["🏆", "Достижение «Коллекционер наклеек»", "Achievement Sticker collector"],
+  ["📋", "Новая плитка меню «Статистика, подарки, наклейки» и кнопка 📊", "New menu tile and a 📊 button"],
+  ["🪟", "Чек не перекрывает окна: ждёт, пока окно закроется", "The receipt waits until windows close"],
+  ["⏱️", "Время за работой считается в статистике", "Time at work is counted in stats"],
   ["🕯️", "Новое меню «Уютный уголок» (кнопка 🕯️): чай, заметки, письма, фото, звуки", "New Cozy corner menu (🕯️): tea, notes, letters, photos, sounds"],
   ["☕", "Чайная пауза: 4 напитка, после чая следующий клиент даёт +10% чаевых", "Tea break: 4 drinks, the next customer tips +10%"],
   ["📝", "Стикеры на стол: до 6 заметок, можно двигать мышкой, сохраняются", "Desk sticky notes: up to 6, draggable, saved"],
@@ -9230,7 +9255,7 @@ const LET12 = [['Спасибо! {m} снова как новый. Внук не
 const POLC12 = ['#f4b6a6', '#a6d4f4', '#b8e6b0', '#f4e2a6', '#d8b8f4', '#f4c6e0'];
 { const _ojr12 = onJobReturn; onJobReturn = function (c, ph, res) { const C = C12(); if (C.warm && res.tip) { res.tip = Math.round(res.tip * 1.1); } C.warm = 0; const r = _ojr12.apply(this, arguments);
   try { C.dayFix++; if (C.dayFix === C.goal && !C.goalDone) { C.goalDone = 1; S.money += 20; toast('🎯 ' + tr('Цель дня выполнена! +$20', 'Daily goal done! +$20')); }
-    if (res.stars >= 5) { const cc = CHAR(c.ch), m = MODEL(c.model).name; C.wall.unshift({ n: L(cc), m, d: S.day, e: (MODEL(c.model).type === 'lp' ? '💻' : '📱') }); C.wall.length = Math.min(C.wall.length, 24);
+    if (res.stars >= 5) { const cc = CHAR(c.ch), m = MODEL(c.model).name; C.wall.unshift({ n: L(cc), m, d: S.day, e: (typeof EMO12 !== 'undefined' && EMO12[MODEL(c.model).type]) || '📱' }); C.wall.length = Math.min(C.wall.length, 24);
       if (Math.random() < .35) { C.mail.unshift({ f: L(cc), t: tr(...pick(LET12)).replace('{m}', m), d: S.day, u: 1 }); C.mail.length = Math.min(C.mail.length, 30); if (C.mail.length >= 5) unlock('mail12'); setTimeout(() => toast('💌 ' + tr('Пришло письмо благодарности', 'A thank-you letter arrived')), 2500); }
       hearts12(); } } catch (e) {}
   return r; }; }
@@ -9270,6 +9295,69 @@ setInterval(() => { if (!S || !S.set) return; let ph = .1; try { ph = dayPhase()
   box.insertAdjacentHTML('beforeend', `<h3>🕯️ ${tr('Уют', 'Cozy')}</h3>` + row('greet12', 'Утреннее приветствие', 'Morning greeting') + row('tint12', 'Свет меняется за день', 'Light changes through the day') + row('rest12', 'Напоминать о перерыве', 'Break reminders'));
   box.querySelectorAll('[data-c12]').forEach(b => b.onclick = () => { const k = b.dataset.c12; S.set[k] = S.set[k] === false; save(); openSettings(); }); }; }
 setInterval(() => { if (S && S.started && !document.querySelector('.note12') && (C12().notes || []).length) notes12(); if (S && !S.started) document.querySelectorAll('.note12').forEach(n => n.remove()); }, 1000);
+
+// ===== v12.2 the good workday: receipt card, repair timer and records, happy streak, regulars' gifts, sticker book, week report, stats, smarter queue =====
+const EMO12 = { phone: '📱', classic: '☎️', flip: '📞', fold: '📲', tablet: '📋', watch: '⌚', retro: '📟', laptop: '💻', console: '🎮', walkie: '📻', dect: '☎️', synth: '🎹' };
+function W12() { if (!S) return {}; return S.w12 = S.w12 || { best: {}, hs: 0, hsMax: 0, gifts: [], st: [], n: 0, days: [], week: { n: 0, $: 0, s: 0 }, time: 0 }; }
+document.head.insertAdjacentHTML('beforeend', `<style>
+#rcp12{position:absolute;left:560px;top:250px;z-index:25;cursor:pointer;width:300px;background:#fffdf7;color:#2b2018;padding:16px 18px 20px;font:700 15px Nunito;box-shadow:0 12px 30px rgba(0,0,0,.3);transform:translateX(-50%) rotate(-1.5deg);animation:rc12 .4s ease-out;transition:opacity .6s;
+ -webkit-mask:radial-gradient(circle 6px at 50% 100%,transparent 98%,#000) 0 0/16px 100% repeat-x}
+@keyframes rc12{from{transform:translateX(-50%) translateY(-40px) rotate(-1.5deg);opacity:0}}
+#rcp12 h4{margin:0 0 8px;text-align:center;font:800 16px Nunito;letter-spacing:1px}#rcp12 .r{display:flex;justify-content:space-between;border-bottom:1px dashed #d8c8aa;padding:4px 0}#rcp12 .t{font-size:18px;border:0;margin-top:6px}#rcp12 .s{text-align:center;color:#c07a12;font-size:22px;margin-top:6px}#rcp12 .pb{text-align:center;color:#2f7d4a;margin-top:4px}
+.qi .em12{margin-right:4px}.qi .reg12{color:#d0602a;margin-left:4px}.qi .dif12{margin-left:auto;letter-spacing:1px;color:#b08a5a;font-size:11px}
+.vis12{display:inline-block;margin:6px 0 0;background:#f6ead3;color:#5a4636;border-radius:10px;padding:3px 10px;font:700 12px Nunito}
+.bars12{display:flex;align-items:flex-end;gap:10px;height:140px;margin:10px 0 4px;padding:0 6px}.bars12 div{flex:1;background:#e8a26a;border-radius:6px 6px 0 0;position:relative;min-height:3px}.bars12 div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font:800 12px Nunito;color:#2b2018}
+.lbl12{display:flex;gap:10px;padding:0 6px}.lbl12 span{flex:1;text-align:center;font:700 11px Nunito;color:#7a6a58}
+.grid12{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:8px}.grid12 div{background:#f6ead3;border-radius:12px;height:66px;display:flex;align-items:center;justify-content:center;font-size:34px}.grid12 div.no{filter:grayscale(1) opacity(.25)}
+.kv12{display:grid;grid-template-columns:1fr auto;gap:6px 18px;margin:10px 0}.kv12 b{text-align:right}
+#qs12{float:right;border:0;background:#f6ead3;color:#5a4636;border-radius:8px;padding:2px 8px;font:800 12px Nunito;cursor:pointer}
+body.bigcur12,body.bigcur12 *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 3 L4 33 L12 25 L18 37 L23 35 L17 23 L28 23 Z' fill='%23fff' stroke='%232b2018' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,auto!important}
+</style>`);
+const GIFT12 = [['🍪', 'Печенье', 'Cookies'], ['🪴', 'Кактус', 'A cactus'], ['🖼️', 'Рисунок', 'A drawing'], ['🧶', 'Вязаные варежки', 'Knitted mittens'], ['🍯', 'Мёд с дачи', 'Honey from the dacha'], ['🍎', 'Яблоки', 'Apples'], ['🧁', 'Кекс', 'A cupcake'], ['📚', 'Книга', 'A book'], ['🕯️', 'Свеча', 'A candle'], ['🫙', 'Варенье', 'Jam'], ['🎧', 'Старые наушники', 'Old headphones'], ['🧸', 'Мишка', 'A teddy bear']];
+const STK12 = ['🌻', '🐸', '⭐', '🍄', '🌈', '🦊', '🐝', '🍉', '🚀', '🎈', '🐙', '🌙', '🍀', '🐢', '🔧', '⚡', '🎵', '🧲', '🔋', '🐱', '🌊', '🍒', '🦉', '💾'];
+{ const _acc12 = acceptJob; acceptJob = function () { const j = S.counter; if (j) j.t12 = Date.now(); return _acc12.apply(this, arguments); }; }
+{ const _ojr12b = onJobReturn; onJobReturn = function (c, ph, res) { const r = _ojr12b.apply(this, arguments); try { after12(c, res); } catch (e) {} return r; }; }
+function after12(c, res) { const W = W12(), m = MODEL(c.model), ty = m.type || 'phone', sec = c.t12 ? Math.round((Date.now() - c.t12) / 1000) : 0; let pb = false;
+  if (sec > 5 && res.stars >= 3) { if (!W.best[ty] || sec < W.best[ty]) { pb = !!W.best[ty]; W.best[ty] = sec; } } W.time += sec;
+  // happy streak
+  if (res.stars >= 4) { W.hs++; W.hsMax = Math.max(W.hsMax, W.hs); if (W.hs % 5 === 0) { S.money += 15; setTimeout(() => toast('🔥 ' + W.hs + tr(' довольных подряд! +$15', ' happy in a row! +$15')), 1800); } if (W.hs === 10) unlock('hs12'); } else W.hs = 0;
+  // stickers every 5 repairs
+  W.n++; if (W.n % 5 === 0) { const left = STK12.filter(s => !W.st.includes(s)); if (left.length) { const s = pick(left); W.st.push(s); setTimeout(() => toast(s + ' ' + tr('Новая наклейка в альбом!', 'A new sticker for your album!')), 3200); if (W.st.length === STK12.length) unlock('stk12'); } }
+  // regulars bring gifts
+  if (typeof isRegular === 'function' && isRegular(c.ch) && Math.random() < .3) { const g = pick(GIFT12); W.gifts.unshift({ g: g[0], n: tr(g[1], g[2]), f: L(CHAR(c.ch)), d: S.day }); W.gifts.length = Math.min(W.gifts.length, 40); setTimeout(() => toast(g[0] + ' ' + L(CHAR(c.ch)) + tr(' оставил(а) подарок: ', ' left a gift: ') + tr(g[1], g[2])), 4200); if (W.gifts.length === 5) unlock('gift12'); }
+  // per-day and per-week tallies
+  const tot = (res.pay || 0) + (res.tip || 0) + (res.extra || 0); let d = W.days.find(x => x.d === S.day); if (!d) { d = { d: S.day, n: 0, $: 0 }; W.days.push(d); if (W.days.length > 14) W.days.shift(); } d.n++; d.$ += tot;
+  W.week.n++; W.week.$ += tot; W.week.s += res.stars || 0;
+  receipt12(c, res, sec, pb);
+  if (res.stars >= 5 && S.set.click11 !== false) try { [523, 659, 784, 1046].forEach((f, i) => tone(f, .18, 'triangle', .06, 0, i * .09)); } catch (e) {} else try { tone(1400, .05, 'square', .03); tone(1800, .06, 'square', .025, 0, .06); } catch (e) {} }
+const fmt12 = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function receipt12(c, res, sec, pb) { if (S.set.rcp12 === false) return; const st = document.getElementById('stage'); if (!st) return; const o = document.getElementById('rcp12'); o && o.remove(); const m = MODEL(c.model);
+  st.insertAdjacentHTML('beforeend', `<div id="rcp12"><h4>🧾 ${tr('ЧЕК', 'RECEIPT')} · ${esc(m.name)}</h4><div class="r"><span>${tr('Работа', 'Labor')}</span><b>$${res.pay || 0}</b></div>${res.tip ? `<div class="r"><span>${tr('Чаевые', 'Tip')}</span><b>$${res.tip}</b></div>` : ''}${res.extra ? `<div class="r"><span>${tr('Доплата', 'Extra')}</span><b>$${res.extra}</b></div>` : ''}${sec ? `<div class="r"><span>${tr('Время', 'Time')}</span><b>${fmt12(sec)}</b></div>` : ''}<div class="r t"><span>${tr('Итого', 'Total')}</span><b>$${(res.pay || 0) + (res.tip || 0) + (res.extra || 0)}</b></div><div class="s">${'★'.repeat(res.stars || 0)}${'☆'.repeat(5 - (res.stars || 0))}</div>${pb ? `<div class="pb">🏅 ${tr('Личный рекорд для', 'Personal best for')} «${tr(TYPES[m.type || 'phone'].ru, TYPES[m.type || 'phone'].en)}»!</div>` : ''}</div>`);
+  const el = document.getElementById('rcp12'); RC12 = el.outerHTML; el.remove(); }
+let RC12 = null; setInterval(() => { const st = document.getElementById('stage'), o = document.getElementById('rcp12'); if (UI.modal) { o && o.remove(); return; } if (!RC12 || !st) return; st.insertAdjacentHTML('beforeend', RC12); RC12 = null; const el = document.getElementById('rcp12'); el.onclick = () => el.remove(); setTimeout(() => el.style.opacity = 0, 4600); setTimeout(() => el.remove(), 5300); }, 300);
+// queue: device emoji, regular heart, difficulty dots, sort button; ticket: visit history
+{ const _rp12b = refreshPanel; refreshPanel = function () { const r = _rp12b.apply(this, arguments); try {
+  document.querySelectorAll('.queue .qi').forEach(b => { const j = S.queue[+b.dataset.i]; if (!j || b.dataset.w12) return; b.dataset.w12 = 1; const m = MODEL(j.model); b.querySelector('b').insertAdjacentHTML('beforebegin', `<span class="em12">${EMO12[m.type] || '📱'}</span>`); if (typeof isRegular === 'function' && isRegular(j.ch)) b.querySelector('b').insertAdjacentHTML('afterend', `<span class="reg12" title="${tr('Постоянный клиент', 'Regular')}">♥</span>`); b.insertAdjacentHTML('beforeend', `<span class="dif12" title="${tr('Сложность', 'Difficulty')}">${'●'.repeat(m.tier || 1)}${'○'.repeat(5 - (m.tier || 1))}</span>`); });
+  const h = document.querySelector('.queue .tkh'); if (h && S.queue.length > 1 && !document.getElementById('qs12')) { h.insertAdjacentHTML('beforeend', `<button id="qs12" title="${tr('Сначала постоянные, потом простые', 'Regulars first, then easy')}">⇅ ${tr('сорт.', 'sort')}</button>`); $('#qs12').onclick = () => { S.queue.sort((a, b) => ((isRegular(b.ch) ? 1 : 0) - (isRegular(a.ch) ? 1 : 0)) || ((MODEL(a.model).tier || 1) - (MODEL(b.model).tier || 1))); refreshPanel(); }; }
+  if (S.counter && !document.querySelector('.vis12')) { const rec = S.cust && S.cust[S.counter.ch]; const t = document.querySelector('#ticket .tkh, #ticket h3, #ticket b'); if (rec && rec.v && t) t.insertAdjacentHTML('afterend', `<div class="vis12">🗂 ${tr('Был(а) у тебя', 'Visited you')} ${rec.v} ${tr('раз', 'times')} · ${tr('в среднем', 'avg')} ${(rec.stars / rec.v).toFixed(1)}★</div>`); }
+  } catch (e) {} return r; }; }
+// weekly report on the 7th day
+{ const _nd12b = newDay; newDay = function () { const r = _nd12b.apply(this, arguments); try { const W = W12(); if (S.day % 7 === 1 && W.week.n) { const wk = W.week; W.lastWeek = wk; W.week = { n: 0, $: 0, s: 0 }; setTimeout(() => { if (!UI.modal) week12(wk); }, 1600); } } catch (e) {} return r; }; }
+function week12(wk) { wk = wk || W12().lastWeek || W12().week; modal(`<h2>🗞️ ${tr('Итоги недели', 'Week report')}</h2><div class="kv12"><span>${tr('Ремонтов', 'Repairs')}</span><b>${wk.n}</b><span>${tr('Заработано', 'Earned')}</span><b>$${wk.$}</b><span>${tr('Средняя оценка', 'Average rating')}</span><b>${wk.n ? (wk.s / wk.n).toFixed(1) : '—'}★</b></div><p class="dim">${wk.n >= 15 ? tr('Огромная неделя! Можно и отдохнуть.', 'A huge week! Time to rest a bit.') : tr('Спокойная неделя. Так и надо.', 'A calm week. That is just right.')}</p>`); }
+function openStats12() { const W = W12(), last = []; for (let i = 6; i >= 0; i--) { const d = S.day - i; last.push(W.days.find(x => x.d === d) || { d, n: 0, $: 0 }); } const mx = Math.max(1, ...last.map(x => x.n));
+  let fav = null; for (const [id, rec] of Object.entries(S.cust || {})) if (!fav || rec.v > fav[1].v) fav = [id, rec];
+  const bestRows = Object.entries(W.best).map(([t, s]) => `<span>🏅 ${tr(TYPES[t] ? TYPES[t].ru : t, TYPES[t] ? TYPES[t].en : t)}</span><b>${fmt12(s)}</b>`).join('');
+  modal(`<h2>📊 ${tr('Моя мастерская в цифрах', 'My workshop in numbers')}</h2><h3>${tr('Ремонты за 7 дней', 'Repairs in 7 days')}</h3><div class="bars12">${last.map(x => `<div style="height:${x.n / mx * 100}%"><span>${x.n || ''}</span></div>`).join('')}</div><div class="lbl12">${last.map(x => `<span>${tr('д.', 'd.')}${x.d}</span>`).join('')}</div>
+  <div class="kv12"><span>${tr('Всего ремонтов', 'Total repairs')}</span><b>${W.n}</b><span>${tr('Время за работой', 'Time at work')}</span><b>${Math.round(W.time / 60)} ${tr('мин', 'min')}</b><span>${tr('Довольных подряд (рекорд)', 'Happy in a row (best)')}</span><b>${W.hs} (${W.hsMax})</b>${fav ? `<span>${tr('Самый частый гость', 'Most frequent guest')}</span><b>${esc(L(CHAR(fav[0])))} · ${fav[1].v}</b>` : ''}${bestRows}</div>
+  <div class="hub12"><button class="btn" id="ws1">🎁 ${tr('Полка подарков', 'Gift shelf')} (${W.gifts.length})</button><button class="btn" id="ws2">🌻 ${tr('Альбом наклеек', 'Sticker album')} (${W.st.length}/${STK12.length})</button><button class="btn" id="ws3">🗞️ ${tr('Итоги недели', 'Week report')}</button></div>`, () => { $('#ws1').onclick = gifts12; $('#ws2').onclick = stickers12; $('#ws3').onclick = () => week12(); }); }
+function gifts12() { const W = W12(); modal(`<h2>🎁 ${tr('Полка подарков', 'Gift shelf')}</h2><p class="dim">${tr('Постоянные клиенты иногда что-то приносят.', 'Regulars sometimes bring something.')}</p><div class="mail12">${W.gifts.map(g => `<div>${g.g} ${esc(g.n)}<small>— ${esc(g.f)}, ${tr('день', 'day')} ${g.d}</small></div>`).join('') || `<p class="dim">${tr('Пока пусто.', 'Empty for now.')}</p>`}</div>`); }
+function stickers12() { const W = W12(); modal(`<h2>🌻 ${tr('Альбом наклеек', 'Sticker album')}</h2><p class="dim">${tr('Новая наклейка за каждые 5 ремонтов.', 'A new sticker every 5 repairs.')} ${W.st.length}/${STK12.length}</p><div class="grid12">${STK12.map(s => `<div class="${W.st.includes(s) ? '' : 'no'}">${s}</div>`).join('')}</div>`); }
+setInterval(() => { const j = document.getElementById('bJournal'); if (j && !document.getElementById('bStats12')) { j.insertAdjacentHTML('beforebegin', '<button class="tb" id="bStats12" title="Stats">📊</button>'); document.getElementById('bStats12').onclick = openStats12; } if (S && S.set) { document.body.classList.toggle('bigcur12', !!S.set.bigcur12); const cv = document.getElementById('cv') || document.querySelector('#stage canvas'); const br = S.set.lamp12 || 100; if (cv && cv.style.filter !== (br === 100 ? '' : `brightness(${br / 100})`)) cv.style.filter = br === 100 ? '' : `brightness(${br / 100})`; } }, 700);
+if (typeof MENU86 !== 'undefined') MENU86[4][2].bStats12 = ['📊', 'Статистика, подарки, наклейки', 'Stats, gifts, stickers'];
+ACH.push(['hs12', 'Все довольны', 'Everyone is happy', '10 клиентов подряд на 4★ и выше', '10 customers in a row at 4★+'], ['gift12', 'Любимый мастер', 'Beloved fixer', 'Получи 5 подарков от постоянных', 'Get 5 gifts from regulars'], ['stk12', 'Коллекционер наклеек', 'Sticker collector', 'Собери все 24 наклейки', 'Collect all 24 stickers']);
+{ const _os12b = openSettings; openSettings = function () { _os12b.apply(this, arguments); const box = document.querySelector('#modal .mbox'); if (!box) return; const lamp = S.set.lamp12 || 100;
+  box.insertAdjacentHTML('beforeend', `<div class="set"><label>${tr('Чек после ремонта', 'Receipt after a repair')}</label><button class="btn sm ${S.set.rcp12 !== false ? 'pri' : ''}" id="w12r">${S.set.rcp12 !== false ? tr('Вкл', 'On') : tr('Выкл', 'Off')}</button></div><div class="set"><label>${tr('Крупный курсор', 'Big cursor')}</label><button class="btn sm ${S.set.bigcur12 ? 'pri' : ''}" id="w12c">${S.set.bigcur12 ? tr('Вкл', 'On') : tr('Выкл', 'Off')}</button></div><div class="set"><label>${tr('Яркость лампы', 'Lamp brightness')} ${lamp}%</label><input type="range" min="80" max="130" step="5" value="${lamp}" id="w12l"></div>`);
+  $('#w12r').onclick = () => { S.set.rcp12 = S.set.rcp12 === false; save(); openSettings(); }; $('#w12c').onclick = () => { S.set.bigcur12 = !S.set.bigcur12; save(); openSettings(); }; $('#w12l').onchange = e => { S.set.lamp12 = +e.target.value; save(); openSettings(); }; }; }
 
 // ===== MAIN =====
 let lastTs = 0;

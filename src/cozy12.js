@@ -53,7 +53,7 @@ const LET12 = [['Спасибо! {m} снова как новый. Внук не
 const POLC12 = ['#f4b6a6', '#a6d4f4', '#b8e6b0', '#f4e2a6', '#d8b8f4', '#f4c6e0'];
 { const _ojr12 = onJobReturn; onJobReturn = function (c, ph, res) { const C = C12(); if (C.warm && res.tip) { res.tip = Math.round(res.tip * 1.1); } C.warm = 0; const r = _ojr12.apply(this, arguments);
   try { C.dayFix++; if (C.dayFix === C.goal && !C.goalDone) { C.goalDone = 1; S.money += 20; toast('🎯 ' + tr('Цель дня выполнена! +$20', 'Daily goal done! +$20')); }
-    if (res.stars >= 5) { const cc = CHAR(c.ch), m = MODEL(c.model).name; C.wall.unshift({ n: L(cc), m, d: S.day, e: (MODEL(c.model).type === 'lp' ? '💻' : '📱') }); C.wall.length = Math.min(C.wall.length, 24);
+    if (res.stars >= 5) { const cc = CHAR(c.ch), m = MODEL(c.model).name; C.wall.unshift({ n: L(cc), m, d: S.day, e: (typeof EMO12 !== 'undefined' && EMO12[MODEL(c.model).type]) || '📱' }); C.wall.length = Math.min(C.wall.length, 24);
       if (Math.random() < .35) { C.mail.unshift({ f: L(cc), t: tr(...pick(LET12)).replace('{m}', m), d: S.day, u: 1 }); C.mail.length = Math.min(C.mail.length, 30); if (C.mail.length >= 5) unlock('mail12'); setTimeout(() => toast('💌 ' + tr('Пришло письмо благодарности', 'A thank-you letter arrived')), 2500); }
       hearts12(); } } catch (e) {}
   return r; }; }
