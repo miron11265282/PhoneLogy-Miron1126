@@ -76,8 +76,33 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '12.3';
+const GAME_VER = '12.4';
 const WHATS_NEW = [
+  ["🎨", "Новое окно «Мастерская под себя» (Меню → Мастерская и деньги, кнопка 🎨)", "New Make it yours window"],
+  ["⚪", "Узор коврика: горошек", "Mat pattern: dots"],
+  ["⭐", "Узор коврика: звёзды", "Mat pattern: stars"],
+  ["🌼", "Узор коврика: цветы", "Mat pattern: flowers"],
+  ["🏁", "Узор коврика: клетка", "Mat pattern: checks"],
+  ["🌊", "Узор коврика: волны", "Mat pattern: waves"],
+  ["💗", "Узор коврика: сердечки", "Mat pattern: hearts"],
+  ["🪵", "Рамка окна клиента: дерево", "Customer window frame: wood"],
+  ["🧵", "Рамка окна клиента: кружево", "Customer window frame: lace"],
+  ["🟨", "Рамка окна клиента: латунь", "Customer window frame: brass"],
+  ["🌿", "Рамка окна клиента: садовая", "Customer window frame: garden"],
+  ["🪴", "Цветок на окне: поливай раз в день, и он вырастет из семечка до цветения", "A window plant: water it daily and it grows from a seed to a flower"],
+  ["💧", "Капелька показывает, что цветок пора полить", "A drop shows when the plant needs water"],
+  ["🍂", "Сезонная гирлянда над окном (зима, весна, лето, осень)", "Seasonal garland over the window"],
+  ["🌧️", "Дождь стекает по окну, когда идёт дождь или включены звуки дождя", "Rain runs down the window"],
+  ["🐟", "Угостить кота Винтика ($2) — мурчит и сердечки", "Treat Vintik the cat ($2)"],
+  ["☕", "5 цветов кружки на столе", "5 mug colours"],
+  ["📓", "5 цветов блокнота", "5 notebook colours"],
+  ["📝", "5 цветов стикеров", "5 sticky note colours"],
+  ["🖼️", "Рамки на стене фото: белые, дерево, золото, крафт", "Photo wall frames: white, wood, gold, kraft"],
+  ["🏆", "Полка трофеев: 10 трофеев встают сами за достижения", "Trophy shelf: 10 trophies appear by themselves"],
+  ["🏆", "Достижения «Зелёные руки» и «Свой уголок»", "Achievements Green thumb and My own corner"],
+  ["📓", "Мысль дня в блокноте больше не вылезает за край", "The thought of the day fits the notebook"],
+  ["⭐", "«Мастерская под себя» добавлена в главное меню", "Make it yours added to the start page"],
+  ["🔢", "Итого в v12: 100+ своих улучшений", "Total in v12: 100+ improvements"],
   ["☰", "Новое меню: разделы слева, плитки справа, всё помещается без прокрутки", "New menu: sections on the left, tiles on the right, no scrolling"],
   ["📝", "У каждой плитки короткое пояснение, что там внутри", "Every tile has a short line saying what is inside"],
   ["🗂", "7 понятных разделов вместо длинного списка: Работа, Мастерская и деньги, Люди, Отдых, Успехи, Настройки", "7 clear sections instead of a long list"],

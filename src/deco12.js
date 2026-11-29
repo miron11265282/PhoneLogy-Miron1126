@@ -1,0 +1,62 @@
+// ===== v12.4 make the workshop yours: mat patterns, window frames, a plant that grows, seasonal garland, rain on the window, cat treats, mug and notebook colours, note colours, photo frames, trophy shelf =====
+function D12() { if (!S) return {}; return S.d12 = S.d12 || { plant: 0, water: -1, treats: 0, tro: [] }; }
+const PAT12 = [['none', '▫️', 'Без узора', 'Plain'], ['dots', '⚪', 'Горошек', 'Dots'], ['stars', '⭐', 'Звёзды', 'Stars'], ['flowers', '🌼', 'Цветы', 'Flowers'], ['checks', '🏁', 'Клетка', 'Checks'], ['waves', '🌊', 'Волны', 'Waves'], ['hearts', '💗', 'Сердечки', 'Hearts']];
+const FRM12 = [['none', 'Простая', 'Simple'], ['wood', 'Дерево', 'Wood'], ['lace', 'Кружево', 'Lace'], ['brass', 'Латунь', 'Brass'], ['garden', 'Садовая', 'Garden']];
+const MUG12 = ['#e8743b', '#5b8fb9', '#7aa65a', '#d45d79', '#f2c14e'], NB12 = ['#fbf3e1', '#e6f0fa', '#fdeaf0', '#eef6e4', '#fff6cc'], NC12 = ['#fff3a8', '#ffd1dc', '#cfe8ff', '#d6f5c9', '#ffe0b8'];
+const PLANT12 = ['🌰', '🌱', '🌿', '🪴', '🌷', '🌸'];
+document.head.insertAdjacentHTML('beforeend', `<style>
+#pcard.fr12-wood{box-shadow:0 0 0 8px #8a5a34,0 0 0 11px #5e3a1e,0 12px 28px rgba(0,0,0,.35)!important}
+#pcard.fr12-lace{box-shadow:0 0 0 6px #fffaf0,0 0 0 9px #e7d6b8,0 12px 28px rgba(0,0,0,.3)!important;outline:2px dotted #e0c9a2;outline-offset:3px}
+#pcard.fr12-brass{box-shadow:0 0 0 6px #c9a14a,0 0 0 9px #8f6d25,0 12px 28px rgba(0,0,0,.35)!important}
+#pcard.fr12-garden{box-shadow:0 0 0 7px #7aa65a,0 0 0 10px #4f7a3a,0 12px 28px rgba(0,0,0,.3)!important}
+#plant12{position:absolute;left:10px;top:150px;z-index:4;font-size:34px;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3));transition:transform .2s;user-select:none}#plant12:hover{transform:scale(1.15) rotate(-4deg)}
+#plant12 .w{position:absolute;left:30px;top:-8px;font-size:16px}
+#gar12{position:absolute;left:0;right:0;top:2px;z-index:4;text-align:center;font-size:18px;letter-spacing:10px;pointer-events:none;opacity:.9}
+#rain12{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:18px 18px 0 0;height:265px;background:repeating-linear-gradient(105deg,transparent 0 18px,rgba(200,220,255,.25) 18px 19px);background-size:200% 200%;animation:rn12 .6s linear infinite}
+@keyframes rn12{to{background-position:-40px 120px}}
+.sw12{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}.sw12 button{width:44px;height:44px;border-radius:12px;border:3px solid #fffaf0;box-shadow:0 0 0 2px #e3d2b2;cursor:pointer;font-size:20px}.sw12 button.on{box-shadow:0 0 0 3px #d0602a}
+.opt12{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.opt12 button{border:0;border-radius:12px;background:#fffaf0;box-shadow:0 2px 0 #e3d2b2;padding:8px 12px;font:800 14px Nunito;color:#2b2018;cursor:pointer}.opt12 button.on{background:#d0602a;color:#fff}
+.tro12{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:10px}.tro12 div{background:linear-gradient(#f7ecd6,#ead9bb);border-radius:14px;padding:10px 6px;text-align:center;color:#2b2018;font:800 12px Nunito;box-shadow:inset 0 -6px 0 #cdb48a}.tro12 div i{display:block;font-size:34px;font-style:normal;margin-bottom:4px}.tro12 div.no{filter:grayscale(1);opacity:.35}
+.pol12.f-wood div{background:#d9b48a}.pol12.f-gold div{background:#f3dc9a;border:3px solid #c9a14a}.pol12.f-kraft div{background:#e9dcc3}
+</style>`);
+// mat patterns baked into the cached desk
+let _pat12 = null; { const _bd12 = buildDesk; buildDesk = function () { const pt = (S && S.set && S.set.pat12) || 'none'; if (pt !== _pat12) { _pat12 = pt; deskCache = null; deskKey = ''; } const before = deskCache; _bd12.apply(this, arguments); if (deskCache === before || pt === 'none') return;
+  try { const g = deskCache.getContext('2d'), M = MAT, light = lum(S.decor.mat || '#c0663f') > .45; g.save(); g.setTransform(2, 0, 0, 2, 0, 0); g.beginPath(); g.roundRect(M.x + 12, M.y + 12, M.w - 24, M.h - 24, 14); g.clip(); g.fillStyle = g.strokeStyle = light ? 'rgba(60,30,10,.10)' : 'rgba(255,255,255,.11)'; g.lineWidth = 2;
+    if (pt === 'checks') { for (let x = M.x; x < M.x + M.w; x += 40) for (let y = M.y; y < M.y + M.h; y += 40) if (((x - M.x) / 40 + (y - M.y) / 40) % 2 === 0) g.fillRect(x, y, 40, 40); }
+    else if (pt === 'waves') { for (let y = M.y + 20; y < M.y + M.h; y += 34) { g.beginPath(); for (let x = M.x; x <= M.x + M.w; x += 8) g.lineTo(x, y + Math.sin(x / 26) * 6); g.stroke(); } }
+    else { const ch = { dots: null, stars: '★', flowers: '✿', hearts: '♥' }[pt]; g.font = '22px sans-serif'; g.textAlign = 'center'; for (let y = M.y + 30, r = 0; y < M.y + M.h; y += 56, r++) for (let x = M.x + 30 + (r % 2) * 28; x < M.x + M.w; x += 56) { if (ch) g.fillText(ch, x, y + 8); else { g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); } } }
+    g.restore(); } catch (e) {} }; }
+// window card: frame, plant, garland, rain
+function season12() { const m = new Date().getMonth(); return m === 11 || m < 2 ? '❄️🎄❄️⭐❄️🎄❄️' : m < 5 ? '🌷🌼🌷🌸🌷🌼🌷' : m < 8 ? '☀️🍉🌻🍉☀️' : '🍁🍂🎃🍂🍁'; }
+setInterval(() => { if (!S || !S.set) return; const pc = document.getElementById('pcard'); if (!pc) return; const f = S.set.frm12 || 'none'; FRM12.forEach(x => pc.classList.toggle('fr12-' + x[0], x[0] === f));
+  let pl = document.getElementById('plant12'); if (S.set.plant12 !== false && S.started) { const D = D12(); if (!pl) { pc.insertAdjacentHTML('beforeend', '<div id="plant12"></div>'); pl = document.getElementById('plant12'); pl.onclick = water12; } const st = PLANT12[Math.min(PLANT12.length - 1, Math.floor(D.plant / 3))], need = D.water !== S.day; const h = st + (need ? '<span class="w">💧</span>' : ''); if (pl.innerHTML !== h) pl.innerHTML = h; pl.title = need ? tr('Полить цветок', 'Water the plant') : tr('Политый. Растёт!', 'Watered. Growing!'); } else if (pl) pl.remove();
+  let gr = document.getElementById('gar12'); if (S.set.gar12 !== false) { if (!gr) { pc.insertAdjacentHTML('beforeend', '<div id="gar12"></div>'); gr = document.getElementById('gar12'); } const s = season12(); if (gr.textContent !== s) gr.textContent = s; } else if (gr) gr.remove();
+  let rn = document.getElementById('rain12'); const raining = S.set.amb12 === 'rain' || S.wx === 'rain'; if (raining && !rn) pc.insertAdjacentHTML('beforeend', '<div id="rain12"></div>'); else if (!raining && rn) rn.remove(); }, 800);
+function water12() { const D = D12(); if (D.water === S.day) { toast('🌿 ' + tr('Уже полит сегодня. Завтра ещё!', 'Already watered today. Again tomorrow!')); return; } D.water = S.day; D.plant++; const st = Math.floor(D.plant / 3); try { tone(900, .15, 'sine', .05, -300); } catch (e) {} toast('💧 ' + (D.plant % 3 === 0 && st < PLANT12.length ? tr('Цветок подрос!', 'The plant grew!') : tr('Полил цветок', 'Watered the plant'))); if (st >= PLANT12.length - 1) unlock('plant12'); save(); }
+// cat treats
+function treat12() { if (S.money < 2) { toast(tr('Не хватает денег', 'Not enough money')); return; } if (!S.owned.catbed) { toast(tr('Сначала купи лежанку — придёт кот', 'Buy a cat bed first, the cat will come')); return; } S.money -= 2; const D = D12(); D.treats++; for (let i = 0; i < 6; i++) CAT.hearts.push({ x: CAT.x - 50 + Math.random() * 100, y: CAT.y - 40 - i * 8, l: 1.4 }); try { SFX.purr(); } catch (e) {} toast('🐟 ' + tr('Винтик доволен и мурчит', 'Vintik is happy and purring')); if (typeof updTop === 'function') updTop(); save(); }
+// trophies from milestones
+const TRO12 = [['🔧', 'Первые 10 ремонтов', '10 repairs', () => (S.stats.fixed || 0) >= 10], ['🛠', '50 ремонтов', '50 repairs', () => (S.stats.fixed || 0) >= 50], ['⚙️', '250 ремонтов', '250 repairs', () => (S.stats.fixed || 0) >= 250], ['💰', '$1000 в кармане', '$1000 in pocket', () => S.money >= 1000], ['💎', '$10 000 в кармане', '$10,000 in pocket', () => S.money >= 10000], ['📅', 'Неделя работы', 'A week of work', () => S.day >= 7], ['🗓', 'Месяц работы', 'A month of work', () => S.day >= 30], ['⭐', 'Уровень 5', 'Level 5', () => S.level >= 5], ['🌟', 'Уровень 10', 'Level 10', () => S.level >= 10], ['🐈', 'Друг кота', 'Cat friend', () => (S.stats.cat || 0) >= 100]];
+function trophies12() { const D = D12(); TRO12.forEach((t, i) => { try { if (!D.tro.includes(i) && t[3]()) { D.tro.push(i); toast('🏆 ' + tr('Новый трофей на полке: ', 'New trophy on the shelf: ') + tr(t[1], t[2])); } } catch (e) {} }); }
+setInterval(() => { if (S && S.started && S.stats) trophies12(); }, 5000);
+// hub
+function openDeco12() { const s = S.set, D = D12(); const opt = (k, list, cur) => list.map(x => `<button class="${cur === x[0] ? 'on' : ''}" data-k="${k}" data-v="${x[0]}">${x.length > 3 ? x[1] + ' ' + tr(x[2], x[3]) : tr(x[1], x[2])}</button>`).join('');
+  const sw = (k, list, cur) => list.map((c, i) => `<button class="${cur === i ? 'on' : ''}" style="background:${c}" data-k="${k}" data-v="${i}"></button>`).join('');
+  modal(`<h2>🎨 ${tr('Мастерская под себя', 'Make it yours')}</h2>
+  <h3>${tr('Узор коврика', 'Mat pattern')}</h3><div class="opt12">${opt('pat12', PAT12, s.pat12 || 'none')}</div>
+  <h3>${tr('Рамка окна клиента', 'Customer window frame')}</h3><div class="opt12">${opt('frm12', FRM12, s.frm12 || 'none')}</div>
+  <h3>${tr('Кружка', 'Mug')}</h3><div class="sw12">${sw('mug12', MUG12, s.mug12 || 0)}</div>
+  <h3>${tr('Блокнот', 'Notebook')}</h3><div class="sw12">${sw('nb12', NB12, s.nb12 || 0)}</div>
+  <h3>${tr('Цвет новых заметок', 'New note colour')}</h3><div class="sw12">${sw('nc12', NC12, s.nc12 || 0)}</div>
+  <h3>${tr('Рамки на стене фото', 'Photo wall frames')}</h3><div class="opt12">${opt('pf12', [['white', 'Белые', 'White'], ['wood', 'Дерево', 'Wood'], ['gold', 'Золото', 'Gold'], ['kraft', 'Крафт', 'Kraft']], s.pf12 || 'white')}</div>
+  <div class="opt12"><button data-t="plant12" class="${s.plant12 !== false ? 'on' : ''}">🪴 ${tr('Цветок на окне', 'Window plant')}</button><button data-t="gar12" class="${s.gar12 !== false ? 'on' : ''}">${season12().slice(0, 2)} ${tr('Сезонная гирлянда', 'Seasonal garland')}</button><button id="tr12">🐟 ${tr('Угостить кота', 'Treat the cat')} $2</button><button id="ts12">🏆 ${tr('Полка трофеев', 'Trophy shelf')} (${D.tro.length}/${TRO12.length})</button></div>`, () => {
+  document.querySelectorAll('#modal [data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; s[k] = /^(mug12|nb12|nc12)$/.test(k) ? +b.dataset.v : b.dataset.v; const n = ['pat12', 'frm12', 'mug12', 'nb12', 'pf12'].filter(x => s[x] && s[x] !== 'none' && s[x] !== 'white').length; if (n >= 4) unlock('deco12'); save(); openDeco12(); });
+  document.querySelectorAll('#modal [data-t]').forEach(b => b.onclick = () => { const k = b.dataset.t; s[k] = s[k] === false; save(); openDeco12(); });
+  $('#tr12').onclick = treat12; $('#ts12').onclick = shelf12; }); }
+function shelf12() { const D = D12(); trophies12(); modal(`<h2>🏆 ${tr('Полка трофеев', 'Trophy shelf')}</h2><p class="dim">${tr('Трофеи встают на полку сами, когда ты чего-то достигаешь.', 'Trophies appear on their own when you reach milestones.')}</p><div class="tro12">${TRO12.map((t, i) => `<div class="${D.tro.includes(i) ? '' : 'no'}"><i>${t[0]}</i>${tr(t[1], t[2])}</div>`).join('')}</div>`); }
+// note colours and photo wall frames
+{ const _an12 = addNote12; addNote12 = function () { const r = _an12.apply(this, arguments); const n = C12().notes; if (n.length) { n[n.length - 1].c = NC12[S.set.nc12 || 0]; save(); notes12(); } return r; }; }
+setInterval(() => { document.querySelectorAll('.note12').forEach(el => { const n = (C12().notes || [])[+el.dataset.i]; if (n && n.c && el.style.background !== n.c) el.style.background = n.c; }); const w = document.querySelector('.pol12'); if (w && S) { const f = 'f-' + (S.set.pf12 || 'white'); if (!w.classList.contains(f)) w.classList.add(f); } }, 400);
+setInterval(() => { const j = document.getElementById('bJournal'); if (j && !document.getElementById('bDeco12')) { j.insertAdjacentHTML('beforebegin', '<button class="tb" id="bDeco12" title="Make it yours">🎨</button>'); document.getElementById('bDeco12').onclick = openDeco12; } }, 700);
+if (typeof MENU12 !== 'undefined') { MENU12.find(g => g[0] === 'shop')[4].splice(1, 0, 'bDeco12'); MI12.bDeco12 = ['🎨', 'Мастерская под себя', 'Make it yours', 'Узор коврика, рамки, цветок, кот', 'Mat pattern, frames, plant, cat']; CORE12.splice(3, 0, 'bDeco12'); }
+ACH.push(['plant12', 'Зелёные руки', 'Green thumb', 'Вырасти цветок на окне до цветения', 'Grow the window plant until it blooms'], ['deco12', 'Свой уголок', 'My own corner', 'Настрой 4 вещи в «Мастерской под себя»', 'Customise 4 things in Make it yours']);
