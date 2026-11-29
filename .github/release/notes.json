@@ -1,0 +1,285 @@
+{
+ "titles": {
+  "12.8": "Different faces",
+  "12.7": "Step-by-step repair plan",
+  "12.6": "Clear how-to-fix",
+  "12.5": "Small comforts",
+  "12.4": "Your workshop, your style",
+  "12.3": "A clearer menu",
+  "12.2": "A good working day",
+  "12.1": "Cozy corner",
+  "12.0": "Cozy and readable",
+  "11.5": "20 small conveniences",
+  "11.4": "Co-op repair online",
+  "11.3": "Season 2: Mikhalych's Notebook",
+  "11.2": "Walkie-talkies, cordless phones, synths and a career",
+  "11.1": "Slow-mo soldering, a living board, faces",
+  "11.0": "A neat and tidy interface",
+  "10.6": "Event of the month, postcards, secrets and a day off",
+  "10.5": "Recipe book, record player and street sounds",
+  "10.4": "Diary, letters and a break room",
+  "10.3": "Cozy workshop",
+  "10.2": "Living customers",
+  "10.1": "Repair feel",
+  "10.0": "Deep repair and hints",
+  "9.4": "Reminders and comfort",
+  "9.3": "Your repair master",
+  "9.2": "Retro, future and new customers",
+  "9.1": "Hand-drawn icons",
+  "9.0": "Pleasant repairs and live music",
+  "8.6": "A clean interface",
+  "8.5": "Website, trailer, logo and community",
+  "8.4": "Modes, tutorial, trophies and online",
+  "8.3": "Look and sound",
+  "8.2": "Business and life",
+  "8.1": "People and stories",
+  "8.0": "The lab",
+  "7.8": "Touch controls, Android, Mac and Linux",
+  "7.7": "After work",
+  "7.6": "Pets, stock market and prestige",
+  "7.5": "Comfort, saves and mods",
+  "7.4": "Story campaign «Shadows of the District»",
+  "7.3": "Your own workshop",
+  "7.2": "36 gadgets and micro-soldering",
+  "7.0": "New graphics and online",
+  "6.4": "The city",
+  "6.2": "Master's bench and thermal camera",
+  "6.1": "Living faces and stories",
+  "6.0": "Assembly check, phone OS and mini-games",
+  "5.3": "Unique insides for every device",
+  "5.2": "Service menu and auto-update",
+  "5.1": "Windows version",
+  "5.0": "The cozy workshop opens"
+ },
+ "titles_ru": {
+  "7.8": "Сенсорное управление, Android, Mac и Linux",
+  "7.7": "После работы",
+  "7.6": "Питомцы, биржа и престиж",
+  "7.5": "Удобство, сохранения и моды",
+  "7.4": "Сюжетная кампания «Тени района»",
+  "7.3": "Своя мастерская",
+  "7.2": "36 гаджетов и микропайка",
+  "7.0": "Новая графика и онлайн",
+  "6.4": "Город",
+  "6.2": "Стенд мастера и тепловизор",
+  "6.1": "Живые лица и сюжет",
+  "6.0": "Проверка сборки, ОС телефонов и мини-игры",
+  "5.3": "Свои внутренности у каждого устройства",
+  "5.2": "Сервисное меню и автообновление",
+  "5.1": "Версия для Windows",
+  "5.0": "Мастерская открылась"
+ },
+ "items": {
+  "7.8": [
+   "📱 **Touch controls**: tap, hold and drag (screws, cables, brush), long press opens the part menu, two fingers to zoom and pan.",
+   "🤖 **Android**: PhoneLogy-Android.apk. Allow «unknown sources» when installing.",
+   "🍏 **Mac**: PhoneLogy-Mac-arm64.dmg (M1–M4) and PhoneLogy-Mac-x64.dmg (Intel). First launch: right-click → «Open».",
+   "🐧 **Linux**: PhoneLogy-Linux.AppImage and PhoneLogy-Linux.deb."
+  ],
+  "7.7": [
+   "🛋 **After work** (N key or 🛋 at the top): your own flat with furniture.",
+   "🎸 **Guitar**: a rhythm game on the D F J K keys.",
+   "🍳 **Kitchen**: remember the recipe and take the dish off the heat in time; lunch gives +10% tips.",
+   "🎣 **Fishing**: strike at the right moment, a rare giant catfish, fish can be sold.",
+   "🕹 **«Catch the screws» arcade**: points turn into money.",
+   "🚶 **Walks** through five places in the city with random meetings and finds.",
+   "🤝 **Friendship** with regular customers: gifts, 4 levels, best friends bring new customers.",
+   "🎟 **Free season pass**: 20 reward tiers and titles.",
+   "🎵 **Playlists** and **music for the time of day**.",
+   "🏆 7 new achievements."
+  ],
+  "7.6": [
+   "🐕 **Customers with pets**: dog, cat, parrot, hamster, puppy. They get in the way: drop tools, strip screws, smudge the case. Treat the pet ($2) and it dozes off, and the owner leaves a tip.",
+   "📈 **Stock market** (L key or 📈 at the top): 5 made-up companies, prices change daily and follow city news.",
+   "📊 **Inflation**: repair and part prices rise together (up to 30%).",
+   "📦 **Wholesale card**: parts −15% for a week.",
+   "🛡 **Insurance**: returns 80% of police fines and saves you from debt once.",
+   "💥 **Bankruptcy**: with debt over $300 you lose staff, branches and shares.",
+   "🧺 **Collections**: 24 finds inside devices in 4 sets, $200 for a full set.",
+   "📜 **Master certificates** per device family (+5%) and ⭐ **prestige** at the top level (+10% forever).",
+   "🏆 7 new achievements."
+  ],
+  "7.5": [
+   "🧩 **Comfort window** (U key or 🧩 at the top).",
+   "💾 **3 save slots**, download a save to a file and load it back.",
+   "↶ **Ctrl+Z** undoes the last device action (screw, part, purchase).",
+   "⌨️ **Key rebinding** for every tool and window, works with any keyboard layout.",
+   "🎚 **Difficulty**: easy, normal, hard. Change it any time.",
+   "✏️ **Device editor** (base, name, case and frame colour, price) and **customer editor** (looks, temper, own greeting). Your creations come to the workshop.",
+   "📦 **Mods**: export your devices and customers to .json and share them, load a friend's mod. Data only, no code.",
+   "📸 **Photo mode** (F2): a PNG snapshot of the desk.",
+   "🐞 Fixed: story customers, stars and warranty complaints did not arrive after the tutorial."
+  ],
+  "7.4": [
+   "📖 **Story campaign «Shadows of the District»** (K key or 📖 at the top): 8 chapters, each with a choice. Captain Sokolova, hacker Zero and fence Scar. Decisions build up «Law» and «Shadow».",
+   "🏁 **Three endings**: «Honest master» (+20% pay), «King of the shadows» (parts −15%, pricier hacks), «My own way» (+$500 and a skill). The campaign can be replayed.",
+   "💻 **New hacks**: port scanner, decryptor, firewall. Three difficulty levels, practice in the «Terminal» tab.",
+   "📵 **Stolen phones**: «Check IMEI» button on the customer card. Hand it to the police for +$40 and karma, or fix it quietly for +30% while suspicion grows.",
+   "🚔 **Police inspections**: high suspicion brings an inspection and a fine.",
+   "🏆 6 new achievements."
+  ],
+  "7.3": [
+   "🏠 **Your own workshop** (W key or 🏠 at the top): furniture on a 10×6 grid, 12 items, 6+ items give bigger tips.",
+   "🚪 **Rooms**: storage (parts −10%), break room (aquarium, coffee machine), second and third desk, classroom.",
+   "👷 **Staff**: masters repair on their own and bring money, they level up; apprentices learn and become masters. Wages every day.",
+   "🏙 **Branches** in 5 city districts (from level 5): income depends on your rating.",
+   "🪴 **Coziness**: water the plants, feed the fish, clean up (mini-game), coffee speeds up your hands, a day off. Dirt scares customers away.",
+   "🧑‍🔧 **Your own master**: face, skin, hairstyle, hair colour, uniform, glasses, beard. A **sign** with your text, icon and colour.",
+   "🏆 7 new achievements."
+  ],
+  "7.2": [
+   "🛸 **36 new devices of 12 types**: headphones, drones, cameras, VR headsets, fitness bands, routers, gamepads, e-readers, speakers, power banks, e-scooters, convertible tablets. Each has its own insides and look. 211 devices in total.",
+   "🔬 **Micro-soldering**: a broken part (speaker, camera, cable, port, motors, fan) can be restored under the microscope instead of buying a new one.",
+   "🧴 **Thermal paste**: dries out in laptops, replaced on the bench.",
+   "🪁 New faults: bent propeller, scratched lens, dried thermal paste."
+  ],
+  "7.0": [
+   "✨ **New graphics**: green repair mat, textured wooden desk, soft shadows under parts, glass glare, hot-air smoke, dust in the lamp light, materials for the tray and magnetic mat.",
+   "🌐 **Online on our own server**: live player rating, live weekly tournament, shared chat, part trading and gifts, visiting other workshops, streaming your repair.",
+   "🎨 **New website style**: light design, fresh screenshots.",
+   "🛠 Fixed: the web version sometimes missed updates because of the cache."
+  ],
+  "6.4": [
+   "🏙 **City** (M key): a map with house calls, a junkyard, competitors, ads, a TV centre and the tax office.",
+   "🚗 **House calls** pay 1.6× more. Once a day you can find a broken device at the **junkyard**.",
+   "📺 **Morning news** changes the day: downpours, heat, ice, part sales, festivals.",
+   "🏪 **Competitors** with ratings, **ads**, a 10% weekly **tax**. **Karma** affects the flow of customers.",
+   "🎨 **Themes** and text size.",
+   "🎮 **Gamepad** support.",
+   "👤 **Profile** (P), 🏆 **weekly tournament** with prizes and a **daily challenge**.",
+   "📜 **Version history** in the game, a **wiki** and an updates page on the website."
+  ],
+  "6.2": [
+   "🌡 **Thermal camera** (I key, shop from level 3): power the device on and faulty parts glow as hot spots.",
+   "🛠 **Master's bench** (B key): oscilloscope, chip reballing, port resoldering, calibration, tool maintenance.",
+   "🔥 New faults: «chip lifted» and «loose port». Both can be fixed on the bench without replacing the board.",
+   "🎯 **Calibration** after replacing a screen, battery or sticks. Without it you get one star less.",
+   "🧩 **Copy parts** cost half as much but can be faulty. The magnifier spots fakes.",
+   "🔧 **Tool wear**: a bar under the icon; a worn tool slips."
+  ],
+  "6.1": [
+   "🙂 **Living faces**: emotions, smooth blinking, tears, head sway, different clothes and ages.",
+   "⭐ **10 made-up parody stars** (Filya Blesk, MC Batareyka, Skibidi Petya…): fix a star's phone and your fame grows.",
+   "📖 **Story customers**: Anya, Petrovich and Oleg come back with new devices.",
+   "🛠 **Warranty**: a bad repair brings the customer back with a complaint, and you fix it for free."
+  ],
+  "6.0": [
+   "⚠ **Assembly check**: loose screws and unclipped cables are highlighted, the cover won't close over them. **C** key checks everything before powering on.",
+   "📱 **Every brand has its own OS**: aiOS, One YI, Andro, MIYU, HarmoniOS, OksygenOS, S40 on feature phones, Windows-like «Okna» on laptops. Lock screen and the customer's passcode (ask them!), service code `*#0*#`.",
+   "💬 Customers' private photos, chats and notes. Peek and they may get upset, don't peek and your karma goes up.",
+   "🧪 New tests: Wi-Fi and Bluetooth, GPS on a map, fingerprint, battery graph, different cables, antivirus, firmware update, factory reset, test call, ringtones.",
+   "🎮 **22 mini-games** on customers' phones: snake, bird, breakout, pong, memory, whack-a-mole, tic-tac-toe, minesweeper, 2048, Simon, reaction, catcher, dodge, tower, clicker, counting, colours, maze, bubbles, jumper, shooting gallery, 15-puzzle.",
+   "✨ «What's new» window after an update."
+  ]
+ },
+ "v5": {
+  "5.3": {
+   "ru": [
+    "🔧 У каждого типа устройства свои внутренности: клавиатурная плёнка и антенна у кнопочных, петля у раскладушек, батарейки AA и слот картриджа у Game Kid, жёсткий диск и колесо у iPud, вибромотор у пейджера, батарейка-таблетка у тамагочи, корона и катушка зарядки у часов, две батареи у планшетов и складных, тепловая трубка у ноутбуков",
+    "🧩 Разные платы, винты и порядок разборки у моделей",
+    "🔥 7 новых поломок: залипшие кнопки, нет сети, шлейф петли, колесо, щёлкающий диск, грязный слот картриджа, мотор привода"
+   ],
+   "en": [
+    "🔧 Every device type has its own insides: keypad membrane and antenna in feature phones, hinge in flip phones, AA batteries and a cartridge slot in Game Kid, hard drive and click wheel in iPud, vibration motor in pagers, coin cell in tamagotchi, crown and charging coil in watches, two batteries in tablets and foldables, heat pipe in laptops",
+    "🧩 Different boards, screws and disassembly order per model",
+    "🔥 7 new faults: sticky buttons, no signal, hinge cable, click wheel, clicking drive, dirty cartridge slot, drive motor"
+   ]
+  },
+  "5.2": {
+   "ru": [
+    "📱 Сервисное меню телефона (клавиша O): включи устройство клиента и проверь экран, тачскрин, динамик, микрофон, камеру, вибрацию, кнопки, датчики, батарею, зарядку, сеть, диск, кулер, стики",
+    "🖼 Можно заглянуть в галерею и заметки, но клиент может обидеться",
+    "🧑 Новые лица и причёски у всех 245 клиентов",
+    "🔄 Установщик теперь обновляется сам: новая версия скачивается в фоне, игра предлагает перезапуститься"
+   ],
+   "en": [
+    "📱 Phone service menu (O key): power on the customer's device and test the screen, touch, speaker, mic, camera, vibration, buttons, sensors, battery, charging, network, storage, fan, sticks",
+    "🖼 You can peek at the gallery and notes, but the customer may get upset",
+    "🧑 New faces and hairstyles for all 245 customers",
+    "🔄 The installer now updates itself: new versions download in the background and the game offers to restart"
+   ]
+  },
+  "5.1": {
+   "ru": [
+    "🪟 Первая версия для Windows: установщик с ярлыком на рабочем столе и в Пуске, и портативная версия без установки",
+    "🖥 Игра запускается на весь экран (F11 — оконный режим) и работает без интернета",
+    "📦 PhoneLogy-Web.zip — та же игра для браузера"
+   ],
+   "en": [
+    "🪟 First Windows version: an installer with desktop and Start menu shortcuts, plus a portable build",
+    "🖥 Starts full screen (F11 for windowed) and works offline",
+    "📦 PhoneLogy-Web.zip: the same game for the browser"
+   ]
+  },
+  "5.0": {
+   "ru": [
+    "📱 175 устройств 9 типов: смартфоны, кнопочные, раскладушки, складные, планшеты, часы, ноутбуки, консоли, ретро",
+    "🙂 245 клиентов с разными лицами и голосами: торг, болтовня, отзывы, постоянные клиенты, скрытые поломки",
+    "🔍 Зум колёсиком, винты закручиваются проведением мыши, ошибки с последствиями",
+    "🌦 Заставка, своё название мастерской, погода, день и ночь, праздники, питомцы",
+    "📓 Журнал, навыки, задания, аукцион, банк, помощник, песочница",
+    "🏆 48 достижений и общий рейтинг"
+   ],
+   "en": [
+    "📱 175 devices of 9 types: smartphones, feature phones, flip phones, foldables, tablets, watches, laptops, consoles, retro",
+    "🙂 245 customers with their own faces and voices: haggling, small talk, reviews, regulars, hidden faults",
+    "🔍 Mouse-wheel zoom, screws turn as you drag the mouse, mistakes have consequences",
+    "🌦 Intro screen, your own workshop name, weather, day and night, holidays, pets",
+    "📓 Journal, skills, tasks, auction, bank, assistant, sandbox",
+    "🏆 48 achievements and a global leaderboard"
+   ]
+  }
+ },
+ "images": {
+  "12.8": "media:faces",
+  "12.7": "media:plan",
+  "12.6": "media:how",
+  "12.5": "media:repair",
+  "12.4": "media:deco",
+  "12.3": "media:menu",
+  "12.2": "media:console",
+  "12.1": "media:cozy",
+  "12.0": "media:title",
+  "11.5": "media:laptop",
+  "11.4": "media:coop",
+  "11.3": "media:story",
+  "11.2": "media:career",
+  "11.1": "media:bench",
+  "11.0": "media:shop",
+  "10.6": "media:games10",
+  "10.5": "media:radio",
+  "10.4": "media:home",
+  "10.3": "media:workshop",
+  "10.2": "docs:faces.jpg",
+  "10.1": "media:feel",
+  "10.0": "media:lab",
+  "9.4": "media:ach",
+  "9.3": "media:look",
+  "9.2": "docs:classic.jpg",
+  "9.1": "docs:g_v90_hover.jpg",
+  "9.0": "docs:g_v90_conn.jpg",
+  "8.6": "docs:g_v86_glue.jpg",
+  "8.5": "docs:trailer.jpg",
+  "8.4": "docs:v84_lesson.jpg",
+  "8.3": "docs:v83_3d.jpg",
+  "8.2": "docs:v82_me.jpg",
+  "8.1": "docs:v81_c2_1.jpg",
+  "8.0": "docs:v8_usonic.jpg",
+  "7.8": "media:modes",
+  "7.7": "media:home",
+  "7.6": "media:life",
+  "7.5": "media:comfort",
+  "7.4": "media:story",
+  "7.3": "media:workshop",
+  "7.2": "media:console",
+  "7.0": "media:repair",
+  "6.4": "media:city",
+  "6.2": "media:bench",
+  "6.1": "docs:faces.jpg",
+  "6.0": "docs:hack.jpg",
+  "5.3": "docs:laptop.jpg",
+  "5.2": "docs:aifone.jpg",
+  "5.1": "docs:devices.jpg",
+  "5.0": "docs:hero.jpg"
+ }
+}

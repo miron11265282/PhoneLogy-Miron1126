@@ -36,3 +36,12 @@ jobs:
             desktop/dist/latest.yml
             desktop/dist/PhoneLogy-Portable.exe
             PhoneLogy-Web.zip
+      - name: Pretty release notes (RU + EN, pictures)
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: |
+          python .github/release/body.py "${{ inputs.tag }}" > release_body.md
+          gh release edit "${{ inputs.tag }}" --repo "${{ github.repository }}" --notes-file release_body.md --title "$(python .github/release/body.py "${{ inputs.tag }}" --title)"
