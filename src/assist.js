@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '11.1';
+const GAME_VER = '11.2';
 const WHATS_NEW = [
+  ["📻", "Новые устройства: рации, домашние радиотелефоны и карманные синтезаторы (6 моделей) со своими историями клиентов", "New devices: walkie-talkies, cordless home phones and pocket synths (6 models) with their own customer stories"],
+  ["🪜", "Карьера: ученик, подмастерье, мастер, старший мастер, владелец мастерской, владелец сети", "Career: apprentice, journeyman, master, senior master, workshop owner, chain owner"],
+  ["🎁", "Каждое звание даёт бонус: чаевые, скидка на детали, оплата выше", "Every rank gives a perk: tips, cheaper parts, higher pay"],
+  ["🧑‍🔧", "Новый фартук мастера на каждое звание, значок звания рядом с уровнем", "A new apron for the master at every rank, a rank badge next to your level"],
+  ["🏆", "5 новых достижений за звания", "5 new rank achievements"],
   ["⏱", "Замедление при пайке: держи Пробел или Shift на стенде (пайка разъёма, реболл, микропайка). Запас фокуса восстанавливается", "Slow motion while soldering: hold Space or Shift on the bench (port solder, reball, microsolder). Focus refills"],
   ["🔬", "На платах появились мелкие детали: резисторы, конденсаторы, тестовые площадки, переходные отверстия, дорожки, кварц, экран, маркировка", "Boards now show fine detail: resistors, capacitors, test pads, vias, traces, a crystal, a shield can and silkscreen labels"],
   ["🙂", "Лица красивее: глаза с радужкой и вторым бликом, складка века, блик на носу и губах, мягкие тени без резких краёв", "Nicer faces: detailed irises with a second catchlight, lid crease, nose and lip highlights, soft shadows"],

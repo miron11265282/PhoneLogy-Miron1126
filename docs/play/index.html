@@ -4842,8 +4842,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '11.1';
+const GAME_VER = '11.2';
 const WHATS_NEW = [
+  ["📻", "Новые устройства: рации, домашние радиотелефоны и карманные синтезаторы (6 моделей) со своими историями клиентов", "New devices: walkie-talkies, cordless home phones and pocket synths (6 models) with their own customer stories"],
+  ["🪜", "Карьера: ученик, подмастерье, мастер, старший мастер, владелец мастерской, владелец сети", "Career: apprentice, journeyman, master, senior master, workshop owner, chain owner"],
+  ["🎁", "Каждое звание даёт бонус: чаевые, скидка на детали, оплата выше", "Every rank gives a perk: tips, cheaper parts, higher pay"],
+  ["🧑‍🔧", "Новый фартук мастера на каждое звание, значок звания рядом с уровнем", "A new apron for the master at every rank, a rank badge next to your level"],
+  ["🏆", "5 новых достижений за звания", "5 new rank achievements"],
   ["⏱", "Замедление при пайке: держи Пробел или Shift на стенде (пайка разъёма, реболл, микропайка). Запас фокуса восстанавливается", "Slow motion while soldering: hold Space or Shift on the bench (port solder, reball, microsolder). Focus refills"],
   ["🔬", "На платах появились мелкие детали: резисторы, конденсаторы, тестовые площадки, переходные отверстия, дорожки, кварц, экран, маркировка", "Boards now show fine detail: resistors, capacitors, test pads, vias, traces, a crystal, a shield can and silkscreen labels"],
   ["🙂", "Лица красивее: глаза с радужкой и вторым бликом, складка века, блик на носу и губах, мягкие тени без резких краёв", "Nicer faces: detailed irises with a second catchlight, lid crease, nose and lip highlights, soft shadows"],
@@ -8203,6 +8208,30 @@ const _onArr93 = onCustomerArrive; onCustomerArrive = function (j) { _onArr93.ap
 // retro devices show up more often for old customers, future devices for rich ones
 const _unlocked93 = unlockedModels; unlockedModels = function () { const l = _unlocked93.apply(this, arguments); return l.filter(m => m.era9 !== 'future' || S.level >= 5); };
 
+// ===== v11.2a new device types: walkie-talkies, home cordless phones, pocket synths =====
+Object.assign(TYPES, { walkie: { ru: 'Рация', en: 'Walkie-talkie' }, dect: { ru: 'Домашний радиотелефон', en: 'Cordless home phone' }, synth: { ru: 'Карманный синтезатор', en: 'Pocket synth' } });
+Object.assign(GSPEC, {
+  walkie: [200, 420, 30, 'none', [.2, .3, .8, .46], [['battery', 'battery', [.16, .56, .84, .86], { look: 'aa' }], ['antenna', 'antenna', [.34, .02, .66, .12]], ['speaker', 'speaker', [.2, .14, .8, .27]]], 'snap'],
+  dect: [210, 460, 40, 'none', [.14, .1, .86, .32], [['keypad', 'keypad', [.14, .38, .86, .66]], ['battery', 'battery', [.2, .7, .8, .9], { look: 'aa' }], ['speaker', 'speaker', [.32, .02, .68, .08]]], 'pry'],
+  synth: [400, 200, 20, 'usbc', [.06, .1, .38, .42], [['battery', 'battery', [.46, .1, .94, .42], { look: 'pouch' }], ['speaker', 'speaker', [.06, .52, .28, .92]], ['joy', 'joy', [.74, .52, .94, .92]], ['taptic', 'taptic', [.34, .54, .66, .66]]], 'snap'],
+});
+const GM11 = [['walkie', 'Мотола Туристка', 1, 45, '#e8b24a'], ['walkie', 'Кенвуд Лесник', 2, 80, '#3a4a3a'], ['dect', 'Панасоник Дом', 1, 35, '#e9e4da'], ['dect', 'Гигасет Комфорт', 2, 55, '#2b2d33'], ['synth', 'Тинейдж Нота', 3, 260, '#d9d9d6'], ['synth', 'Карманный Оркестр', 2, 120, '#e8743b']];
+GM11.forEach(([t, name, tier, val, col], i) => { const s = GSPEC[t]; MODELS.push({ id: 'g11_' + t + (i % 2), name, fam: 'cl', type: t, front: 'g_' + t, cam: 'none', tier, val, col, frame: shade(col, -.15), w: s[0], h: s[1], r: s[2] }); });
+const _drf11 = drawRetroFront; drawRetroFront = function (ph, P, m) { _drf11.apply(this, arguments); const t = m.type; if (!GM11.some(g => g[0] === t)) return; const col = m.col, cx = P.x + P.w / 2; X.save();
+  rr(P.x + 2, P.y + 2, P.w - 4, P.h - 4, m.r - 2); X.fillStyle = col; X.fill(); { const g = X.createLinearGradient(P.x, P.y, P.x + P.w, P.y + P.h); g.addColorStop(0, 'rgba(255,255,255,.28)'); g.addColorStop(1, 'rgba(0,0,0,.25)'); X.fillStyle = g; X.fill(); }
+  { const d = GSPEC[t][4], it = itemOf(ph, 'display'), w = { x: P.x + d[0] * P.w, y: P.y + d[1] * P.h, w: (d[2] - d[0]) * P.w, h: (d[3] - d[1]) * P.h }; X.fillStyle = shade(col, -.45); rr(w.x - 4, w.y - 4, w.w + 8, w.h + 8, 8); X.fill(); X.fillStyle = it ? (ph.powered ? '#b9c7a0' : '#8c977a') : '#111'; rr(w.x, w.y, w.w, w.h, 5); X.fill(); if (it && ph.powered) { X.fillStyle = 'rgba(30,40,20,.7)'; X.font = '800 14px Nunito'; X.textAlign = 'left'; X.fillText(t === 'walkie' ? 'CH 07' : t === 'dect' ? '12:30' : '♪ 120 BPM', w.x + 8, w.y + w.h / 2 + 5); } X.fillStyle = 'rgba(255,255,255,.12)'; X.fillRect(w.x + 3, w.y + 3, w.w - 6, w.h * .3); }
+  if (t === 'walkie') { X.fillStyle = shade(col, -.35); rr(P.x + P.w * .36, P.y - 70, P.w * .28, 76, 10); X.fill(); X.fillStyle = shade(col, -.2); for (let i = 0; i < 5; i++) X.fillRect(P.x + P.w * .22, P.y + P.h * (.16 + i * .022), P.w * .56, 4); X.fillStyle = '#c9472a'; X.beginPath(); X.arc(P.x + P.w * .82, P.y + P.h * .08, 10, 0, 7); X.fill(); X.fillStyle = shade(col, -.3); rr(P.x - 10, P.y + P.h * .3, 12, 70, 5); X.fill();
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { X.fillStyle = shade(col, .2); rr(P.x + P.w * (.24 + i * .2), P.y + P.h * (.56 + j * .1), P.w * .14, P.h * .06, 6); X.fill(); } }
+  if (t === 'dect') { X.fillStyle = shade(col, -.2); for (let i = 0; i < 4; i++) X.fillRect(cx - 24, P.y + 14 + i * 6, 48, 3); for (let j = 0; j < 4; j++) for (let i = 0; i < 3; i++) { X.fillStyle = shade(col, .12); X.beginPath(); X.ellipse(P.x + P.w * (.27 + i * .23), P.y + P.h * (.42 + j * .07), P.w * .09, P.h * .026, 0, 0, 7); X.fill(); X.fillStyle = shade(col, -.45); X.font = '800 11px Nunito'; X.textAlign = 'center'; X.fillText('123456789*0#'[j * 3 + i], P.x + P.w * (.27 + i * .23), P.y + P.h * (.42 + j * .07) + 4); }
+    X.fillStyle = '#3f9a5e'; rr(P.x + P.w * .16, P.y + P.h * .36, P.w * .2, P.h * .03, 6); X.fill(); X.fillStyle = '#c9472a'; rr(P.x + P.w * .64, P.y + P.h * .36, P.w * .2, P.h * .03, 6); X.fill(); X.fillStyle = shade(col, -.3); for (let i = 0; i < 3; i++) X.fillRect(cx - 14 + i * 12, P.y + P.h * .93, 6, 6); }
+  if (t === 'synth') { const kx = P.x + P.w * .06, ky = P.y + P.h * .52, kw = P.w * .62, kh = P.h * .4; for (let i = 0; i < 10; i++) { X.fillStyle = '#fbf8f2'; rr(kx + i * kw / 10 + 1, ky, kw / 10 - 2, kh, 3); X.fill(); } X.fillStyle = '#1f1f22'; for (const i of [0, 1, 3, 4, 5, 7, 8]) rr(kx + (i + .68) * kw / 10, ky, kw / 16, kh * .6, 2), X.fill();
+    for (let i = 0; i < 3; i++) { const x = P.x + P.w * (.76 + (i % 2) * .1), y = P.y + P.h * (.58 + i * .12); X.fillStyle = shade(col, -.35); X.beginPath(); X.arc(x, y, 11, 0, 7); X.fill(); X.strokeStyle = '#fff'; X.lineWidth = 2; X.beginPath(); X.moveTo(x, y); X.lineTo(x + 7 * Math.cos(i * 2), y + 7 * Math.sin(i * 2)); X.stroke(); }
+    }
+  X.restore(); };
+// customers that bring these devices
+const SAY11 = { walkie: [['На рыбалке рация замолчала, а мы с братом по разным берегам.', 'The walkie went silent while fishing, my brother is on the other bank.'], ['Охранник в торговом центре, без рации никак.', 'I am a mall guard, cannot work without the radio.']], dect: [['Бабушка звонит только по домашнему, а он не включается.', 'Grandma only calls on the home phone, and it will not turn on.'], ['Трубка не держит заряд, база пищит.', 'The handset does not hold a charge, the base beeps.']], synth: [['Играю в группе, а у синтезатора западают клавиши.', 'I play in a band and the synth keys stick.'], ['Записывал песню, и звук пропал прямо посреди.', 'I was recording a song and the sound cut out in the middle.']] };
+const _onArr11 = onCustomerArrive; onCustomerArrive = function (j) { _onArr11.apply(this, arguments); if (!j || !j.says) return; const m = MODEL(j.model); const l = m && SAY11[m.type]; if (!l || R() > .6) return; const f0 = j.faults.find(f => j.says[f]); if (!f0) return; const s = pick(l); j.says[f0] = { ru: s[0] + ' ' + j.says[f0].ru, en: s[1] + ' ' + j.says[f0].en }; };
+
 // ===== v9.4 the master: pick who you are on first launch, see yourself in the profile, and your master reacts to the repair =====
 function masterChar9() { const M = WS().master || { male: 1, skin: SKINS[2], hc: '#3b2a1e', hair: 'short', top: '#2f6157', glasses: 0, beard: 0 };
   return { male: !!M.male, look: { skin: M.skin, hc: M.hc, hair: M.hair, top: M.top, glasses: M.glasses, beard: M.beard && M.male ? M.hc : 0, eye: 'round', eyeC: '#3b2a1e', nose: 'line', brow: 5, mouthW: 1, fw: 1, fh: 1, tie: 0 }, cloth: 'shirt', id: 'master' }; }
@@ -8817,6 +8846,38 @@ const BRD11 = (ph, c, it, P, small) => {
   X.restore(); };
 { const _b11 = DR.board; DR.board = (ph, c, it, P, m) => { _b11(ph, c, it, P, m); try { BRD11(ph, c, it, P, false); } catch (e) {} }; }
 if (DR.subboard) { const _sb11 = DR.subboard; DR.subboard = (ph, c, it, P, m) => { _sb11(ph, c, it, P, m); try { BRD11(ph, c, it, P, true); } catch (e) {} }; }
+
+// ===== v11.2b career: from apprentice to the owner of a chain; each rank gives a perk, a badge and an apron =====
+const RANK11 = [
+  { id: 'app', ru: 'Ученик', en: 'Apprentice', need: { fixed: 0 }, perk: ['Подсказки «Что дальше?» всегда под рукой', 'The "What next?" hints are always at hand'], apron: '#9aa0a8' },
+  { id: 'jr', ru: 'Подмастерье', en: 'Journeyman', need: { fixed: 15, lvl: 3 }, perk: ['Чаевые +5%', 'Tips +5%'], apron: '#7fb3d5', tip: .05 },
+  { id: 'mst', ru: 'Мастер', en: 'Master', need: { fixed: 50, lvl: 5, avg: 3.8 }, perk: ['Детали в магазине −5%', 'Shop parts −5%'], apron: '#3f9a5e', tip: .05, disc: .05 },
+  { id: 'sr', ru: 'Старший мастер', en: 'Senior master', need: { fixed: 120, lvl: 8, avg: 4.2 }, perk: ['Чаевые +10%, детали −8%', 'Tips +10%, parts −8%'], apron: '#2f6157', tip: .1, disc: .08 },
+  { id: 'own', ru: 'Владелец мастерской', en: 'Workshop owner', need: { fixed: 220, lvl: 11, staff: 1 }, perk: ['Клиенты платят на 5% больше', 'Customers pay 5% more'], apron: '#e8743b', tip: .1, disc: .08, pay: .05 },
+  { id: 'net', ru: 'Владелец сети', en: 'Chain owner', need: { fixed: 400, lvl: 14, branches: 1 }, perk: ['Всё сразу: +12% чаевых, −10% детали, +8% оплата', 'All of it: +12% tips, −10% parts, +8% pay'], apron: '#c9a24a', tip: .12, disc: .1, pay: .08 },
+];
+const CR11 = () => S.car11 || (S.car11 = { r: 0, seen: 0 });
+function carStats11() { const st = S.stats || {}, stars = (st.stars || []).slice(-30), ws = typeof WS === 'function' ? WS() : {}; return { fixed: st.fixed || 0, lvl: S.level || 1, avg: stars.length ? stars.reduce((a, b) => a + b, 0) / stars.length : 0, staff: (ws.staff || []).length, branches: (ws.branches || []).length }; }
+function rankOk11(i, s) { const n = RANK11[i].need; return (s.fixed >= (n.fixed || 0)) && (s.lvl >= (n.lvl || 0)) && (s.avg >= (n.avg || 0) || !n.avg) && (s.staff >= (n.staff || 0)) && (s.branches >= (n.branches || 0)); }
+function rank11() { return RANK11[CR11().r] || RANK11[0]; }
+function checkRank11() { const C = CR11(), s = carStats11(); let up = false; while (C.r < RANK11.length - 1 && rankOk11(C.r + 1, s)) { C.r++; up = true; } if (up) { save(); setTimeout(() => promo11(), 900); } }
+function promo11() { const r = rank11(); SFX.ding(); modal(`<div class="stend"><div class="big" style="width:96px;height:96px;margin:0 auto;border-radius:50%;background:${r.apron};display:grid;place-items:center;color:#fff;font:900 40px Nunito;box-shadow:0 6px 0 rgba(0,0,0,.2)">${CR11().r + 1}</div><h2>${tr('Новое звание: ', 'New rank: ')}${tr(r.ru, r.en)}</h2><p>${tr('Михалыч жмёт руку и выдаёт новый фартук.', 'Mikhalych shakes your hand and hands you a new apron.')}</p><p class="dim">${tr('Бонус: ', 'Perk: ')}${tr(r.perk[0], r.perk[1])}</p><button class="btn pri" id="pr11">${tr('Спасибо!', 'Thanks!')}</button></div>`, () => $('#pr11').onclick = closeModal); if (typeof unlock === 'function') unlock('rank11_' + r.id); }
+RANK11.slice(1).forEach(r => ACH.push(['rank11_' + r.id, r.ru, r.en, 'Получи звание «' + r.ru + '»', 'Reach the rank "' + r.en + '"']));
+// perks
+const _onRet11c = onJobReturn; onJobReturn = function (c, ph, res) { const r = rank11(); if (res) { if (res.tip && r.tip) res.tip = Math.round(res.tip * (1 + r.tip)); } const out = _onRet11c.apply(this, arguments); setTimeout(checkRank11, 400); return out; };
+const _partPrice11 = partPrice; partPrice = function () { const p = _partPrice11.apply(this, arguments); const d = rank11().disc || 0; return d ? Math.max(1, Math.round(p * (1 - d))) : p; };
+const _genJob11c = genJob; genJob = function () { const j = _genJob11c.apply(this, arguments); const k = rank11().pay || 0; if (j && k && j.price) j.price = Math.round(j.price * (1 + k)); return j; };
+// the apron shows on the master portrait
+if (typeof masterChar9 === 'function') { const _mc11 = masterChar9; masterChar9 = function () { const m = Object.assign({}, _mc11.apply(this, arguments)); if (S.set && S.set.apron11 !== false) m.top = rank11().apron; return m; }; }
+function openCareer11() { const C = CR11(), s = carStats11(); const row = (r, i) => { const n = r.need, have = i <= C.r, next = i === C.r + 1, req = [n.fixed ? `${tr('ремонтов', 'repairs')} ${Math.min(s.fixed, n.fixed)}/${n.fixed}` : '', n.lvl ? `${tr('уровень', 'level')} ${Math.min(s.lvl, n.lvl)}/${n.lvl}` : '', n.avg ? `${tr('средняя оценка', 'avg rating')} ${s.avg.toFixed(1)}/${n.avg}` : '', n.staff ? `${tr('работник', 'staff')} ${Math.min(s.staff, n.staff)}/${n.staff}` : '', n.branches ? `${tr('филиал', 'branch')} ${Math.min(s.branches, n.branches)}/${n.branches}` : ''].filter(Boolean).join(' · ');
+    return `<div class="cr11 ${have ? 'have' : ''} ${next ? 'next' : ''}"><i style="background:${r.apron}">${i + 1}</i><div><b>${tr(r.ru, r.en)}</b><span>${tr(r.perk[0], r.perk[1])}</span>${!have ? `<small>${req}</small>` : ''}</div>${i === C.r ? `<em>${tr('сейчас', 'now')}</em>` : ''}</div>`; };
+  modal(`<h2>${typeof icon9 === 'function' ? icon9('prog', 30) : ''} ${tr('Карьера', 'Career')}</h2><p class="dim">${tr('От ученика Михалыча до владельца своей сети мастерских. Каждое звание даёт бонус и новый фартук.', "From Mikhalych's apprentice to the owner of your own chain. Every rank gives a perk and a new apron.")}</p><div class="crl11">${RANK11.map(row).join('')}</div>`); }
+document.head.insertAdjacentHTML('beforeend', `<style>.crl11{display:flex;flex-direction:column;gap:8px}.cr11{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 0 #e6dac4;opacity:.6}.cr11.have{opacity:1}.cr11.next{opacity:1;box-shadow:0 0 0 2px #e8743b}.cr11 i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 15px Nunito;font-style:normal;flex:none}.cr11 div{flex:1;display:flex;flex-direction:column}.cr11 span{font-size:13px;color:#5a4636}.cr11 small{font-size:12px;color:#9a8a74}.cr11 em{font-style:normal;font-weight:900;color:#e8743b;font-size:12px}</style>`);
+if (typeof MENU86 !== 'undefined') { MENU86[4][2].bCareer11 = [typeof icon9 === 'function' ? icon9('prog', 30) : '🪜', 'Карьера', 'Career']; }
+setInterval(() => { const j = document.getElementById('bJournal'); if (j && !document.getElementById('bCareer11')) { j.insertAdjacentHTML('beforebegin', '<button class="tb" id="bCareer11" title="Career">🪜</button>'); document.getElementById('bCareer11').onclick = openCareer11; } }, 1000);
+// rank badge next to the level pill
+setInterval(() => { const l = document.getElementById('lvl'); if (!l || typeof S === 'undefined' || !S.started) return; let b = document.getElementById('rk11'); if (!b) { l.parentElement.insertAdjacentHTML('afterend', '<div class="pill" id="rk11" style="cursor:pointer"></div>'); b = document.getElementById('rk11'); b.onclick = () => openCareer11(); } const r = rank11(), t = tr(r.ru, r.en); if (b.dataset.t !== t) { b.dataset.t = t; b.innerHTML = `<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${r.apron};margin-right:6px"></i>${t}`; } }, 1000);
+setTimeout(() => { try { if (typeof S !== 'undefined' && S.started) checkRank11(); } catch (e) {} }, 4000);
 
 // ===== MAIN =====
 let lastTs = 0;
