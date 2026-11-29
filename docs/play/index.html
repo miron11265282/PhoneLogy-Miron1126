@@ -4868,8 +4868,38 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '12.8';
+const GAME_VER = '13.0';
 const WHATS_NEW = [
+  ["🏠", "Заставка: карточка сохранения — день, деньги, уровень, серия", "Title: save card with day, money, level, streak"],
+  ["✨", "Заставка: кнопка «Что нового»", "Title: What's new button"],
+  ["⚙️", "Заставка: кнопка «Настройки»", "Title: Settings button"],
+  ["💡", "Заставка: меняющиеся советы", "Title: rotating tips"],
+  ["🌟", "Заставка: пылинки летают в свете", "Title: floating dust in the light"],
+  ["🏷️", "Заставка: номер версии", "Title: version label"],
+  ["🎬", "Карточка заставки плавно выезжает", "The title card slides in"],
+  ["🔔", "Уведомления стопкой до 3 штук, а не одно вместо другого", "Notices stack up to 3"],
+  ["⭕", "У каждого уведомления свой значок в кружке", "Each notice has its own icon"],
+  ["➡️", "Уведомления въезжают и плавно уходят, щелчок — скрыть", "Notices slide in and out, click to hide"],
+  ["🔔", "Колокольчик подпрыгивает при новом уведомлении", "The bell bounces on a new notice"],
+  ["📑", "Заголовки окон на тёплой плашке", "Window titles on a warm band"],
+  ["✖️", "Кнопка закрытия поворачивается при наведении", "The close button turns on hover"],
+  ["←", "Кнопка «← Меню» в окнах, открытых из меню", "A ← Menu button in windows opened from the menu"],
+  ["⏎", "Enter нажимает главную кнопку окна", "Enter presses the main window button"],
+  ["🗂", "Настройки разложены по разделам: Основное, Звук, Вид, Управление, Подсказки, Уют", "Settings split into sections"],
+  ["💾", "Настройки помнят открытый раздел", "Settings remember the open section"],
+  ["🎨", "5 цветов акцента интерфейса", "5 accent colours"],
+  ["🔈", "Тихий щелчок при наведении (по желанию)", "Optional soft tick on hover"],
+  ["💬", "Красивые подсказки при наведении вместо серых системных", "Styled tooltips"],
+  ["⭐", "Наведи на уровень — видно опыт до следующего", "Hover the level to see XP to next"],
+  ["📅", "Карточка «День N» с погодой между днями", "A Day N card with weather between days"],
+  ["📋", "Очередь: строки сдвигаются при наведении", "Queue rows react on hover"],
+  ["🧰", "Выбранный инструмент приподнимается и светится", "The chosen tool lifts and glows"],
+  ["🌫️", "Мягкое появление панели справа", "The right panel fades in"],
+  ["➡️", "Карточка клиента плавно выезжает", "The customer card slides in"],
+  ["📜", "Плавное затухание длинных списков внизу", "Long lists fade out at the bottom"],
+  ["🖼️", "Глубина: мягкая тень по краям стола", "Depth: soft shadow around the desk"],
+  ["🔄", "Иконки разделов меню оживают при наведении", "Menu section icons animate on hover"],
+  ["📓", "Текст в блокноте помещается, цветок на подоконнике не налезает на диван", "Notebook text fits, the window plant no longer overlaps"],
   ["🙂", "5 форм головы: овальная, круглая, квадратная, вытянутая, сердечком", "5 head shapes: oval, round, square, long, heart"],
   ["👀", "Глаза и рот у каждого стоят по-своему: шире, уже, выше, ниже", "Eyes and mouth sit differently on every face"],
   ["💇", "11 новых причёсок: ёжик, пробор, кок, андеркат, афро, волны, пикси, чёлка, коса, пучок на макушке, химия у бабушек", "11 new hairstyles"],
@@ -9304,9 +9334,9 @@ function drawEmpty12() { const x = PHC.x, y = PHC.y, t = performance.now() / 100
   X.save(); X.translate(x - 40, y + 10); X.rotate(-.06); X.shadowColor = 'rgba(0,0,0,.3)'; X.shadowBlur = 14; X.shadowOffsetY = 6; X.fillStyle = NBC; rr(-150, -110, 300, 210, 10); X.fill(); X.shadowColor = 'transparent';
   X.strokeStyle = 'rgba(120,150,200,.35)'; X.lineWidth = 1; for (let i = 0; i < 7; i++) { X.beginPath(); X.moveTo(-136, -70 + i * 26); X.lineTo(136, -70 + i * 26); X.stroke(); } X.strokeStyle = 'rgba(220,90,90,.4)'; X.beginPath(); X.moveTo(-110, -104); X.lineTo(-110, 94); X.stroke();
   X.fillStyle = '#d26a3a'; for (let i = 0; i < 6; i++) { X.beginPath(); X.arc(-150, -88 + i * 36, 5, 0, 7); X.fill(); }
-  X.fillStyle = '#3a2a1e'; X.font = '700 21px "Comic Sans MS", Nunito'; X.textAlign = 'left'; X.fillText(tr('Сегодня:', 'Today:'), -96, -46); X.font = '600 18px "Comic Sans MS", Nunito';
+  X.fillStyle = '#3a2a1e'; X.font = '700 21px "Comic Sans MS", Nunito'; X.textAlign = 'left'; X.fillText(tr('Сегодня:', 'Today:'), -96, -46); X.font = '600 17px "Comic Sans MS", Nunito';
   const C = typeof C12 === 'function' ? C12() : {}, bx = v => v ? '☑ ' : '☐ ';
-  X.fillText(bx(C.dayCall) + tr('позвать клиента (справа)', 'call a customer (right)'), -96, -16); X.fillText(bx(C.dayFix >= (C.goal || 3)) + tr('починить ', 'fix ') + Math.min(C.dayFix || 0, C.goal || 3) + '/' + (C.goal || 3), -96, 12); X.fillText(bx(C.dayTea) + tr('налить чаю (Меню → Отдых)', 'pour tea (Menu → Leisure)'), -96, 40);
+  X.fillText(bx(C.dayCall) + tr('позвать клиента (справа)', 'call a customer (right)'), -96, -16); X.fillText(bx(C.dayFix >= (C.goal || 3)) + tr('починить ', 'fix ') + Math.min(C.dayFix || 0, C.goal || 3) + '/' + (C.goal || 3), -96, 12); X.fillText(bx(C.dayTea) + tr('налить чаю ☕', 'pour some tea ☕'), -96, 40);
   X.fillStyle = '#7a5a3e'; X.font = 'italic 600 14px "Comic Sans MS", Nunito'; const q = typeof QUOTE12 !== 'undefined' ? QUOTE12[(S ? S.day : 0) % QUOTE12.length] : null; if (q) { const w = tr(q[0], q[1]); X.fillText(w.length > 36 ? w.slice(0, 35) + '…' : w, -96, 76); } X.restore();
   // dust motes in the lamp light
   X.fillStyle = 'rgba(255,240,200,.5)'; for (let i = 0; i < 14; i++) { const a = i * 2.4 + t * .15, rx = x + Math.sin(a * 1.3 + i) * 220, ry = y - 40 + Math.cos(a + i * .7) * 200; X.beginPath(); X.arc(rx, ry, 1.5 + (i % 3) * .6, 0, 7); X.fill(); }
@@ -9547,7 +9577,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 #pcard.fr12-lace{box-shadow:0 0 0 6px #fffaf0,0 0 0 9px #e7d6b8,0 12px 28px rgba(0,0,0,.3)!important;outline:2px dotted #e0c9a2;outline-offset:3px}
 #pcard.fr12-brass{box-shadow:0 0 0 6px #c9a14a,0 0 0 9px #8f6d25,0 12px 28px rgba(0,0,0,.35)!important}
 #pcard.fr12-garden{box-shadow:0 0 0 7px #7aa65a,0 0 0 10px #4f7a3a,0 12px 28px rgba(0,0,0,.3)!important}
-#plant12{position:absolute;left:10px;top:150px;z-index:4;font-size:34px;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3));transition:transform .2s;user-select:none}#plant12:hover{transform:scale(1.15) rotate(-4deg)}
+#plant12{position:absolute;left:34px;top:124px;z-index:4;font-size:30px;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3));transition:transform .2s;user-select:none}#plant12:hover{transform:scale(1.15) rotate(-4deg)}
 #plant12 .w{position:absolute;left:30px;top:-8px;font-size:16px}
 #gar12{position:absolute;left:0;right:0;top:2px;z-index:4;text-align:center;font-size:18px;letter-spacing:10px;pointer-events:none;opacity:.9}
 #rain12{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:18px 18px 0 0;height:265px;background:repeating-linear-gradient(105deg,transparent 0 18px,rgba(200,220,255,.25) 18px 19px);background-size:200% 200%;animation:rn12 .6s linear infinite}
@@ -9732,6 +9762,78 @@ if (typeof MENU12 !== 'undefined') { MENU12.find(g => g[0] === 'work')[4].unshif
 if (typeof TIPS12 !== 'undefined') TIPS12.bGuide12 = ['📘 Тут пошаговые гайды. А во время ремонта слева карточка 🧭 ведёт по шагам.', '📘 Step-by-step guides. During repairs the 🧭 card guides you.'];
 ACH.push(['plan12', 'По инструкции', 'By the book', 'Пройди все шаги плана ремонта', 'Finish every step of a repair plan']);
 { const _os12p = openSettings; openSettings = function () { _os12p.apply(this, arguments); const box = document.querySelector('#modal .mbox'); if (!box) return; const on = S.set.plan12 !== false; box.insertAdjacentHTML('beforeend', `<div class="set"><label>${tr('План ремонта 🧭 по шагам', 'Step-by-step repair plan 🧭')}</label><button class="btn sm ${on ? 'pri' : ''}" id="pl12s">${on ? tr('Вкл', 'On') : tr('Выкл', 'Off')}</button></div>`); $('#pl12s').onclick = () => { S.set.plan12 = !on; save(); openSettings(); }; }; }
+
+// ===== v13.0 new interface: title screen with save summary, stacked toasts, modal headers, back to menu, settings sections, styled tooltips, day card, accent colours =====
+const ACC13 = ['#d0602a', '#2f7d6a', '#5b6fd1', '#c0457a', '#b8862a'];
+document.head.insertAdjacentHTML('beforeend', `<style>
+#title .tcard{animation:tin13 .6s cubic-bezier(.2,1.2,.4,1)}@keyframes tin13{from{transform:translateY(24px);opacity:0}}
+#save13{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}#save13 span{background:#f3e6cd;color:#5a4636;border-radius:10px;padding:5px 10px;font:800 13px Nunito}
+#title .row13{display:flex;gap:10px;margin-top:10px}#title .row13 .btn{flex:1}
+#ver13{position:absolute;left:24px;bottom:18px;color:#f6e7cc;font:700 13px Nunito;opacity:.75}
+#tip13{margin-top:14px;font:600 13px Nunito;color:#7a6a58;min-height:18px;transition:opacity .5s}
+.dust13{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,230,170,.7);pointer-events:none;animation:fl13 linear infinite}@keyframes fl13{from{transform:translateY(0)}to{transform:translateY(-900px)}}
+#toast.hide13{opacity:0!important;visibility:hidden!important}
+#ts13{position:absolute;left:952px;top:124px;width:220px;z-index:9;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#ts13 .t{pointer-events:auto;cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:center;background:#fffaf0;color:#2b2018;border:2px solid #ead9bb;border-radius:14px;padding:8px 10px;font:700 13px/1.3 Nunito;box-shadow:0 6px 16px rgba(0,0,0,.22);animation:ts13 .35s cubic-bezier(.2,1.3,.4,1);transition:opacity .4s,transform .4s}
+#ts13 .t i{width:30px;height:30px;border-radius:50%;background:#f3e6cd;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px}#ts13 .t.out{opacity:0;transform:translateX(30px)}
+@keyframes ts13{from{transform:translateX(40px);opacity:0}}
+.mbox>h2:first-child,.mbox>h2:first-of-type{margin:-6px -6px 14px;padding:10px 14px;background:linear-gradient(90deg,#f3e3c4,rgba(243,227,196,0));border-radius:14px}
+#mX{transition:transform .15s,background .15s}#mX:hover{transform:rotate(90deg);background:#f3d9c8}
+#back13{position:absolute;left:18px;top:-14px;z-index:3;border:0;border-radius:12px;background:#2b2018;color:#fffaf0;font:800 13px Nunito;padding:6px 12px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.set13{display:grid;grid-template-columns:190px 1fr;gap:16px}.set13 nav{display:flex;flex-direction:column;gap:4px;border-right:2px solid #efe2c8;padding-right:10px}.set13 nav button{text-align:left;border:0;background:none;border-radius:10px;padding:8px 10px;font:800 14px Nunito;color:#5a4636;cursor:pointer}.set13 nav button.on{background:#f3e3c4;color:#2b2018}.set13 section{display:none;max-height:520px;overflow:auto}.set13 section.on{display:block}
+#tt13{position:fixed;z-index:99999;pointer-events:none;background:#2b2018;color:#fffaf0;font:700 12.5px/1.3 Nunito;padding:6px 10px;border-radius:10px;max-width:280px;box-shadow:0 6px 16px rgba(0,0,0,.3);opacity:0;transition:opacity .12s}#tt13.on{opacity:1}
+#day13{position:absolute;inset:0;z-index:39;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,236,200,.92),rgba(240,214,170,.95));color:#2b2018;font:900 64px Nunito;pointer-events:none;animation:dy13 1.9s ease forwards}#day13 small{font:800 20px Nunito;color:#7a5a3e;margin-top:6px}@keyframes dy13{0%{opacity:0}15%{opacity:1}65%{opacity:1}100%{opacity:0}}
+.queue .qi{transition:transform .12s,box-shadow .12s}.queue .qi:hover{transform:translateX(3px);box-shadow:0 4px 10px rgba(80,50,20,.15)}
+#rail .tool.on,#rail .tool.sel{transform:translateY(-6px)!important;box-shadow:0 8px 16px rgba(208,96,42,.35)!important}#rail .tool{transition:transform .15s,box-shadow .15s}
+#side>*{animation:fd13 .25s ease}@keyframes fd13{from{opacity:.4}}
+.mbox{-webkit-mask-image:none}.mbox .scroll13,.set13 section,.mail12,.pol12{-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
+#stage::after{box-shadow:inset 0 0 120px rgba(40,20,5,.22)}
+#bell11.new13 em{animation:bp13 1s ease 3}@keyframes bp13{50%{transform:scale(1.4)}}
+.mn12 nav button .i{transition:transform .2s}.mn12 nav button:hover .i{transform:scale(1.25) rotate(-8deg)}
+#ticket,#pcard{animation:sl13 .3s ease}@keyframes sl13{from{transform:translateX(16px);opacity:.3}}
+</style>`);
+// title screen
+const TIPS13 = [['Нажми Tab — откроется меню.', 'Press Tab to open the menu.'], ['Карточка 🧭 слева ведёт по шагам ремонта.', 'The 🧭 card guides you through every repair.'], ['Чай перед работой — больше чаевых.', 'Tea before work means bigger tips.'], ['Пробел замедляет время при пайке.', 'Space slows time while soldering.'], ['Ctrl+S — сохранить сразу.', 'Ctrl+S saves right away.'], ['Звёздочкой ☆ в меню можно закрепить любимое.', 'Pin favourites in the menu with ☆.']];
+function title13() { const tc = document.querySelector('#title .tcard'); if (!tc || !S) return;
+  if (!document.getElementById('ver13')) { document.getElementById('title').insertAdjacentHTML('beforeend', `<div id="ver13">v${typeof GAME_VER !== 'undefined' ? GAME_VER : ''}</div>`); const t = document.getElementById('title'); for (let i = 0; i < 26; i++) { const d = document.createElement('i'); d.className = 'dust13'; d.style.left = (Math.random() * 100) + '%'; d.style.top = (100 + Math.random() * 40) + '%'; d.style.animationDuration = (14 + Math.random() * 18) + 's'; d.style.animationDelay = (-Math.random() * 30) + 's'; t.appendChild(d); } }
+  let sv = document.getElementById('save13'); const play = document.getElementById('tPlay');
+  if (S.started) { const h = `<span>📅 ${tr('День', 'Day')} ${S.day}</span><span>💰 $${S.money}</span><span>⭐ ${tr('Ур.', 'Lv')} ${S.level}</span>${S.c12 && S.c12.streak > 1 ? `<span>🔥 ${S.c12.streak}</span>` : ''}`; if (!sv) { play.insertAdjacentHTML('beforebegin', '<div id="save13"></div>'); sv = document.getElementById('save13'); } if (sv.innerHTML !== h) sv.innerHTML = h; } else if (sv) sv.remove();
+  if (!document.getElementById('row13')) { tc.insertAdjacentHTML('beforeend', `<div class="row3 row13" id="row13"><button class="btn" id="tWn13">✨ ${tr('Что нового', "What's new")}</button><button class="btn" id="tSet13">⚙️ ${tr('Настройки', 'Settings')}</button></div><div id="tip13"></div>`); $('#tWn13').onclick = () => { try { showWhatsNew(); } catch (e) {} }; $('#tSet13').onclick = () => { try { openSettings(); } catch (e) {} }; }
+  else { $('#tWn13').textContent = '✨ ' + tr('Что нового', "What's new"); $('#tSet13').textContent = '⚙️ ' + tr('Настройки', 'Settings'); } }
+setInterval(title13, 800);
+setInterval(() => { const t = document.getElementById('tip13'); if (!t || !S) return; t.style.opacity = 0; setTimeout(() => { t.textContent = '💡 ' + tr(...TIPS13[Math.floor(Date.now() / 6000) % TIPS13.length]); t.style.opacity = 1; }, 400); }, 6000);
+// stacked toasts with icons
+{ const _t13 = toast; toast = function (msg) { const r = _t13.apply(this, arguments); try { const t = document.getElementById('toast'), st = document.getElementById('stage'); if (!t || !st || !t.classList.contains('on') || !msg) return r; t.classList.add('hide13');
+  let box = document.getElementById('ts13'); if (!box) { st.insertAdjacentHTML('beforeend', '<div id="ts13"></div>'); box = document.getElementById('ts13'); }
+  const m = String(msg), em = (m.match(/^\s*(\p{Extended_Pictographic}️?)/u) || [])[1]; const el = document.createElement('div'); el.className = 't'; el.innerHTML = `<i>${em || '🔔'}</i><span></span>`; el.querySelector('span').textContent = em ? m.replace(em, '').trim() : m; box.appendChild(el);
+  while (box.children.length > 3) box.firstChild.remove(); const kill = () => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }; el.onclick = kill; setTimeout(kill, 3600); const b = document.getElementById('bell11'); if (b) { b.classList.remove('new13'); void b.offsetWidth; b.classList.add('new13'); } } catch (e) {} return r; }; }
+// modal: back to the menu, Enter presses the main button
+let FROM13 = 0;
+{ const _m13 = modal; modal = function (html) { const r = _m13.apply(this, arguments); try { const box = document.querySelector('#modal .mbox'); if (box && FROM13 && !box.querySelector('.mn12') && Date.now() - FROM13 < 1500) { box.style.position = 'relative'; box.insertAdjacentHTML('afterbegin', `<button id="back13">← ${tr('Меню', 'Menu')}</button>`); $('#back13').onclick = () => { closeModal(); openMenu86(); }; } FROM13 = 0; } catch (e) {} return r; }; }
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.mn12 [data-mn]') && !e.target.dataset.pin) FROM13 = Date.now(); }, true);
+addEventListener('keydown', e => { if (e.key !== 'Enter' || !UI.modal || (e.target && /INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))) return; const b = document.querySelector('#modal .mbox .btn.pri'); if (b) { e.preventDefault(); b.click(); } });
+// settings: sections with a left nav
+{ const _os13 = openSettings; openSettings = function () { _os13.apply(this, arguments); try { const box = document.querySelector('#modal .mbox'); if (!box || box.querySelector('.set13')) return; const kids = [...box.children].filter(k => k.id !== 'mX' && k.id !== 'back13'); const h2 = kids.find(k => k.tagName === 'H2'); const rest = kids.filter(k => k !== h2);
+  const CAT = [['🏠 ' + tr('Основное', 'General'), null], ['🔊 ' + tr('Звук', 'Sound'), /музык|звук|голос|озвуч|дожд|щелч|звон|music|sound|voice|rain|click|chime|tick/i], ['🎨 ' + tr('Вид', 'Look'), /тем|текст|шрифт|тёмн|курсор|ярк|свет|движен|fps|theme|text|dark|cursor|bright|light|motion|battery saver|эконом/i], ['🖱 ' + tr('Управление', 'Controls'), /геймпад|правый|клик мимо|клавиш|инструмент|экран|gamepad|right click|outside|keys|tools at|fullscreen/i], ['💡 ' + tr('Подсказки', 'Help'), /подсказ|помощ|сборк|план|подсвет|уведомл|hint|assist|plan|glow|notif|tips/i], ['🕯️ ' + tr('Уют', 'Cozy'), /привет|перерыв|чек|событ|заставк|ночью|greet|break|receipt|event|idle|night/i]];
+  const secs = CAT.map(c => [c[0], []]); rest.forEach(k => { if (k.tagName === 'H3') return; const lb = (k.querySelector('label') || k).textContent; let i = CAT.findIndex((c, j) => j && c[1].test(lb)); if (/прогресс|progress|язык|language|назван|name|установ|install/i.test(lb)) i = 0; secs[i < 0 ? 0 : i][1].push(k); }); const S2 = secs.filter(s => s[1].length); if (S2.length < 2) return;
+  const wrap = document.createElement('div'); wrap.className = 'set13'; const nav = document.createElement('nav'); wrap.appendChild(nav); const main = document.createElement('div'); wrap.appendChild(main); const cur = Math.min(S.set.stab13 || 0, S2.length - 1);
+  S2.forEach(([name, els], i) => { const b = document.createElement('button'); b.textContent = name; if (i === cur) b.className = 'on'; nav.appendChild(b); const sec = document.createElement('section'); if (i === cur) sec.className = 'on'; els.forEach(e => sec.appendChild(e)); main.appendChild(sec); b.onclick = () => { S.set.stab13 = i; nav.querySelectorAll('button').forEach((x, j) => x.classList.toggle('on', j === i)); main.querySelectorAll('section').forEach((x, j) => x.classList.toggle('on', j === i)); }; });
+  rest.filter(k => k.tagName === 'H3').forEach(k => k.remove()); (h2 || box.firstChild).after(wrap);
+  const ac = document.createElement('div'); ac.className = 'set'; ac.innerHTML = `<label>${tr('Цвет акцента', 'Accent colour')}</label><span class="sw12">${ACC13.map((c, i) => `<button style="background:${c};width:30px;height:30px" class="${(S.set.acc13 || 0) === i ? 'on' : ''}" data-ac13="${i}"></button>`).join('')}</span>`; main.querySelector('section').prepend(ac);
+  const ht = document.createElement('div'); ht.className = 'set'; ht.innerHTML = `<label>${tr('Тихий щелчок при наведении', 'Soft tick on hover')}</label><button class="btn sm ${S.set.tick13 ? 'pri' : ''}" id="tk13">${S.set.tick13 ? tr('Вкл', 'On') : tr('Выкл', 'Off')}</button>`; main.querySelector('section').appendChild(ht);
+  ac.querySelectorAll('[data-ac13]').forEach(b => b.onclick = () => { S.set.acc13 = +b.dataset.ac13; applyAcc13(); save(); openSettings(); }); $('#tk13').onclick = () => { S.set.tick13 = !S.set.tick13; save(); openSettings(); }; } catch (e) {} }; }
+function applyAcc13() { if (!S || !S.set) return; const c = ACC13[S.set.acc13 || 0]; document.body.style.setProperty('--acc', c); }
+setInterval(applyAcc13, 1500);
+// styled tooltips
+{ const tt = document.createElement('div'); tt.id = 'tt13'; document.body.appendChild(tt); let cur = null;
+  document.addEventListener('mouseover', e => { const el = e.target.closest && e.target.closest('[title],[data-tt13]'); if (!el) { tt.classList.remove('on'); cur = null; return; } if (el.title) { el.dataset.tt13 = el.title; el.removeAttribute('title'); } if (!el.dataset.tt13) return; cur = el; tt.textContent = el.dataset.tt13; tt.classList.add('on');
+    if (S && S.set && S.set.tick13) try { tone(1800, .02, 'sine', .02); } catch (x) {} });
+  document.addEventListener('mousemove', e => { if (!cur) return; const w = tt.offsetWidth, h = tt.offsetHeight; tt.style.left = Math.min(innerWidth - w - 8, e.clientX + 14) + 'px'; tt.style.top = Math.min(innerHeight - h - 8, e.clientY + 18) + 'px'; });
+  document.addEventListener('mousedown', () => { tt.classList.remove('on'); cur = null; }); }
+// day card between days
+{ const _nd13 = newDay; newDay = function () { const r = _nd13.apply(this, arguments); try { if (S.started && S.set.day13 !== false && UI.screen === 'game') { const st = document.getElementById('stage'), o = document.getElementById('day13'); o && o.remove(); const wx = { sun: '☀️', rain: '🌧️', snow: '❄️', cloud: '☁️', storm: '⛈️', fog: '🌫️' }[S.wx] || '🌤️'; st.insertAdjacentHTML('beforeend', `<div id="day13">${wx} ${tr('День', 'Day')} ${S.day}<small>${tr('Мастерская открыта', 'The workshop is open')}</small></div>`); setTimeout(() => { const d = document.getElementById('day13'); d && d.remove(); }, 2000); } } catch (e) {} return r; }; }
+// level bar tooltip with XP
+setInterval(() => { if (!S || !S.started) return; const l = document.getElementById('lvl'); const p = l && l.parentElement; if (p && typeof XP_TABLE !== 'undefined') { const nx = XP_TABLE[S.level] || 0; p.dataset.tt13 = tr('Опыт', 'XP') + ': ' + S.xp + (nx ? ' / ' + nx + ' · ' + tr('до уровня', 'to next level') + ' ' + Math.max(0, nx - S.xp) : ''); } }, 1500);
 
 // ===== MAIN =====
 let lastTs = 0;

@@ -49,7 +49,8 @@
   "5.3": "Unique insides for every device",
   "5.2": "Service menu and auto-update",
   "5.1": "Windows version",
-  "5.0": "The cozy workshop opens"
+  "5.0": "The cozy workshop opens",
+  "13.0": "New interface"
  },
  "titles_ru": {
   "7.8": "Сенсорное управление, Android, Mac и Linux",
@@ -67,7 +68,8 @@
   "5.3": "Свои внутренности у каждого устройства",
   "5.2": "Сервисное меню и автообновление",
   "5.1": "Версия для Windows",
-  "5.0": "Мастерская открылась"
+  "5.0": "Мастерская открылась",
+  "13.0": "Новый интерфейс"
  },
  "items": {
   "7.8": [
@@ -280,6 +282,7 @@
   "5.3": "docs:laptop.jpg",
   "5.2": "docs:aifone.jpg",
   "5.1": "docs:devices.jpg",
-  "5.0": "docs:hero.jpg"
+  "5.0": "docs:hero.jpg",
+  "13.0": "media:menu"
  }
 }

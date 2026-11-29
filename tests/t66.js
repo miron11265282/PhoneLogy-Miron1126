@@ -1,0 +1,21 @@
+// v13.0 new interface
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
+  const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message));
+  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(600);
+  await p.evaluate(() => { S.lang = 'ru'; applyLang(); S.started = true; S.day = 12; S.money = 840; S.level = 4; }); await p.waitForTimeout(1200);
+  console.log('title', await p.evaluate(() => document.getElementById('save13').textContent + ' | ' + !!document.getElementById('tWn13') + ' ' + !!document.getElementById('ver13')));
+  await p.screenshot({ path: 'shots/v130_title.png' });
+  await p.evaluate(() => { S.tut = 1; S.m9 = 1; S.set.noEvt = true; S.set.greet12 = false; S.set.ev12 = false; });
+  await p.click('#tPlay'); await p.waitForTimeout(1000); await p.evaluate(() => { closeModal(); S.day++; newDay(); }); await p.waitForTimeout(500);
+  console.log('day card', await p.evaluate(() => (document.getElementById('day13') || {}).textContent)); await p.screenshot({ path: 'shots/v130_day.png' });
+  await p.waitForTimeout(2000); await p.evaluate(() => { toast('🎉 Первое'); toast('💰 Второе'); toast('Третье без значка'); toast('🌟 Четвёртое'); });
+  await p.waitForTimeout(400); console.log('toasts', await p.evaluate(() => document.querySelectorAll('#ts13 .t').length + ' ' + document.querySelector('#ts13 .t i').textContent));
+  await p.screenshot({ path: 'shots/v130_toasts.png' });
+  await p.evaluate(() => openSettings()); await p.waitForTimeout(300); console.log('settings', await p.evaluate(() => [...document.querySelectorAll('.set13 nav button')].map(b => b.textContent).join(',')));
+  await p.click('[data-ac13="2"]'); await p.waitForTimeout(300); console.log('acc', await p.evaluate(() => document.body.style.getPropertyValue('--acc')));
+  await p.screenshot({ path: 'shots/v130_settings.png' });
+  await p.evaluate(() => { closeModal(); openMenu86(); }); await p.waitForTimeout(200); await p.click('.mn12 [data-mn=bShop]'); await p.waitForTimeout(400); console.log('back', await p.evaluate(() => !!document.getElementById('back13')));
+  await p.click('#back13'); await p.waitForTimeout(300); console.log('menu again', await p.evaluate(() => !!document.querySelector('.mn12')));
+  await p.evaluate(() => closeModal()); await p.hover('#money'); await p.waitForTimeout(300); console.log('tooltip', await p.evaluate(() => document.getElementById('tt13').className + ' ' + document.getElementById('tt13').textContent));
+  console.log(errs.length ? errs.join('\n') : 'no errors'); await b.close(); })();

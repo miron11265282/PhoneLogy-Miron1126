@@ -9,7 +9,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 #pcard.fr12-lace{box-shadow:0 0 0 6px #fffaf0,0 0 0 9px #e7d6b8,0 12px 28px rgba(0,0,0,.3)!important;outline:2px dotted #e0c9a2;outline-offset:3px}
 #pcard.fr12-brass{box-shadow:0 0 0 6px #c9a14a,0 0 0 9px #8f6d25,0 12px 28px rgba(0,0,0,.35)!important}
 #pcard.fr12-garden{box-shadow:0 0 0 7px #7aa65a,0 0 0 10px #4f7a3a,0 12px 28px rgba(0,0,0,.3)!important}
-#plant12{position:absolute;left:10px;top:150px;z-index:4;font-size:34px;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3));transition:transform .2s;user-select:none}#plant12:hover{transform:scale(1.15) rotate(-4deg)}
+#plant12{position:absolute;left:34px;top:124px;z-index:4;font-size:30px;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3));transition:transform .2s;user-select:none}#plant12:hover{transform:scale(1.15) rotate(-4deg)}
 #plant12 .w{position:absolute;left:30px;top:-8px;font-size:16px}
 #gar12{position:absolute;left:0;right:0;top:2px;z-index:4;text-align:center;font-size:18px;letter-spacing:10px;pointer-events:none;opacity:.9}
 #rain12{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:18px 18px 0 0;height:265px;background:repeating-linear-gradient(105deg,transparent 0 18px,rgba(200,220,255,.25) 18px 19px);background-size:200% 200%;animation:rn12 .6s linear infinite}
