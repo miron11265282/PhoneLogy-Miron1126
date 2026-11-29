@@ -1,0 +1,27 @@
+// v13.10 site: header links, radio, search, faults, lightbox, EN, mobile, dark  (docs served on 8766)
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const errs = [];
+  const stub = async ctx => ctx.route(/api\.github\.com|supabase\.co/, r => { const u = r.request().url();
+    if (u.includes('/releases')) return r.fulfill({ json: [{ tag_name: 'v13.10.0', published_at: '2026-11-29T12:00:00Z', assets: [{ name: 'PhoneLogy-Setup.exe', size: 92e6, download_count: 1234 }, { name: 'PhoneLogy-Android.apk', size: 60e6, download_count: 10 }] }] });
+    if (u.includes('api.github.com')) return r.fulfill({ json: { stargazers_count: 7, forks_count: 1 } });
+    if (u.includes('select=id')) return r.fulfill({ json: [], headers: { 'content-range': '0-0/42', 'access-control-expose-headers': 'content-range' } });
+    return r.fulfill({ json: [{ name: 'Аня', level: 9, earned: 5000, fixed: 120 }, { name: 'Борис', level: 5, earned: 2000, fixed: 60 }] }); });
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); await stub(ctx); const p = await ctx.newPage(); p.on('pageerror', e => errs.push('PE ' + e.message));
+  await p.addInitScript(() => localStorage.setItem('plSiteLang', 'ru'));
+  await p.goto('http://localhost:8766/'); await p.waitForTimeout(1200);
+  console.log('tg', await p.getAttribute('.top a.tg', 'href'), 'gh', await p.getAttribute('.top a.gh', 'href'), 'play', await p.getAttribute('.top a.go', 'href'));
+  console.log('ver', await p.textContent('#mVer'), 'dl', await p.textContent('#mDl'), 'new', await p.textContent('#newVer'), (await p.$$('#newList li')).length);
+  console.log('songs', (await p.$$('#songs li')).length, 'faults', (await p.$$('#ftab tr')).length - 1, 'keys', (await p.$$('#keys div')).length, 'gloss', (await p.$$('#gl div')).length, 'board', (await p.$$('#lbList li')).length, 'all', await p.textContent('#cAll'));
+  await p.screenshot({ path: 'shots/site_hero.png' });
+  await p.click('.chip[data-g="jazz"]'); console.log('jazz', (await p.$$('#songs li')).length);
+  await p.click('#songs li'); await p.waitForTimeout(1500); console.log('playing', await p.evaluate(() => au.currentTime > .2));
+  await p.fill('#fq', 'вода'); console.log('fq', (await p.$$('#ftab tr')).length - 1);
+  await p.click('h1'); await p.keyboard.press('/'); await p.keyboard.type('экран'); await p.waitForTimeout(100); console.log('search', (await p.$$('#spL a')).length); await p.keyboard.press('Escape');
+  await p.click('.wall .pol'); console.log('lb', await p.evaluate(() => $('#lb').classList.contains('on'))); await p.keyboard.press('Escape');
+  await p.screenshot({ path: 'shots/site_full.png', fullPage: true });
+  await p.click('#lang'); await p.waitForTimeout(200); console.log('EN h1', await p.textContent('h1'), '|', await p.textContent('#tLab'));
+  console.log('RU left in EN:', await p.evaluate(() => (document.body.innerText.match(/[А-Яа-яЁё]{4,}/g) || []).slice(0, 8).join(' ')));
+  await p.click('#theme'); await p.screenshot({ path: 'shots/site_dark.png', fullPage: true });
+  const mc = await b.newContext({ viewport: { width: 390, height: 844 } }); await stub(mc); const m = await mc.newPage(); m.on('pageerror', e => errs.push('M ' + e.message));
+  await m.goto('http://localhost:8766/'); await m.waitForTimeout(800); console.log('mobile overflow', await m.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1).slice(0, 5).map(e => e.tagName + '.' + e.className + '#' + e.id + ' ' + Math.round(e.getBoundingClientRect().right)).join(', ') || 'none')); await m.screenshot({ path: 'shots/site_mobile.png', fullPage: true });
+  console.log(errs.length ? errs.join('\n') : 'no errors'); await b.close(); })();

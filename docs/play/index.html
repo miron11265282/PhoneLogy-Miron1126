@@ -4868,8 +4868,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '13.9';
+const GAME_VER = '13.10';
 const WHATS_NEW = [
+  ["🎵", "22 новые песни на радио: фортепиано, гитары, саксофон, виолончель, аккордеон", "22 new radio songs: piano, guitars, sax, cello, accordion"],
+  ["🎚️", "Фильтр радио по жанрам: спокойное, джаз, фолк, вальс, босса-нова…", "Radio genre filter: calm, jazz, folk, waltz, bossa nova…"],
+  ["🌍", "Названия всех песен на английском", "English titles for every song"],
+  ["🌐", "Новый сайт: плеер всех 34 песен, справочник поломок, клавиши, рейтинг", "New website: player for all 34 songs, fault guide, keys, ranking"],
+  ["✈️", "Telegram и GitHub автора наверху сайта", "Author's Telegram and GitHub at the top of the site"],
+  ["📥", "Сайт сам предлагает версию для твоей системы", "The site offers the right download for your system"],
   ["✨", "Окно «Что нового в версии 13» с переходом к каждой новинке", "\"What is new in v13\" window that opens each feature"],
   ["⭐", "«Что нового в v13» есть в меню и в настройках", "\"What is new in v13\" in the menu and in settings"],
   ["👋", "Приветствие утром больше не закрывает окна", "The morning greeting no longer covers windows"],
@@ -10730,6 +10736,40 @@ addEventListener('keydown', e => { if (!GS10 || !document.getElementById('g10C')
 { const _te13e = ticketExtras; ticketExtras = function (c) { let h = _te13e(c); try { if (c.st13) { const T = TALES13[c.st13.ti]; h = h.replace(/(📖[^<]*\d\/3)/, `$1 · <i>${esc(tr(T[5], T[6]))}</i>`); } } catch (e) {} return h; }; }
 // 41. a district that loves you says so
 { const _ojr13h = onJobReturn; onJobReturn = function (c) { const T = S.t132, before = T && c.dist != null ? T.rep[c.dist] || 0 : null; const r = _ojr13h.apply(this, arguments); try { if (before != null && before < 10 && (S.t132.rep[c.dist] || 0) >= 10) setTimeout(() => toast('💛 ' + tr('Район «', 'District "') + tr(...DISTRICTS[c.dist]) + tr('» тебя полюбил: +10% чаевых оттуда', '" loves you: +10% tips from there')), 5200); } catch (e) {} return r; }; }
+
+// ===== radio v13: 22 more songs played on real sampled instruments (piano, guitars, strings, sax, flute, accordion…), genre filter, English titles =====
+const R13 = [
+  { id: 'r13_1', ru: 'Утренний кофе', en: 'Morning Coffee', src: 'music/r13-morning-coffee.mp3', g: 'bossa' },
+  { id: 'r13_2', ru: 'Блюз паяльника', en: 'Soldering Blues', src: 'music/r13-soldering-blues.mp3', g: 'jazz' },
+  { id: 'r13_3', ru: 'Солнечное окно', en: 'Sunny Window', src: 'music/r13-sunny-window.mp3', g: 'folk' },
+  { id: 'r13_4', ru: 'Тихая улица', en: 'Quiet Street', src: 'music/r13-quiet-street.mp3', g: 'calm' },
+  { id: 'r13_5', ru: 'Вальс отвёртки', en: 'Screwdriver Waltz', src: 'music/r13-screwdriver-waltz.mp3', g: 'waltz' },
+  { id: 'r13_6', ru: 'Огни города', en: 'City Lights', src: 'music/r13-city-lights.mp3', g: 'lounge' },
+  { id: 'r13_7', ru: 'Старые фотографии', en: 'Old Photos', src: 'music/r13-old-photos.mp3', g: 'calm' },
+  { id: 'r13_8', ru: 'Посылка от бабушки', en: 'Parcel from Grandma', src: 'music/r13-grandma-parcel.mp3', g: 'fun' },
+  { id: 'r13_9', ru: 'Вечерний трамвай', en: 'Evening Tram', src: 'music/r13-evening-tram.mp3', g: 'jazz' },
+  { id: 'r13_10', ru: 'Цветок на подоконнике', en: 'Windowsill Flower', src: 'music/r13-windowsill-flower.mp3', g: 'guitar' },
+  { id: 'r13_11', ru: 'Листопад во дворе', en: 'Leaves in the Yard', src: 'music/r13-leaves-in-the-yard.mp3', g: 'calm' },
+  { id: 'r13_12', ru: 'Ремонтный грув', en: 'Repair Groove', src: 'music/r13-repair-groove.mp3', g: 'lounge' },
+  { id: 'r13_13', ru: 'Ветер с гавани', en: 'Harbour Wind', src: 'music/r13-harbour-wind.mp3', g: 'waltz' },
+  { id: 'r13_14', ru: 'Заснеженные крыши', en: 'Snowy Roofs', src: 'music/r13-snowy-roofs.mp3', g: 'calm' },
+  { id: 'r13_15', ru: 'Соседи', en: 'Neighbours', src: 'music/r13-neighbours.mp3', g: 'folk' },
+  { id: 'r13_16', ru: 'Свет лампы', en: 'Lamp Light', src: 'music/r13-lamp-light.mp3', g: 'calm' },
+  { id: 'r13_17', ru: 'Субботняя ярмарка', en: 'Saturday Fair', src: 'music/r13-saturday-fair.mp3', g: 'folk' },
+  { id: 'r13_18', ru: 'Звёзды над крышей', en: 'Stars over the Roof', src: 'music/r13-stars-over-roof.mp3', g: 'calm' },
+  { id: 'r13_19', ru: 'Поздний клиент', en: 'Late Customer', src: 'music/r13-late-customer.mp3', g: 'jazz' },
+  { id: 'r13_20', ru: 'Снова дома', en: 'Home Again', src: 'music/r13-home-again.mp3', g: 'guitar' },
+  { id: 'r13_21', ru: 'Гроза и чай', en: 'Storm and Tea', src: 'music/r13-storm-and-tea.mp3', g: 'calm' },
+  { id: 'r13_22', ru: 'Первый клиент', en: 'First Customer', src: 'music/r13-first-customer.mp3', g: 'bossa' }];
+R13.forEach(r => BUILTIN.push({ id: r.id, get t() { return tr(r.ru, r.en); }, a: 'PhoneLogy Studio', src: r.src, lic: 'CC0', g: r.g }));
+const RG13 = [['all', 'Все', 'All'], ['calm', 'Спокойное', 'Calm'], ['guitar', 'Гитара', 'Guitar'], ['jazz', 'Джаз', 'Jazz'], ['lounge', 'Лаунж', 'Lounge'], ['bossa', 'Босса-нова', 'Bossa nova'], ['folk', 'Фолк', 'Folk'], ['waltz', 'Вальс', 'Waltz'], ['fun', 'Весёлое', 'Upbeat']];
+let rg13 = 'all';
+setInterval(() => { try { const box = document.querySelector('#modal .radio'); if (!box) return; const ol = box.querySelector('.tracks'); if (!ol) return;
+  if (!box.querySelector('.rg13')) { ol.insertAdjacentHTML('beforebegin', `<div class="rg13" style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0">${RG13.map(g => `<button class="btn sm ${rg13 === g[0] ? 'pri' : ''}" data-rg13="${g[0]}">${tr(g[1], g[2])}</button>`).join('')}<span class="dim" style="align-self:center;margin-left:6px">${Radio.list.length} ${tr('песен', 'songs')}</span></div>`); box.querySelectorAll('[data-rg13]').forEach(b => b.onclick = () => { rg13 = b.dataset.rg13; box.querySelectorAll('[data-rg13]').forEach(x => x.classList.toggle('pri', x === b)); filt(); }); }
+  const filt = () => ol.querySelectorAll('li').forEach((li, i) => { const t = Radio.list[i]; li.style.display = rg13 === 'all' || (t && (t.g || 'calm') === rg13) ? '' : 'none'; }); filt(); } catch (e) {} }, 400);
+{ const OLDG = { b1: 'guitar', b2: 'lounge', b3: 'calm', b4: 'folk', b5: 'waltz', b6: 'fun', b7: 'jazz', b8: 'guitar', b9: 'lounge', b10: 'calm', b11: 'folk', b12: 'jazz' }; BUILTIN.forEach(b => { if (!b.g && OLDG[b.id]) b.g = OLDG[b.id]; }); }
+{ const OLDEN = { b1: 'Morning in the Workshop', b2: 'Warm Soldering Iron', b3: 'Rain Outside', b4: 'Friday Evening', b5: 'The Last Bus', b6: 'Cat on a Stack of Boards', b7: 'Old Radio', b8: 'The Way Home', b9: 'Tea Break', b10: 'First Snow', b11: 'Market Day', b12: 'Night Shift' };
+  BUILTIN.forEach(b => { if (OLDEN[b.id] && typeof b.t === 'string') { const ru = b.t; Object.defineProperty(b, 't', { get() { return tr(ru, OLDEN[b.id]); }, configurable: true }); } }); }
 
 // ===== MAIN =====
 let lastTs = 0;

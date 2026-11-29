@@ -76,8 +76,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '13.9';
+const GAME_VER = '13.10';
 const WHATS_NEW = [
+  ["🎵", "22 новые песни на радио: фортепиано, гитары, саксофон, виолончель, аккордеон", "22 new radio songs: piano, guitars, sax, cello, accordion"],
+  ["🎚️", "Фильтр радио по жанрам: спокойное, джаз, фолк, вальс, босса-нова…", "Radio genre filter: calm, jazz, folk, waltz, bossa nova…"],
+  ["🌍", "Названия всех песен на английском", "English titles for every song"],
+  ["🌐", "Новый сайт: плеер всех 34 песен, справочник поломок, клавиши, рейтинг", "New website: player for all 34 songs, fault guide, keys, ranking"],
+  ["✈️", "Telegram и GitHub автора наверху сайта", "Author's Telegram and GitHub at the top of the site"],
+  ["📥", "Сайт сам предлагает версию для твоей системы", "The site offers the right download for your system"],
   ["✨", "Окно «Что нового в версии 13» с переходом к каждой новинке", "\"What is new in v13\" window that opens each feature"],
   ["⭐", "«Что нового в v13» есть в меню и в настройках", "\"What is new in v13\" in the menu and in settings"],
   ["👋", "Приветствие утром больше не закрывает окна", "The morning greeting no longer covers windows"],

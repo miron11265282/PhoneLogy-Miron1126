@@ -60,3 +60,5 @@ footer{text-align:center;color:#f3e6d2;padding:50px 20px 60px;font-size:14px}foo
 .page{background:var(--cream);border-radius:24px;padding:30px 34px;margin:30px auto 40px;box-shadow:0 6px 0 var(--line),0 20px 40px rgba(0,0,0,.3)}
 .page h1{color:var(--ink);text-shadow:none;font-size:40px;margin:0 0 6px}.page h2{color:var(--ink);text-shadow:none;font-size:26px;margin:26px 0 12px}
 @media(max-width:900px){.barin{gap:8px}.logo{font-size:19px}.logo img{width:28px;height:28px;margin-right:6px}.pill{padding:6px 10px}.heroin,.dlbox{grid-template-columns:1fr}.steps,.gal{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr}h1{font-size:38px}.bar nav{display:none}.masc{width:100px;left:-10px;bottom:-30px}.hero,.dlsec{border-radius:0}.note-book{padding-left:56px}}
+
+.soc{width:36px;height:36px;border-radius:10px;display:inline-grid;place-items:center;color:#fff;margin-left:6px;flex:none}.soc.tg{background:#2aa3df}.soc.gh{background:#24292f}.soc:hover{opacity:.9;color:#fff}
