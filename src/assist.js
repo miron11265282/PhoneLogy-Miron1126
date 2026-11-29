@@ -76,8 +76,18 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '12.7';
+const GAME_VER = '12.8';
 const WHATS_NEW = [
+  ["🙂", "5 форм головы: овальная, круглая, квадратная, вытянутая, сердечком", "5 head shapes: oval, round, square, long, heart"],
+  ["👀", "Глаза и рот у каждого стоят по-своему: шире, уже, выше, ниже", "Eyes and mouth sit differently on every face"],
+  ["💇", "11 новых причёсок: ёжик, пробор, кок, андеркат, афро, волны, пикси, чёлка, коса, пучок на макушке, химия у бабушек", "11 new hairstyles"],
+  ["🧑‍🦱", "Пышные кудри-«парики» почти убраны: у бабушек теперь химия, пучок или каре", "The wig-like curls are mostly gone"],
+  ["🎨", "Меньше синих и фиолетовых волос, больше натуральных цветов", "Fewer blue and purple hair colours"],
+  ["🧥", "Меньше одинаковых чёрных капюшонов", "Fewer identical black hoods"],
+  ["🧔", "Бороды и усы теперь натурального цвета", "Natural beard and moustache colours"],
+  ["•", "Родинки у некоторых клиентов", "Moles on some customers"],
+  ["👓", "Оправы очков разных цветов", "Glasses frames in different colours"],
+  ["💾", "Внешность зависит от клиента и не меняется между заходами", "Looks stay the same for each customer"],
   ["🧭", "Карточка «План ремонта» слева: все шаги по порядку для любой поломки на любом устройстве", "Repair plan card: every step in order for any fault on any device"],
   ["✅", "Шаги сами отмечаются галочкой, когда ты их делаешь", "Steps tick themselves off as you do them"],
   ["▶️", "Текущий шаг подсвечен, видно «Шаг 3 из 13»", "The current step is highlighted, with Step 3 of 13"],
