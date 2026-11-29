@@ -76,8 +76,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '10.2';
+const GAME_VER = '10.3';
 const WHATS_NEW = [
+  ["🌃", "В окне город: днём дома, ночью огоньки в окнах, по улице ходят прохожие, в дождь с зонтиками", "The window shows the city: lit windows at night, passers-by, umbrellas in the rain"],
+  ["🌧", "Капли дождя стекают по стеклу", "Raindrops run down the glass"],
+  ["📻", "Радио на столе: нажми, ручка повернётся и включится следующая песня", "A desk radio: click it, the knob turns and the next song plays"],
+  ["🐱", "Кот иногда укладывается прямо в лоток с деталями. Погладь, и он уйдёт", "The cat sometimes curls up in the parts tray. Pet it to move it"],
   ["🛋", "Очередь ждёт на диванчиках", "The queue waits on sofas"],
   ["📞", "Клиент может позвонить во время ремонта. Пообещал «почти готово» — успей за пару минут и получи чаевые", "Customers may call mid-repair. Promise \"almost done\" and finish quickly for a tip"],
   ["🍲", "Смешные поломки: борщ, стирка с джинсами, гусь против селфи", "Funny breakages: soup, the washing machine, a goose versus a selfie"],
