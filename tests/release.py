@@ -9,6 +9,7 @@ a = a.replace('const WHATS_NEW = [\n', 'const WHATS_NEW = [\n' + new, 1)
 open('src/assist.js', 'w').write(a)
 subprocess.run(['python3', 'build.py'], check=True)
 for f in ['index.html', 'sw.js', 'manifest.webmanifest']: shutil.copy('out/' + f, 'docs/play/' + f)
+shutil.copytree('out/music', 'docs/play/music', dirs_exist_ok=True)
 p = open('desktop/package.json').read(); p = re.sub(r'"version": "[^"]*"', f'"version": "{ver}.0"', p, 1); open('desktop/package.json', 'w').write(p)
 w = open('.github/workflows/windows.yml').read(); w = re.sub(r"default: 'v[^']*'", f"default: 'v{ver}.0'", w, 1); open('.github/workflows/windows.yml', 'w').write(w)
 notes = f"**PhoneLogy v{ver} — {rel['title']}** (установщик для Windows обновляется сам)\n\n" + ''.join(f"- {i[0]} {i[1]}\n" for i in items) + '\n'

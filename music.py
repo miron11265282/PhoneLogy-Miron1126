@@ -218,3 +218,9 @@ if 'neon-heartbeat' in which:
     render('neon-heartbeat', 112, [(9, 'min'), (5, 'maj'), (0, 'maj'), (7, 'maj')], A_MIN, 'synth', 110, 47, key_oct=57)
 if 'last-bus' in which:
     render('last-bus', 132, [(3, 'maj'), (10, 'maj'), (0, 'min'), (8, 'maj7')], [3, 5, 7, 8, 10, 0, 2], 'bus', 120, 59, key_oct=58, meter=6)
+if 'solder-smoke' in which:
+    render('solder-smoke', 84, [(2, 'min7'), (7, 'dom7'), (0, 'maj7'), (5, 'maj7')], C_MAJ, 'lofi', 115, 71, key_oct=60, swing=.05)
+if 'morning-shift' in which:
+    render('morning-shift', 96, [(0, 'maj'), (9, 'min7'), (5, 'add9'), (7, 'maj')], C_MAJ, 'ballad', 110, 83)
+if 'night-market' in which:
+    render('night-market', 104, [(9, 'min'), (7, 'maj'), (5, 'maj7'), (4, 'min')], A_MIN, 'synth', 110, 97, key_oct=57)

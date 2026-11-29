@@ -76,8 +76,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '8.2';
+const GAME_VER = '8.3';
 const WHATS_NEW = [
+  ["✨", "Свет и блики на устройстве следуют за мышью, детали плавно поднимаются с тенью при снятии, больше частиц: искры от фена, пыль от кисти, блеск винтов.", "Light and glare on the device follow the mouse, parts lift smoothly with a shadow, more particles: heat gun sparks, brush dust, screw glints."],
+  ["🧊", "3D-вид устройства с поворотом мышью (клавиша V).", "3D device view you can rotate with the mouse (V key)."],
+  ["🎨", "Окно «Вид и звук» (клавиша X): 6 стилей графики (уютный, неон, пастель, нуар, ретро-плёнка, сочный), чёткость до 4K, уровень частиц.", "Look & sound window (X key): 6 graphics styles (cozy, neon, pastel, noir, retro film, vivid), resolution up to 4K, particle level."],
+  ["❄️", "Времена года в окне: снег, листопад, цветение, лето. Люди в очереди стоят в мастерской в полный рост.", "Seasons in the window: snow, falling leaves, blossoms, summer. Waiting customers stand in the shop at full height."],
+  ["📸", "Фоторежим (F2) с фильтрами, виньеткой, рамкой-полароидом и подписью.", "Photo mode (F2) with filters, vignette, a polaroid frame and a caption."],
+  ["🎵", "3 новых трека, реалистичнее звуки винтов и инструментов, эмбиент улицы (машины, птицы, сверчки, дождь), музыка подстраивается под ситуацию, ведущий радио между треками.", "3 new tracks, more realistic screw and tool sounds, street ambience (traffic, birds, crickets, rain), adaptive music, a radio host between tracks."],
   ["🏢", "Окно «Бизнес и жизнь» (клавиша G): этажи, покраска стен своими руками, витрина, склад запчастей, охрана от ограблений, ночные смены, районы и переезд в другой город.", "Business & life window (G key): floors, paint the walls yourself, showcase, parts warehouse, security against robberies, night shifts, districts and moving to another city."],
   ["📣", "Развитие: курьер, свой сайт мастерской, реклама на радио и ТВ, акции, подарочные сертификаты, франшиза, выставки, конкурс мастеров, своя марка телефонов.", "Growth: courier, your own shop website, radio and TV ads, promos, gift certificates, franchise, expos, repairers' contest, your own phone brand."],
   ["💰", "Деньги: кредиты и ипотека, стартапы, ВинтКоин, премии персоналу, растущая аренда, налоговая проверка, цель «миллионер». Бухгалтерия с графиком.", "Money: loans and mortgage, startups, ScrewCoin, staff bonuses, rising rent, tax audit, the millionaire goal. Books with a chart."],
