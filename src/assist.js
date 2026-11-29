@@ -76,8 +76,15 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '8.0';
+const GAME_VER = '8.1';
 const WHATS_NEW = [
+  ["🎬", "Кампания 2 «Прототип» (окно Q): 8 глав с катсценами, флешбеки 1998 года, злодей-конкурент с сетью «ТехноГрад», инспектор, 4 концовки, одна секретная. Режим «История с начала» (NG+).", "Campaign 2 \"The Prototype\" (Q window): 8 chapters with cutscenes, 1998 flashbacks, a rival chain \"TechnoGrad\", an inspector, 4 endings including a secret one. Story from the start (NG+)."],
+  ["✉️", "Ежедневные письма от персонажей: подарки, подсказки и части прототипа.", "Daily letters from characters: gifts, hints and prototype pieces."],
+  ["❓", "Расспросы клиента: правильный вопрос находит скрытую поломку. Постоянные клиенты помнят, что ты им чинил.", "Question the customer: the right question reveals a hidden fault. Regulars remember what you fixed."],
+  ["📸", "Мошенники с подменой устройства (спасает фото при приёме), клиенты с несколькими устройствами, дети с родителями, иностранцы по-английски, блогеры с роликами.", "Device-swap scammers (an intake photo saves you), customers with several devices, kids with parents, English-speaking tourists, bloggers filming videos."],
+  ["⚖️", "Жалобы и суд за плохой ремонт, отзывы на карте города.", "Complaints and court for bad repairs, reviews on the city map."],
+  ["💻", "Новые взломы: подбор кода, сниффер пакетов, пароль по подсказкам. Умный дом клиента, баг-баунти недели, свой антивирус «ЩитЛоджи» с доходом.", "New hacks: code breaker, packet sniffer, password from hints. Customer's smart home, weekly bug bounty, your own \"ShieldLogy\" antivirus with income."],
+  ["🏆", "15 новых достижений, озвучка сюжетных глав.", "15 new achievements, voiced story chapters."],
   ["📺", "12 новых видов техники: телевизоры, мониторы, принтеры, умные колонки, бритвы, фены, микроволновки, роботы-пылесосы, автомагнитолы, видеорегистраторы, синтезаторы, гитарные педали (36 моделей, 17 новых поломок).", "12 new device types: TVs, monitors, printers, smart speakers, shavers, hair dryers, microwaves, robot vacuums, car radios, dashcams, synths, guitar pedals (36 models, 17 new faults)."],
   ["🧪", "Лаборатория (клавиша Y): ультразвуковая ванна, программатор BIOS, перепайка памяти NAND, восстановление данных за доплату, переделка на USB-C.", "Lab (Y key): ultrasonic bath, BIOS programmer, NAND replacement, paid data recovery, USB-C conversion."],
   ["⚡", "Лабораторный блок питания: ток подсказывает поломку, короткое замыкание ищется по нагреву конденсатора.", "Bench power supply: current draw hints at the fault, find shorts by a heating capacitor."],
