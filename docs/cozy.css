@@ -1,0 +1,62 @@
+/* PhoneLogy cozy site style: wooden desk, green cutting mat, cream paper — same look as the game */
+:root{--f:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--wood1:#7a5236;--wood2:#6a4529;--bar:#2e2018;--cream:#fbf6ec;--paper:#f3ebdc;--ink:#2e2018;--mut:#7a6a58;--or:#e8743b;--or2:#b8541f;--mat:#2f6157;--mat2:#285449;--gold:#f2c14e;--line:#e6dac4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);color:var(--ink);line-height:1.6;background-color:var(--wood1);
+ background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9px,rgba(255,255,255,.03) 9px 11px,transparent 11px 23px),repeating-linear-gradient(0deg,transparent 0 180px,rgba(0,0,0,.08) 180px 181px),radial-gradient(1200px 700px at 50% 0,rgba(255,214,150,.18),transparent 70%)}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+/* top bar — like the game's */
+.bar{position:sticky;top:0;z-index:20;background:linear-gradient(#2e2018f2,#2e2018dd);box-shadow:0 2px 14px rgba(0,0,0,.35);color:#f6ecdc}
+.barin{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:0;font:900 24px var(--f);text-decoration:none;color:#f6ecdc;margin-right:auto}.logo img{width:36px;height:36px;margin-right:10px}.logo b{color:#ffb27a}
+.bar nav{display:flex;gap:6px}.bar nav a{text-decoration:none;font-weight:800;padding:8px 14px;border-radius:12px;opacity:.9}.bar nav a:hover,.bar nav a.on{background:rgba(255,255,255,.1);opacity:1}
+.pill{border:0;background:rgba(255,255,255,.12);color:#f6ecdc;border-radius:999px;padding:8px 14px;font:800 14px var(--f);cursor:pointer}
+/* buttons — chunky like the in-game Menu button */
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:16px;padding:15px 26px;font:900 18px var(--f);cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px)}
+.btn.play{background:var(--or);color:#fff;box-shadow:0 5px 0 var(--or2),0 12px 24px rgba(0,0,0,.25)}
+.btn.dl{background:var(--cream);color:var(--ink);box-shadow:0 5px 0 #d9c9ab,0 12px 24px rgba(0,0,0,.2)}
+.btn.sm{padding:9px 16px;font-size:15px;border-radius:12px;box-shadow:0 3px 0 var(--or2)}
+/* green cutting mat */
+.mat{background-color:var(--mat);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:24px 24px,24px 24px,120px 120px,120px 120px;color:#f6ecdc;box-shadow:inset 0 0 0 10px var(--mat2),inset 0 0 60px rgba(0,0,0,.3)}
+.hero{margin:26px auto 0;max-width:1240px;border-radius:30px;padding:56px 0 60px}
+.heroin{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:center}
+.tag{display:inline-block;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}
+h1{font-size:56px;line-height:1.04;font-weight:900;letter-spacing:-1.2px;margin:16px 0 0;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.15)}h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:19px;margin:18px 0 28px;color:#dfece6;max-width:500px}
+.btns{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;margin-top:16px;color:#cfe0d8;min-height:22px}
+.hshot{position:relative}.frame{background:var(--cream);padding:10px;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(1.2deg)}.frame img{display:block;border-radius:14px}
+.masc{position:absolute;width:150px;left:-56px;bottom:-40px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.35));animation:bob 3.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
+/* stat pills like the game's top bar */
+.pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:26px 0 0}.pills:empty{display:none}
+.st{background:var(--bar);color:#f6ecdc;border-radius:999px;padding:10px 22px;display:flex;gap:10px;align-items:baseline;box-shadow:0 4px 0 rgba(0,0,0,.25)}.st b{font-size:22px;color:#ffb27a}.st span{font-size:14px;opacity:.85}
+/* sections on cream paper */
+section.wrap{margin-top:70px}
+h2{font-size:36px;font-weight:900;letter-spacing:-.6px;margin-bottom:22px;color:#fff3e2;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--cream);border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--line),0 18px 36px rgba(0,0,0,.25)}.step img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:4px solid var(--line)}
+.step>div{padding:18px 20px 22px;position:relative}.step b{position:absolute;top:-26px;left:18px;width:44px;height:44px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 4px 0 var(--or2)}
+.step h3{font-size:20px;margin:8px 0 4px}.step p{color:var(--mut);font-size:15px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--cream);border-radius:20px;padding:20px;box-shadow:0 5px 0 var(--line),0 14px 30px rgba(0,0,0,.2);transition:transform .15s}.card:hover{transform:translateY(-4px) rotate(-.5deg)}
+.card .i{font-size:28px;width:52px;height:52px;border-radius:14px;background:var(--paper);display:grid;place-items:center}.card h3{font-size:18px;margin:12px 0 4px}.card p{color:var(--mut);font-size:14.5px}
+.tv{background:var(--bar);padding:14px;border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.4)}.trailer{display:block;width:100%;border-radius:16px;background:#111;aspect-ratio:16/9}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:10px}
+.pol{background:#fffdf8;padding:10px 10px 0;border-radius:6px;box-shadow:0 14px 28px rgba(0,0,0,.35);transform:rotate(var(--r));transition:transform .2s}.pol:hover{transform:rotate(0) scale(1.04);z-index:2}
+.pol img{display:block;aspect-ratio:16/9;object-fit:cover}.pol figcaption{font:700 15px var(--f);padding:10px 4px 12px;text-align:center;color:var(--ink)}
+.note-book{background:var(--cream);border-radius:20px;padding:26px 30px 22px 64px;position:relative;box-shadow:0 6px 0 var(--line),0 18px 36px rgba(0,0,0,.25);
+ background-image:linear-gradient(90deg,transparent 46px,#f1a58a 46px 48px,transparent 48px),repeating-linear-gradient(transparent 0 29px,#e9dcc6 29px 30px)}
+.log{max-height:520px;overflow:auto;padding-right:10px}.log h3{color:var(--or);font-size:20px;margin:10px 0 2px}.log ul{margin:0 0 6px 20px}.log li{color:var(--mut);line-height:30px}
+.more{margin-top:12px;font-weight:800}
+.dlsec{margin:80px auto 0;max-width:1240px;border-radius:30px;padding:50px 0}
+.dlbox{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}.dlbox h2{color:#fff}.dlbox ol{padding-left:22px;color:#e3efe9}.dlbox li{margin:8px 0}.dlbox li a{color:var(--gold);font-weight:800}
+.dlcard{background:var(--cream);color:var(--ink);border-radius:24px;padding:26px;text-align:center;box-shadow:0 6px 0 var(--line),0 20px 40px rgba(0,0,0,.3)}.dlcard img{width:110px;margin-top:-80px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3))}.dlcard h3{margin:6px 0 14px}
+.small{font-size:14px;color:var(--mut);margin-top:12px}
+footer{text-align:center;color:#f3e6d2;padding:50px 20px 60px;font-size:14px}footer img{vertical-align:-8px}
+/* inner pages (wiki, updates, community) */
+.page{background:var(--cream);border-radius:24px;padding:30px 34px;margin:30px auto 40px;box-shadow:0 6px 0 var(--line),0 20px 40px rgba(0,0,0,.3)}
+.page h1{color:var(--ink);text-shadow:none;font-size:40px;margin:0 0 6px}.page h2{color:var(--ink);text-shadow:none;font-size:26px;margin:26px 0 12px}
+@media(max-width:900px){.barin{gap:8px}.logo{font-size:19px}.logo img{width:28px;height:28px;margin-right:6px}.pill{padding:6px 10px}.heroin,.dlbox{grid-template-columns:1fr}.steps,.gal{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr}h1{font-size:38px}.bar nav{display:none}.masc{width:100px;left:-10px;bottom:-30px}.hero,.dlsec{border-radius:0}.note-book{padding-left:56px}}

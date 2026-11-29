@@ -1,18 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PhoneLogy — сообщество</title><link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<style>:root{--bg:#f7f1e7;--card:#fff;--ink:#22302c;--mut:#6c776f;--or:#e8743b;--gr:#2f6157}
-*{box-sizing:border-box;margin:0;padding:0}a{color:inherit}body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-body.dark{--bg:#141b1a;--card:#1f2927;--ink:#efe8da;--mut:#a3ada6}
-.wrap{max-width:1100px;margin:0 auto;padding:0 22px 60px}nav{display:flex;align-items:center;gap:18px;padding:22px 0;font-weight:800}nav a{text-decoration:none}.logo{font-size:24px;font-weight:900;margin-right:auto}.logo b{color:var(--or)}.logo img{width:34px;height:34px;vertical-align:-9px;margin-right:8px}
-.b{background:var(--card);border:0;box-shadow:0 2px 10px rgba(34,48,44,.1);color:var(--ink);border-radius:20px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}.b.pri{background:var(--or);color:#fff}
-h1{font-size:40px;margin:10px 0 6px}h2{margin:34px 0 12px;font-size:26px}.mut{color:var(--mut)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(34,48,44,.07)}
-.row{display:flex;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid rgba(127,127,127,.15)}.row:last-child{border:0}.row b:first-child{width:34px}.row span{flex:1}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}textarea,input,select{width:100%;font:inherit;padding:10px;border-radius:12px;border:2px solid #e8dcc0;background:var(--card);color:var(--ink)}
-.post{margin-bottom:22px}.post h3{font-size:20px}.post time{color:var(--mut);font-size:14px}.stars{color:#f2c14e;letter-spacing:2px}footer{margin-top:40px;color:var(--mut);font-size:14px}</style></head>
-<body><div class="wrap">
-<nav><a class="logo" href="./"><img src="img/logo.svg" alt="">Phone<b>Logy</b></a><a href="./" data-ru="Главная" data-en="Home"></a><a href="wiki.html" data-ru="Вики" data-en="Wiki"></a><a href="patch-notes.html" data-ru="Обновления" data-en="Updates"></a><a href="play/" data-ru="▶ Играть" data-en="▶ Play"></a><button class="b" id="theme">🌙</button><button class="b" id="lang">EN</button></nav>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap"><link rel="stylesheet" href="cozy.css"><style>
+.page .mut{color:var(--mut)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 0 var(--line)}.card h2{margin-top:0!important}
+.row{display:flex;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px dashed var(--line)}.row:last-child{border:0}.row b:first-child{width:34px}.row span{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.b{border:0;border-radius:12px;padding:7px 14px;font:800 14px var(--f);cursor:pointer;background:var(--paper);color:var(--ink)}.b.pri{background:var(--or);color:#fff;box-shadow:0 3px 0 var(--or2)}
+textarea,input,select{width:100%;font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.post{margin-bottom:22px}.post h3{font-size:20px}.post time{color:var(--mut);font-size:14px}.stars{color:#e0a020;letter-spacing:2px}</style></head>
+<body><header class="bar"><div class="wrap barin"><a class="logo" href="./"><img src="img/logo.svg" alt="">Phone<b>Logy</b></a><nav><a href="./" data-ru="Главная" data-en="Home"></a><a href="wiki.html" data-ru="Вики" data-en="Wiki"></a><a href="patch-notes.html" data-ru="Обновления" data-en="Updates"></a><a class="on" href="community.html" data-ru="Сообщество" data-en="Community"></a></nav><button class="pill" id="lang">EN</button><a class="btn play sm" href="play/" data-ru="▶ Играть" data-en="▶ Play"></a></div></header>
+<div class="wrap"><div class="page">
 <h1 data-ru="Сообщество" data-en="Community"></h1><p class="mut" data-ru="Живой рейтинг мастеров, отзывы игроков, моды и дневник разработки." data-en="Live leaderboard, player reviews, mods and the dev diary."></p>
 <div class="grid">
  <div class="card"><h2 style="margin-top:0" data-ru="🏆 Рейтинг мастеров" data-en="🏆 Top masters"></h2><div class="tabs" id="lbT"></div><div id="lb" class="mut">…</div></div>
@@ -26,16 +22,13 @@ h1{font-size:40px;margin:10px 0 6px}h2{margin:34px 0 12px;font-size:26px}.mut{co
  <div class="post"><h3 data-ru="v7: новая графика и онлайн" data-en="v7: new graphics and online"></h3><time>2026-11-28</time><p data-ru="Главной болью была некрасивая картинка, поэтому v7 началась с графики: стол, коврик, тени, блики. Потом пришёл онлайн на Supabase: рейтинг, чат, обмен деталями и турниры." data-en="The biggest pain was the look, so v7 began with graphics: desk, mat, shadows, reflections. Then came online on Supabase: leaderboard, chat, part trading and tournaments."></p></div>
  <div class="post"><h3 data-ru="Почему без таймеров" data-en="Why no timers"></h3><time>2026-11-28</time><p data-ru="PhoneLogy — уютная игра. Таймер есть только там, где ты сам его включаешь: в ремонте на скорость и в испытании дня." data-en="PhoneLogy is a cozy game. A timer only runs where you turn it on yourself: speed repair and the daily trial."></p></div>
 </div>
-<footer>PhoneLogy · Miron1126 · <a href="https://github.com/miron11265282/PhoneLogy-Miron1126/issues" target="_blank" rel="noopener" data-ru="Сообщить об ошибке" data-en="Report a bug"></a></footer>
-</div>
+</div></div><footer>PhoneLogy · Miron1126 · <a href="https://github.com/miron11265282/PhoneLogy-Miron1126/issues" target="_blank" rel="noopener" data-ru="Сообщить об ошибке" data-en="Report a bug"></a></footer>
 <script>
 const SB = { url: 'https://rkoezslxozormipeyutc.supabase.co', key: 'sb_publishable_uo17vCXdPHkBC8g2pm2ocg_XQwHXVcn', tok: null };
 let lang = localStorage.getItem('plSiteLang') || 'ru'; const T = (r, e) => lang === 'ru' ? r : e;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function apply() { document.documentElement.lang = lang; document.querySelectorAll('[data-ru]').forEach(e => e.innerHTML = e.dataset[lang]); document.getElementById('lang').textContent = lang === 'ru' ? 'EN' : 'RU'; document.getElementById('rN').placeholder = T('Имя', 'Name'); document.getElementById('rM').placeholder = T('Что понравилось, что нет?', 'What did you like or not?'); lb(); }
 document.getElementById('lang').onclick = () => { lang = lang === 'ru' ? 'en' : 'ru'; localStorage.setItem('plSiteLang', lang); apply(); };
-const th = () => { document.body.classList.toggle('dark', localStorage.getItem('plSiteDark') === '1'); document.getElementById('theme').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙'; };
-document.getElementById('theme').onclick = () => { localStorage.setItem('plSiteDark', localStorage.getItem('plSiteDark') === '1' ? '0' : '1'); th(); }; th();
 async function q(path, opt = {}) { const h = Object.assign({ apikey: SB.key, 'Content-Type': 'application/json' }, opt.headers || {}); if (SB.tok) h.Authorization = 'Bearer ' + SB.tok; const r = await fetch(SB.url + path, Object.assign({}, opt, { headers: h })); const t = await r.text(); const j = t ? JSON.parse(t) : null; if (!r.ok) throw new Error((j && (j.message || j.msg)) || r.status); return j; }
 async function auth() { if (SB.tok) return; const j = await q('/auth/v1/signup', { method: 'POST', body: JSON.stringify({ data: {} }) }); SB.tok = j.access_token; }
 const off = () => `<p>${T('Нет связи с сервером рейтинга.', 'No connection to the leaderboard server.')}</p>`;
