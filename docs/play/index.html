@@ -4842,8 +4842,23 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '12.4';
+const GAME_VER = '12.5';
 const WHATS_NEW = [
+  ["💡", "Подсказки новичку при первом открытии магазина, журнала, мастерской, города и других окон", "Beginner tips the first time you open key windows"],
+  ["🔁", "Подсказки можно показать снова (Настройки)", "Tips can be shown again (Settings)"],
+  ["🥧", "Событие дня: соседка с пирожками (+10% чаевых)", "Day event: neighbour's pies (+10% tips)"],
+  ["💵", "Событие дня: находка $5", "Day event: found $5"],
+  ["🖍️", "Событие дня: рисунок от соседской девочки на полку подарков", "Day event: a drawing for the gift shelf"],
+  ["🏷️", "Событие дня: скидка 10% на все детали", "Day event: 10% off all parts"],
+  ["🎻", "Событие дня: уличный музыкант под окном", "Day event: a street musician"],
+  ["🌈", "Событие дня: радуга над окном", "Day event: a rainbow over the window"],
+  ["💾", "Ctrl+S — сохранить прямо сейчас", "Ctrl+S saves right now"],
+  ["👆", "Уведомление можно скрыть щелчком", "Click a notice to hide it"],
+  ["🕘", "Наведи на часы — увидишь и реальное время", "Hover the clock to see real time"],
+  ["💰", "Наведи на деньги — сколько заработано сегодня", "Hover money to see today's earnings"],
+  ["📋", "Наведи на клиента в очереди — его поломки и цена", "Hover a queued customer to see faults and price"],
+  ["🐈", "Заставка «Мастерская отдыхает» после 3 минут без действий", "An idle screen after 3 minutes"],
+  ["🌙", "Мягкое напоминание, если играешь глубокой ночью", "A gentle note late at night"],
   ["🎨", "Новое окно «Мастерская под себя» (Меню → Мастерская и деньги, кнопка 🎨)", "New Make it yours window"],
   ["⚪", "Узор коврика: горошек", "Mat pattern: dots"],
   ["⭐", "Узор коврика: звёзды", "Mat pattern: stars"],
@@ -9518,6 +9533,38 @@ setInterval(() => { document.querySelectorAll('.note12').forEach(el => { const n
 setInterval(() => { const j = document.getElementById('bJournal'); if (j && !document.getElementById('bDeco12')) { j.insertAdjacentHTML('beforebegin', '<button class="tb" id="bDeco12" title="Make it yours">🎨</button>'); document.getElementById('bDeco12').onclick = openDeco12; } }, 700);
 if (typeof MENU12 !== 'undefined') { MENU12.find(g => g[0] === 'shop')[4].splice(1, 0, 'bDeco12'); MI12.bDeco12 = ['🎨', 'Мастерская под себя', 'Make it yours', 'Узор коврика, рамки, цветок, кот', 'Mat pattern, frames, plant, cat']; CORE12.splice(3, 0, 'bDeco12'); }
 ACH.push(['plant12', 'Зелёные руки', 'Green thumb', 'Вырасти цветок на окне до цветения', 'Grow the window plant until it blooms'], ['deco12', 'Свой уголок', 'My own corner', 'Настрой 4 вещи в «Мастерской под себя»', 'Customise 4 things in Make it yours']);
+
+// ===== v12.5 small comforts: first-time tips, small day events, Ctrl+S, click-away toasts, helpful tooltips, quiet screen when idle, late-night reminder =====
+const TIPS12 = { bShop: ['🛒 Здесь покупаются детали. Совет: смотри, что нужно по заказу, и не бери лишнего.', '🛒 Buy parts here. Tip: check what the order needs and do not overbuy.'], bJournal: ['📓 В журнале все заказы и отзывы. Можно вернуться к старым клиентам.', '📓 The journal keeps all orders and reviews.'], bWs: ['🏠 Мастерская: мебель даёт бонусы, а помощники берут часть работы.', '🏠 Workshop: furniture gives bonuses, helpers take some work.'], bCity: ['🗺 В городе есть выезды к клиентам и свалка с дешёвыми деталями.', '🗺 The city has call-outs and a scrapyard with cheap parts.'], bFlea: ['🧺 На барахолке телефоны дешёвые: почини и продай дороже.', '🧺 Flea market phones are cheap: fix and sell for more.'], bCozy12: ['🕯️ Чай перед работой даёт +10% чаевых от следующего клиента.', '🕯️ Tea before work gives +10% tips from the next customer.'], bDeco12: ['🎨 Всё, что выберешь здесь, сразу видно на столе.', '🎨 Everything you pick here shows on the desk right away.'], bStats12: ['📊 Наклейки приходят за каждые 5 ремонтов. Собери все 24!', '📊 You get a sticker every 5 repairs. Collect all 24!'] };
+document.addEventListener('click', e => { if (!S || !S.set || S.set.tips12off) return; const b = e.target.closest && e.target.closest('[id]'); const id = b && (b.dataset.mn || b.id); if (!id || !TIPS12[id]) return; const seen = S.set.tips12 = S.set.tips12 || []; if (seen.includes(id)) return; seen.push(id); setTimeout(() => toast(tr(...TIPS12[id])), 500); }, true);
+// small events at the start of a day
+const EV12 = [['🥧', 'Соседка принесла пирожки. Настроение отличное: следующий клиент даст +10% чаевых.', 'The neighbour brought pies. The next customer tips +10%.', () => { C12().warm = 1; }],
+  ['💵', 'В старом телефоне на полке нашлись $5.', 'You found $5 in an old phone on the shelf.', () => { S.money += 5; }],
+  ['🖍️', 'Девочка из соседнего дома нарисовала твою мастерскую. Рисунок на полке подарков.', 'A girl next door drew your workshop. It is on the gift shelf.', () => { W12().gifts.unshift({ g: '🖍️', n: tr('Рисунок мастерской', 'A drawing of the workshop'), f: tr('Соседская девочка', 'The girl next door'), d: S.day }); }],
+  ['🏷️', 'У поставщика скидка: сегодня все детали на 10% дешевле.', 'Supplier sale: all parts are 10% cheaper today.', () => { D12().disc = S.day; }],
+  ['🎻', 'Под окном играет уличный музыкант.', 'A street musician is playing under the window.', () => { try { [392, 440, 494, 523, 494, 440, 392].forEach((f, i) => tone(f, .35, 'triangle', .04, 0, i * .3)); } catch (e) {} }],
+  ['🌈', 'После дождя над городом радуга.', 'A rainbow over the city after the rain.', () => { D12().rb = S.day; }]];
+{ const _nd12e = newDay; newDay = function () { const r = _nd12e.apply(this, arguments); try { if (S.set.ev12 !== false && S.day > 2 && Math.random() < .35) { const ev = pick(EV12); ev[3](); setTimeout(() => toast(ev[0] + ' ' + tr(ev[1], ev[2])), 5200); save(); } } catch (e) {} return r; }; }
+{ const _pp12 = partPrice; partPrice = function () { const v = _pp12.apply(this, arguments); return S && S.d12 && S.d12.disc === S.day ? Math.round(v * .9) : v; }; }
+{ const _s12 = season12; season12 = function () { const s = _s12(); return S && S.d12 && S.d12.rb === S.day ? '🌈 ' + s + ' 🌈' : s; }; }
+// Ctrl+S saves right now
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && (e.code === 'KeyS') && S && S.started) { e.preventDefault(); save(true); toast('💾 ' + tr('Сохранено', 'Saved')); } });
+// click a toast to hide it
+setInterval(() => { const t = document.getElementById('toast'); if (t && !t.dataset.c12) { t.dataset.c12 = 1; t.style.pointerEvents = 'auto'; t.style.cursor = 'pointer'; t.title = tr('Нажми, чтобы скрыть', 'Click to hide'); t.addEventListener('click', () => t.classList.remove('on')); } }, 1000);
+// helpful tooltips: clock, money, queue
+setInterval(() => { if (!S || !S.started) return; const c = document.getElementById('day'); if (c) c.title = tr('Время в мастерской. На компьютере сейчас ', 'Workshop time. Your computer says ') + new Date().toTimeString().slice(0, 5);
+  const m = document.getElementById('money'); if (m && typeof W12 === 'function') { const d = (W12().days || []).find(x => x.d === S.day); m.title = tr('Сегодня заработано: $', 'Earned today: $') + (d ? d.$ : 0) + (S.d12 && S.d12.disc === S.day ? tr(' · скидка 10% на детали', ' · 10% parts sale') : ''); }
+  document.querySelectorAll('.queue .qi').forEach(b => { if (b.dataset.t12) return; const j = S.queue[+b.dataset.i]; if (!j) return; b.dataset.t12 = 1; try { b.title = (j.faults || []).map(f => FAULTS[f] ? L(FAULTS[f].sym) : f).join(', ') + ' · $' + (j.price || '?'); } catch (e) {} }); }, 1500);
+// quiet screen after 3 idle minutes
+document.head.insertAdjacentHTML('beforeend', `<style>#idle12{position:fixed;inset:0;z-index:9000;background:rgba(30,20,12,.55);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff7e8;font:800 28px Nunito;text-align:center;cursor:pointer;animation:fi12 1s}#idle12 span{font-size:70px;animation:br12 3s ease-in-out infinite}#idle12 small{font:600 16px Nunito;opacity:.85;margin-top:8px}@keyframes fi12{from{opacity:0}}@keyframes br12{50%{transform:scale(1.06)}}</style>`);
+{ let last = Date.now(); const poke = () => { last = Date.now(); const i = document.getElementById('idle12'); i && i.remove(); }; ['mousemove', 'mousedown', 'keydown', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, poke, true));
+  setInterval(() => { if (!S || !S.started || S.set.idle12 === false || document.getElementById('idle12') || Date.now() - last < 180e3) return; document.body.insertAdjacentHTML('beforeend', `<div id="idle12"><span>🐈💤</span>${tr('Мастерская отдыхает', 'The workshop is resting')}<small>${tr('Двинь мышкой, чтобы продолжить', 'Move the mouse to continue')}</small></div>`); }, 5000); }
+// a gentle note when it is very late
+setInterval(() => { if (!S || !S.started || S.set.late12 === false) return; const h = new Date().getHours(), k = new Date().toDateString(); if (h >= 1 && h < 5 && S.set.lateShown12 !== k) { S.set.lateShown12 = k; toast('🌙 ' + tr('Уже глубокая ночь. Мастерская подождёт до завтра.', 'It is deep night. The workshop will wait until tomorrow.')); } }, 60e3);
+// settings
+{ const _os12e = openSettings; openSettings = function () { _os12e.apply(this, arguments); const box = document.querySelector('#modal .mbox'); if (!box) return; const row = (id, ru, en) => { const on = S.set[id] !== false; return `<div class="set"><label>${tr(ru, en)}</label><button class="btn sm ${on ? 'pri' : ''}" data-e12="${id}">${on ? tr('Вкл', 'On') : tr('Выкл', 'Off')}</button></div>`; };
+  box.insertAdjacentHTML('beforeend', row('ev12', 'Маленькие события дня', 'Small day events') + row('idle12', 'Заставка при простое', 'Idle screen') + row('late12', 'Напоминание ночью', 'Late night note') + `<div class="set"><label>${tr('Подсказки новичку', 'Beginner tips')}</label><button class="btn sm" id="e12t">${tr('Показать снова', 'Show again')}</button></div>`);
+  box.querySelectorAll('[data-e12]').forEach(b => b.onclick = () => { const k = b.dataset.e12; S.set[k] = S.set[k] === false; save(); openSettings(); }); $('#e12t').onclick = () => { S.set.tips12 = []; save(); toast('👍 ' + tr('Подсказки снова включены', 'Tips are back on')); }; }; }
 
 // ===== MAIN =====
 let lastTs = 0;

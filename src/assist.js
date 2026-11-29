@@ -76,8 +76,23 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '12.4';
+const GAME_VER = '12.5';
 const WHATS_NEW = [
+  ["💡", "Подсказки новичку при первом открытии магазина, журнала, мастерской, города и других окон", "Beginner tips the first time you open key windows"],
+  ["🔁", "Подсказки можно показать снова (Настройки)", "Tips can be shown again (Settings)"],
+  ["🥧", "Событие дня: соседка с пирожками (+10% чаевых)", "Day event: neighbour's pies (+10% tips)"],
+  ["💵", "Событие дня: находка $5", "Day event: found $5"],
+  ["🖍️", "Событие дня: рисунок от соседской девочки на полку подарков", "Day event: a drawing for the gift shelf"],
+  ["🏷️", "Событие дня: скидка 10% на все детали", "Day event: 10% off all parts"],
+  ["🎻", "Событие дня: уличный музыкант под окном", "Day event: a street musician"],
+  ["🌈", "Событие дня: радуга над окном", "Day event: a rainbow over the window"],
+  ["💾", "Ctrl+S — сохранить прямо сейчас", "Ctrl+S saves right now"],
+  ["👆", "Уведомление можно скрыть щелчком", "Click a notice to hide it"],
+  ["🕘", "Наведи на часы — увидишь и реальное время", "Hover the clock to see real time"],
+  ["💰", "Наведи на деньги — сколько заработано сегодня", "Hover money to see today's earnings"],
+  ["📋", "Наведи на клиента в очереди — его поломки и цена", "Hover a queued customer to see faults and price"],
+  ["🐈", "Заставка «Мастерская отдыхает» после 3 минут без действий", "An idle screen after 3 minutes"],
+  ["🌙", "Мягкое напоминание, если играешь глубокой ночью", "A gentle note late at night"],
   ["🎨", "Новое окно «Мастерская под себя» (Меню → Мастерская и деньги, кнопка 🎨)", "New Make it yours window"],
   ["⚪", "Узор коврика: горошек", "Mat pattern: dots"],
   ["⭐", "Узор коврика: звёзды", "Mat pattern: stars"],
