@@ -1,0 +1,39 @@
+name: 🐞 Баг · Bug report
+description: Что-то сломалось в игре · Something is broken
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что помогаешь сделать PhoneLogy лучше! ☕ Thanks for helping make PhoneLogy better!
+  - type: textarea
+    id: what
+    attributes:
+      label: Что случилось? · What happened?
+      placeholder: Например, не закручивается винт на ноутбуке после переворота
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить · Steps to reproduce
+      placeholder: |
+        1. Взял заказ на ...
+        2. Перевернул (F)
+        3. ...
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Где играешь · Platform
+      options: [Браузер · Browser, Windows (Setup.exe), Windows (Portable), Android, Mac, Linux]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Версия игры · Game version
+      description: Видно в меню «Что нового» · Shown in What's new
+      placeholder: v13.9
+  - type: textarea
+    id: shots
+    attributes:
+      label: Скриншот · Screenshot
+      description: Перетащи картинку сюда (F2 в игре делает снимок стола)

@@ -1,0 +1,7 @@
+# Статистика языков GitHub: не считать сгенерированные файлы
+docs/play/** linguist-generated=true
+docs/*.html linguist-documentation=true
+fonts/** linguist-vendored=true
+*.mp3 binary
+*.jpg binary
+*.png binary
