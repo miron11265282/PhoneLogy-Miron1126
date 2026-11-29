@@ -1,0 +1,11 @@
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(600);
+  await p.evaluate(() => { S.name = 'Т'; S.tut = 1; S.m9 = 1; S.started = true; S.set.voice = false; S.set.noEvt = false; S.lang = 'ru'; applyLang(); S.level = 4; S.day = 6; S.owned.lights = 1; S.owned.catbed = 1; S.owned.plant = 1; S.set.theme = 'warm'; });
+  await p.click('#tPlay'); await p.waitForTimeout(1000); await p.evaluate(() => { closeModal(); S.wx = 'snow'; newDay(); callCustomer(0); S.set.theme = 'dark'; applyTheme(); });
+  await p.waitForTimeout(2500); await p.screenshot({ path: 'shots/rep_dark.png' }); await b.close(); })();
+(async () => { const { chromium } = require('playwright'); const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
+  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(600);
+  await p.evaluate(() => { S.name = 'Т'; S.tut = 1; S.m9 = 1; S.started = true; S.set.voice = false; S.lang = 'ru'; applyLang(); S.level = 4; S.day = 6; S.set.theme = 'warm'; });
+  await p.click('#tPlay'); await p.waitForTimeout(1000); await p.evaluate(() => { closeModal(); newDay(); });
+  await p.waitForTimeout(1500); await p.screenshot({ path: 'shots/rep_empty.png' }); await b.close(); })();

@@ -76,8 +76,18 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '11.5';
+const GAME_VER = '12.0';
 const WHATS_NEW = [
+  ["🔤", "Весь текст читается во всех 6 темах: тёмные чернила на тёплой бумаге (проверено автотестом на 14 экранах)", "All text is readable in all 6 themes: dark ink on warm paper (checked on 14 screens)"],
+  ["🌙", "Вечерние темы больше не красят окна в чёрное — они только приглушают свет в комнате", "Evening themes no longer turn windows black, they only dim the room"],
+  ["🕯️", "Авто-ночная тема выключена по умолчанию", "Auto night theme is off by default"],
+  ["💬", "Облачко клиента: светлая бумага, тёмный текст и хвостик", "Customer bubble: light paper, dark text and a tail"],
+  ["💡", "«Что дальше?» и подсказки теперь на бумажной карточке", "«What next?» and hints are on a paper card"],
+  ["🍂", "Падающие листики/конфетти события теперь только в окне клиента, а не по всему экрану", "Falling event leaves now stay in the customer window"],
+  ["📻", "Радио переехало с лежанки кота на свободное место", "The radio moved off the cat bed"],
+  ["🕘", "Часы показывают время мастерской, а не компьютера", "The clock shows workshop time"],
+  ["📓", "Пустой стол: блокнот с планом дня, карандаш и чашка с паром вместо пунктирной рамки", "Empty desk: a notebook with today's plan, a pencil and a steaming mug"],
+  ["🎨", "Кнопки и акцент — тёплый терракотовый цвет, белый текст на главной кнопке", "Warm terracotta accent, white text on the main button"],
   ["💡", "Подсказки при наведении на инструменты, нужный для следующего шага инструмент мягко светится", "Tooltips on tools; the tool for the next step glows softly"],
   ["🛒", "Кнопка «Купить недостающую деталь» прямо на столе", "A Buy the missing part button right on the desk"],
   ["⌨", "F1 — все клавиши на одной карточке", "F1 shows every key on one card"],

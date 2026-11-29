@@ -24,9 +24,7 @@ function render(dt) {
     X.restore();
     if (VIEW.z > 1.01) { const zd = document.body.classList.contains('dock11'), zx = zd ? 158 : 800, zy = zd ? 748 : 846; X.fillStyle = 'rgba(0,0,0,.45)'; rr(zx, zy, 128, 26, 13); X.fill(); X.fillStyle = '#fff'; X.font = '800 12px Nunito'; X.textAlign = 'left'; X.fillText('🔍 ' + Math.round(VIEW.z * 100) + '%  ·  Z', zx + 12, zy + 17); }
   } else {
-    X.strokeStyle = 'rgba(255,255,255,.18)'; X.setLineDash([10, 8]); X.lineWidth = 2; rr(PHC.x - 140, PHC.y - 290, 280, 580, 36); X.stroke(); X.setLineDash([]);
-    X.fillStyle = 'rgba(255,255,255,.4)'; X.font = '700 16px Nunito'; X.textAlign = 'center';
-    X.fillText(tr('Здесь будет телефон', 'The phone goes here'), PHC.x, PHC.y);
+    if (typeof drawEmpty12 === 'function') drawEmpty12();
   }
   drawOrganizer(ph); drawTray(ph); drawMeter();
   drawDecor();
