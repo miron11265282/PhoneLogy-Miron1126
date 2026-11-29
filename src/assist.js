@@ -76,8 +76,15 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '8.1';
+const GAME_VER = '8.2';
 const WHATS_NEW = [
+  ["🏢", "Окно «Бизнес и жизнь» (клавиша G): этажи, покраска стен своими руками, витрина, склад запчастей, охрана от ограблений, ночные смены, районы и переезд в другой город.", "Business & life window (G key): floors, paint the walls yourself, showcase, parts warehouse, security against robberies, night shifts, districts and moving to another city."],
+  ["📣", "Развитие: курьер, свой сайт мастерской, реклама на радио и ТВ, акции, подарочные сертификаты, франшиза, выставки, конкурс мастеров, своя марка телефонов.", "Growth: courier, your own shop website, radio and TV ads, promos, gift certificates, franchise, expos, repairers' contest, your own phone brand."],
+  ["💰", "Деньги: кредиты и ипотека, стартапы, ВинтКоин, премии персоналу, растущая аренда, налоговая проверка, цель «миллионер». Бухгалтерия с графиком.", "Money: loans and mortgage, startups, ScrewCoin, staff bonuses, rising rent, tax audit, the millionaire goal. Books with a chart."],
+  ["🧑", "Свой персонаж: внешность, одежда и аксессуары.", "Your own character: looks, clothes and accessories."],
+  ["❤️", "Жизнь: энергия и сон, еда, хобби, семья и свадьба, машина и гараж, отпуск.", "Life: energy and sleep, food, hobbies, family and a wedding, car and garage, vacations."],
+  ["📱", "Свой телефон мастера с приложениями и соцсетью с подписчиками.", "Your own phone with apps and a social network with followers."],
+  ["🏆", "20 новых достижений.", "20 new achievements."],
   ["🎬", "Кампания 2 «Прототип» (окно Q): 8 глав с катсценами, флешбеки 1998 года, злодей-конкурент с сетью «ТехноГрад», инспектор, 4 концовки, одна секретная. Режим «История с начала» (NG+).", "Campaign 2 \"The Prototype\" (Q window): 8 chapters with cutscenes, 1998 flashbacks, a rival chain \"TechnoGrad\", an inspector, 4 endings including a secret one. Story from the start (NG+)."],
   ["✉️", "Ежедневные письма от персонажей: подарки, подсказки и части прототипа.", "Daily letters from characters: gifts, hints and prototype pieces."],
   ["❓", "Расспросы клиента: правильный вопрос находит скрытую поломку. Постоянные клиенты помнят, что ты им чинил.", "Question the customer: the right question reveals a hidden fault. Regulars remember what you fixed."],
