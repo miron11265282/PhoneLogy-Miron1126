@@ -76,8 +76,10 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '9.0';
+const GAME_VER = '9.1';
 const WHATS_NEW = [
+  ["✏️", "Значки в меню, в верхней панели и в заголовках окон теперь нарисованы от руки, а не эмодзи", "Menu, top bar and window title icons are now hand-drawn instead of emoji"],
+  ["🎨", "Тёплые цвета значков под стиль стола", "Warm icon colours that match the desk"],
   ["🔍", "Стол сам приближает телефон, детали подсвечиваются под курсором", "The desk zooms to the phone, parts glow under the cursor"],
   ["🔌", "Шлейфы щёлкают при подключении и пружинят при отключении, винты дают искры и отдачу", "Cables click in and spring out, screws spark"],
   ["💡", "Кнопка «Что дальше?» (клавиша ?) подсказывает следующий шаг", "«What next?» button (key ?) shows the next step"],
