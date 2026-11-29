@@ -4868,8 +4868,38 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '13.8';
+const GAME_VER = '13.9';
 const WHATS_NEW = [
+  ["✨", "Окно «Что нового в версии 13» с переходом к каждой новинке", "\"What is new in v13\" window that opens each feature"],
+  ["⭐", "«Что нового в v13» есть в меню и в настройках", "\"What is new in v13\" in the menu and in settings"],
+  ["👋", "Приветствие утром больше не закрывает окна", "The morning greeting no longer covers windows"],
+  ["📅", "Карточка нового дня больше не закрывает окна", "The new-day card no longer covers windows"],
+  ["🎮", "Значки у первых пяти игр комнаты отдыха", "Icons for the first five break-room games"],
+  ["▶️", "Кнопка «Продолжить» с последней игрой", "Continue button for the last game"],
+  ["⏸️", "Пробел ставит любую мини-игру на паузу", "Space pauses any mini-game"],
+  ["🔁", "Клавиша R начинает игру заново", "R restarts a mini-game"],
+  ["🎉", "Звук победы при новом рекорде", "A victory sound on a new record"],
+  ["📱", "Долгое нажатие на сенсорном экране открывает колесо действий", "Long press on touch screens opens the action wheel"],
+  ["🔋", "Частицы в окне отдыхают, пока открыто окно", "Window particles rest while a window is open"],
+  ["🔕", "Одинаковые уведомления подряд больше не повторяются", "Identical notices in a row no longer repeat"],
+  ["🟢", "Зелёные точки на карте там, где сегодня есть дело", "Green dots on the map where something waits today"],
+  ["🧡", "Уют виден в заголовке мастерской", "Cosiness shown in the workshop header"],
+  ["💲", "Мебель отсортирована по цене", "Furniture sorted by price"],
+  ["🔗", "В настройках — кнопки «Звук и атмосфера», «Удобство», «Что нового»", "Settings link to Sound, Convenience and What is new"],
+  ["🔍", "Поиск настроек находит и по названию раздела", "Settings search also matches section names"],
+  ["🖼️", "Портреты соседей в книге «Истории района»", "Neighbour portraits in the stories book"],
+  ["📊", "Полоска прогресса в каждом альбоме", "A progress bar in every album"],
+  ["📌", "Утром напоминание, сколько заказов на доске", "Morning reminder of the board jobs"],
+  ["⭐", "Утром напоминание, какая сегодня игра дня", "Morning reminder of the game of the day"],
+  ["✨", "Искорки при выполнении задания", "Sparkles when a quest is done"],
+  ["🏆", "Звук награды за новую ступень альбома", "Reward sound for a new album tier"],
+  ["👥", "В центре колеса: очередь и деньги", "Queue and money in the wheel centre"],
+  ["🎧", "«Сам подберёт» показывает, какой звук играет", "Auto room sound shows what is playing"],
+  ["📖", "В карточке истории — кто этот сосед", "The story chip says who the neighbour is"],
+  ["💛", "Сообщение, когда район тебя полюбил", "A message when a district starts loving you"],
+  ["🌧️", "Дождь в окне и при звуке «Сам подберёт»", "Rain in the window with Auto room sound too"],
+  ["✨", "Светлячки не летают в дождь", "No fireflies in the rain"],
+  ["🌍", "Все новые окна проверены на английском и в тёмной теме", "All new windows checked in English and the dark theme"],
   ["🤝", "Список друзей", "Friends list"],
   ["🟢", "Кто из друзей сейчас в сети", "See which friends are online"],
   ["🪪", "Карточка игрока: уровень, деньги, ремонты, день", "Player card: level, money, repairs, day"],
@@ -9839,7 +9869,7 @@ function season12() { const m = new Date().getMonth(); return m === 11 || m < 2 
 setInterval(() => { if (!S || !S.set) return; const pc = document.getElementById('pcard'); if (!pc) return; const f = S.set.frm12 || 'none'; FRM12.forEach(x => pc.classList.toggle('fr12-' + x[0], x[0] === f));
   let pl = document.getElementById('plant12'); if (S.set.plant12 !== false && S.started) { const D = D12(); if (!pl) { pc.insertAdjacentHTML('beforeend', '<div id="plant12"></div>'); pl = document.getElementById('plant12'); pl.onclick = water12; } const st = PLANT12[Math.min(PLANT12.length - 1, Math.floor(D.plant / 3))], need = D.water !== S.day; const h = st + (need ? '<span class="w">💧</span>' : ''); if (pl.innerHTML !== h) pl.innerHTML = h; pl.title = need ? tr('Полить цветок', 'Water the plant') : tr('Политый. Растёт!', 'Watered. Growing!'); } else if (pl) pl.remove();
   let gr = document.getElementById('gar12'); if (S.set.gar12 !== false) { if (!gr) { pc.insertAdjacentHTML('beforeend', '<div id="gar12"></div>'); gr = document.getElementById('gar12'); } const s = season12(); if (gr.textContent !== s) gr.textContent = s; } else if (gr) gr.remove();
-  let rn = document.getElementById('rain12'); const raining = S.set.amb12 === 'rain' || S.wx === 'rain'; if (raining && !rn) pc.insertAdjacentHTML('beforeend', '<div id="rain12"></div>'); else if (!raining && rn) rn.remove(); }, 800);
+  let rn = document.getElementById('rain12'); const raining = S.set.amb12 === 'rain' || (S.set.amb12 === 'auto' && typeof AMB12 !== 'undefined' && AMB12.real === 'rain') || S.wx === 'rain'; if (raining && !rn) pc.insertAdjacentHTML('beforeend', '<div id="rain12"></div>'); else if (!raining && rn) rn.remove(); }, 800);
 function water12() { const D = D12(); if (D.water === S.day) { toast('🌿 ' + tr('Уже полит сегодня. Завтра ещё!', 'Already watered today. Again tomorrow!')); return; } D.water = S.day; D.plant++; const st = Math.floor(D.plant / 3); try { tone(900, .15, 'sine', .05, -300); } catch (e) {} toast('💧 ' + (D.plant % 3 === 0 && st < PLANT12.length ? tr('Цветок подрос!', 'The plant grew!') : tr('Полил цветок', 'Watered the plant'))); if (st >= PLANT12.length - 1) unlock('plant12'); save(); }
 // cat treats
 function treat12() { if (S.money < 2) { toast(tr('Не хватает денег', 'Not enough money')); return; } if (!S.owned.catbed) { toast(tr('Сначала купи лежанку — придёт кот', 'Buy a cat bed first, the cat will come')); return; } S.money -= 2; const D = D12(); D.treats++; for (let i = 0; i < 6; i++) CAT.hearts.push({ x: CAT.x - 50 + Math.random() * 100, y: CAT.y - 40 - i * 8, l: 1.4 }); try { SFX.purr(); } catch (e) {} toast('🐟 ' + tr('Винтик доволен и мурчит', 'Vintik is happy and purring')); if (typeof updTop === 'function') updTop(); save(); }
@@ -10468,7 +10498,7 @@ setInterval(() => { try { if (!S || !S.set || !AT13().quiet13 || !Audio0.master)
 // window particles: snow, leaves, petals, sun rays, fireflies, stars
 document.head.insertAdjacentHTML('beforeend', '<style>#atm13{position:absolute;left:0;top:0;width:100%;height:265px;z-index:3;pointer-events:none;border-radius:18px 18px 0 0}</style>');
 const PT13 = []; let atmK13 = '';
-const atmKind13 = () => { if (AT13().atm13 === false) return ''; try { const m = new Date().getMonth(), p = dayPhase(); if (S.wx === 'snow' || ((m === 11 || m < 2) && S.wx !== 'rain')) return 'snow'; if (p > .85) return m >= 5 && m <= 8 ? 'fire' : 'stars'; if (p < .25 && S.wx !== 'rain') return 'rays'; if (m >= 8 && m <= 10) return 'leaves'; if (m >= 2 && m <= 4) return 'petals'; return ''; } catch (e) { return ''; } };
+let atmKind13 = () => { if (AT13().atm13 === false) return ''; try { const m = new Date().getMonth(), p = dayPhase(); if (S.wx === 'snow' || ((m === 11 || m < 2) && S.wx !== 'rain')) return 'snow'; if (p > .85) return m >= 5 && m <= 8 && S.wx !== 'rain' && S.wx !== 'storm' ? 'fire' : 'stars'; if (p < .25 && S.wx !== 'rain') return 'rays'; if (m >= 8 && m <= 10) return 'leaves'; if (m >= 2 && m <= 4) return 'petals'; return ''; } catch (e) { return ''; } };
 function atmStep13() { requestAnimationFrame(atmStep13); const pc = document.getElementById('pcard'); if (!pc || !S || !S.started) return; let cv = document.getElementById('atm13'); const k = atmKind13();
   if (!k) { if (cv) cv.remove(); return; } if (!cv) { pc.insertAdjacentHTML('beforeend', '<canvas id="atm13" width="400" height="265"></canvas>'); cv = document.getElementById('atm13'); } if (k !== atmK13) { atmK13 = k; PT13.length = 0; }
   const g = cv.getContext('2d'), W = cv.width, H = cv.height, t = performance.now() / 1000; g.clearRect(0, 0, W, H);
@@ -10648,6 +10678,58 @@ setInterval(() => { const j = document.getElementById('bJournal'); if (j && !doc
 if (typeof MENU12 !== 'undefined') { MENU12.find(g => g[0] === 'prog')[4].splice(1, 0, 'bFriends13'); MI12.bFriends13 = ['🤝', 'Друзья', 'Friends', 'Друзья онлайн, письма, подарки, цель недели', 'Friends online, letters, gifts, team goal']; }
 ACH.push(['friend13', 'Не один', 'Not alone', 'Добавь друга', 'Add a friend'], ['gift13', 'Щедрый', 'Generous', 'Отправь подарок другу', 'Send a friend a gift'], ['team13', 'Команда', 'Team', 'Выполни командную цель недели', 'Complete the team goal of the week'], ['mail13', 'Почтальон', 'Pen pal', 'Отправь 5 писем друзьям', 'Send 5 letters to friends']);
 if (typeof GUIDE12 !== 'undefined') GUIDE12.friends13 = ['🤝', 'Друзья', 'Friends', ['Меню → Успехи и онлайн → «Друзья».', 'Найди друга по имени или отправь ссылку-приглашение.', 'Письма, подарки ($20 раз в день), смайлы и общая цель недели: 100 ремонтов вместе — по $100 каждому.'], ['Menu → Progress & online → Friends.', 'Find a friend by name or send an invite link.', 'Letters, gifts ($20 once a day), stickers and a weekly team goal: 100 repairs together, $100 each.']];
+
+// ===== v13.9 polish of everything: overlays stay out of the way, a v13 tour, touch wheel, quieter repeats, map dots, sorted furniture, links between windows, portraits in the stories book, game pause and restart, small celebrations =====
+const P13 = () => (S && S.set) || {};
+// 1-2. the greeting and day cards never cover an open window
+document.head.insertAdjacentHTML('beforeend', '<style>body.mod13 #greet12,body.mod13 #day13{display:none!important}.dot13{animation:dot13 1.4s ease-in-out infinite}@keyframes dot13{50%{opacity:.7}}</style>');
+setInterval(() => { try { document.body.classList.toggle('mod13', !!(UI && UI.modal)); } catch (e) {} }, 250);
+// 3. icons for the first five break-room games
+Object.entries({ sol: '♠️', fall: '🧱', pipe: '🧩', sort: '🗃️', pin: '🎱' }).forEach(([k, i]) => { if (GAMES10[k]) GAMES10[k].ic = i; });
+// 4-5. a tour of everything new in v13
+const TOUR13 = [['🎛', 'Новые устройства', 'New devices', '10 видов: плеер, пейджер, мышка…', '10 types: player, pager, mouse…', () => openGuides12('gadget13')], ['🏙', 'Город', 'City', '9 новых мест и доска заказов', '9 new places and a job board', () => openCity('board')], ['🧡', 'Уют и ремонт', 'Cosiness', 'Мебель и ремонт мастерской', 'Furniture and renovation', () => openWorkshop('cosy')], ['📖', 'Истории района', 'Stories', '6 соседей и их истории', '6 neighbours and their stories', () => openTales13()], ['🎮', 'Мини-игры', 'Mini-games', '10 новых игр и игра дня', '10 new games and a game of the day', () => openGames10()], ['📜', 'Задания', 'Quests', 'Путь мастера и 4 альбома', 'Master\'s path and 4 albums', () => openQuests13()], ['🎧', 'Атмосфера', 'Atmosphere', 'Звуки комнаты и снег в окне', 'Room sounds and snow in the window', () => openAtmo13()], ['🧰', 'Удобство', 'Convenience', 'Колесо действий и наборы настроек', 'Action wheel and presets', () => openEase13()], ['🤝', 'Друзья', 'Friends', 'Письма, подарки, цель недели', 'Letters, gifts, team goal', () => openFriends13()]];
+function openTour13() { S.tour13 = 1; save(); modal(`<h2>✨ ${tr('Что нового в версии 13', 'What is new in version 13')}</h2><p class="dim">${tr('Щёлкни по карточке, чтобы сразу открыть.', 'Click a card to open it right away.')}</p><div class="flat">${TOUR13.map((t, i) => `<button class="flc on" data-tr13="${i}"><b>${t[0]} ${tr(t[1], t[2])}</b><span>${tr(t[3], t[4])}</span></button>`).join('')}</div>`, () => document.querySelectorAll('[data-tr13]').forEach(b => b.onclick = () => { closeModal(); try { TOUR13[+b.dataset.tr13][5](); } catch (e) {} })); }
+setInterval(() => { try { if (S && S.started && UI.screen === 'game' && !UI.modal && !S.tour13 && !S.set.noEvt && S.tut !== 0 && S.day > 1) openTour13(); } catch (e) {} }, 4000);
+if (typeof MENU12 !== 'undefined') { MENU12.find(g => g[0] === 'home')[4].unshift('bTour13'); MI12.bTour13 = ['✨', 'Что нового в v13', 'What is new in v13', 'Экскурсия по всем новинкам', 'A tour of everything new']; }
+setInterval(() => { const j = document.getElementById('bJournal'); if (j && !document.getElementById('bTour13')) { j.insertAdjacentHTML('beforebegin', '<button class="tb" id="bTour13" title="What is new">✨</button>'); document.getElementById('bTour13').onclick = openTour13; } }, 1500);
+// 6. long press on touch screens opens the action wheel
+let lp13 = 0; addEventListener('touchstart', e => { if (!S || !S.started || UI.modal || UI.screen !== 'game' || P13().wheel13 === false || e.touches.length !== 1) return; const t = e.touches[0]; clearTimeout(lp13); lp13 = setTimeout(() => { if (typeof wheel13 === 'function') wheel13(t.clientX, t.clientY); }, 650); }, { passive: true });
+addEventListener('touchend', () => clearTimeout(lp13), { passive: true }); addEventListener('touchmove', () => clearTimeout(lp13), { passive: true });
+// 7. window particles rest while a window is open
+{ const _ak13 = atmKind13; atmKind13 = function () { return UI && UI.modal ? '' : _ak13.apply(this, arguments); }; }
+// 8. the same notice twice in a row is shown once
+let lastT13 = '', lastTT13 = 0; { const _t13c = toast; toast = function (msg) { const m = String(msg || ''); if (m === lastT13 && Date.now() - lastTT13 < 2500) return; lastT13 = m; lastTT13 = Date.now(); return _t13c.apply(this, arguments); }; }
+// 9. map dots where something is waiting today
+const todo13 = id => { try { const T = S.t132 || {}; return { post: T.post !== S.day, park: !T.park, cafe: T.cafe !== S.day, school: !(T.sch != null && S.day - T.sch < 7), college: !(T.col != null && S.day - T.col < 3), board: (T.board || []).some(q => !q.done), office: !(T.corp && T.corp.left > 0) && !(T.corpD != null && S.day - T.corpD < 7) }[id]; } catch (e) { return false; } };
+{ const _cms13b = cityMapSvg; cityMapSvg = function () { let s = _cms13b.apply(this, arguments); try { const dots = SPOTS.filter(p => todo13(p.id)).map(p => `<circle class="dot13" cx="${p.x + 18}" cy="${p.y - 18}" r="8" fill="#2f9a44" stroke="#fff" stroke-width="3"/>`).join(''); s = s.replace('</svg>', dots + '</svg>'); } catch (e) {} return s; }; }
+// 10-11. workshop: cosiness in the header, furniture sorted by price
+{ const _ow13b = openWorkshop; openWorkshop = function () { _ow13b.apply(this, arguments); try { const sm = document.querySelector('#modal h2 small'); if (sm && typeof cosy13 === 'function' && !sm.dataset.c13) { sm.dataset.c13 = 1; sm.insertAdjacentHTML('beforeend', ` · 🧡 ${cosy13()}`); } } catch (e) {} }; }
+FURN.sort((a, b) => a[2] - b[2]);
+// 12-13. settings link to the new windows; search also matches section names
+{ const _os13c = openSettings; openSettings = function () { _os13c.apply(this, arguments); try { const box = document.querySelector('#modal .mbox'), w = box && box.querySelector('.set13'); if (!w || box.querySelector('#lk13s')) return; w.insertAdjacentHTML('beforebegin', `<div id="lk13s" class="hub12" style="margin-bottom:8px"><button class="btn" id="lk13a">🎧 ${tr('Звук и атмосфера', 'Sound & atmosphere')}</button><button class="btn" id="lk13e">🧰 ${tr('Удобство', 'Convenience')}</button><button class="btn" id="lk13t">✨ ${tr('Что нового', 'What is new')}</button></div>`); $('#lk13a').onclick = openAtmo13; $('#lk13e').onclick = openEase13; $('#lk13t').onclick = openTour13;
+  const inp = $('#ss13'); if (inp) inp.addEventListener('input', () => { const q = inp.value.trim().toLowerCase(); if (!q) return; const nav = [...w.querySelectorAll('nav button')], secs = [...w.querySelectorAll('section')]; nav.forEach((b, i) => { if (b.textContent.toLowerCase().includes(q) && secs[i]) [...secs[i].children].forEach(r => r.style.display = ''); }); }); } catch (e) {} }; }
+// 14, 22, 26, 39. break room: continue the last game, R restarts, Space pauses, a burst on a new record
+{ const _og13b = openGames10; openGames10 = function (id) { if (id) S.lastG13 = id; _og13b.apply(this, arguments); try { if (!id && S.lastG13 && GAMES10[S.lastG13]) { const f = document.querySelector('.flat'); if (f && !document.getElementById('cont13')) { f.insertAdjacentHTML('beforebegin', `<button class="btn pri" id="cont13" style="margin-bottom:8px">▶ ${tr('Продолжить: ', 'Continue: ')}${GAMES10[S.lastG13].ic || ''} ${tr(GAMES10[S.lastG13].ru, GAMES10[S.lastG13].en)}</button>`); $('#cont13').onclick = () => openGames10(S.lastG13); } }
+  if (id) { const h = document.querySelector('#modal p.dim'); if (h) h.insertAdjacentHTML('beforeend', ` <b>${tr('Пробел — пауза, R — заново.', 'Space pauses, R restarts.')}</b>`); } } catch (e) {} }; }
+Object.values(GAMES10).forEach(g => { if (g.tick && !g._p13) { const t = g.tick; g.tick = function (s) { if (s.pause) return; return t.apply(this, arguments); }; g._p13 = 1; } if (!g._d13) { const d = g.draw; g.draw = function (gg, s) { d.apply(this, arguments); if (s.pause && !s.over) { gg.fillStyle = 'rgba(46,32,24,.6)'; gg.fillRect(0, 170, GW10, 70); gg.fillStyle = '#fbf6ec'; gg.font = '900 26px Nunito'; gg.textAlign = 'center'; gg.fillText('⏸ ' + tr('Пауза', 'Paused'), GW10 / 2, 215); } if (s.rec && !s.burst13) { s.burst13 = 1; try { SFX.ach(); } catch (e) {} } }; g._d13 = 1; } });
+addEventListener('keydown', e => { if (!GS10 || !document.getElementById('g10C') || (e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) return; if (e.key === ' ') { e.preventDefault(); e.stopImmediatePropagation(); GS10.s.pause = !GS10.s.pause; } else if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') { e.preventDefault(); e.stopImmediatePropagation(); openGames10(GS10.id); } }, true);
+// 17. portraits in the stories book
+{ const _ot13 = openTales13; openTales13 = function () { _ot13.apply(this, arguments); try { document.querySelectorAll('#modal .crow').forEach((row, i) => { const T = TALES13[i]; if (!T || row.querySelector('canvas')) return; row.insertAdjacentHTML('afterbegin', '<canvas width="760" height="500" style="width:84px;height:55px;border-radius:10px;background:#f3e6cf;flex:none"></canvas>'); drawPortrait(row.querySelector('canvas').getContext('2d'), CHAR(T[0]), 'happy', 0, 0); }); } catch (e) {} }; }
+// 18. collection progress bars in the quest book
+{ const _oq13 = openQuests13; openQuests13 = function (tab) { _oq13.apply(this, arguments); try { if (!tab || tab === 'path') return; const C = COLS13.find(c => c.id === tab), n = Object.keys(Q13().col[tab]).length, all = C.all().length, p = document.querySelector('#modal .bnB p'); if (p) p.insertAdjacentHTML('afterend', `<div class="calb" style="height:12px;margin:4px 0 10px"><i style="width:${n / all * 100}%;background:#5dbb63"></i></div>`); } catch (e) {} }; }
+// 19, 27. morning: what waits on the board and which game is the game of the day
+{ const _nd13g = newDay; newDay = function () { _nd13g.apply(this, arguments); try { if (P13().morn13 === false) return; setTimeout(() => { const b = (S.t132 && S.t132.board) || []; if (b.length) toast('📌 ' + tr('На доске заказов в городе ', 'The city job board has ') + b.length + tr(' задания на сегодня', ' jobs today')); }, 8200); setTimeout(() => { const g = GAMES10[god13()]; if (g) toast('⭐ ' + tr('Игра дня: ', 'Game of the day: ') + (g.ic || '') + ' ' + tr(g.ru, g.en)); }, 11200); } catch (e) {} }; }
+// 28-29. a sparkle when a quest step or album tier is done
+{ const _qc13 = qCheck13; qCheck13 = function () { const a = Q13().step; _qc13.apply(this, arguments); try { if (Q13().step > a) SFX.sparkle(); } catch (e) {} }; }
+{ const _ca13 = colAdd13; colAdd13 = function (cid) { const a = Object.keys(Q13().tier).length; _ca13.apply(this, arguments); try { if (Object.keys(Q13().tier).length > a) setTimeout(() => SFX.ach(), 4200); } catch (e) {} }; }
+// 33. the wheel shows queue and money
+{ const _wh13 = wheel13; wheel13 = function () { _wh13.apply(this, arguments); try { const c = document.querySelector('#wh13 .c'); if (c) c.innerHTML += `<br>👥 ${S.queue.length} · ${money(S.money)}`; } catch (e) {} }; }
+// 24. the atmosphere window says which sound "auto" picked
+{ const _oa13f = openAtmo13; openAtmo13 = function () { _oa13f.apply(this, arguments); try { if (S.set.amb12 === 'auto') { const b = document.querySelector('[data-am13=auto]'), k = ambAuto13(), all = Object.assign({ rain: ['🌧️', 'Дождь', 'Rain'], fire: ['🔥', 'Камин', 'Fireplace'], cafe: ['☕', 'Кафе', 'Cafe'] }, AMB13); if (b && all[k]) b.insertAdjacentHTML('beforeend', ` → ${all[k][0]} ${tr(all[k][1], all[k][2])}`); } } catch (e) {} }; }
+// 38. neighbour story chip also says who they are
+{ const _te13e = ticketExtras; ticketExtras = function (c) { let h = _te13e(c); try { if (c.st13) { const T = TALES13[c.st13.ti]; h = h.replace(/(📖[^<]*\d\/3)/, `$1 · <i>${esc(tr(T[5], T[6]))}</i>`); } } catch (e) {} return h; }; }
+// 41. a district that loves you says so
+{ const _ojr13h = onJobReturn; onJobReturn = function (c) { const T = S.t132, before = T && c.dist != null ? T.rep[c.dist] || 0 : null; const r = _ojr13h.apply(this, arguments); try { if (before != null && before < 10 && (S.t132.rep[c.dist] || 0) >= 10) setTimeout(() => toast('💛 ' + tr('Район «', 'District "') + tr(...DISTRICTS[c.dist]) + tr('» тебя полюбил: +10% чаевых оттуда', '" loves you: +10% tips from there')), 5200); } catch (e) {} return r; }; }
 
 // ===== MAIN =====
 let lastTs = 0;
