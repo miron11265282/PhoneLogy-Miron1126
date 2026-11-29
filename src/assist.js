@@ -76,8 +76,17 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '10.6';
+const GAME_VER = '11.0';
 const WHATS_NEW = [
+  ["🧰", "Инструменты теперь панелью снизу, как на настоящем коврике (можно вернуть слева в Настройках)", "Tools now sit in a bottom dock like a real bench mat (switch back in Settings)"],
+  ["🔔", "Уведомления в аккуратном углу, мелочи (погода, письма) уходят в колокольчик", "Notifications in a tidy corner; small stuff (weather, letters) goes to the bell"],
+  ["✅", "Чек-лист заказа переехал в правую панель и больше не закрывает телефон", "Order checklist moved to the side panel, no longer covers the phone"],
+  ["📻", "Радио и проигрыватель больше не лежат на лотке деталей", "Radio and record player no longer sit on the parts tray"],
+  ["🛠", "Кнопка «Стенд» снова с подписью; утром окна больше не ночные", "The Bench button has its label back; mornings no longer show a night sky"],
+  ["🪟", "Окна без размытия-глюка, чёткие и спокойные; заставка без лишних кнопок", "Windows without the blur glitch; a clean title screen"],
+  ["🖱", "Кнопки мягко нажимаются и щёлкают, курсор-рука, деньги плавно считаются", "Buttons press and click softly, hand cursor, money counts smoothly"],
+  ["🌙", "Ночью тема сама становится тёмной (можно выключить)", "Dark theme turns on by itself at night (can be turned off)"],
+  ["🔤", "Крупнее текст подсказок и заказа, свои значки в меню", "Bigger hint and order text, distinct menu icons"],
   ["🎪", "Раз в месяц большое событие на 3 дня: ярмарка, ретро-фестиваль, конкурс мастеров, выпускной, ливни. Цель и приз", "A big 3-day event every month: fair, retro festival, repair contest, graduation, downpours. Goal and prize"],
   ["💌", "Открытка другу: картинка мастерской со спрятанным сохранением. Перетащи её в игру, чтобы открыть", "Postcard for a friend: a workshop picture with the save hidden inside. Drop it into the game to open"],
   ["🥚", "6 секретов электроники, спрятанных в игре", "6 hidden electronics secrets"],

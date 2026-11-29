@@ -37,7 +37,7 @@ const ID9 = { bShop: 'shop', bFlea: 'flea', bShelf: 'shelf', bLab: 'lab', bBench
 // menu tiles use the drawn icons
 for (const g of MENU86) for (const id in g[2]) if (ID9[id]) g[2][id][0] = icon9(ID9[id], 30);
 // swap emoji in the top bar, the menu button and the "what next" button for drawn icons
-function icons9() { for (const id in ID9) { const b = document.getElementById(id); if (!b || b.querySelector('.ic9')) continue; [...b.childNodes].forEach(n => { if (n.nodeType === 3 || (n.tagName === 'svg')) n.remove(); }); b.insertAdjacentHTML('afterbegin', icon9(ID9[id], 24, '#f6ecdc')); b.style.fontSize = ''; }
+function icons9() { for (const id in ID9) { const b = document.getElementById(id); if (!b || b.querySelector('.ic9') || b.classList.contains('btn')) continue; [...b.childNodes].forEach(n => { if (n.nodeType === 3 || (n.tagName === 'svg')) n.remove(); }); b.insertAdjacentHTML('afterbegin', icon9(ID9[id], 24, '#f6ecdc')); b.style.fontSize = ''; }
   const m = document.getElementById('bMenu86'); if (m && !m.querySelector('.ic9')) { [...m.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); }); m.insertAdjacentHTML('afterbegin', icon9('menu', 22, '#fff')); }
   const n = document.getElementById('bNext9'); if (n && !n.querySelector('.ic9')) { [...n.childNodes].forEach(x => { if (x.nodeType === 3 && /💡/.test(x.textContent)) x.remove(); }); n.insertAdjacentHTML('afterbegin', icon9('bulb', 20)); } }
 setInterval(icons9, 800); setTimeout(icons9, 100);
