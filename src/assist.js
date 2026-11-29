@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '7.6';
+const GAME_VER = '7.7';
 const WHATS_NEW = [
+  ['🛋', 'После работы (клавиша N): своя квартира. Гитара (ритм-игра), кухня (готовка), удочка (рыбалка), игровой автомат (аркада), диван для отдыха.', 'After work (N key): your own apartment. Guitar (rhythm game), kitchen (cooking), fishing rod, arcade machine, a sofa to rest.'],
+  ['🚶', 'Прогулки по городу: парк, набережная, рынок, кафе, площадь. Случайные встречи и находки.', 'Walks around town: park, embankment, market, café, square. Random encounters and finds.'],
+  ['🤝', 'Дружба с постоянными клиентами: подарки, уровни дружбы, лучшие друзья приводят клиентов.', 'Friendships with regulars: gifts, friendship levels, best friends bring customers.'],
+  ['🎟', 'Бесплатный сезонный пропуск: 20 уровней наград, новый сезон каждые 28 дней.', 'A free season pass: 20 reward tiers, a new season every 28 days.'],
+  ['🎵', 'Плейлисты и музыка по времени суток.', 'Playlists and music by time of day.'],
   ['🐕', 'Клиенты с питомцами: собака, кошка, попугай, хомяк и щенок мешают работать. Угости питомца, и он успокоится.', 'Customers with pets: a dog, cat, parrot, hamster or puppy gets in your way. Give it a treat to calm it down.'],
   ['📈', 'Окно «Дела и деньги» (клавиша L): биржа с пятью компаниями, инфляция, оптовая карта, страховка, банкротство.', 'Business window (L key): a stock market with five companies, inflation, a wholesale card, insurance, bankruptcy.'],
   ['🧺', 'Коллекции: монеты, SIM-карты, наклейки и записки, которые находятся внутри устройств.', 'Collections: coins, SIM cards, stickers and notes found inside devices.'],

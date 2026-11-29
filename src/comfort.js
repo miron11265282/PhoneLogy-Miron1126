@@ -54,7 +54,7 @@ function doUndo() {
 // ---- key rebinding ----
 const KACT = [['1', ['Рука', 'Hand']], ['2', ['Отвёртка', 'Screwdriver']], ['3', ['Фен', 'Heat gun']], ['4', ['Присоска', 'Suction cup']], ['5', ['Медиатор', 'Pick']], ['6', ['Кисть', 'Brush']], ['7', ['Изопропил', 'Isopropyl']], ['8', ['Мультиметр', 'Multimeter']], ['9', ['Лупа', 'Magnifier']], ['0', ['Клей', 'Glue']],
   ['f', ['Перевернуть', 'Flip']], ['t', ['Включить', 'Power test']], ['h', ['Подсказки', 'Hints']], ['z', ['Сбросить вид', 'Reset view']], ['j', ['Журнал', 'Journal']], ['o', ['Сервисное меню', 'Service menu']], ['c', ['Помощник', 'Assist']],
-  ['b', ['Стенд', 'Bench']], ['i', ['Тепловизор', 'Thermal']], ['m', ['Город', 'City']], ['p', ['Профиль', 'Profile']], ['w', ['Мастерская', 'Workshop']], ['k', ['История', 'Story']], ['u', ['Удобство', 'Comfort']], ['l', ['Дела и деньги', 'Business']]];
+  ['b', ['Стенд', 'Bench']], ['i', ['Тепловизор', 'Thermal']], ['m', ['Город', 'City']], ['p', ['Профиль', 'Profile']], ['w', ['Мастерская', 'Workshop']], ['k', ['История', 'Story']], ['u', ['Удобство', 'Comfort']], ['l', ['Дела и деньги', 'Business']], ['n', ['После работы', 'After work']]];
 const codeKey = e => e.code && e.code.startsWith('Key') ? e.code.slice(3).toLowerCase() : e.code && e.code.startsWith('Digit') ? e.code.slice(5) : (e.key || '').toLowerCase();
 addEventListener('keydown', e => {
   if (e._pl || (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'))) return;
