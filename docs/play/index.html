@@ -4868,8 +4868,38 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '13.0';
+const GAME_VER = '13.1';
 const WHATS_NEW = [
+  ["🎧", "Новый вид: плеер (2 модели)", "New type: music player (2 models)"],
+  ["🐣", "Новый вид: электропитомец (2 модели)", "New type: virtual pet (2 models)"],
+  ["🧭", "Новый вид: навигатор (2 модели)", "New type: GPS navigator (2 models)"],
+  ["🧮", "Новый вид: калькулятор (2 модели)", "New type: calculator (2 models)"],
+  ["📟", "Новый вид: пейджер (2 модели)", "New type: pager (2 models)"],
+  ["⌨️", "Новый вид: клавиатура (2 модели)", "New type: keyboard (2 models)"],
+  ["🚗", "Новый вид: видеорегистратор (2 модели)", "New type: dashcam (2 models)"],
+  ["📻", "Новый вид: карманное радио (2 модели)", "New type: pocket radio (2 models)"],
+  ["🖱️", "Новый вид: мышка (2 модели)", "New type: mouse (2 models)"],
+  ["⏰", "Новый вид: будильник (2 модели)", "New type: alarm clock (2 models)"],
+  ["🧃", "Поломка: залито соком, кнопки липнут", "Fault: juice spill, sticky keys"],
+  ["🔋", "Поломка: батарейки потекли", "Fault: leaking batteries"],
+  ["📡", "Поломка: погнута антенна", "Fault: bent antenna"],
+  ["▪️", "Поломка: битые пиксели", "Fault: dead pixels"],
+  ["🖼️", "Поломка: выгорел экран", "Fault: screen burn-in"],
+  ["🌫️", "Поломка: пыль и туман в камере", "Fault: dust and fog in the camera"],
+  ["🔊", "Поломка: динамик дребезжит", "Fault: rattling speaker"],
+  ["🔘", "Поломка: не работают кнопки", "Fault: dead buttons"],
+  ["📳", "Поломка: слабая вибрация", "Fault: weak vibration"],
+  ["🪫", "Поломка: батарея умерла от старости", "Fault: battery died of old age"],
+  ["🌀", "Поломка: пыль в антенне", "Fault: dusty antenna"],
+  ["🧹", "Поломка: забитый динамик", "Fault: clogged speaker"],
+  ["🎨", "Свой рисунок корпуса у каждого нового вида", "Own front art for each new type"],
+  ["🔩", "Своя раскладка деталей внутри у каждого вида", "Own inner layout for each type"],
+  ["💬", "Новые фразы клиентов про новые устройства", "New customer lines about the new devices"],
+  ["🆕", "Значок «НОВОЕ» в очереди для невиданных устройств", "NEW badge in the queue for unseen devices"],
+  ["💵", "+$25 за первый ремонт каждого нового вида", "+$25 for the first repair of each new type"],
+  ["🏆", "Достижение «Мастер на все руки»", "Achievement: Jack of all trades"],
+  ["📖", "Страница о новых устройствах в книге-гайде", "Guide book page about the new devices"],
+  ["🏷️", "20 моделей с выдуманными названиями", "20 models with made-up names"],
   ["🏠", "Заставка: карточка сохранения — день, деньги, уровень, серия", "Title: save card with day, money, level, streak"],
   ["✨", "Заставка: кнопка «Что нового»", "Title: What's new button"],
   ["⚙️", "Заставка: кнопка «Настройки»", "Title: Settings button"],
@@ -9834,6 +9864,61 @@ setInterval(applyAcc13, 1500);
 { const _nd13 = newDay; newDay = function () { const r = _nd13.apply(this, arguments); try { if (S.started && S.set.day13 !== false && UI.screen === 'game') { const st = document.getElementById('stage'), o = document.getElementById('day13'); o && o.remove(); const wx = { sun: '☀️', rain: '🌧️', snow: '❄️', cloud: '☁️', storm: '⛈️', fog: '🌫️' }[S.wx] || '🌤️'; st.insertAdjacentHTML('beforeend', `<div id="day13">${wx} ${tr('День', 'Day')} ${S.day}<small>${tr('Мастерская открыта', 'The workshop is open')}</small></div>`); setTimeout(() => { const d = document.getElementById('day13'); d && d.remove(); }, 2000); } } catch (e) {} return r; }; }
 // level bar tooltip with XP
 setInterval(() => { if (!S || !S.started) return; const l = document.getElementById('lvl'); const p = l && l.parentElement; if (p && typeof XP_TABLE !== 'undefined') { const nx = XP_TABLE[S.level] || 0; p.dataset.tt13 = tr('Опыт', 'XP') + ': ' + S.xp + (nx ? ' / ' + nx + ' · ' + tr('до уровня', 'to next level') + ' ' + Math.max(0, nx - S.xp) : ''); } }, 1500);
+
+// ===== v13.1 ten new device types (20 models, all made-up brands) and twelve new faults =====
+Object.assign(TYPES, { mp3: { ru: 'Плеер', en: 'Music player' }, tama: { ru: 'Электропитомец', en: 'Virtual pet' }, gps: { ru: 'Навигатор', en: 'GPS navigator' }, calc: { ru: 'Калькулятор', en: 'Graphing calculator' }, pager: { ru: 'Пейджер', en: 'Pager' }, kbd: { ru: 'Клавиатура', en: 'Wireless keyboard' }, dashcam: { ru: 'Видеорегистратор', en: 'Dashcam' }, pradio: { ru: 'Карманное радио', en: 'Pocket radio' }, mouse: { ru: 'Мышка', en: 'Wireless mouse' }, aclock: { ru: 'Будильник', en: 'Alarm clock' } });
+Object.assign(GSPEC, {
+  mp3: [200, 360, 26, 'usbc', [.12, .07, .88, .42], [['battery', 'battery', [.14, .5, .86, .74], { look: 'pouch' }], ['keypad', 'keypad', [.24, .76, .76, .96]]], 'pry'],
+  tama: [220, 250, 110, 'none', [.26, .2, .74, .56], [['battery', 'battery', [.3, .6, .7, .8], { look: 'coin' }], ['keypad', 'keypad', [.22, .82, .78, .94]], ['speaker', 'speaker', [.4, .06, .6, .16]]], 'snap'],
+  gps: [380, 240, 20, 'usbc', [.06, .08, .8, .92], [['battery', 'battery', [.1, .14, .7, .5], { look: 'pouch' }], ['speaker', 'speaker', [.82, .2, .96, .5]], ['antenna', 'antenna', [.82, .56, .96, .86]]], 'snap'],
+  calc: [220, 440, 22, 'none', [.1, .05, .9, .3], [['keypad', 'keypad', [.08, .36, .92, .94]], ['battery', 'battery', [.2, .06, .8, .28], { look: 'aa' }]], 'snap'],
+  pager: [240, 170, 26, 'none', [.08, .12, .66, .56], [['battery', 'battery', [.7, .12, .94, .86], { look: 'aa' }], ['speaker', 'speaker', [.1, .62, .4, .88]], ['taptic', 'taptic', [.44, .64, .64, .86]]], 'snap'],
+  kbd: [520, 180, 16, 'usbc', null, [['keypad', 'keypad', [.04, .1, .96, .9]], ['battery', 'battery', [.72, .02, .96, .1], { look: 'aa' }]], 'snap'],
+  dashcam: [320, 200, 24, 'usbc', [.08, .1, .62, .9], [['camera', 'camera', [.68, .16, .94, .56]], ['battery', 'battery', [.68, .6, .94, .9], { look: 'pouch' }]], 'snap'],
+  pradio: [300, 190, 30, 'none', [.56, .12, .92, .42], [['speaker', 'speaker', [.06, .1, .5, .9]], ['antenna', 'antenna', [.56, .5, .92, .62]], ['battery', 'battery', [.56, .66, .92, .9], { look: 'aa' }]], 'snap'],
+  mouse: [170, 280, 80, 'none', null, [['keypad', 'keypad', [.16, .06, .84, .3]], ['battery', 'battery', [.26, .4, .74, .8], { look: 'aa' }]], 'snap'],
+  aclock: [300, 220, 40, 'barrel', [.1, .14, .9, .62], [['speaker', 'speaker', [.1, .68, .4, .92]], ['keypad', 'keypad', [.46, .7, .9, .9]], ['battery', 'battery', [.12, .04, .5, .12], { look: 'coin' }]], 'snap'] });
+const GM13 = [['mp3', 'Айпот Мини', 2, 90, '#c9ced6'], ['mp3', 'Сони Шагомер', 1, 45, '#2b2d33'], ['tama', 'Тамагоша', 1, 25, '#f2a6c6'], ['tama', 'Дино-Друг', 1, 30, '#9ad0a2'], ['gps', 'Навигатор Штурман 5', 2, 70, '#2b2d33'], ['gps', 'ГармоньНав', 3, 120, '#3a4a5a'], ['calc', 'Каси Граф 9', 2, 80, '#e9e4da'], ['calc', 'ТИ-Профи 84', 3, 110, '#2a2c34'],
+  ['pager', 'Мотола Бипер', 1, 20, '#1d1d20'], ['pager', 'Сигнал Плюс', 1, 25, '#5aa0d6'], ['kbd', 'Логитех Тихая', 2, 50, '#3a3a40'], ['kbd', 'Клава Ретро', 2, 70, '#e9dcc3'], ['dashcam', 'Дорожный Глаз', 2, 60, '#1d1d20'], ['dashcam', 'АвтоСвидетель Про', 3, 110, '#2b2d33'],
+  ['pradio', 'Волна-202', 1, 30, '#b5523a'], ['pradio', 'Транзистор Сокол', 1, 40, '#3a4a3a'], ['mouse', 'Мышь Облачко', 1, 25, '#f2f2f2'], ['mouse', 'Мышь Геймер X', 2, 60, '#1d1d20'], ['aclock', 'Будильник Петушок', 1, 20, '#e8743b'], ['aclock', 'Рассвет Лампа', 2, 55, '#f2e6c8']];
+GM13.forEach(([t, name, tier, val, col], i) => { const s = GSPEC[t]; MODELS.push({ id: 'g13_' + t + (i % 2), name, fam: 'cl', type: t, front: 'g_' + t, cam: 'none', tier, val, col, frame: shade(col, -.15), w: s[0], h: s[1], r: s[2] }); });
+// front details for the new types
+{ const _drf13 = drawRetroFront; drawRetroFront = function (ph, P, m) { _drf13.apply(this, arguments); const t = m.type; if (!GM13.some(g => g[0] === t)) return; const cx = P.x + P.w / 2, ink = lum(m.col) < .4 ? 'rgba(255,255,255,.4)' : 'rgba(0,0,0,.35)'; X.save(); X.fillStyle = X.strokeStyle = ink; X.lineWidth = 3;
+  const btn = (x, y, w, h, r) => { rr(x, y, w, h, r); X.fill(); };
+  if (t === 'mp3') { X.beginPath(); X.arc(cx, P.y + P.h * .72, P.w * .3, 0, 7); X.stroke(); X.beginPath(); X.arc(cx, P.y + P.h * .72, P.w * .1, 0, 7); X.fill(); }
+  if (t === 'tama') { for (let i = -1; i <= 1; i++) { X.beginPath(); X.arc(cx + i * P.w * .18, P.y + P.h * .76, 10, 0, 7); X.fill(); } }
+  if (t === 'calc') { for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) btn(P.x + P.w * (.1 + c * .165), P.y + P.h * (.38 + r * .085), P.w * .13, P.h * .06, 5); }
+  if (t === 'pager') { for (let i = 0; i < 3; i++) btn(P.x + P.w * (.72 + 0), P.y + P.h * (.18 + i * .25), P.w * .2, P.h * .16, 6); }
+  if (t === 'kbd') { for (let r = 0; r < 4; r++) for (let c = 0; c < 14; c++) btn(P.x + P.w * (.04 + c * .066) + (r % 2) * 6, P.y + P.h * (.14 + r * .2), P.w * .056, P.h * .15, 4); }
+  if (t === 'dashcam') { X.beginPath(); X.arc(P.x + P.w * .8, P.y + P.h * .45, P.h * .22, 0, 7); X.stroke(); X.beginPath(); X.arc(P.x + P.w * .8, P.y + P.h * .45, P.h * .1, 0, 7); X.fill(); }
+  if (t === 'pradio') { for (let y = .18; y < .86; y += .08) btn(P.x + P.w * .06, P.y + P.h * y, P.w * .42, 4, 2); X.beginPath(); X.arc(P.x + P.w * .74, P.y + P.h * .72, P.h * .14, 0, 7); X.stroke(); }
+  if (t === 'mouse') { X.beginPath(); X.moveTo(cx, P.y + 8); X.lineTo(cx, P.y + P.h * .34); X.stroke(); btn(cx - 6, P.y + P.h * .12, 12, P.h * .12, 6); }
+  if (t === 'aclock') { for (let i = 0; i < 3; i++) btn(P.x + P.w * (.5 + i * .14), P.y + P.h * .74, P.w * .1, P.h * .12, 5); if (ph.powered && itemOf(ph, 'display')) { X.fillStyle = '#e8743b'; X.font = `800 ${Math.round(P.h * .09)}px Nunito`; X.textAlign = 'left'; X.fillText('⏰ 07:30', P.x + P.w * .12, P.y + P.h * .82); } }
+  X.restore(); }; }
+// twelve new faults
+Object.assign(FAULTS, {
+  kp_juice: { part: 'keypad', fix: 'clean', vis: 'look', labor: 20, sym: { ru: 'Залито соком, кнопки липнут', en: 'Juice spill, sticky keys' }, say: [{ ru: 'Ребёнок пролил сок. Теперь кнопки прилипают.', en: 'My kid spilled juice. Now the keys stick.' }] },
+  bat_ooze: { part: 'battery', fix: 'clean', vis: 'open', labor: 18, sym: { ru: 'Батарейки потекли', en: 'Leaking batteries' }, say: [{ ru: 'Пролежал год в ящике, внутри что-то белое.', en: 'It sat in a drawer for a year, something white inside.' }] },
+  ant_bent: { part: 'antenna', fix: 'replace', vis: 'look', labor: 20, sym: { ru: 'Погнута антенна', en: 'Bent antenna' }, say: [{ ru: 'Сел на него. Антенна теперь буквой Г, ловит плохо.', en: 'I sat on it. The antenna is L-shaped now, bad reception.' }] },
+  disp_px: { part: 'display', fix: 'replace', vis: 'power', labor: 30, sym: { ru: 'Битые пиксели', en: 'Dead pixels' }, say: [{ ru: 'На экране чёрные точки, как мушки.', en: 'Black dots on the screen, like little flies.' }] },
+  disp_burn: { part: 'display', fix: 'replace', vis: 'power', labor: 35, sym: { ru: 'Выгорел экран', en: 'Screen burn-in' }, say: [{ ru: 'Видно старую картинку, даже когда открыто другое.', en: 'I can see an old image even when something else is open.' }] },
+  cam_fog: { part: 'camera', fix: 'clean', vis: 'look', labor: 20, sym: { ru: 'Пыль и туман в камере', en: 'Dust and fog in the camera' }, say: [{ ru: 'Все видео как в тумане.', en: 'Every video looks foggy.' }] },
+  spk_rattle: { part: 'speaker', fix: 'replace', vis: 'open', labor: 22, sym: { ru: 'Динамик дребезжит', en: 'Rattling speaker' }, say: [{ ru: 'На громкости всё трещит, как старое радио.', en: 'At high volume it crackles like an old radio.' }] },
+  kp_dead: { part: 'keypad', fix: 'replace', vis: 'power', labor: 25, sym: { ru: 'Не работают кнопки', en: 'Dead buttons' }, say: [{ ru: 'Половина кнопок вообще не нажимается.', en: 'Half the buttons do nothing at all.' }] },
+  tap_weak: { part: 'taptic', fix: 'replace', vis: 'power', labor: 20, sym: { ru: 'Слабая вибрация', en: 'Weak vibration' }, say: [{ ru: 'Вибрация еле-еле, всё пропускаю.', en: 'The vibration is barely there, I miss everything.' }] },
+  bat_dead13: { part: 'battery', fix: 'replace', vis: 'power', labor: 15, sym: { ru: 'Батарея не держит совсем', en: 'Battery holds no charge' }, say: [{ ru: 'Выключается сразу, как отключаю от зарядки.', en: 'It dies the moment I unplug it.' }] },
+  ant_dust: { part: 'antenna', fix: 'clean', vis: 'meter', labor: 15, sym: { ru: 'Окислились контакты антенны', en: 'Oxidised antenna contacts' }, say: [{ ru: 'Шипит и теряет волну.', en: 'It hisses and loses the station.' }] },
+  spk_dust13: { part: 'speaker', fix: 'clean', vis: 'open', labor: 12, sym: { ru: 'Забита сетка динамика', en: 'Clogged speaker grille' }, say: [{ ru: 'Звук глухой, как из-под подушки.', en: 'The sound is muffled, like under a pillow.' }] } });
+NEWK_FAULTS.push('kp_juice', 'bat_ooze', 'ant_bent', 'disp_px', 'disp_burn', 'cam_fog', 'spk_rattle', 'kp_dead', 'tap_weak', 'bat_dead13', 'ant_dust', 'spk_dust13');
+// customers talk about the new devices
+const SAY13 = { mp3: [['Там вся музыка моей юности.', 'All the music of my youth is on it.']], tama: [['Мой питомец там уже 300 дней живёт!', 'My pet has lived in there for 300 days!']], gps: [['Без него я заблужусь даже в своём районе.', 'Without it I get lost in my own neighbourhood.']], calc: [['Завтра контрольная, без него никак.', 'Test tomorrow, I need it.']], pager: [['Дедушка до сих пор пользуется, говорит — надёжнее телефона.', 'Grandpa still uses it, says it beats a phone.']], kbd: [['Пишу роман. Клавиатура — моя подруга.', 'I am writing a novel. This keyboard is my friend.']], dashcam: [['Нужна запись для страховой.', 'I need the footage for the insurance.']], pradio: [['На даче без радио скучно.', 'The dacha is boring without the radio.']], mouse: [['Курсор прыгает, работать невозможно.', 'The cursor jumps around, I cannot work.']], aclock: [['Проспал работу. Дважды.', 'I overslept for work. Twice.']] };
+{ const _oa13 = onCustomerArrive; onCustomerArrive = function (j) { _oa13.apply(this, arguments); try { if (!j || !j.says) return; const m = MODEL(j.model), l = m && SAY13[m.type]; if (!l || Math.random() > .7) return; const f0 = j.faults.find(f => j.says[f]); if (!f0) return; const s = pick(l); j.says[f0] = { ru: s[0] + ' ' + j.says[f0].ru, en: s[1] + ' ' + j.says[f0].en }; } catch (e) {} }; }
+// first repair of every new type gives a bonus; collecting all gives an achievement
+{ const _ojr13 = onJobReturn; onJobReturn = function (c, ph, res) { const r = _ojr13.apply(this, arguments); try { const t = MODEL(c.model).type; if (SAY13[t] && res.stars >= 3) { S.t13 = S.t13 || {}; if (!S.t13[t]) { S.t13[t] = 1; S.money += 25; setTimeout(() => toast('🆕 ' + tr('Первый ремонт: ', 'First repair: ') + tr(TYPES[t].ru, TYPES[t].en) + ' · +$25'), 2600); if (Object.keys(SAY13).every(k => S.t13[k])) unlock('dev13'); } } } catch (e) {} return r; }; }
+ACH.push(['dev13', 'Мастер на все руки', 'Jack of all trades', 'Почини все 10 новых видов устройств', 'Fix all 10 new device types']);
+// a NEW badge in the queue for device types you have never fixed
+setInterval(() => { if (!S || !S.started) return; document.querySelectorAll('.queue .qi').forEach(b => { const j = S.queue[+b.dataset.i]; if (!j || b.dataset.n13) return; b.dataset.n13 = 1; const t = MODEL(j.model).type; if (SAY13[t] && !(S.t13 || {})[t]) b.querySelector('b').insertAdjacentHTML('afterend', `<span style="margin-left:6px;background:#d0602a;color:#fff;border-radius:6px;padding:0 5px;font:900 10px Nunito">${tr('НОВОЕ', 'NEW')}</span>`); }); }, 1200);
+if (typeof TIPS12 !== 'undefined' && typeof GUIDE12 !== 'undefined') GUIDE12.gadget13 = ['🎛', 'Гаджеты и мелочь', 'Gadgets', ['У гаджетов задняя крышка на защёлках или на клею.', 'Защёлки — медиатор (5), клей — фен (3), присоска (4), медиатор (5).', 'Батарейки АА и «таблетки» просто вынимаются рукой.', 'Карточка 🧭 слева покажет точный порядок.'], ['Gadget covers are clipped or glued.', 'Clips: pick (5). Glue: heat (3), suction (4), pick (5).', 'AA and coin cells just come out by hand.', 'The 🧭 card on the left shows the exact order.']];
 
 // ===== MAIN =====
 let lastTs = 0;
