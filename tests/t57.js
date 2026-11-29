@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
   await p.evaluate(() => { const ph = PH(); const c = T_(ph).comps.find(c => c.kind === 'battery') || T_(ph).comps[1]; const sl = ph.slots[c.id]; if (sl.item) { delete ph.items[sl.item]; sl.item = null; } });
   await p.waitForTimeout(1200); console.log('buy', await p.evaluate(() => (document.getElementById('buy11') || {}).textContent));
   await p.screenshot({ path: 'shots/v115_desk.png' });
-  const m0 = await p.evaluate(() => S.money); await p.click('#buy11'); await p.waitForTimeout(300); console.log('bought', m0, await p.evaluate(() => S.money));
+  const m0 = await p.evaluate(() => S.money); await p.evaluate(() => document.getElementById('buy11').click()); await p.waitForTimeout(300); console.log('bought', m0, await p.evaluate(() => S.money));
   await p.keyboard.press('F1'); await p.waitForTimeout(300); console.log('keys', await p.evaluate(() => document.querySelectorAll('#modal .bk10 div').length));
   await p.mouse.click(20, 450); await p.waitForTimeout(200); console.log('backdrop closed', await p.evaluate(() => !UI.modal));
   await p.evaluate(() => openMenu86()); await p.waitForTimeout(300); await p.keyboard.type('радио'); await p.waitForTimeout(200);

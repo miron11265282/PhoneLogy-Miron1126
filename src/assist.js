@@ -76,8 +76,33 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '12.6';
+const GAME_VER = '12.7';
 const WHATS_NEW = [
+  ["🧭", "Карточка «План ремонта» слева: все шаги по порядку для любой поломки на любом устройстве", "Repair plan card: every step in order for any fault on any device"],
+  ["✅", "Шаги сами отмечаются галочкой, когда ты их делаешь", "Steps tick themselves off as you do them"],
+  ["▶️", "Текущий шаг подсвечен, видно «Шаг 3 из 13»", "The current step is highlighted, with Step 3 of 13"],
+  ["🔄", "Напоминание перевернуть (F), когда деталь на другой стороне", "A flip (F) reminder when the part is on the other side"],
+  ["👀", "Видно, с какой стороны ты сейчас работаешь", "Shows which side you are working on"],
+  ["📱", "Экран Android: план объясняет, что шлейф экрана на плате сзади, поэтому начинаем со спины", "Android screen: the plan explains the flex is on the back board"],
+  ["🔋", "Сначала отключается батарея — план ставит этот шаг первым", "The battery is unplugged first"],
+  ["🔥", "Клей «на нагреве»: фен (3) → присоска (4) → медиатор (5)", "Heat glue: heat gun → suction → pick"],
+  ["📎", "Защёлки: подцепить медиатором (5)", "Clips: unclip with the pick"],
+  ["🩹", "Клеевые язычки: вытянуть рукой (1)", "Adhesive tabs: pull by hand"],
+  ["🪛", "Винты: какая деталь и какой отвёрткой", "Screws: which part and which tool"],
+  ["🧴", "Шаг «Нанеси клей (0)» после установки новой детали", "An Apply adhesive step after fitting the new part"],
+  ["🛒", "Кнопка «Купить» прямо в плане, когда нужна новая деталь", "A Buy button inside the plan when you need a new part"],
+  ["🛠", "Кнопка «Открыть» ведёт на нужную вкладку стенда или лаборатории", "Open goes to the right bench or lab tab"],
+  ["💡", "Подсказка «Дальше» теперь идёт строго по плану", "The Next hint now follows the plan"],
+  ["➖", "План можно свернуть в маленькую плашку и развернуть", "The plan can be minimised"],
+  ["⚙️", "План можно выключить в настройках", "The plan can be turned off in settings"],
+  ["📘", "Книга «Гайды ремонта» (кнопка 📘, Меню → Работа)", "Repair guides book"],
+  ["📱", "Гайд: экран на Android", "Guide: Android screen"],
+  ["🍏", "Гайд: экран на aiFone", "Guide: aiFone screen"],
+  ["🔋", "Гайды: батарея на Android и на aiFone", "Guides: Android and aiFone battery"],
+  ["🔌", "Гайд: разъём зарядки (шатается, сломан, забит)", "Guide: charging port"],
+  ["🪟", "Гайд: заднее стекло", "Guide: back glass"],
+  ["🧽", "Гайды: чистка и пайка на стенде", "Guides: cleaning and bench soldering"],
+  ["🏆", "Достижение «По инструкции»", "Achievement By the book"],
   ["🛠", "Карточка «Как починить» слева: 3 шага для сложных поломок и кнопка, которая сразу открывает нужную вкладку стенда или лаборатории", "A How to fix card with 3 steps and a button that opens the right bench or lab tab"],
   ["🔌", "«Разъём шатается»: сними разъём в лоток → Стенд → «Пайка разъёма» → щёлкай по горящим контактам", "Loose port: tray → Bench → Port solder → click glowing pins"],
   ["💡", "Подсказка «Дальше» теперь говорит не только деталь, но и что с ней делать", "The Next hint now says what to do with the part"],

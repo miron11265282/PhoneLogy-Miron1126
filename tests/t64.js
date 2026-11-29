@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
   await p.waitForTimeout(1600); console.log('hint', await p.evaluate(() => nextStepText(PH())));
   console.log('card', await p.evaluate(() => (document.getElementById('how12') || {}).innerText));
   await p.screenshot({ path: 'shots/v126_how.png' });
-  await p.click('#how12g'); await p.waitForTimeout(400); console.log('opened', await p.evaluate(() => (document.querySelector('#modal h2') || {}).textContent + ' | ' + (document.querySelector('#modal .bnT .pri') || {}).textContent));
+  await p.click('#pl12g'); await p.waitForTimeout(400); console.log('opened', await p.evaluate(() => (document.querySelector('#modal h2') || {}).textContent + ' | ' + (document.querySelector('#modal .bnT .pri') || {}).textContent));
   // every fault has text
   console.log('all', await p.evaluate(() => { const miss = Object.keys(FAULTS).filter(f => { const h = how12(f); return !h || !h.full; }); const bench = Object.keys(FAULTS).filter(f => ['bench', 'micro10'].includes(FAULTS[f].fix) && !HOW12[f]); return Object.keys(FAULTS).length + ' missing ' + miss.join(',') + ' bench-without-steps ' + bench.join(','); }));
   console.log(errs.length ? errs.join('\n') : 'no errors'); await b.close(); })();
