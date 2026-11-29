@@ -171,6 +171,22 @@ SONGS = {
    A=['E', 'C#m', 'A', 'B', 'E', 'C#m', 'A', 'B'], B=['A', 'B', 'G#m', 'C#m', 'A', 'B', 'E', 'E'],
    mA='B4:1 E5:1 G#5:1.5 F#5:.5 | E5:2 C#5:2 | C#5:1 E5:1 A5:1.5 G#5:.5 | F#5:3 r:1 | G#5:1 B5:1 G#5:1 E5:1 | C#5:1.5 E5:.5 G#5:2 | A5:1 G#5:1 F#5:1 E5:1 | D#5:4',
    mB='C#6:1.5 B5:.5 A5:2 | B5:1.5 A5:.5 F#5:2 | G#5:1 B5:1 D#6:1 B5:1 | C#6:3 G#5:1 | A5:1 C#6:1 E6:1.5 C#6:.5 | B5:2 F#5:2 | G#5:1 E5:1 B4:1 E5:1 | E5:4'),
+ 'tea-break': dict(title=('Чайный перерыв', 'Tea Break'), bpm=80, meter=4, swing=.12, seed=23, style='rhodes', bpc=4, drums=True, dv=30, prog={1: 4, 2: 73, 3: 33, 4: 4}, mv=78,
+   A=['Fmaj7', 'Dm7', 'Gm7', 'C7', 'Fmaj7', 'Dm7', 'Gm7', 'C7'], B=['Bbmaj7', 'Am7', 'Dm7', 'G7', 'Gm7', 'C7', 'Fmaj7', 'C7'],
+   mA='A4:1 C5:1 E5:1.5 D5:.5 | C5:1 A4:1 F4:2 | Bb4:1 D5:1 F5:1.5 E5:.5 | E5:3 r:1 | A4:1 C5:1 F5:1.5 E5:.5 | D5:1 C5:1 A4:2 | G4:1 Bb4:1 D5:1 C5:1 | C5:4',
+   mB='D5:1.5 C5:.5 Bb4:1 F5:1 | E5:2 C5:2 | F5:1 A5:1 G5:1 F5:1 | B4:2 D5:2 | D5:1 F5:1 Bb5:1.5 A5:.5 | G5:1 E5:1 C5:2 | A4:1 C5:1 F5:1 E5:1 | G5:3 r:1'),
+ 'first-snow': dict(title=('Первый снег', 'First Snow'), bpm=70, meter=4, seed=29, style='piano', bpc=4, prog={1: 0, 2: 10, 4: 48, 5: 40}, alt=1, mv=76,
+   A=['D', 'Bm', 'G', 'A', 'D', 'Bm', 'G', 'A'], B=['G', 'A', 'F#m', 'Bm', 'Em', 'A', 'D', 'D'],
+   mA='F#5:1 A5:1 D6:1.5 C#6:.5 | B5:2 F#5:2 | G5:1 B5:1 D6:1 B5:1 | A5:3 r:1 | F#5:1 A5:1 D6:1.5 E6:.5 | F#6:2 D6:2 | B5:1 G5:1 E5:1 G5:1 | A5:4',
+   mB='B5:1.5 A5:.5 G5:2 | C#6:1.5 B5:.5 A5:2 | A5:1 C#6:1 F#6:1 E6:1 | D6:3 B5:1 | G5:1 B5:1 E6:1 D6:1 | C#6:1 E6:1 A5:2 | F#5:1 A5:1 D6:2 | D6:4'),
+ 'market-day': dict(title=('Базарный день', 'Market Day'), bpm=104, meter=4, seed=31, style='strum', bpc=4, drums=True, dv=42, prog={1: 25, 2: 21, 3: 33, 4: 25}, mv=82,
+   A=['G', 'C', 'D', 'G', 'Em', 'C', 'D', 'G'], B=['C', 'G', 'D', 'Em', 'C', 'G', 'A', 'D'],
+   mA='D5:1 G5:1 B5:1 G5:1 | E5:1 G5:1 C6:2 | A5:1 F#5:1 D5:1 F#5:1 | G5:3 r:1 | B5:1 G5:1 E5:1 G5:1 | C6:1 B5:1 A5:1 G5:1 | F#5:1 A5:1 D6:1 C6:1 | B5:4',
+   mB='C6:1.5 B5:.5 A5:1 G5:1 | B5:1.5 A5:.5 G5:2 | A5:1 B5:1 C6:1 A5:1 | B5:2 G5:2 | E5:1 G5:1 C6:1 E5:1 | D5:1 G5:1 B5:2 | C#6:1 B5:1 A5:1 G5:1 | F#5:3 r:1'),
+ 'night-shift': dict(title=('Ночная смена', 'Night Shift'), bpm=96, meter=4, swing=.16, seed=37, style='jazz', bpc=4, drums=True, dv=32, prog={1: 0, 2: 66, 3: 32}, mv=80,
+   A=['Am7', 'D7', 'Gmaj7', 'Cmaj7', 'Fmaj7', 'E7', 'Am7', 'E7'], B=['Dm7', 'G7', 'Cmaj7', 'Fmaj7', 'Bm7', 'E7', 'Am7', 'E7'],
+   mA='E5:1 C5:.5 A4:.5 C5:1 E5:1 | F#5:1.5 D5:.5 A4:2 | B4:1 D5:1 F#5:1 A5:1 | G5:3 r:1 | A5:1 G5:.5 E5:.5 C5:1 A4:1 | G#4:1.5 B4:.5 D5:2 | C5:1 E5:1 A5:1 G5:1 | E5:3 r:1',
+   mB='F5:1 A5:1 C6:1 A5:1 | B5:1.5 G5:.5 F5:2 | E5:1 G5:1 B5:1 G5:1 | A5:2 F5:2 | D5:1 F#5:1 A5:1 F#5:1 | G#5:1.5 E5:.5 B4:2 | C5:1 E5:1 A5:1 C6:1 | B5:3 r:1'),
 }
 def room(n, sec=1.8):
     t = np.arange(int(sec * SR)) / SR; ir = np.random.default_rng(1).standard_normal(len(t)) * np.exp(-t * 3.6)

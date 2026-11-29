@@ -76,8 +76,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '10.4';
+const GAME_VER = '10.5';
 const WHATS_NEW = [
+  ["📖", "Книга рецептов: каждая освоенная поломка записывается с шагами; коллекция редких устройств", "Recipe book: every fault you master is saved with steps; rare device collection"],
+  ["🎵", "Ещё 4 песни: Чайный перерыв, Первый снег, Рыночный день, Ночная смена (всего 12)", "4 more songs: Tea Break, First Snow, Market Day, Night Shift (12 total)"],
+  ["💿", "Проигрыватель пластинок вместо радио на столе (улучшение)", "Record player replaces the desk radio (upgrade)"],
+  ["🌇", "Мастерская мягко меняет цвет утром, днём, вечером и ночью", "Workshop tint follows morning, day, evening and night"],
+  ["🪟", "Плавное появление окон и меню", "Smooth window and menu animations"],
+  ["🚶", "Звуки улицы, шаги клиентов, скрип стула, мастер бормочет себе под нос", "Street ambience, customer footsteps, creaky chair, the master mumbles"],
   ["📔", "Дневник мастера (клавиша D): сам записывает итоги каждого дня, можно дописать своё", "Master's diary (key D): logs each day, add your own notes"],
   ["✉", "Раз в три дня приходят письма от мамы, Михалыча, сестры, бабушки и друга детства", "Every three days letters arrive from mum, Mikhalych, your sister, grandma and a childhood friend"],
   ["🏙", "Каждый день новый городской слух о технике", "A new town rumour about gadgets every day"],
