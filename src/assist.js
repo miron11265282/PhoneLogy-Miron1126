@@ -76,8 +76,33 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '12.0';
+const GAME_VER = '12.1';
 const WHATS_NEW = [
+  ["🕯️", "Новое меню «Уютный уголок» (кнопка 🕯️): чай, заметки, письма, фото, звуки", "New Cozy corner menu (🕯️): tea, notes, letters, photos, sounds"],
+  ["☕", "Чайная пауза: 4 напитка, после чая следующий клиент даёт +10% чаевых", "Tea break: 4 drinks, the next customer tips +10%"],
+  ["📝", "Стикеры на стол: до 6 заметок, можно двигать мышкой, сохраняются", "Desk sticky notes: up to 6, draggable, saved"],
+  ["💌", "Письма благодарности от довольных клиентов", "Thank-you letters from happy customers"],
+  ["📸", "Стена фото клиентов с 5 звёздами", "Photo wall of 5-star customers"],
+  ["❤️", "Сердечки в окне клиента за 5 звёзд", "Hearts in the customer window for 5 stars"],
+  ["🌧️", "Звуки комнаты: дождь, камин, кафе", "Room sounds: rain, fireplace, cafe"],
+  ["🌅", "Утреннее приветствие: день, очередь, цель, серия", "Morning greeting: day, queue, goal, streak"],
+  ["🎯", "Цель дня (растёт с уровнем), за выполнение +$20", "Daily goal that grows with level, +$20"],
+  ["🔥", "Серия дней подряд", "Day streak"],
+  ["📦", "Каждую неделю посылка от бабушки Нины: +$30", "A weekly parcel from Grandma Nina: +$30"],
+  ["☑️", "Блокнот на пустом столе сам отмечает выполненное и показывает мысль дня", "The desk notebook ticks done tasks and shows a thought of the day"],
+  ["✨", "Пылинки в свете лампы", "Dust motes in the lamp light"],
+  ["🛋️", "Пустая очередь — уютная картинка и кнопки «Чай» и «Заметка»", "Empty queue shows a cozy picture with Tea and Note buttons"],
+  ["🌇", "Свет в комнате мягко меняется утром и вечером", "The room light shifts in the morning and evening"],
+  ["🌿", "Напоминание размяться каждые 45 минут (можно выключить)", "A stretch reminder every 45 minutes (can be turned off)"],
+  ["📄", "Бумажная фактура у окон и карточек", "Paper texture on windows and cards"],
+  ["🎈", "Окна мягко «выпрыгивают» при открытии", "Windows pop in softly"],
+  ["👆", "Кнопки чуть приподнимаются под мышкой и нажимаются", "Buttons lift on hover and press down"],
+  ["📜", "Тёплые полосы прокрутки и выделение текста", "Warm scrollbars and text selection"],
+  ["⌨️", "Заметная рамка фокуса для клавиатуры", "Clear keyboard focus ring"],
+  ["🔈", "Тихий звук страницы при открытии окна", "A soft page sound when a window opens"],
+  ["⚙️", "Настройки уюта: приветствие, свет, перерывы", "Cozy settings: greeting, light, breaks"],
+  ["🏆", "Достижения «Чайный мастер» и «Почтальон»", "Achievements Tea master and Postman"],
+  ["🖱️", "Меню: новая плитка «Уютный уголок»", "Menu: new Cozy corner tile"],
   ["🔤", "Весь текст читается во всех 6 темах: тёмные чернила на тёплой бумаге (проверено автотестом на 14 экранах)", "All text is readable in all 6 themes: dark ink on warm paper (checked on 14 screens)"],
   ["🌙", "Вечерние темы больше не красят окна в чёрное — они только приглушают свет в комнате", "Evening themes no longer turn windows black, they only dim the room"],
   ["🕯️", "Авто-ночная тема выключена по умолчанию", "Auto night theme is off by default"],

@@ -1,0 +1,23 @@
+// v12.1 cozy corner
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
+  const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/TUNNEL|fonts|404|mp3|media/i.test(m.text())) errs.push(m.text()); });
+  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(700);
+  await p.evaluate(() => { S.name = 'Мирон'; S.tut = 1; S.m9 = 1; S.started = true; S.set.voice = false; S.set.noEvt = true; S.lang = 'ru'; applyLang(); S.level = 6; S.money = 900; });
+  await p.click('#tPlay'); await p.waitForTimeout(1000); await p.evaluate(() => { closeModal(); S.day = 6; newDay(); });
+  await p.waitForTimeout(1200); console.log('greet', await p.evaluate(() => (document.getElementById('greet12') || {}).textContent));
+  await p.screenshot({ path: 'shots/v121_greet.png' });
+  console.log('mail grandma', await p.evaluate(() => C12().mail.length + ' ' + S.day));
+  await p.evaluate(() => { openTea12(); document.querySelector('[data-tea]').click(); }); console.log('tea', await p.evaluate(() => C12().tea + ' ' + C12().warm));
+  await p.evaluate(() => { callCustomer(0); acceptJob(); closeModal(); }); await p.waitForTimeout(500);
+  console.log('ret', await p.evaluate(() => { const c = S.jobs ? null : null; const job = S.phones && Object.values(S.phones).find(x => x.owner && x.owner !== 'me') ; const j = genJob(); for (let i = 0; i < 6; i++) onJobReturn(j, PH(), { stars: 5, tip: 10, notes: [] }); return C12().wall.length + ' fix ' + C12().dayFix + ' goal ' + C12().goalDone + ' mail ' + C12().mail.length; }));
+  await p.evaluate(() => { S.queue = []; S.counter = null; refreshPanel(); addNote12(); }); await p.waitForTimeout(300); await p.keyboard.type('Купить флюс');
+  console.log('empty', await p.evaluate(() => !!document.querySelector('.empty12')), 'note', await p.evaluate(() => C12().notes[0].t));
+  await p.screenshot({ path: 'shots/v121_desk.png' });
+  await p.evaluate(() => openCozy12()); await p.waitForTimeout(300); await p.click('[data-amb=rain]'); console.log('amb', await p.evaluate(() => S.set.amb12 + ' ' + AMB12.k));
+  await p.screenshot({ path: 'shots/v121_hub.png' });
+  await p.evaluate(() => openWall12()); await p.waitForTimeout(300); await p.screenshot({ path: 'shots/v121_wall.png' });
+  await p.evaluate(() => openMail12()); await p.waitForTimeout(300); await p.screenshot({ path: 'shots/v121_mail.png' });
+  await p.evaluate(() => openSettings()); console.log('set rows', await p.evaluate(() => document.querySelectorAll('[data-c12]').length));
+  await p.evaluate(() => { closeModal(); save(); }); await p.reload(); await p.waitForTimeout(900); console.log('persist', await p.evaluate(() => (S.c12 && S.c12.notes.length) + ' ' + (S.c12 && S.c12.tea)));
+  console.log(errs.length ? errs.slice(0, 5).join('\n') : 'no errors'); await b.close(); })();

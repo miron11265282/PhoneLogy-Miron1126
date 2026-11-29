@@ -50,7 +50,11 @@ function drawEmpty12() { const x = PHC.x, y = PHC.y, t = performance.now() / 100
   X.strokeStyle = 'rgba(120,150,200,.35)'; X.lineWidth = 1; for (let i = 0; i < 7; i++) { X.beginPath(); X.moveTo(-136, -70 + i * 26); X.lineTo(136, -70 + i * 26); X.stroke(); } X.strokeStyle = 'rgba(220,90,90,.4)'; X.beginPath(); X.moveTo(-110, -104); X.lineTo(-110, 94); X.stroke();
   X.fillStyle = '#d26a3a'; for (let i = 0; i < 6; i++) { X.beginPath(); X.arc(-150, -88 + i * 36, 5, 0, 7); X.fill(); }
   X.fillStyle = '#3a2a1e'; X.font = '700 21px "Comic Sans MS", Nunito'; X.textAlign = 'left'; X.fillText(tr('Сегодня:', 'Today:'), -96, -46); X.font = '600 18px "Comic Sans MS", Nunito';
-  X.fillText(tr('☐ позвать клиента (справа)', '☐ call a customer (right)'), -96, -16); X.fillText(tr('☐ починить с любовью', '☐ fix it with love'), -96, 12); X.fillText(tr('☐ налить чаю', '☐ pour some tea'), -96, 40); X.restore();
+  const C = typeof C12 === 'function' ? C12() : {}, bx = v => v ? '☑ ' : '☐ ';
+  X.fillText(bx(C.dayCall) + tr('позвать клиента (справа)', 'call a customer (right)'), -96, -16); X.fillText(bx(C.dayFix >= (C.goal || 3)) + tr('починить ', 'fix ') + Math.min(C.dayFix || 0, C.goal || 3) + '/' + (C.goal || 3), -96, 12); X.fillText(bx(C.dayTea) + tr('налить чаю (🕯️ в меню)', 'pour some tea (🕯️ menu)'), -96, 40);
+  X.fillStyle = '#7a5a3e'; X.font = 'italic 600 14px "Comic Sans MS", Nunito'; const q = typeof QUOTE12 !== 'undefined' ? QUOTE12[(S ? S.day : 0) % QUOTE12.length] : null; if (q) { const w = tr(q[0], q[1]); X.fillText(w.length > 44 ? w.slice(0, 43) + '…' : w, -96, 76); } X.restore();
+  // dust motes in the lamp light
+  X.fillStyle = 'rgba(255,240,200,.5)'; for (let i = 0; i < 14; i++) { const a = i * 2.4 + t * .15, rx = x + Math.sin(a * 1.3 + i) * 220, ry = y - 40 + Math.cos(a + i * .7) * 200; X.beginPath(); X.arc(rx, ry, 1.5 + (i % 3) * .6, 0, 7); X.fill(); }
   // pencil
   X.save(); X.translate(x + 120, y + 130); X.rotate(-.5); X.fillStyle = '#f2c14e'; rr(-70, -6, 120, 12, 3); X.fill(); X.fillStyle = '#e9a3a3'; rr(-82, -6, 14, 12, 3); X.fill(); X.fillStyle = '#e9cfa4'; X.beginPath(); X.moveTo(50, -6); X.lineTo(66, 0); X.lineTo(50, 6); X.fill(); X.fillStyle = '#3a2a1e'; X.beginPath(); X.moveTo(61, -2); X.lineTo(66, 0); X.lineTo(61, 2); X.fill(); X.restore();
   // mug with steam
