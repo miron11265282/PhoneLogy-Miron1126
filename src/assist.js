@@ -76,8 +76,15 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '8.3';
+const GAME_VER = '8.4';
 const WHATS_NEW = [
+  ["🎮", "Режимы (клавиша E): хардкор, дзен, реализм, выживание, бесконечный, вдвоём на одном ПК, сценарии с призами, головоломки со схемами, ремонт на скорость.", "Modes (key E): hardcore, zen, realism, survival, endless, hot-seat co-op, scenarios with prizes, circuit puzzles, speed repair."],
+  ["🎓", "Обучение: анимированные видеоуроки, пошаговые подсказки, советы настоящего ремонта, энциклопедия деталей с картинками.", "Learning: animated video lessons, step-by-step hints, real repair tips, illustrated parts encyclopedia."],
+  ["⌨️", "Поиск по меню Ctrl+K, режимы для дальтоников, скорость игры, автосохранение, инверсия зума.", "Menu search Ctrl+K, colour-blind modes, game speed, autosave, invert zoom."],
+  ["🏅", "Трофеи и прогресс (клавиша R): 16 титулов, мастерство по типам устройств (+до 25% к оплате), редкие детали, полка трофеев, серия ежедневных входов, полная статистика.", "Trophies & progress (key R): 16 titles, mastery per device type (up to +25% pay), rare parts, trophy shelf, daily login streak, full stats."],
+  ["🖌", "Редактор наклеек 16×16, редактор своих клиентов-историй, моды-правила в JSON без кода.", "16×16 decal editor, custom customer story editor, JSON rule mods with no code."],
+  ["🌐", "Онлайн: друзья и статус «в сети», просьба о помощи, гильдии, рейтинги по категориям, испытание дня, общее событие недели, обмен модами, облачное сохранение и код переноса ПК ↔ телефон.", "Online: friends with online status, help requests, guilds, category leaderboards, daily trial, weekly global event, mod exchange, cloud save and PC ↔ phone transfer code."],
+  ["🎉", "Праздники по настоящей дате (Новый год, Хэллоуин, день рождения игры), пасхалки, вибрация геймпада, масштаб интерфейса для Steam Deck, отчёт об ошибке из игры.", "Real-date holidays (New Year, Halloween, the game's birthday), easter eggs, gamepad rumble, UI scale for Steam Deck, in-game bug report."],
   ["✨", "Свет и блики на устройстве следуют за мышью, детали плавно поднимаются с тенью при снятии, больше частиц: искры от фена, пыль от кисти, блеск винтов.", "Light and glare on the device follow the mouse, parts lift smoothly with a shadow, more particles: heat gun sparks, brush dust, screw glints."],
   ["🧊", "3D-вид устройства с поворотом мышью (клавиша V).", "3D device view you can rotate with the mouse (V key)."],
   ["🎨", "Окно «Вид и звук» (клавиша X): 6 стилей графики (уютный, неон, пастель, нуар, ретро-плёнка, сочный), чёткость до 4K, уровень частиц.", "Look & sound window (X key): 6 graphics styles (cozy, neon, pastel, noir, retro film, vivid), resolution up to 4K, particle level."],
