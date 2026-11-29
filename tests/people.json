@@ -1,0 +1,107 @@
+[
+ {
+  "id": "mih",
+  "ru": "Михалыч",
+  "en": "Mikhalych",
+  "bru": "Старый мастер. Отдал тебе мастерскую и уехал на дачу.",
+  "ben": "The old master. Gave you the shop and moved to the countryside."
+ },
+ {
+  "id": "valya",
+  "ru": "Баба Валя",
+  "en": "Granny Valya",
+  "bru": "Роняет телефон с завидной регулярностью. Платит пирожками сверху.",
+  "ben": "Drops her phone with admirable regularity. Tips in pies."
+ },
+ {
+  "id": "lesha",
+  "ru": "Лёша",
+  "en": "Lyosha",
+  "bru": "Студент и геймер. Телефоны у него живут тяжело.",
+  "ben": "Student and gamer. His phones live hard lives."
+ },
+ {
+  "id": "kira",
+  "ru": "Кира",
+  "en": "Kira",
+  "bru": "Блогер. Хочет, чтобы телефон был красивым, как её ленты.",
+  "ben": "Blogger. Wants her phone as pretty as her feed."
+ },
+ {
+  "id": "petr",
+  "ru": "Петрович",
+  "en": "Petrovich",
+  "bru": "Рыбак. Его телефоны регулярно бывают в реке.",
+  "ben": "Fisherman. His phones regularly end up in the river."
+ },
+ {
+  "id": "olga",
+  "ru": "Ольга",
+  "en": "Olga",
+  "bru": "Курьер. Всё время спешит, но вежлива.",
+  "ben": "Courier. Always in a hurry, but polite."
+ },
+ {
+  "id": "ark",
+  "ru": "Профессор Аркадий",
+  "en": "Professor Arkady",
+  "bru": "Физик. Объясняет поломки законами термодинамики.",
+  "ben": "Physicist. Explains breakage with thermodynamics."
+ },
+ {
+  "id": "ten",
+  "ru": "Тень",
+  "en": "Shadow",
+  "bru": "Исследователь безопасности. Приносит задачки на разблокировку.",
+  "ben": "Security researcher. Brings unlocking puzzles."
+ },
+ {
+  "id": "mila",
+  "ru": "Мила",
+  "en": "Mila",
+  "bru": "Девять лет. Обожает наклейки и котиков.",
+  "ben": "Nine years old. Loves stickers and kittens."
+ },
+ {
+  "id": "stas",
+  "ru": "Стас",
+  "en": "Stas",
+  "bru": "Бизнесмен. Платит щедро, но требует быстро. Хотя таймера нет.",
+  "ben": "Businessman. Pays well, wants it fast. There is no timer though."
+ },
+ {
+  "id": "zoya",
+  "ru": "Зоя",
+  "en": "Zoya",
+  "bru": "Соседка с тремя котами. Шерсть везде. Особенно в разъёме.",
+  "ben": "Neighbour with three cats. Fur everywhere. Especially in the port."
+ },
+ {
+  "id": "roma",
+  "ru": "Рома",
+  "en": "Roma",
+  "bru": "Музыкант. Для него динамик — святое.",
+  "ben": "Musician. The speaker is sacred to him."
+ },
+ {
+  "id": "gosha",
+  "ru": "Гоша",
+  "en": "Gosha",
+  "bru": "Таксист. Телефон работает навигатором по 14 часов.",
+  "ben": "Cab driver. His phone runs navigation 14 hours a day."
+ },
+ {
+  "id": "emily",
+  "ru": "Эмили",
+  "en": "Emily",
+  "bru": "Туристка. Говорит на смеси языков, всем восхищается.",
+  "ben": "A tourist. Mixes languages and is delighted by everything."
+ },
+ {
+  "id": "nina",
+  "ru": "Нина",
+  "en": "Nina",
+  "bru": "Мама троих детей. Дети меняют ей пароли.",
+  "ben": "Mum of three. The kids keep changing her passwords."
+ }
+]

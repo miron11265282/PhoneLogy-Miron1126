@@ -19,4 +19,5 @@ lis = ''.join('<li data-ru="%s" data-en="%s"></li>' % (i[1].replace('"', '&quot;
 k = d.find('<h3>v'); d = d[:k] + f'<h3>v{ver}</h3><ul>{lis}</ul>' + d[k:]; open('docs/index.html', 'w').write(d)
 subprocess.run(['node', 'tests/mkwiki.js', 'w.json'], check=True)
 subprocess.run(['python3', 'tests/mksite.py', 'w.json', 'docs', 'RELEASE_NOTES.md'], check=True)
+subprocess.run(['python3', 'tests/mkpages9.py', 'tests/people.json'], check=True)
 print('release prepared', ver)
