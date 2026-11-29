@@ -76,8 +76,15 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '7.8';
+const GAME_VER = '8.0';
 const WHATS_NEW = [
+  ["📺", "12 новых видов техники: телевизоры, мониторы, принтеры, умные колонки, бритвы, фены, микроволновки, роботы-пылесосы, автомагнитолы, видеорегистраторы, синтезаторы, гитарные педали (36 моделей, 17 новых поломок).", "12 new device types: TVs, monitors, printers, smart speakers, shavers, hair dryers, microwaves, robot vacuums, car radios, dashcams, synths, guitar pedals (36 models, 17 new faults)."],
+  ["🧪", "Лаборатория (клавиша Y): ультразвуковая ванна, программатор BIOS, перепайка памяти NAND, восстановление данных за доплату, переделка на USB-C.", "Lab (Y key): ultrasonic bath, BIOS programmer, NAND replacement, paid data recovery, USB-C conversion."],
+  ["⚡", "Лабораторный блок питания: ток подсказывает поломку, короткое замыкание ищется по нагреву конденсатора.", "Bench power supply: current draw hints at the fault, find shorts by a heating capacitor."],
+  ["🌡", "Паяльная станция: температура, флюсы, припои, износ и замена жала.", "Soldering station: temperature, fluxes, solders, tip wear and replacement."],
+  ["📹", "Ремонт по видеосвязи, срочные заказы за двойную цену, брак запчастей с возвратом поставщику, оригинальные экраны.", "Video-call repairs, urgent jobs at double price, defective parts returned to the supplier, original screens."],
+  ["🔩", "Винты падают на пол — ищи с фонариком. Магнитный коврик со схемой винтов, инструменты разных марок, крафт инструментов из утиля.", "Screws drop on the floor: find them with a flashlight. Magnetic mat with a screw map, tool brands, crafting tools from scrap."],
+  ["🏆", "14 новых достижений.", "14 new achievements."],
   ['📱', 'Сенсорное управление: тап, удержание с ведением, долгое нажатие для меню детали, два пальца для зума. Играй на планшете и телефоне.', 'Touch controls: tap, hold and drag, long press for the part menu, two fingers to zoom. Play on tablets and phones.'],
   ['💻', 'Новые версии: Android (.apk), Mac (Intel и M1–M4), Linux (AppImage и .deb). Ссылки на сайте.', 'New versions: Android (.apk), Mac (Intel and M1–M4), Linux (AppImage and .deb). Links on the website.'],
   ['🛋', 'После работы (клавиша N): своя квартира. Гитара (ритм-игра), кухня (готовка), удочка (рыбалка), игровой автомат (аркада), диван для отдыха.', 'After work (N key): your own apartment. Guitar (rhythm game), kitchen (cooking), fishing rod, arcade machine, a sofa to rest.'],
