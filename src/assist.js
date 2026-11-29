@@ -76,8 +76,15 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '9.4';
+const GAME_VER = '10.0';
 const WHATS_NEW = [
+  ["💡", "Сверху всегда написано, что делать дальше. Если совсем не получается, заказ можно отменить: клиент заберёт телефон, а за новые детали вернут деньги", "The top bar always shows the next step. Stuck? Give up the job: the customer takes the phone and new parts are refunded"],
+  ["🔥", "Нагревательная подушка в магазине: ставишь таймер, клей греется ровно и без перегрева", "Heating pad in the shop: set a timer, even heat with no overheating"],
+  ["🩹", "Разбитое стекло сначала заклеивают скотчем, иначе присоска не держит и трещина ползёт до матрицы", "Tape cracked glass first or the cup slips and the crack spreads to the panel"],
+  ["🧵", "Тонкие шлейфы лучше отщёлкивать медиатором: пальцами можно порвать", "Unclip thin cables with the pick: fingers can tear them"],
+  ["🧴", "Три вида клея: клейкая рамка, B-7000 (сохнет 10 секунд) и термоклей. Игра подскажет, какой лучше", "Three glues: adhesive frame, B-7000 (dries 10 s) and hot glue. The game says which fits"],
+  ["🔋", "Если язычок батареи порвался, капни изопропил (7) и подожди", "If a battery tab snaps, drip isopropyl (7) and wait"],
+  ["🔬", "На стенде вкладка «Мелкие детали»: стекло камеры, сетка динамика, мембрана кнопки, перенос Face ID на новый экран", "Bench tab Small parts: camera glass, speaker mesh, button membrane, Face ID transfer"],
   ["📋", "Перед выдачей игра напоминает, что ещё не сделано: калибровка, клей, проверка включением, чистка, забытая новая деталь. Кнопка «Сделать» сразу открывает нужное", "Before handing back, the game reminds what is left: calibration, glue, power test, cleaning, a forgotten new part. Do it opens the right place"],
   ["🙂", "После включения мастер подсказывает, что пора откалибровать экран или батарею на стенде", "After power-on your master reminds you to calibrate the screen or battery"],
   ["🖼", "Картинка для друзей: в профиле (P) кнопка делает красивую карточку с твоим мастером и успехами", "Picture for friends: a button in the profile (P) makes a card with your master and stats"],
