@@ -55,7 +55,7 @@ jobs:
           sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="sensorLandscape"/' $M
           R=android/app/src/main/res
           rm -rf $R/mipmap-anydpi-v26
-          for s in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do d=${s%%:*}; n=${s##*:}; convert ../desktop/build/icon.png -resize ${n}x${n} $R/mipmap-$d/ic_launcher.png; cp $R/mipmap-$d/ic_launcher.png $R/mipmap-$d/ic_launcher_round.png; done
+          for s in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do d=${s%%:*}; n=${s##*:}; cp ../desktop/build/android/$d.png $R/mipmap-$d/ic_launcher.png; cp $R/mipmap-$d/ic_launcher.png $R/mipmap-$d/ic_launcher_round.png; done
           cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
           cp app/build/outputs/apk/debug/app-debug.apk ../../PhoneLogy-Android.apk
       - uses: softprops/action-gh-release@v2

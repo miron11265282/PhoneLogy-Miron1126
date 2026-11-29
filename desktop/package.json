@@ -76,5 +76,6 @@
   },
   "dependencies": {
     "electron-updater": "^6.3.9"
-  }
+  },
+  "homepage": "https://miron11265282.github.io/PhoneLogy-Miron1126/"
 }
