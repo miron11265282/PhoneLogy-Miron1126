@@ -52,7 +52,8 @@
   "5.0": "The cozy workshop opens",
   "13.0": "New interface",
   "13.1": "New devices and faults",
-  "13.2": "Workshop and city"
+  "13.2": "Workshop and city",
+  "13.3": "Customers and stories"
  },
  "titles_ru": {
   "7.8": "Сенсорное управление, Android, Mac и Linux",
@@ -73,7 +74,8 @@
   "5.0": "Мастерская открылась",
   "13.0": "Новый интерфейс",
   "13.1": "Новые устройства и поломки",
-  "13.2": "Мастерская и город"
+  "13.2": "Мастерская и город",
+  "13.3": "Клиенты и истории"
  },
  "items": {
   "7.8": [
@@ -289,6 +291,7 @@
   "5.0": "docs:hero.jpg",
   "13.0": "media:menu",
   "13.1": "docs:laptop.jpg",
-  "13.2": "media:city"
+  "13.2": "media:city",
+  "13.3": "media:faces"
  }
 }
