@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '11.2';
+const GAME_VER = '11.3';
 const WHATS_NEW = [
+  ["📗", "Сезон 2 сюжета: 6 глав про тетрадь Михалыча, старую рацию М-1 и сеть «ТехноГигант» через дорогу", "Story season 2: 6 chapters about Mikhalych's notebook, the old M-1 radio and the TechnoGiant chain across the street"],
+  ["👥", "4 новых героя: Вера, Семёныч, Глеб и Лиза", "4 new characters: Vera, Semyonych, Gleb and Liza"],
+  ["🔧", "Задания сезона: починить рации и радиотелефоны, сделать ремонты на 5 звёзд, оживить М-1", "Season tasks: fix walkie-talkies and cordless phones, make five-star repairs, revive the M-1"],
+  ["☕", "3 финала с бонусом навсегда: ремонт-кафе, партнёрство или школа мастеров", "3 endings with a permanent perk: repair café, partnership or a school of masters"],
+  ["🗓", "Открывается после первой кампании или с 14-го дня и 5-го уровня (Меню → Сезон 2)", "Opens after the first campaign or from day 14 and level 5 (Menu → Season 2)"],
   ["📻", "Новые устройства: рации, домашние радиотелефоны и карманные синтезаторы (6 моделей) со своими историями клиентов", "New devices: walkie-talkies, cordless home phones and pocket synths (6 models) with their own customer stories"],
   ["🪜", "Карьера: ученик, подмастерье, мастер, старший мастер, владелец мастерской, владелец сети", "Career: apprentice, journeyman, master, senior master, workshop owner, chain owner"],
   ["🎁", "Каждое звание даёт бонус: чаевые, скидка на детали, оплата выше", "Every rank gives a perk: tips, cheaper parts, higher pay"],
