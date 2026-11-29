@@ -4868,8 +4868,38 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '13.7';
+const GAME_VER = '13.8';
 const WHATS_NEW = [
+  ["🤝", "Список друзей", "Friends list"],
+  ["🟢", "Кто из друзей сейчас в сети", "See which friends are online"],
+  ["🪪", "Карточка игрока: уровень, деньги, ремонты, день", "Player card: level, money, repairs, day"],
+  ["💬", "Свой статус в профиле", "Your own status line"],
+  ["🏅", "Витрина: 3 любимых достижения", "Showcase: 3 favourite achievements"],
+  ["🙂", "16 аватаров на выбор", "16 avatars to choose from"],
+  ["✉️", "Письма друзьям", "Letters to friends"],
+  ["🎁", "Подарок другу $20 раз в день", "Send a friend $20 once a day"],
+  ["👍", "Смайлы-реакции друзьям", "Sticker reactions for friends"],
+  ["📬", "Входящие: письма, подарки, смайлы", "Inbox: letters, gifts, stickers"],
+  ["🔔", "Уведомление о новом письме", "New letter notification"],
+  ["📊", "Рейтинг среди друзей", "Rating among friends"],
+  ["📰", "Новости друзей: новый уровень, много ремонтов", "Friends news: new level, many repairs"],
+  ["🎯", "Командная цель недели: 100 ремонтов вместе", "Weekly team goal: 100 repairs together"],
+  ["💵", "Награда $100 за командную цель", "$100 reward for the team goal"],
+  ["🔍", "Поиск мастера по имени", "Find a player by name"],
+  ["💬", "Быстро добавить тех, кто недавно писал в чат", "Quick-add people from the recent chat"],
+  ["🔗", "Ссылка-приглашение: друг добавится сам", "Invite link that adds you automatically"],
+  ["📋", "Кнопка «Копировать ссылку»", "Copy link button"],
+  ["➕", "Добавить в друзья прямо из входящих", "Add a friend right from the inbox"],
+  ["🚫", "Блокировка: письма от игрока больше не приходят", "Block: no more letters from a player"],
+  ["✕", "Удалить из друзей", "Remove a friend"],
+  ["📈", "Ремонты за неделю видны друзьям", "Weekly repairs visible to friends"],
+  ["📴", "Без сети профиль всё равно можно настроить", "Edit your profile even offline"],
+  ["🏆", "Достижение «Не один»", "Achievement: Not alone"],
+  ["🏆", "Достижение «Щедрый»", "Achievement: Generous"],
+  ["🏆", "Достижение «Команда»", "Achievement: Team"],
+  ["🏆", "Достижение «Почтальон»", "Achievement: Pen pal"],
+  ["🧭", "Друзья в меню «Успехи и онлайн»", "Friends in the Progress & online menu"],
+  ["📖", "Страница о друзьях в книге-гайде", "Guide book page about friends"],
   ["🖱️", "Колесо действий на средней кнопке мыши", "Action wheel on the middle mouse button"],
   ["🔄", "В колесе: перевернуть и включить", "Wheel: flip and power"],
   ["💡", "В колесе: подсказка «что дальше»", "Wheel: what next hint"],
@@ -10553,6 +10583,71 @@ function openEase13() { const s = S.set, on = o => s[o[0]] ?? o[4];
 setInterval(() => { const j = document.getElementById('bJournal'); if (j && !document.getElementById('bEase13')) { j.insertAdjacentHTML('beforebegin', '<button class="tb" id="bEase13" title="Convenience">🧰</button>'); document.getElementById('bEase13').onclick = openEase13; } }, 1500);
 if (typeof MENU12 !== 'undefined') { MENU12.find(g => g[0] === 'set')[4].splice(1, 0, 'bEase13'); MI12.bEase13 = ['🧰', 'Удобство', 'Convenience', 'Колесо действий, смета, наборы настроек, крупные кнопки', 'Action wheel, estimate, presets, bigger buttons']; }
 if (typeof GUIDE12 !== 'undefined') GUIDE12.ease13 = ['🧰', 'Удобство', 'Convenience', ['Средняя кнопка мыши — колесо действий.', 'Правый клик по клиенту в очереди — поставить первым. Над очередью есть фильтр.', 'Меню → Настройки → «Удобство»: наборы «Новичок», «Мастер», «Минимализм» и переключатели.'], ['Middle mouse: action wheel.', 'Right click a queued customer to move them first. There is a filter above the queue.', 'Menu → Settings → Convenience: Beginner, Pro and Minimal presets and toggles.']];
+
+// ===== v13.8 online and friends: friends list with live status, player cards, status and showcase, letters, gifts and stickers, inbox, friends rating, team goal, search, invite link, feed, ignore list =====
+const FR13 = () => { S.fr13 = S.fr13 || { list: [], ign: [], cache: {}, feed: [], wk: { w: 0, n: 0 }, sent: 0, giftD: 0, mails: 0 }; return S.fr13; };
+const WEEK13 = () => Math.floor(Date.now() / 604800000);
+const AVA13 = ['🧑‍🔧', '👩‍🔧', '👨‍🔧', '🦊', '🐱', '🐻', '🐼', '🦉', '🐸', '🤖', '👾', '🧙', '🦄', '🐙', '🌵', '🍩'];
+const STK13 = ['👍', '❤️', '😂', '🔥', '🛠️', '🎉', '☕', '🌟'];
+const mbox13 = n => '✉' + String(n || '').slice(0, 24);
+// profile carries status, showcase and this week's repairs
+{ const _mp13 = myProfile; myProfile = function () { const p = _mp13.apply(this, arguments); try { const F = FR13(); p.shop = Object.assign({}, p.shop, { status13: (S.status13 || '').slice(0, 60), show13: (S.show13 || []).slice(0, 3), wk13: F.wk.w === WEEK13() ? F.wk : { w: WEEK13(), n: 0 } }); } catch (e) {} return p; }; }
+{ const _ojr13g = onJobReturn; onJobReturn = function (c, ph, res) { const r = _ojr13g.apply(this, arguments); try { if (res.stars >= 3) { const F = FR13(); if (F.wk.w !== WEEK13()) F.wk = { w: WEEK13(), n: 0 }; F.wk.n++; } } catch (e) {} return r; }; }
+const online13 = p => p && p.updated_at && Date.now() - new Date(p.updated_at).getTime() < 6 * 60000;
+const achName13 = id => { const a = ACH.find(x => x[0] === id); return a ? tr(a[1], a[2]) : id; };
+async function friendsData13() { const F = FR13(); if (!F.list.length) return []; const q = encodeURIComponent('(' + F.list.map(n => '"' + n.replace(/"/g, '') + '"').join(',') + ')'); const rows = await sbFetch(`/rest/v1/profiles?select=id,name,ava,level,earned,fixed,day,shop,updated_at&name=in.${q}&limit=50`) || [];
+  rows.forEach(r => { const old = F.cache[r.name]; if (old) { if (r.level > old.level) F.feed.unshift({ d: Date.now(), t: [`${r.name} получил(а) ${r.level} уровень!`, `${r.name} reached level ${r.level}!`] }); if (r.fixed - old.fixed >= 10) F.feed.unshift({ d: Date.now(), t: [`${r.name} починил(а) ещё ${r.fixed - old.fixed} устройств`, `${r.name} fixed ${r.fixed - old.fixed} more devices`] }); } F.cache[r.name] = { level: r.level, fixed: r.fixed }; }); F.feed.length = Math.min(F.feed.length, 20); return rows; }
+function addFriend13(n) { n = String(n || '').trim().slice(0, 24); const F = FR13(); if (!n || n === S.name || F.list.includes(n)) return false; F.list.push(n); unlock('friend13'); save(); toast('🤝 ' + tr('Добавлен(а) в друзья: ', 'Added as a friend: ') + n); return true; }
+async function send13(to, item) { await sbFetch('/rest/v1/trades', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ from_id: SB.uid, to_name: mbox13(to), item: Object.assign({ from: S.name, ava: S.ava || '🧑‍🔧' }, item) }) }); }
+function card13(r) { const sh = r.shop || {}; return `<div style="display:flex;gap:12px;align-items:center"><div style="font-size:44px">${esc(r.ava || '🧑‍🔧')}</div><div><b style="font-size:18px">${esc(r.name)}</b> ${online13(r) ? '<span style="color:#2f8a3a">● ' + tr('в сети', 'online') + '</span>' : '<span class="dim">○ ' + tr('не в сети', 'offline') + '</span>'}<div class="dim">${tr('ур.', 'lv')} ${+r.level || 1} · ${money(+r.earned || 0)} · 🔧 ${+r.fixed || 0} · ${tr('день', 'day')} ${+r.day || 1}</div>${sh.status13 ? `<div>💬 «${esc(sh.status13)}»</div>` : ''}${(sh.show13 || []).length ? `<div>🏅 ${(sh.show13 || []).map(a => esc(achName13(a))).join(' · ')}</div>` : ''}</div></div>`; }
+const FT13 = {
+  async friends(el) { const F = FR13(), rows = await friendsData13(); const me = myProfile();
+    el.innerHTML = `${F.feed.length ? `<h3>📰 ${tr('Новости друзей', 'Friends news')}</h3>${F.feed.slice(0, 4).map(f => `<div class="dim">• ${esc(tr(...f.t))}</div>`).join('')}` : ''}<h3>🤝 ${tr('Друзья', 'Friends')} (${F.list.length})</h3>` +
+      (F.list.length ? F.list.map(n => { const r = rows.find(x => x.name === n); return `<div class="crow" style="align-items:center">${r ? card13(r) : `<span>${esc(n)} <span class="dim">${tr('не найден(а) на сервере', 'not found on the server')}</span></span>`}<span style="margin-left:auto;display:flex;gap:4px;flex-wrap:wrap">${r ? `<button class="btn sm" data-nt13="${esc(n)}">✉️</button><button class="btn sm" data-gf13="${esc(n)}">🎁 $20</button>${STK13.slice(0, 4).map(s => `<button class="btn sm" data-sk13="${esc(n)}" data-e="${s}">${s}</button>`).join('')}` : ''}<button class="btn sm" data-rm13="${esc(n)}">✕</button></span></div>`; }).join('') : `<p class="dim">${tr('Добавь друзей во вкладке «Найти» или поделись ссылкой-приглашением.', 'Add friends in the Find tab or share your invite link.')}</p>`) +
+      (rows.length ? `<h3>📊 ${tr('Рейтинг друзей', 'Friends rating')}</h3>${[me, ...rows].sort((a, b) => b.earned - a.earned).map((r, i, A) => `<div class="crow ${r.id === SB.uid ? 'me' : ''}"><b>${i + 1}.</b><span>${esc(r.ava || '')} ${esc(r.name)}</span><div class="calb"><i style="width:${A[0].earned ? r.earned / A[0].earned * 100 : 0}%;background:${r.id === SB.uid ? '#e8743b' : '#5dbb63'}"></i></div><b>${money(r.earned)}</b></div>`).join('')}` : '');
+    el.querySelectorAll('[data-rm13]').forEach(b => b.onclick = () => { F.list = F.list.filter(x => x !== b.dataset.rm13); save(); FT13.friends(el); });
+    el.querySelectorAll('[data-nt13]').forEach(b => b.onclick = async () => { const m = prompt(tr('Письмо для ', 'Letter to ') + b.dataset.nt13 + ' (≤140)'); if (!m || !m.trim()) return; await send13(b.dataset.nt13, { t: 'note13', msg: m.trim().slice(0, 140) }); F.mails++; if (F.mails >= 5) unlock('mail13'); save(); toast('✉️ ' + tr('Письмо отправлено', 'Letter sent')); });
+    el.querySelectorAll('[data-gf13]').forEach(b => b.onclick = async () => { if (F.giftD === S.day) { toast(tr('Подарок можно отправлять раз в день', 'You can send one gift a day')); return; } if (S.money < 20) { toast(tr('Не хватает денег', 'Not enough money')); return; } await send13(b.dataset.gf13, { t: 'gift13', v: 20 }); S.money -= 20; F.giftD = S.day; updTop(); unlock('gift13'); save(); toast('🎁 ' + tr('Подарок отправлен', 'Gift sent')); });
+    el.querySelectorAll('[data-sk13]').forEach(b => b.onclick = async () => { await send13(b.dataset.sk13, { t: 'stk13', e: b.dataset.e }); toast(b.dataset.e + ' ' + tr('отправлено', 'sent')); }); },
+  async inbox(el) { const F = FR13(); const rows = (await sbFetch(`/rest/v1/trades?select=id,item,created_at&to_name=eq.${encodeURIComponent(mbox13(S.name))}&taken=eq.false&order=id.desc&limit=30`) || []).filter(r => r.item && !F.ign.includes(r.item.from));
+    el.innerHTML = `<h3>📬 ${tr('Входящие', 'Inbox')}</h3>` + (rows.length ? rows.map(r => { const it = r.item; return `<div class="crow"><span style="font-size:22px">${esc(it.ava || '🧑‍🔧')}</span><b>${esc(it.from || '?')}</b><span>${it.t === 'note13' ? '✉️ «' + esc(it.msg || '') + '»' : it.t === 'gift13' ? '🎁 ' + tr('подарок ', 'a gift ') + money(+it.v || 0) : it.t === 'stk13' ? esc(it.e || '👍') : '?'}</span><button class="btn pri" data-tk13="${r.id}">${it.t === 'gift13' ? tr('Забрать', 'Take') : tr('Прочитано', 'Read')}</button>${F.list.includes(it.from) ? '' : `<button class="btn sm" data-af13="${esc(it.from || '')}">+🤝</button>`}<button class="btn sm" data-ig13="${esc(it.from || '')}" title="${tr('Больше не получать от него', 'Block this player')}">🚫</button></div>`; }).join('') : `<p class="dim">${tr('Писем пока нет', 'No letters yet')}</p>`);
+    el.querySelectorAll('[data-tk13]').forEach(b => b.onclick = async () => { const r = rows.find(x => x.id == b.dataset.tk13); await sbFetch(`/rest/v1/trades?id=eq.${r.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ taken: true }) }); if (r.item.t === 'gift13') { S.money += Math.min(20, +r.item.v || 0); updTop(); SFX.cash(); } save(); FT13.inbox(el); inboxN13 = Math.max(0, inboxN13 - 1); });
+    el.querySelectorAll('[data-af13]').forEach(b => b.onclick = () => { addFriend13(b.dataset.af13); FT13.inbox(el); });
+    el.querySelectorAll('[data-ig13]').forEach(b => b.onclick = () => { if (!F.ign.includes(b.dataset.ig13)) F.ign.push(b.dataset.ig13); F.list = F.list.filter(x => x !== b.dataset.ig13); save(); toast('🚫 ' + tr('Заблокирован(а)', 'Blocked')); FT13.inbox(el); }); },
+  async find(el) { const F = FR13(), link = location.origin + location.pathname + '?friend=' + encodeURIComponent(S.name || '');
+    const chat = (await sbFetch('/rest/v1/chat?select=name&order=id.desc&limit=40').catch(() => [])) || []; const recent = [...new Set(chat.map(c => c.name))].filter(n => n !== S.name && !F.list.includes(n) && !F.ign.includes(n)).slice(0, 10);
+    el.innerHTML = `<h3>🔍 ${tr('Найти мастера по имени', 'Find a player by name')}</h3><div class="chF"><input id="fq13" maxlength="24" placeholder="${tr('Имя мастерской', 'Workshop name')}"><button class="btn pri" id="fs13">${tr('Искать', 'Search')}</button></div><div id="fr13r"></div>
+      ${recent.length ? `<h3>💬 ${tr('Недавно в чате', 'Recently in chat')}</h3><div class="hub12">${recent.map(n => `<button class="btn" data-ad13="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>` : ''}
+      <h3>🔗 ${tr('Ссылка-приглашение', 'Invite link')}</h3><p class="dim">${tr('Друг откроет ссылку — и ты сразу у него в друзьях.', 'When a friend opens it, you are added to their friends.')}</p><div class="chF"><input id="lk13" readonly value="${esc(link)}"><button class="btn" id="cp13">📋 ${tr('Копировать', 'Copy')}</button></div>`;
+    const inp = $('#fq13'); inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') $('#fs13').click(); };
+    $('#fs13').onclick = async () => { const q = inp.value.trim().replace(/[*,()"]/g, ''); if (q.length < 2) return; const rows = await sbFetch(`/rest/v1/profiles?select=id,name,ava,level,earned,fixed,day,shop,updated_at&name=ilike.*${encodeURIComponent(q)}*&limit=10`) || []; $('#fr13r').innerHTML = rows.filter(r => r.id !== SB.uid).map(r => `<div class="crow">${card13(r)}<button class="btn pri" style="margin-left:auto" data-ad13="${esc(r.name)}">+ ${tr('В друзья', 'Add')}</button></div>`).join('') || `<p class="dim">${tr('Никого не нашлось', 'Nobody found')}</p>`; el.querySelectorAll('#fr13r [data-ad13]').forEach(b => b.onclick = () => { addFriend13(b.dataset.ad13); b.disabled = true; }); };
+    el.querySelectorAll('.hub12 [data-ad13]').forEach(b => b.onclick = () => { addFriend13(b.dataset.ad13); b.disabled = true; });
+    $('#cp13').onclick = () => { try { navigator.clipboard.writeText(link); toast('📋 ' + tr('Ссылка скопирована', 'Link copied')); } catch (e) { $('#lk13').select(); } }; },
+  async team(el) { const F = FR13(), rows = await friendsData13(), w = WEEK13(); const mine = F.wk.w === w ? F.wk.n : 0; const parts = [{ name: S.name || tr('Ты', 'You'), n: mine, me: 1 }, ...rows.map(r => ({ name: r.name, n: r.shop && r.shop.wk13 && r.shop.wk13.w === w ? +r.shop.wk13.n || 0 : 0 }))]; const sum = parts.reduce((a, b) => a + b.n, 0), goal = 100, done = sum >= goal;
+    el.innerHTML = `<h3>🎯 ${tr('Командная цель недели', 'Team goal of the week')}</h3><p>${tr('Вместе с друзьями почините 100 устройств за неделю — каждый получит $100.', 'Fix 100 devices together with your friends this week and everyone gets $100.')}</p><div class="calb" style="height:16px"><i style="width:${Math.min(100, sum)}%;background:#5dbb63"></i></div><p><b>${sum}/${goal}</b></p>${parts.sort((a, b) => b.n - a.n).map(p => `<div class="crow ${p.me ? 'me' : ''}"><span>${esc(p.name)}</span><b>🔧 ${p.n}</b></div>`).join('')}<button class="btn pri" id="tm13" ${done && F.teamW !== w ? '' : 'disabled'}>${F.teamW === w ? tr('Награда получена', 'Reward claimed') : tr('Забрать $100', 'Claim $100')}</button>`;
+    const b = $('#tm13'); if (b) b.onclick = () => { F.teamW = w; S.money += 100; updTop(); unlock('team13'); save(); FT13.team(el); }; },
+  async me(el) { const show = S.show13 || [], got = Object.keys(S.ach || {});
+    el.innerHTML = `<h3>🙂 ${tr('Аватар', 'Avatar')}</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${AVA13.map(a => `<button class="btn ${(S.ava || '🧑‍🔧') === a ? 'pri' : ''}" data-av13="${a}" style="font-size:20px">${a}</button>`).join('')}</div>
+      <h3>💬 ${tr('Статус', 'Status')}</h3><div class="chF"><input id="st13" maxlength="60" value="${esc(S.status13 || '')}" placeholder="${tr('Например: чиню всё, кроме разбитого сердца', 'e.g. I fix everything but broken hearts')}"><button class="btn pri" id="ss13b">${tr('Сохранить', 'Save')}</button></div>
+      <h3>🏅 ${tr('Витрина: 3 любимых достижения', 'Showcase: 3 favourite achievements')}</h3><div style="display:flex;flex-wrap:wrap;gap:6px;max-height:200px;overflow:auto">${got.map(id => `<button class="btn sm ${show.includes(id) ? 'pri' : ''}" data-sh13="${esc(id)}">${esc(achName13(id))}</button>`).join('') || `<p class="dim">${tr('Пока нет достижений', 'No achievements yet')}</p>`}</div><p class="dim">${tr('Друзья видят это в твоей карточке.', 'Friends see this on your card.')}</p>`;
+    el.querySelectorAll('[data-av13]').forEach(b => b.onclick = () => { S.ava = b.dataset.av13; save(); _sbPush = 0; submitScore(); FT13.me(el); });
+    const si = $('#st13'); si.onkeydown = e => e.stopPropagation(); $('#ss13b').onclick = () => { S.status13 = si.value.trim().slice(0, 60); save(); _sbPush = 0; submitScore(); toast('💬 ' + tr('Статус сохранён', 'Status saved')); };
+    el.querySelectorAll('[data-sh13]').forEach(b => b.onclick = () => { let s = S.show13 || []; const id = b.dataset.sh13; s = s.includes(id) ? s.filter(x => x !== id) : [...s, id].slice(-3); S.show13 = s; save(); _sbPush = 0; submitScore(); FT13.me(el); }); } };
+let inboxN13 = 0;
+function openFriends13(tab) { tab = tab || 'friends'; const T = [['friends', '🤝', tr('Друзья', 'Friends')], ['inbox', '📬', tr('Входящие', 'Inbox') + (inboxN13 ? ' ' + inboxN13 : '')], ['find', '🔍', tr('Найти', 'Find')], ['team', '🎯', tr('Цель недели', 'Team goal')], ['me', '🙂', tr('Мой профиль', 'My profile')]];
+  modal(`<h2>🤝 ${tr('Друзья', 'Friends')} <small id="fr13s" style="margin-right:40px">${tr('подключение…', 'connecting…')}</small></h2><div class="bnT">${T.map(t => `<button class="btn ${t[0] === tab ? 'pri' : ''}" data-fr13="${t[0]}">${t[1]} ${t[2]}</button>`).join('')}</div><div id="fr13b" class="bnB"><p class="dim">…</p></div>`, async () => {
+    document.querySelectorAll('[data-fr13]').forEach(b => b.onclick = () => openFriends13(b.dataset.fr13)); const el = $('#fr13b'), st = $('#fr13s');
+    if (tab === 'me') { FT13.me(el); if (st) st.textContent = ''; sbOnline().then(ok => { if ($('#fr13s')) $('#fr13s').textContent = ok ? '● ' + tr('в сети', 'online') : '○ ' + tr('нет связи', 'offline'); }); return; }
+    const ok = await sbOnline(); if (!$('#fr13b')) return; if (st) st.textContent = ok ? '● ' + tr('в сети', 'online') : '○ ' + tr('нет связи', 'offline'); if (!ok) { el.innerHTML = offMsg() + `<p class="dim">${tr('Без сети можно настроить свой профиль во вкладке «Мой профиль».', 'Offline you can still edit your profile in the My profile tab.')}</p>`; return; }
+    try { await submitScore(); await FT13[tab](el); } catch (e) { el.innerHTML = `<p class="dim">${tr('Ошибка сервера: ', 'Server error: ')}${esc(e.message || e)}</p>`; } }); }
+// invite link: ?friend=NAME adds them once the game is running
+{ const fq = new URLSearchParams(location.search).get('friend'); if (fq) { const t = setInterval(() => { if (S && S.started && S.name) { clearInterval(t); if (fq !== S.name) addFriend13(fq); } }, 1500); } }
+// new letters: check every 2 minutes while online
+setInterval(async () => { try { if (!S || !S.started || !S.name || !SB.ok || UI.screen !== 'game') return; const r = await sbFetch(`/rest/v1/trades?select=id,item&to_name=eq.${encodeURIComponent(mbox13(S.name))}&taken=eq.false&limit=30`) || []; const n = r.filter(x => x.item && !FR13().ign.includes(x.item.from)).length; if (n > inboxN13) toast('📬 ' + tr('Новое письмо от друга! Меню → Друзья', 'A new letter from a friend! Menu → Friends')); inboxN13 = n; } catch (e) {} }, 120000);
+setInterval(() => { const j = document.getElementById('bJournal'); if (j && !document.getElementById('bFriends13')) { j.insertAdjacentHTML('beforebegin', '<button class="tb" id="bFriends13" title="Friends">🤝</button>'); document.getElementById('bFriends13').onclick = () => openFriends13(); } }, 1500);
+if (typeof MENU12 !== 'undefined') { MENU12.find(g => g[0] === 'prog')[4].splice(1, 0, 'bFriends13'); MI12.bFriends13 = ['🤝', 'Друзья', 'Friends', 'Друзья онлайн, письма, подарки, цель недели', 'Friends online, letters, gifts, team goal']; }
+ACH.push(['friend13', 'Не один', 'Not alone', 'Добавь друга', 'Add a friend'], ['gift13', 'Щедрый', 'Generous', 'Отправь подарок другу', 'Send a friend a gift'], ['team13', 'Команда', 'Team', 'Выполни командную цель недели', 'Complete the team goal of the week'], ['mail13', 'Почтальон', 'Pen pal', 'Отправь 5 писем друзьям', 'Send 5 letters to friends']);
+if (typeof GUIDE12 !== 'undefined') GUIDE12.friends13 = ['🤝', 'Друзья', 'Friends', ['Меню → Успехи и онлайн → «Друзья».', 'Найди друга по имени или отправь ссылку-приглашение.', 'Письма, подарки ($20 раз в день), смайлы и общая цель недели: 100 ремонтов вместе — по $100 каждому.'], ['Menu → Progress & online → Friends.', 'Find a friend by name or send an invite link.', 'Letters, gifts ($20 once a day), stickers and a weekly team goal: 100 repairs together, $100 each.']];
 
 // ===== MAIN =====
 let lastTs = 0;

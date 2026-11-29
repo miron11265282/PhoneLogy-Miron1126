@@ -57,7 +57,8 @@
   "13.4": "Leisure and mini-games",
   "13.5": "Quests and collections",
   "13.6": "Sound and atmosphere",
-  "13.7": "Convenience"
+  "13.7": "Convenience",
+  "13.8": "Online and friends"
  },
  "titles_ru": {
   "7.8": "Сенсорное управление, Android, Mac и Linux",
@@ -83,7 +84,8 @@
   "13.4": "Отдых и мини-игры",
   "13.5": "Задания и коллекции",
   "13.6": "Звук и атмосфера",
-  "13.7": "Удобство"
+  "13.7": "Удобство",
+  "13.8": "Онлайн и друзья"
  },
  "items": {
   "7.8": [
@@ -304,6 +306,7 @@
   "13.4": "media:home",
   "13.5": "media:life",
   "13.6": "media:cozy",
-  "13.7": "media:menu"
+  "13.7": "media:menu",
+  "13.8": "media:repair"
  }
 }
