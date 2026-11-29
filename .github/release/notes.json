@@ -53,7 +53,8 @@
   "13.0": "New interface",
   "13.1": "New devices and faults",
   "13.2": "Workshop and city",
-  "13.3": "Customers and stories"
+  "13.3": "Customers and stories",
+  "13.4": "Leisure and mini-games"
  },
  "titles_ru": {
   "7.8": "Сенсорное управление, Android, Mac и Linux",
@@ -75,7 +76,8 @@
   "13.0": "Новый интерфейс",
   "13.1": "Новые устройства и поломки",
   "13.2": "Мастерская и город",
-  "13.3": "Клиенты и истории"
+  "13.3": "Клиенты и истории",
+  "13.4": "Отдых и мини-игры"
  },
  "items": {
   "7.8": [
@@ -292,6 +294,7 @@
   "13.0": "media:menu",
   "13.1": "docs:laptop.jpg",
   "13.2": "media:city",
-  "13.3": "media:faces"
+  "13.3": "media:faces",
+  "13.4": "media:home"
  }
 }

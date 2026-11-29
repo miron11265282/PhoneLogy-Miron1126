@@ -4868,8 +4868,38 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '13.3';
+const GAME_VER = '13.4';
 const WHATS_NEW = [
+  ["🃏", "Игра: пары деталей", "Game: part pairs"],
+  ["🔌", "Игра: провода", "Game: wires"],
+  ["🐍", "Игра: кабель-змейка", "Game: cable snake"],
+  ["🐞", "Игра: жуки на плате", "Game: board bugs"],
+  ["📚", "Игра: башня из телефонов", "Game: phone tower"],
+  ["🔢", "Игра: 2048 микросхем", "Game: 2048 chips"],
+  ["💡", "Игра: свет на плате", "Game: board lights"],
+  ["🚦", "Игра: повтори сигнал", "Game: repeat the signal"],
+  ["🧺", "Игра: лови батарейки", "Game: catch the batteries"],
+  ["⚡", "Игра: найди замыкание", "Game: find the shorts"],
+  ["⭐", "Игра дня: +$10 каждый день", "Game of the day: +$10 daily"],
+  ["🏆", "Таблица 5 лучших результатов в каждой игре", "Top-5 table for every game"],
+  ["😌", "Отдых: 30 секунд игры — чаевые +5% на день", "Rest: 30 seconds of play gives +5% tips for the day"],
+  ["⏱️", "Счётчик времени в играх", "Play time counter"],
+  ["🎮", "Значки и метка «НОВАЯ» в списке игр", "Icons and NEW tags in the game list"],
+  ["🦀", "Рыбалка: рак", "Fishing: crayfish"],
+  ["🦑", "Рыбалка: кальмар", "Fishing: squid"],
+  ["🎣", "Рыбалка: чужая блесна", "Fishing: someone's lure"],
+  ["📱", "Рыбалка: утопленный телефон", "Fishing: a drowned phone"],
+  ["🐢", "Рыбалка: черепашка", "Fishing: a turtle"],
+  ["🥞", "Готовка: сырники", "Cooking: cottage pancakes"],
+  ["🥣", "Готовка: окрошка", "Cooking: okroshka"],
+  ["🍎", "Готовка: шарлотка", "Cooking: apple pie"],
+  ["🍚", "Готовка: плов", "Cooking: pilaf"],
+  ["🥗", "Готовка: салат", "Cooking: salad"],
+  ["🌇", "Прогулка: крыша с закатом", "Walk: rooftop at sunset"],
+  ["📚", "Прогулка: библиотека", "Walk: library"],
+  ["🚉", "Прогулка: вокзал", "Walk: station"],
+  ["🏅", "Достижения «Завсегдатай» и «Игроман»", "Achievements: Regular player and Game master"],
+  ["📖", "Страница о комнате отдыха в книге-гайде", "Guide book page about the break room"],
   ["📮", "Новый сосед: Зина-почтальон", "New neighbour: Zina the postwoman"],
   ["🎸", "Новый сосед: Тимофей-музыкант", "New neighbour: Timofey the musician"],
   ["🎣", "Новый сосед: дед Арсений, рыбак", "New neighbour: Grandpa Arseny the fisherman"],
@@ -10138,6 +10168,92 @@ setInterval(() => { const j = document.getElementById('bJournal'); if (j && !doc
 if (typeof MENU12 !== 'undefined') { MENU12.find(g => g[0] === 'story')[4].unshift('bTales13'); MI12.bTales13 = ['📖', 'Истории района', 'Neighbourhood stories', 'Шесть соседей и их истории, записки клиентов', 'Six neighbours and their stories, customer notes']; }
 ACH.push(['tale13a', 'Сосед', 'Neighbour', 'Продолжи историю соседа', 'Move a neighbour\'s story forward'], ['tale13', 'Душа района', 'Heart of the block', 'Заверши все 6 историй района', 'Finish all 6 neighbourhood stories']);
 if (typeof GUIDE12 !== 'undefined') GUIDE12.tales13 = ['📖', 'Истории района', 'Neighbourhood stories', ['Раз в пару дней заходит сосед со своей историей (значок 📖 в очереди).', 'Почини на 3★ и выше — история продолжится, после 3 визитов будет награда.', 'Все истории и записки клиентов — Меню → Люди и истории.'], ['Every couple of days a neighbour comes with a story (📖 in the queue).', 'Fix at 3★+ and the story continues; after 3 visits you get a reward.', 'All stories and customer notes: Menu → People & stories.']];
+
+// ===== v13.4 leisure: ten new break-room games, game of the day, top-5 tables, relax bonus, new fish, recipes and walks =====
+const G13 = () => { S.g13 = S.g13 || { top: {}, played: {}, time: 0, dayT: 0, day: 0 }; return S.g13; };
+const rnd13 = n => Math.floor(Math.random() * n);
+const shuf13 = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd13(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const txt13 = (g, t, x, y, sz, col, al) => { g.fillStyle = col || '#2e2018'; g.font = `900 ${sz || 18}px Nunito`; g.textAlign = al || 'center'; g.fillText(t, x, y); };
+const box13 = (g, x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+const NEW13G = {
+  memo: { ic: '🃏', ru: 'Пары деталей', en: 'Part pairs', help: ['Открывай по две карточки и ищи одинаковые детали. Чем меньше ходов, тем больше очков.', 'Flip two cards at a time and find matching parts. Fewer moves, more points.'],
+    init(s) { s.c = shuf13([...'🔋📷🔊🎤📡💾🔌🧲', ...'🔋📷🔊🎤📡💾🔌🧲'].map(e => ({ e, o: 0, d: 0 }))); s.sel = []; s.moves = 0; s.wait = 0; s.score = 0; },
+    tick(s, dt) { if (s.wait > 0 && (s.wait -= dt) <= 0) { s.sel.forEach(i => s.c[i].o = 0); s.sel = []; } },
+    draw(g, s) { s.c.forEach((c, i) => { const x = 60 + (i % 4) * 132, y = 14 + Math.floor(i / 4) * 98; box13(g, x, y, 120, 88, 14, c.d ? '#cfe6c4' : c.o ? '#fffdf6' : '#2f6157'); if (c.o || c.d) txt13(g, c.e, x + 60, y + 60, 40); else txt13(g, '?', x + 60, y + 56, 30, '#fbf6ec'); }); txt13(g, tr('Ходы: ', 'Moves: ') + s.moves, 620, 410, 14, '#6a5444', 'right'); },
+    click(s, x, y) { if (s.wait > 0) return; const cx = Math.floor((x - 60) / 132), cy = Math.floor((y - 14) / 98); if (cx < 0 || cx > 3 || cy < 0 || cy > 3) return; const i = cy * 4 + cx, c = s.c[i]; if (c.o || c.d) return; c.o = 1; s.sel.push(i); SFX.flip();
+      if (s.sel.length === 2) { s.moves++; const [a, b] = s.sel; if (s.c[a].e === s.c[b].e) { s.c[a].d = s.c[b].d = 1; s.sel = []; SFX.place(); if (s.c.every(q => q.d)) { s.score = Math.max(10, 200 - s.moves * 6); s.over = tr('Все пары найдены!', 'All pairs found!'); } } else s.wait = .8; } } },
+  wire: { ic: '🔌', ru: 'Провода', en: 'Wires', help: ['Щёлкни по контакту слева, потом по контакту того же цвета справа. Три ошибки — конец.', 'Click a pin on the left, then the pin of the same colour on the right. Three mistakes end it.'],
+    init(s) { s.err = 0; s.score = 0; s.round = 0; s.next = () => { const C = ['#e5533d', '#3d7be5', '#5dbb63', '#f2c14e', '#a45de5', '#e8743b']; s.L = C.slice(); s.R = shuf13(C.slice()); s.done = {}; s.pick = null; s.round++; }; s.next(); },
+    draw(g, s) { s.L.forEach((c, i) => { const y = 50 + i * 60; if (s.done[c] != null) { const j = s.R.indexOf(c); g.strokeStyle = c; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(130, y); g.bezierCurveTo(320, y, 320, 50 + j * 60, 510, 50 + j * 60); g.stroke(); }
+      g.fillStyle = c; g.beginPath(); g.arc(110, y, s.pick === i ? 22 : 17, 0, 7); g.fill(); }); s.R.forEach((c, j) => { g.fillStyle = c; g.beginPath(); g.arc(530, 50 + j * 60, 17, 0, 7); g.fill(); }); txt13(g, tr('Раунд ', 'Round ') + s.round + ' · ' + '✕'.repeat(s.err), 320, 410, 15, '#6a5444'); },
+    click(s, x, y) { const i = Math.round((y - 50) / 60); if (i < 0 || i > 5) return; if (x < 180) { if (s.done[s.L[i]] == null) { s.pick = i; SFX.tick && SFX.tick(); } return; } if (x > 460 && s.pick != null) { if (s.R[i] === s.L[s.pick]) { s.done[s.L[s.pick]] = i; s.score += 10; SFX.place(); s.pick = null; if (Object.keys(s.done).length === 6) { s.score += 20; s.next(); } } else { s.err++; SFX.nope(); s.pick = null; if (s.err >= 3) s.over = tr('Искра! Проверь цвета.', 'Spark! Check the colours.'); } } } },
+  snake: { ic: '🐍', ru: 'Кабель-змейка', en: 'Cable snake', help: ['Стрелки — поворот. Собирай батарейки, не врезайся в себя и стены.', 'Arrows turn. Collect batteries, do not hit yourself or the walls.'],
+    init(s) { s.b = [[10, 7], [9, 7], [8, 7]]; s.d = [1, 0]; s.nd = [1, 0]; s.t = 0; s.score = 0; s.food = () => { do { s.f = [rnd13(21), rnd13(14)]; } while (s.b.some(p => p[0] === s.f[0] && p[1] === s.f[1])); }; s.food(); },
+    key(s, k, up) { if (up) return; const D = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k]; if (D && (D[0] !== -s.d[0] || D[1] !== -s.d[1])) s.nd = D; },
+    tick(s, dt) { s.t += dt; const sp = Math.max(.06, .14 - s.score / 2000); if (s.t < sp) return; s.t = 0; s.d = s.nd; const h = [s.b[0][0] + s.d[0], s.b[0][1] + s.d[1]];
+      if (h[0] < 0 || h[0] > 20 || h[1] < 0 || h[1] > 13 || s.b.some(p => p[0] === h[0] && p[1] === h[1])) { s.over = tr('Кабель запутался!', 'The cable got tangled!'); SFX.nope(); return; } s.b.unshift(h); if (h[0] === s.f[0] && h[1] === s.f[1]) { s.score += 10; SFX.place(); s.food(); } else s.b.pop(); },
+    draw(g, s) { box13(g, 5, 0, 630, 420, 14, '#2b3a33'); txt13(g, '🔋', s.f[0] * 30 + 20, s.f[1] * 30 + 25, 22); s.b.forEach((p, i) => box13(g, p[0] * 30 + 7, p[1] * 30 + 2, 26, 26, 8, i ? '#e8743b' : '#f2c14e')); } },
+  bugs: { ic: '🐞', ru: 'Жуки на плате', en: 'Board bugs', help: ['Жуки вылезают из дырочек на плате. Щёлкай по ним! Упустил трёх — конец.', 'Bugs pop out of the board. Click them! Miss three and it is over.'],
+    init(s) { s.h = Array(9).fill(0); s.t = 0; s.lives = 3; s.score = 0; },
+    tick(s, dt) { const sp = Math.max(.35, .9 - s.score / 600); s.t += dt; s.h = s.h.map(v => { if (v > 0) { v -= dt; if (v <= 0) { s.lives--; if (s.lives <= 0) s.over = tr('Жуки захватили плату!', 'The bugs took over the board!'); return 0; } } return v; }); if (s.t > sp * .8) { s.t = 0; const free = s.h.map((v, i) => v ? -1 : i).filter(i => i >= 0); if (free.length) s.h[free[rnd13(free.length)]] = sp + .3; } },
+    draw(g, s) { box13(g, 80, 6, 480, 380, 20, '#2f6157'); s.h.forEach((v, i) => { const x = 160 + (i % 3) * 160, y = 70 + Math.floor(i / 3) * 120; g.fillStyle = '#1f4038'; g.beginPath(); g.ellipse(x, y + 24, 46, 18, 0, 0, 7); g.fill(); if (v > 0) txt13(g, '🐞', x, y + 22, 52); }); txt13(g, '❤'.repeat(Math.max(0, s.lives)), 320, 412, 16, '#c9472a'); },
+    click(s, x, y) { s.h.forEach((v, i) => { const cx = 160 + (i % 3) * 160, cy = 70 + Math.floor(i / 3) * 120; if (v > 0 && Math.hypot(x - cx, y - cy) < 52) { s.h[i] = 0; s.score += 10; SFX.place(); } }); } },
+  stack: { ic: '📚', ru: 'Башня из телефонов', en: 'Phone tower', help: ['Телефон ездит туда-сюда. Щёлкни, чтобы положить его ровно на предыдущий.', 'The phone slides back and forth. Click to drop it right on top of the last one.'],
+    init(s) { s.st = [{ x: 220, w: 200 }]; s.cur = { x: 0, w: 200, d: 1 }; s.score = 0; },
+    tick(s, dt) { const c = s.cur; c.x += c.d * dt * (160 + s.st.length * 14); if (c.x < 0) { c.x = 0; c.d = 1; } if (c.x + c.w > 640) { c.x = 640 - c.w; c.d = -1; } },
+    draw(g, s) { const off = Math.max(0, s.st.length - 11) * 32; s.st.forEach((b, i) => box13(g, b.x, 392 - i * 32 + off, b.w, 28, 8, i % 2 ? '#3d5a99' : '#e8743b')); const c = s.cur; box13(g, c.x, 392 - s.st.length * 32 + off, c.w, 28, 8, '#f2c14e'); },
+    click(s) { const t = s.st[s.st.length - 1], c = s.cur, a = Math.max(t.x, c.x), b = Math.min(t.x + t.w, c.x + c.w); if (b - a <= 4) { s.over = tr('Башня упала!', 'The tower fell!'); SFX.nope(); return; } s.st.push({ x: a, w: b - a }); s.score += 10 + (Math.abs(c.x - t.x) < 6 ? 10 : 0); SFX.place(); s.cur = { x: c.d > 0 ? 0 : 640 - (b - a), w: b - a, d: c.d } } },
+  g2048: { ic: '🔢', ru: '2048 микросхем', en: '2048 chips', help: ['Стрелки сдвигают все фишки. Одинаковые сливаются. Дойди до 2048!', 'Arrows slide all tiles. Equal ones merge. Reach 2048!'],
+    init(s) { s.b = Array(16).fill(0); s.score = 0; s.add = () => { const f = s.b.map((v, i) => v ? -1 : i).filter(i => i >= 0); if (f.length) s.b[f[rnd13(f.length)]] = Math.random() < .9 ? 2 : 4; }; s.add(); s.add(); },
+    key(s, k, up) { if (up) return; const dirs = { ArrowLeft: [0, 1, 4], ArrowRight: [3, -1, 4], ArrowUp: [0, 4, 1], ArrowDown: [12, -4, 1] }[k]; if (!dirs) return; const [st, step, nx] = dirs; let moved = 0;
+      for (let l = 0; l < 4; l++) { const idx = [0, 1, 2, 3].map(i => st + l * nx + i * step), vals = idx.map(i => s.b[i]).filter(v => v), out = []; for (let i = 0; i < vals.length; i++) { if (vals[i] === vals[i + 1]) { out.push(vals[i] * 2); s.score += vals[i] * 2; i++; } else out.push(vals[i]); } while (out.length < 4) out.push(0); idx.forEach((p, i) => { if (s.b[p] !== out[i]) moved = 1; s.b[p] = out[i]; }); }
+      if (moved) { s.add(); SFX.flip(); } const can = s.b.some(v => !v) || s.b.some((v, i) => (i % 4 < 3 && v === s.b[i + 1]) || (i < 12 && v === s.b[i + 4])); if (!can) s.over = tr('Ходов больше нет', 'No more moves'); if (s.b.includes(2048)) s.over = '2048! 🎉'; },
+    draw(g, s) { box13(g, 160, 0, 320, 320 + 100, 20, '#bba98c'); s.b.forEach((v, i) => { const x = 172 + (i % 4) * 76, y = 12 + Math.floor(i / 4) * 100; box13(g, x, y, 68, 90, 12, v ? `hsl(${30 - Math.log2(v) * 3},${50 + Math.log2(v) * 4}%,${88 - Math.log2(v) * 4}%)` : '#d8c9ae'); if (v) txt13(g, v, x + 34, y + 54, v > 512 ? 20 : 26, Math.log2(v) > 5 ? '#fff' : '#2e2018'); }); } },
+  lights: { ic: '💡', ru: 'Свет на плате', en: 'Board lights', help: ['Щелчок переключает лампочку и соседей. Погаси все!', 'A click toggles a light and its neighbours. Turn them all off!'],
+    init(s) { s.b = Array(25).fill(0); s.moves = 0; s.score = 0; s.tg = i => { const x = i % 5, y = Math.floor(i / 5); [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => { const a = x + dx, b = y + dy; if (a >= 0 && a < 5 && b >= 0 && b < 5) s.b[b * 5 + a] ^= 1; }); }; for (let k = 0; k < 8; k++) s.tg(rnd13(25)); if (s.b.every(v => !v)) s.tg(12); },
+    draw(g, s) { box13(g, 150, 0, 340, 400, 20, '#2f6157'); s.b.forEach((v, i) => { const x = 190 + (i % 5) * 54 + 20, y = 50 + Math.floor(i / 5) * 70 + 20; g.fillStyle = v ? '#f2c14e' : '#1f4038'; g.beginPath(); g.arc(x, y, 22, 0, 7); g.fill(); if (v) { g.fillStyle = 'rgba(242,193,78,.25)'; g.beginPath(); g.arc(x, y, 30, 0, 7); g.fill(); } }); txt13(g, tr('Ходы: ', 'Moves: ') + s.moves, 620, 410, 14, '#6a5444', 'right'); },
+    click(s, x, y) { const cx = Math.floor((x - 190) / 54), cy = Math.floor((y - 50) / 70); if (cx < 0 || cx > 4 || cy < 0 || cy > 4) return; s.tg(cy * 5 + cx); s.moves++; SFX.tick ? SFX.tick() : SFX.place(); if (s.b.every(v => !v)) { s.score = Math.max(10, 300 - s.moves * 8); s.over = tr('Плата погашена!', 'Board is dark!'); } } },
+  simon: { ic: '🚦', ru: 'Повтори сигнал', en: 'Repeat the signal', help: ['Смотри, какие лампочки мигают, и повтори по порядку.', 'Watch which lights blink and repeat them in order.'],
+    init(s) { s.seq = [rnd13(4)]; s.i = 0; s.show = 0; s.t = .6; s.lit = -1; s.score = 0; s.flash = 0; },
+    tick(s, dt) { if (s.flash > 0) { s.flash -= dt; if (s.flash <= 0) s.lit = -1; } if (s.show < 0) return; s.t -= dt; if (s.t > 0) return; if (s.lit >= 0) { s.lit = -1; s.t = .2; return; } if (s.show < s.seq.length) { s.lit = s.seq[s.show++]; s.t = .45; SFX.place(); } else { s.show = -1; s.i = 0; } },
+    draw(g, s) { const C = ['#e5533d', '#3d7be5', '#5dbb63', '#f2c14e']; C.forEach((c, i) => { const x = 170 + (i % 2) * 160, y = 30 + Math.floor(i / 2) * 170; g.globalAlpha = s.lit === i ? 1 : .35; box13(g, x, y, 140, 150, 26, c); g.globalAlpha = 1; }); txt13(g, s.show >= 0 ? tr('Смотри…', 'Watch…') : tr('Повтори!', 'Your turn!'), 320, 410, 16, '#6a5444'); },
+    click(s, x, y) { if (s.show >= 0) return; const cx = Math.floor((x - 170) / 160), cy = Math.floor((y - 30) / 170); if (cx < 0 || cx > 1 || cy < 0 || cy > 1) return; const i = cy * 2 + cx; s.lit = i; s.flash = .2;
+      if (i !== s.seq[s.i]) { s.over = tr('Сбился на шаге ', 'Missed at step ') + (s.i + 1); SFX.nope(); return; } s.i++; if (s.i >= s.seq.length) { s.score += 10 * s.seq.length; s.seq.push(rnd13(4)); s.show = 0; s.t = .8; } } },
+  catch: { ic: '🧺', ru: 'Лови батарейки', en: 'Catch the batteries', help: ['← → двигают корзину. Лови батарейки, капли воды — мимо!', '← → move the basket. Catch batteries, dodge the water drops!'],
+    init(s) { s.x = 320; s.it = []; s.t = 0; s.lives = 3; s.score = 0; },
+    key(s, k, up) { if (k === 'ArrowLeft') s.L = up ? 0 : 1; if (k === 'ArrowRight') s.R = up ? 0 : 1; },
+    tick(s, dt) { s.x = Math.max(50, Math.min(590, s.x + ((s.R ? 1 : 0) - (s.L ? 1 : 0)) * 420 * dt)); s.t -= dt; if (s.t <= 0) { s.t = Math.max(.35, .9 - s.score / 800); s.it.push({ x: 30 + rnd13(580), y: -20, w: Math.random() < .25 }); }
+      const sp = 150 + s.score / 3; s.it.forEach(o => o.y += sp * dt); s.it = s.it.filter(o => { if (o.y > 360 && o.y < 400 && Math.abs(o.x - s.x) < 55) { if (o.w) { s.lives--; SFX.nope(); if (s.lives <= 0) s.over = tr('Корзина промокла!', 'The basket got soaked!'); } else { s.score += 10; SFX.place(); } return false; } return o.y < 430; }); },
+    draw(g, s) { s.it.forEach(o => txt13(g, o.w ? '💧' : '🔋', o.x, o.y, 28)); txt13(g, '🧺', s.x, 405, 54); txt13(g, '❤'.repeat(Math.max(0, s.lives)), 20, 30, 16, '#c9472a', 'left'); } },
+  mines: { ic: '⚡', ru: 'Найди замыкание', en: 'Find the shorts', help: ['Открывай клетки платы. Цифра — сколько замыканий рядом. Кнопка внизу — режим флажка.', 'Open board cells. A number shows nearby shorts. The button below toggles flag mode.'],
+    init(s) { s.W = 9; s.H = 6; s.c = Array(54).fill(0).map(() => ({ m: 0, o: 0, f: 0, n: 0 })); shuf13([...Array(54).keys()]).slice(0, 9).forEach(i => s.c[i].m = 1); s.nb = i => { const x = i % 9, y = Math.floor(i / 9), r = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const a = x + dx, b = y + dy; if ((dx || dy) && a >= 0 && a < 9 && b >= 0 && b < 6) r.push(b * 9 + a); } return r; }; s.c.forEach((c, i) => c.n = s.nb(i).filter(j => s.c[j].m).length); s.flag = 0; s.score = 0; },
+    draw(g, s) { s.c.forEach((c, i) => { const x = 68 + (i % 9) * 56, y = 8 + Math.floor(i / 9) * 56; box13(g, x, y, 52, 52, 8, c.o ? (c.m ? '#e5533d' : '#e9dcc4') : '#2f6157'); if (c.o && !c.m && c.n) txt13(g, c.n, x + 26, y + 35, 22, ['', '#3d7be5', '#2f8a3a', '#c9472a', '#6a3ea0', '#8a2a2a'][c.n] || '#2e2018'); if (c.o && c.m) txt13(g, '⚡', x + 26, y + 36, 24); if (!c.o && c.f) txt13(g, '🚩', x + 26, y + 36, 24); });
+      box13(g, 230, 352, 180, 50, 14, s.flag ? '#e8743b' : '#d8c9ae'); txt13(g, (s.flag ? '🚩 ' : '👆 ') + (s.flag ? tr('Флажок', 'Flag') : tr('Открыть', 'Open')), 320, 384, 17, s.flag ? '#fff' : '#2e2018'); },
+    click(s, x, y) { if (y > 352 && x > 230 && x < 410) { s.flag ^= 1; return; } const cx = Math.floor((x - 68) / 56), cy = Math.floor((y - 8) / 56); if (cx < 0 || cx > 8 || cy < 0 || cy > 5) return; const i = cy * 9 + cx, c = s.c[i]; if (c.o) return; if (s.flag) { c.f ^= 1; return; } if (c.f) return;
+      if (c.m) { s.c.forEach(q => { if (q.m) q.o = 1; }); s.over = tr('Бах! Замыкание.', 'Zap! A short.'); SFX.nope(); return; } const st = [i]; while (st.length) { const k = st.pop(), q = s.c[k]; if (q.o) continue; q.o = 1; s.score += 2; if (!q.n) s.nb(k).forEach(j => { if (!s.c[j].o && !s.c[j].m) st.push(j); }); } SFX.place(); if (s.c.every(q => q.m || q.o)) { s.score += 50; s.over = tr('Все замыкания найдены!', 'All shorts found!'); } } } };
+Object.assign(GAMES10, NEW13G);
+const god13 = () => { const k = Object.keys(NEW13G); return k[(S.day || 1) % k.length]; };
+// game list: icons, NEW tags and the game of the day
+{ const _og13 = openGames10; openGames10 = function (id) { _og13.apply(this, arguments); try { const G = G10(), Z = G13();
+  if (!id) { document.querySelectorAll('[data-g10g]').forEach(b => { const k = b.dataset.g10g, gm = GAMES10[k], nb = b.querySelector('b'); if (gm.ic && nb && !nb.dataset.i13) { nb.dataset.i13 = 1; nb.textContent = gm.ic + ' ' + nb.textContent; } if (NEW13G[k] && !Z.played[k]) b.insertAdjacentHTML('beforeend', `<span style="color:#d0602a;font-weight:900">${tr('НОВАЯ', 'NEW')}</span>`); if (k === god13()) { b.style.outline = '3px solid #e8a23b'; b.insertAdjacentHTML('beforeend', `<span style="color:#b5771a;font-weight:900">⭐ ${tr('Игра дня: +$10', 'Game of the day: +$10')}</span>`); } });
+    const h = document.querySelector('.flat'); if (h) h.insertAdjacentHTML('beforebegin', `<p class="dim">${tr('Поиграл 30 секунд за день — отдохнул: чаевые +5% до конца дня.', 'Play 30 seconds in a day to rest: +5% tips for the rest of the day.')} ${tr('Всего наиграно', 'Total played')}: ${Math.round(Z.time / 60)} ${tr('мин', 'min')}${Z.relax === S.day ? ' · 😌 ' + tr('отдохнул', 'rested') : ''}</p>`); }
+  else if (NEW13G[id] || GAMES10[id]) { Z.played[id] = 1; const cv = document.getElementById('g10C'); if (cv) cv.insertAdjacentHTML('afterend', '<div id="g13top" class="dim" style="text-align:center;margin-top:6px"></div>'); if (Object.keys(NEW13G).every(k => Z.played[k])) unlock('arcade13'); } } catch (e) {} }; }
+// time, relax bonus, top-5 and the game-of-the-day reward
+setInterval(() => { try { if (!S || !GS10 || !document.getElementById('g10C')) return; const Z = G13(), s = GS10.s, id = GS10.id; if (Z.day !== S.day) { Z.day = S.day; Z.dayT = 0; }
+  if (!s.over) { Z.time++; Z.dayT++; if (Z.dayT >= 30 && Z.relax !== S.day) { Z.relax = S.day; toast('😌 ' + tr('Отдохнул: чаевые +5% до конца дня', 'Rested: +5% tips for the rest of the day')); } return; }
+  if (s.r13) return; s.r13 = 1; const sc = s.score || 0, t = Z.top[id] = (Z.top[id] || []); t.push({ s: sc, d: S.day }); t.sort((a, b) => b.s - a.s); t.length = Math.min(t.length, 5);
+  if (id === god13() && sc > 0 && Z.god !== S.day) { Z.god = S.day; S.money += 10; updTop(); toast('⭐ ' + tr('Игра дня: +$10', 'Game of the day: +$10')); }
+  if (Object.keys(NEW13G).filter(k => (G10()[k] || 0) >= 100).length >= 5) unlock('pro13');
+  const el = document.getElementById('g13top'); if (el) el.innerHTML = '🏆 ' + tr('Лучшие', 'Top') + ': ' + t.map((r, i) => `${i + 1}) <b>${r.s}</b>`).join(' · '); save(); } catch (e) {} }, 1000);
+{ const _ojr13d = onJobReturn; onJobReturn = function (c, ph, res) { const r = _ojr13d.apply(this, arguments); try { if (S.g13 && S.g13.relax === S.day && res.tip) res.tip = Math.round(res.tip * 1.05); } catch (e) {} return r; }; }
+// more to do at home: fish, recipes, walks
+FISH.push(['🦀', 'Рак', 'Crayfish', 14, 12], ['🦑', 'Кальмар?!', 'A squid?!', 20, 5], ['🎣', 'Чужая блесна', 'Someone\'s lure', 3, 10], ['📱', 'Утопленный телефон', 'A drowned phone', 25, 3], ['🐢', 'Черепашка (отпустил)', 'A turtle (let it go)', 0, 4]);
+RECIPES.push(['Сырники', 'Cottage pancakes', ['🥚', '🧀', '🍯', '🥛']], ['Окрошка', 'Okroshka', ['🥔', '🥒', '🥚', '🥛']], ['Шарлотка', 'Apple pie', ['🍎', '🥚', '🍞', '🍯']], ['Плов', 'Pilaf', ['🍚', '🥕', '🧅', '🥩']], ['Салат', 'Salad', ['🥒', '🍅', '🧅', '🧀']]);
+PLACES.push({ id: 'roof', ic: '🌇', n: ['Крыша', 'Rooftop'], ev: [['Закат над городом. Отсюда видно и твою вывеску.', 'Sunset over the city. You can even see your sign from here.', 'rest', 0], ['Сосед с крыши попросил глянуть его антенну. Спасибо — монетой.', 'A rooftop neighbour asks you to check his antenna. He pays you.', 'money', 15]] },
+  { id: 'library', ic: '📚', n: ['Библиотека', 'Library'], ev: [['Нашёл старую книгу со схемами радиоприёмников. Интересно!', 'Found an old book of radio schematics. Fascinating!', 'rest', 0], ['Библиотекарь спрашивает, чините ли вы ридеры. Конечно!', 'The librarian asks if you fix e-readers. Of course!', 'cust', 0]] },
+  { id: 'station', ic: '🚉', n: ['Вокзал', 'Station'], ev: [['Турист потерял зарядку. Ты одолжил свою — он счастлив.', 'A tourist lost his charger. You lent yours, he is thrilled.', 'karma', 1], ['Поезда, шум, запах пирожков. Купил парочку.', 'Trains, noise, the smell of pies. You bought a couple.', 'money', -3]] });
+ACH.push(['arcade13', 'Завсегдатай', 'Regular player', 'Сыграй во все 10 новых игр', 'Play all 10 new games'], ['pro13', 'Игроман', 'Game master', 'Набери 100+ очков в 5 новых играх', 'Score 100+ in 5 new games']);
+if (typeof GUIDE12 !== 'undefined') GUIDE12.fun13 = ['🎮', 'Комната отдыха', 'Break room', ['Клавиша A: 10 новых игр — пары, провода, змейка, жуки, башня, 2048, свет, сигналы, батарейки, замыкания.', 'Каждый день одна игра — «Игра дня» и даёт +$10.', '30 секунд игры за день — отдых: чаевые +5%.'], ['Key A: 10 new games: pairs, wires, snake, bugs, tower, 2048, lights, signals, batteries, shorts.', 'One game each day is the Game of the day: +$10.', '30 seconds of play a day means rest: +5% tips.']];
 
 // ===== MAIN =====
 let lastTs = 0;
