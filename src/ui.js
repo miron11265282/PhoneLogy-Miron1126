@@ -105,7 +105,7 @@ function refreshPanel() {
   } else if (c && !c.accepted) {
     const m = MODEL(c.model);
     h = `<div class="tk"><div class="tkh">${esc(m.name)}</div>${c.lock ? `<div class="chip lock">${svgUI('lock', 14)} ${tr('Забыт пароль', 'Forgotten passcode')}</div>` : ''}
-      ${c.faults.filter(f => c.says[f]).map(f => `<div class="sym">«${esc(L(c.says[f]))}»</div>`).join('')}
+      ${c.faults.filter(f => c.says[f]).map(f => `<div class="sym">«${esc(genderRu(L(c.says[f]), (CHAR(c.ch) || { male: 1 }).male))}»</div>`).join('')}
       ${ticketExtras(c)}
       ${c.req.color !== undefined ? `<div class="chip">${tr('Хочет плёнку', 'Wants wrap')}: <i class="sw" style="background:${WRAPS[c.req.color][0].startsWith('grad') ? 'linear-gradient(90deg,' + WRAPS[c.req.color][0].slice(5) + ')' : WRAPS[c.req.color][0]}"></i> ${esc(S.lang === 'en' ? WRAPS[c.req.color][2] : WRAPS[c.req.color][1])}</div>` : ''}
       ${c.req.clean ? `<div class="chip">${tr('Просит почистить', 'Asks for a clean')}</div>` : ''}
@@ -116,7 +116,7 @@ function refreshPanel() {
     const jp = S.phones.find(p => p.uid === c.phone);
     const m = MODEL(c.model);
     h = `<div class="tk"><div class="tkh">${esc(m.name)} <small>${tr('заказ', 'order')}</small></div>
-      ${c.faults.filter(f => c.says[f]).map(f => `<div class="sym">«${esc(L(c.says[f]))}»</div>`).join('')}
+      ${c.faults.filter(f => c.says[f]).map(f => `<div class="sym">«${esc(genderRu(L(c.says[f]), (CHAR(c.ch) || { male: 1 }).male))}»</div>`).join('')}
       ${ticketExtras(c)}
       ${c.lock ? `<div class="chip lock">${svgUI('lock', 14)} ${jp && !jp.locked ? tr('Разблокирован ✓', 'Unlocked ✓') : tr('Нужно разблокировать', 'Needs unlocking')}</div>` : ''}
       ${c.req.color !== undefined ? `<div class="chip">${tr('Плёнка', 'Wrap')}: <i class="sw" style="background:${WRAPS[c.req.color][0].startsWith('grad') ? 'linear-gradient(90deg,' + WRAPS[c.req.color][0].slice(5) + ')' : WRAPS[c.req.color][0]}"></i> ${esc(S.lang === 'en' ? WRAPS[c.req.color][2] : WRAPS[c.req.color][1])}</div>` : ''}

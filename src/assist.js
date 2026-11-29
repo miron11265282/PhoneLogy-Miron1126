@@ -76,8 +76,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '8.5';
+const GAME_VER = '8.6';
 const WHATS_NEW = [
+  ["☰", "Новый чистый интерфейс: вместо 25 значков одна кнопка «Меню» (клавиша Tab) с понятными разделами и подписями.", "New clean interface: one Menu button (Tab) with clear labelled sections instead of 25 icons."],
+  ["🧴", "Приклеить деталь теперь просто: на неприклеенной батарее или стекле появляется жёлтая кнопка «Приклеить».", "Gluing is easy now: a yellow Glue it button appears on any unglued battery or glass."],
+  ["🧹", "Стол без мусора: пустой лоток и магнитный коврик не рисуют лишние ячейки, мультиметр виден только со щупом.", "A tidy desk: the empty tray and magnetic mat hide unused cells, the multimeter shows only with the probe."],
+  ["👧", "Исправлены клиенты: школьницы больше не бывают седыми пенсионерками, а женщины говорят о себе в женском роде.", "Customers fixed: schoolgirls are no longer grey pensioners, and women speak about themselves in the feminine."],
   ["🎬", "Трейлер игры на сайте, новые скриншоты v8, тёмная тема сайта.", "Game trailer on the site, new v8 screenshots, dark site theme."],
   ["🌐", "Страница «Сообщество»: живой рейтинг мастеров, отзывы игроков, моды и дневник разработки.", "Community page: live leaderboard, player reviews, mods and the dev diary."],
   ["🎨", "Новый логотип и талисман Фоня — телефон, который сам себя чинит.", "New logo and the mascot Fonya, the phone that fixes itself."],

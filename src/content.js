@@ -158,17 +158,24 @@ const HAIRC = ['#2b2018', '#4a3020', '#7a4a28', '#b07a3c', '#d8b25a', '#e9d39a',
 const TOPS = ['#5a6e4a', '#9b4a5c', '#3d5a80', '#e07a5f', '#81b29a', '#f2cc8f', '#6d597a', '#355070', '#b56576', '#2a9d8f', '#e9c46a', '#264653', '#8d99ae', '#ef476f', '#118ab2', '#073b4c', '#c1666b', '#4f772d'];
 const HAIRS_M = ['short', 'slick', 'messy', 'bald', 'curly', 'dread', 'wild', 'short', 'hood'];
 const HAIRS_F = ['long', 'bob', 'twin', 'pony', 'bun', 'curly', 'long', 'wild', 'dread'];
+const FEM_JOB = { 'учитель': 'учительница', 'программист': 'программистка', 'таксист': 'таксистка', 'студент': 'студентка', 'спортсмен': 'спортсменка', 'художник': 'художница', 'продавец': 'продавщица', 'журналист': 'журналистка', 'пенсионер': 'пенсионерка', 'школьник': 'школьница' };
+// Russian lines are written in the masculine; female speakers get the feminine forms
+const GEN_RU = [['Студент, бюджет ограничен', 'Студентка, бюджет ограничен'], ['Пришёл с мамой, но говорит сам', 'Пришла с мамой, но говорит сама'], ['Я студент', 'Я студентка'], ['Я сам пришёл! Ну, почти сам', 'Я сама пришла! Ну, почти сама'],
+  ['прозвонил что мог', 'прозвонила что могла'], ['Так я и знал', 'Так я и знала'], ['Проверил сам', 'Проверила сама'], ['Это я уронил', 'Это я уронила'], ['я пошёл', 'я пошла'], ['Я не заказывал', 'Я не заказывала']];
+function genderRu(t, male) { if (typeof t !== 'string') return t; if (male) return t.replace(/\(а\)/g, ''); for (const [m, f] of GEN_RU) t = t.split(m).join(f); return t.replace(/\(а\)/g, 'а'); }
 (function genCustomers() {
   const r = srng(2077);
   const traitIds = Object.keys(TRAITS);
   for (let i = 0; i < 230; i++) {
     const male = r() < .5, nm = spick(r, male ? NAMES_M : NAMES_F), job = spick(r, JOBS);
     let trait = traitIds[i % traitIds.length]; if (r() < .3) trait = spick(r, traitIds);
+    // a schoolkid cannot be a pensioner or a student and vice versa
+    if ((job[1] === 'schoolkid' && ['old', 'student', 'rich'].includes(trait)) || (job[1] === 'retiree' && ['kid', 'student'].includes(trait))) trait = 'kind';
     const T0 = TRAITS[trait];
-    const kid = trait === 'kid' || job[1] === 'schoolkid', old = trait === 'old' || job[1] === 'retiree';
+    const kid = trait === 'kid' || job[1] === 'schoolkid', old = !kid && (trait === 'old' || job[1] === 'retiree');
     const hc = old ? spick(r, ['#c9c9c9', '#f2f2f2', '#9a9a9a']) : spick(r, HAIRC);
     const look = {
-      skin: spick(r, SKINS), hair: old && male && r() < .5 ? 'bald' : spick(r, male ? HAIRS_M : HAIRS_F), hc, top: spick(r, TOPS),
+      skin: spick(r, SKINS), hair: old && male && r() < .5 ? 'bald' : ((h) => (old || kid) && ['dread', 'wild'].includes(h) ? (male ? 'short' : 'bob') : h)(spick(r, male ? HAIRS_M : HAIRS_F)), hc, top: spick(r, TOPS),
       glasses: r() < (old || trait === 'tech' ? .7 : .22) ? 1 : 0, cap: !kid && r() < .12 ? spick(r, ['#555', '#c0392b', '#2a9d8f', '#e9c46a']) : 0,
       beard: male && !kid && r() < .3 ? hc : 0, mus: male && !kid && r() < .15 ? hc : 0, scarf: r() < .15 ? spick(r, TOPS) : 0, tie: !kid && r() < .1 ? spick(r, TOPS) : 0,
       ear: !male && r() < .4 ? 1 : 0, kid: kid ? 1 : 0, bow: kid && !male && r() < .5 ? 1 : 0, phones: trait === 'gamer' && r() < .6 ? 1 : 0,
@@ -179,10 +186,10 @@ const HAIRS_F = ['long', 'bob', 'twin', 'pony', 'bun', 'curly', 'long', 'wild', 
     let rate = .82 + r() * .4; if (T0.fast) rate = 1.25 + r() * .2; if (T0.slow || old) rate = .72 + r() * .12;
     let vol = .7 + r() * .3; if (T0.quiet) vol = .45 + r() * .15; if (T0.loud) vol = 1;
     const fam = trait === 'gamer' ? ['cn', 'cn', 'bk'] : trait === 'tech' ? ['lp', 'lp', 'bk', 'fr'] : old ? ['cl', 'cl', 'bk'] : kid ? ['cl', 'cn', 'bk', 'fr'] : ['bk', 'fr', 'fr', 'bk', 'cl', 'lp', 'cn'];
-    const jobRu = kid ? 'школьник' : old ? 'пенсионер' : job[0], jobEn = kid ? 'schoolkid' : old ? 'retiree' : job[1];
+    const jobRu = male ? (kid ? 'школьник' : old ? 'пенсионер' : job[0]) : (kid ? 'школьница' : old ? 'пенсионерка' : (FEM_JOB[job[0]] || job[0])), jobEn = kid ? 'schoolkid' : old ? 'retiree' : job[1];
     CHARS.push({ id: 'g' + i, ru: nm[0], en: nm[1], male: male ? 1 : 0, pitch, rate, vol, voiceSeed: Math.floor(r() * 1000), look, fam, trait, gen: 1,
       custom: T0.custom || .15, rich: trait === 'rich', water: r() < .15, lint: r() < .15, sound: r() < .1,
-      bio: { ru: jobRu[0].toUpperCase() + jobRu.slice(1) + '. ' + T0.ru, en: jobEn[0].toUpperCase() + jobEn.slice(1) + '. ' + T0.en } });
+      bio: { ru: jobRu[0].toUpperCase() + jobRu.slice(1) + '. ' + (male ? T0.ru : genderRu(T0.ru, 0)), en: jobEn[0].toUpperCase() + jobEn.slice(1) + '. ' + T0.en } });
   }
 })();
 
