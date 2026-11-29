@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '10.0';
+const GAME_VER = '10.1';
 const WHATS_NEW = [
+  ["📋", "Слева список заказа: поломки, сборка, калибровка, проверка. Пункты сами зачёркиваются", "A job checklist on the left ticks itself off"],
+  ["📸", "После выдачи — фото «до и после», звёзды качества и таймлапс всего ремонта", "After hand-back: before/after photos, quality stars and a repair timelapse"],
+  ["✨", "Телефон включился — тёплое свечение и надпись «Работает!»", "Power-on glow and an It works! sign"],
+  ["🔩", "Разные винты звучат по-разному, музыка становится тише, когда ты делаешь тонкую работу", "Each screw type sounds different, music gets quieter during fine work"],
+  ["💥", "Стол вздрагивает, когда что-то трескается; довольный клиент сыплет сердечками", "The desk shakes on a crack; a happy customer sends hearts"],
   ["💡", "Сверху всегда написано, что делать дальше. Если совсем не получается, заказ можно отменить: клиент заберёт телефон, а за новые детали вернут деньги", "The top bar always shows the next step. Stuck? Give up the job: the customer takes the phone and new parts are refunded"],
   ["🔥", "Нагревательная подушка в магазине: ставишь таймер, клей греется ровно и без перегрева", "Heating pad in the shop: set a timer, even heat with no overheating"],
   ["🩹", "Разбитое стекло сначала заклеивают скотчем, иначе присоска не держит и трещина ползёт до матрицы", "Tape cracked glass first or the cup slips and the crack spreads to the panel"],
