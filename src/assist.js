@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '9.3';
+const GAME_VER = '9.4';
 const WHATS_NEW = [
+  ["📋", "Перед выдачей игра напоминает, что ещё не сделано: калибровка, клей, проверка включением, чистка, забытая новая деталь. Кнопка «Сделать» сразу открывает нужное", "Before handing back, the game reminds what is left: calibration, glue, power test, cleaning, a forgotten new part. Do it opens the right place"],
+  ["🙂", "После включения мастер подсказывает, что пора откалибровать экран или батарею на стенде", "After power-on your master reminds you to calibrate the screen or battery"],
+  ["🖼", "Картинка для друзей: в профиле (P) кнопка делает красивую карточку с твоим мастером и успехами", "Picture for friends: a button in the profile (P) makes a card with your master and stats"],
+  ["⚡", "Быстрый старт без заставки и ежедневное сохранение в облако (Меню → Стол и ощущения)", "Quick start without the intro and a daily cloud save (Menu → Desk & feel)"],
+  ["🧹", "В онлайн-чате грубые слова заменяются звёздочками", "Rude words in the online chat turn into stars"],
   ["🧑‍🔧", "При первом запуске игра спрашивает, кто работает в мастерской: мужчина или женщина, кожа, причёска, форма", "On first launch the game asks who runs the workshop: man or woman, skin, hair, uniform"],
   ["🙂", "Мастер радуется удачному ремонту и переживает, если забыл отключить батарею", "Your master cheers good repairs and winces if you forget the battery"],
   ["👤", "В профиле (P) теперь портрет мастера и кнопка «Изменить мастера»", "The profile (P) shows your master's portrait with an Edit button"],

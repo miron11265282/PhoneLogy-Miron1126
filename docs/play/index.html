@@ -4837,8 +4837,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '9.3';
+const GAME_VER = '9.4';
 const WHATS_NEW = [
+  ["📋", "Перед выдачей игра напоминает, что ещё не сделано: калибровка, клей, проверка включением, чистка, забытая новая деталь. Кнопка «Сделать» сразу открывает нужное", "Before handing back, the game reminds what is left: calibration, glue, power test, cleaning, a forgotten new part. Do it opens the right place"],
+  ["🙂", "После включения мастер подсказывает, что пора откалибровать экран или батарею на стенде", "After power-on your master reminds you to calibrate the screen or battery"],
+  ["🖼", "Картинка для друзей: в профиле (P) кнопка делает красивую карточку с твоим мастером и успехами", "Picture for friends: a button in the profile (P) makes a card with your master and stats"],
+  ["⚡", "Быстрый старт без заставки и ежедневное сохранение в облако (Меню → Стол и ощущения)", "Quick start without the intro and a daily cloud save (Menu → Desk & feel)"],
+  ["🧹", "В онлайн-чате грубые слова заменяются звёздочками", "Rude words in the online chat turn into stars"],
   ["🧑‍🔧", "При первом запуске игра спрашивает, кто работает в мастерской: мужчина или женщина, кожа, причёска, форма", "On first launch the game asks who runs the workshop: man or woman, skin, hair, uniform"],
   ["🙂", "Мастер радуется удачному ремонту и переживает, если забыл отключить батарею", "Your master cheers good repairs and winces if you forget the battery"],
   ["👤", "В профиле (P) теперь портрет мастера и кнопка «Изменить мастера»", "The profile (P) shows your master's portrait with an Edit button"],
@@ -8036,7 +8041,7 @@ addEventListener('keydown', e => { if ((e.key === '?' || e.key === ',') && UI.sc
 // ---- settings for all of the above ----
 function openFeel9() { const s = S.set, row = (k, ic, t, d, def = true) => `<div class="crow"><b>${ic} ${t}</b><span>${d}</span><button class="btn sm ${(s[k] === undefined ? def : s[k]) ? 'pri' : ''}" data-f9="${k}">${(s[k] === undefined ? def : s[k]) ? tr('Вкл', 'On') : tr('Выкл', 'Off')}</button></div>`;
   modal(`<h2>🪵 ${tr('Стол и ощущения', 'Desk & feel')}</h2><h3>${tr('Поверхность', 'Surface')}</h3><div class="flat">${[['mat', '🟩', tr('Коврик', 'Mat')], ['wood', '🪵', tr('Дерево', 'Wood')], ['metal', '🔩', tr('Металл', 'Steel')]].map(x => `<button class="flc ${(s.surface || 'mat') === x[0] ? 'on sel8' : 'on'}" data-sf9="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div>`
-    + row('autoZoom', '🔍', tr('Крупный план', 'Close-up'), tr('Мелкие устройства показываются крупнее', 'Small devices are shown bigger')) + row('hoverGlow', '✨', tr('Подсветка детали', 'Part glow'), tr('Деталь под мышкой мягко светится', 'The part under the cursor glows softly')) + row('lampGlow', '💡', tr('Свет лампы', 'Lamp light'), tr('Тёплое пятно света на столе', 'A warm pool of light on the desk')), () => {
+    + row('autoZoom', '🔍', tr('Крупный план', 'Close-up'), tr('Мелкие устройства показываются крупнее', 'Small devices are shown bigger')) + row('hoverGlow', '✨', tr('Подсветка детали', 'Part glow'), tr('Деталь под мышкой мягко светится', 'The part under the cursor glows softly')) + row('lampGlow', '💡', tr('Свет лампы', 'Lamp light'), tr('Тёплое пятно света на столе', 'A warm pool of light on the desk')) + row('master9', '🙂', tr('Реакции мастера', 'Master reactions'), tr('Мастер радуется и переживает за ремонт', 'Your master cheers and winces')) + row('remind9', '📋', tr('Напоминания после ремонта', 'After-repair reminders'), tr('Перед выдачей игра напомнит про калибровку, клей, проверку и чистку', 'Before handing back, reminds about calibration, glue, testing and cleaning')) + row('quick9', '⚡', tr('Быстрый старт', 'Quick start'), tr('Без заставки, сразу к столу', 'Skip the intro, straight to the desk'), false) + row('autoCloud9', '☁️', tr('Облако каждый день', 'Daily cloud save'), tr('После смены игра сама сохраняется в облако (если ты хоть раз сохранял)', 'After each shift the game saves to the cloud (once you have saved there)')), () => {
     document.querySelectorAll('[data-sf9]').forEach(b => b.onclick = () => { s.surface = b.dataset.sf9; save(); openFeel9(); });
     document.querySelectorAll('[data-f9]').forEach(b => b.onclick = () => { const k = b.dataset.f9; s[k] = !(s[k] === undefined ? true : s[k]); if (k === 'autoZoom') resetView(); save(); openFeel9(); }); }); }
 if (typeof MENU86 !== 'undefined') { MENU86[3][2].bFeel9 = ['🪵', 'Стол и ощущения', 'Desk & feel']; }
@@ -8167,6 +8172,54 @@ const M9_GOOD = [['Чисто сделано!', 'Clean job!'], ['Вот это �
 const M9_OK = [['Сойдёт, но можно лучше.', 'It will do, but could be better.'], ['В следующий раз аккуратнее.', 'Be more careful next time.']];
 const _onRet94 = onJobReturn; onJobReturn = function (c, ph, res) { _onRet94.apply(this, arguments); if (!res) return; const l = pick(res.stars >= 3 ? M9_GOOD : M9_OK); masterSay9(res.stars >= 3 ? 'happy' : 'sad', l[0], l[1]); };
 const _crack94 = SFX.crack; SFX.crack = function () { _crack94.apply(this, arguments); masterSay9('sad', 'Ай! Батарею надо было отключить первой.', 'Ouch! The battery should have been unplugged first.'); };
+
+// ===== v9.4 comfort: quick start, daily cloud save, clean chat, a picture card to show friends =====
+// quick start: no splash, continue the saved game
+const _showSplash96 = showSplash; showSplash = function () { if (S.set && S.set.quick9) { setTimeout(() => { if (S.started && UI.screen !== 'game') { const b = document.getElementById('tPlay'); if (b) b.click(); } }, 300); return; } return _showSplash96.apply(this, arguments); };
+// daily cloud save after each shift, only once the player has a transfer code
+const _newDay96 = newDay; newDay = function () { const r = _newDay96.apply(this, arguments); try { const P = P8(); if (P.code && S.set.autoCloud9 !== false) setTimeout(async () => { try { save(); await upsert('saves', { code: P.code, data: JSON.parse(localStorage.getItem(SAVE_KEY)), updated_at: new Date().toISOString() }, 'user_id'); toast('☁️ ' + tr('Сохранено в облако', 'Saved to the cloud')); } catch (e) {} }, 1500); } catch (e) {} return r; };
+// chat filter: rude words become stars, both when sending and when reading
+const BAD9 = /(х[уy][йяеёию]\S*|п[иі]зд\S*|[её]б[аеиуы]\S*|бл[яь]д\S*|(?<![а-яё])сук[аиеу]?(?![а-яё])|муда[кч]\S*|пид[оа]р\S*|залуп\S*|гандон\S*|fuck\S*|shit\S*|bitch\S*|cunt\S*)/gi;
+const clean9 = s => String(s == null ? '' : s).replace(BAD9, m => m[0] + '*'.repeat(Math.max(2, m.length - 1)));
+const _sbFetch96 = sbFetch; sbFetch = async function (path, opt = {}) { if (/\/rest\/v1\/(chat|reviews|guild_chat)/.test(path) && opt.body) { try { const b = JSON.parse(opt.body); if (b.msg) b.msg = clean9(b.msg); if (b.name) b.name = clean9(b.name); opt = Object.assign({}, opt, { body: JSON.stringify(b) }); } catch (e) {} }
+  const r = await _sbFetch96.call(this, path, opt); if (Array.isArray(r) && /\/rest\/v1\/chat/.test(path)) r.forEach(x => { if (x.msg) x.msg = clean9(x.msg); if (x.name) x.name = clean9(x.name); }); return r; };
+// a picture card to show friends: master, workshop, numbers, link
+function shareCard9() { const W = 1200, H = 630, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#7a5236'; g.fillRect(0, 0, W, H); for (let x = 0; x < W; x += 23) { g.fillStyle = 'rgba(0,0,0,.05)'; g.fillRect(x, 0, 2, H); }
+  const rr2 = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  g.fillStyle = '#2f6157'; rr2(40, 40, W - 80, H - 80, 34); g.fill(); g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1; for (let x = 64; x < W - 40; x += 24) { g.beginPath(); g.moveTo(x, 50); g.lineTo(x, H - 50); g.stroke(); } for (let y = 64; y < H - 40; y += 24) { g.beginPath(); g.moveTo(50, y); g.lineTo(W - 50, y); g.stroke(); }
+  const f = document.createElement('canvas'); f.width = f.height = 300; masterFace9(f, 'happy', 500); g.save(); g.beginPath(); g.arc(250, 300, 150, 0, 7); g.fillStyle = '#fbf6ec'; g.fill(); g.clip(); g.drawImage(f, 100, 150, 300, 300); g.restore(); g.lineWidth = 10; g.strokeStyle = '#fbf6ec'; g.beginPath(); g.arc(250, 300, 150, 0, 7); g.stroke();
+  const st = S.stats || {}, shop = (WS().sign && WS().sign.text) || ''; g.fillStyle = '#fbf6ec'; g.font = '900 64px Nunito, sans-serif'; g.fillText((S.name || tr('Мастер', 'Master')).slice(0, 18), 450, 190); g.fillStyle = '#f2c14e'; g.font = '800 30px Nunito, sans-serif'; g.fillText(shop || tr('Мастер по ремонту телефонов', 'Phone repair master'), 452, 236);
+  const tl = [[tr('Уровень', 'Level'), S.level], [tr('Починено', 'Fixed'), st.fixed || 0], [tr('День', 'Day'), S.day], [tr('Достижений', 'Achievements'), Object.keys(S.ach || {}).length]];
+  tl.forEach(([a, b], i) => { const x = 450 + (i % 2) * 330, y = 290 + Math.floor(i / 2) * 120; g.fillStyle = 'rgba(251,246,236,.95)'; rr2(x, y, 300, 100, 20); g.fill(); g.fillStyle = '#e8743b'; g.font = '900 44px Nunito, sans-serif'; g.fillText(String(b), x + 22, y + 56); g.fillStyle = '#7a6a58'; g.font = '700 22px Nunito, sans-serif'; g.fillText(a, x + 22, y + 86); });
+  g.fillStyle = '#fbf6ec'; g.font = '900 34px Nunito, sans-serif'; g.fillText('PhoneLogy', 80, 110); g.font = '700 20px Nunito, sans-serif'; g.globalAlpha = .8; g.fillText('miron11265282.github.io/PhoneLogy-Miron1126', 80, H - 70); g.globalAlpha = 1;
+  return c; }
+const _openProfile96 = openProfile; openProfile = function () { _openProfile96.apply(this, arguments); const r = document.querySelector('.row3'); if (!r || $('#sh9')) return; r.insertAdjacentHTML('afterbegin', `<button class="btn pri" id="sh9">${icon9('look', 20, '#fff')} ${tr('Картинка для друзей', 'Picture for friends')}</button>`);
+  $('#sh9').onclick = () => { const c = shareCard9(); c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'PhoneLogy-' + (S.name || 'master') + '.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }); toast(tr('Картинка сохранена. Отправь её друзьям!', 'Picture saved. Send it to your friends!')); }; };
+
+// ===== v9.4c after-repair reminders: a checklist before handing the phone back, and the master nudges about calibration =====
+function afterChecks9(ph, c) { const out = [];
+  if (!ph) return out; const cal = Object.keys(ph.cal || {});
+  if (cal.length) out.push({ ic: 'bench', t: tr('Откалибруй на стенде: ', 'Calibrate on the bench: ') + cal.map(k => CAL_K[k]).join(', '), fix: () => openBench('cal') });
+  if (typeof needGlue === 'function') { const g = needGlue(ph); if (g && g.length) out.push({ ic: 'cf', t: tr('Не приклеено: ', 'Not glued: ') + g.map(x => L(KINDS[x.kind])).join(', ') }); }
+  if (!ph.tested9) out.push({ ic: 'bulb', t: tr('Включи телефон (T) и проверь, что всё работает', 'Power it on (T) and check it works'), fix: () => { if (S.active !== ph.uid) S.active = ph.uid; powerTest(); } });
+  if (c && c.req && c.req.clean && 1 - grimeLeft(ph) < .85) out.push({ ic: 'look', t: tr('Клиент просил почистить корпус: возьми кисть (6) или изопропил (7)', 'They asked for a clean: use the brush (6) or alcohol (7)') });
+  if (c && c.req && c.req.color !== undefined && !(ph.custom && ph.custom.wrap === WRAPS[c.req.color][0])) out.push({ ic: 'look', t: tr('Клиент просил плёнку другого цвета', 'They asked for a different wrap colour') });
+  if (ph.tray && ph.tray.some(u => ph.items[u] && ph.items[u].isNew)) out.push({ ic: 'shop', t: tr('В лотке осталась новая деталь. Она точно не нужна?', 'A new part is still in the tray. Sure it is not needed?') });
+  return out; }
+// remember that the phone was switched on after the last change
+const _powerTest9 = powerTest; powerTest = function () { const ph = PH(), was = ph && ph.powered; _powerTest9.apply(this, arguments); const p = PH(); if (p && !was && p.powered) { p.tested9 = 1;
+  const cal = Object.keys(p.cal || {}); if (cal.length && typeof masterSay9 === 'function' && S.set.remind9 !== false) setTimeout(() => masterSay9('happy', 'Работает! Теперь откалибруй на стенде (B): ' + cal.map(k => CALN[k][0]).join(', ') + '.', 'It works! Now calibrate on the bench (B): ' + cal.map(k => CALN[k][1]).join(', ') + '.'), 900); } };
+const _installItem9r = installItem; installItem = function (ph) { _installItem9r.apply(this, arguments); if (ph) ph.tested9 = 0; };
+// checklist before handing it back
+const _returnJob9 = returnJob; returnJob = function () { const c = S.counter, ph = c && S.phones.find(p => p.uid === c.phone);
+  if (!ph || UI.skip9 || S.set.remind9 === false || assemblyIssues(ph).length) { UI.skip9 = 0; return _returnJob9.apply(this, arguments); }
+  const list = afterChecks9(ph, c); if (!list.length) return _returnJob9.apply(this, arguments);
+  modal(`<h2>${icon9('help', 30)} ${tr('Перед выдачей проверь', 'Before you hand it back')}</h2><div class="rm9">${list.map((x, i) => `<div class="rm9r">${icon9(x.ic, 26)}<span>${esc(x.t)}</span>${x.fix ? `<button class="btn sm pri" data-rm9="${i}">${tr('Сделать', 'Do it')}</button>` : ''}</div>`).join('')}</div>
+    <div class="row3"><button class="btn" id="rm9Back">${tr('Вернуться к ремонту', 'Back to the repair')}</button><button class="btn" id="rm9Go">${tr('Всё равно отдать', 'Hand it back anyway')}</button></div><p class="dim">${tr('Напоминания можно выключить: Меню → Стол и ощущения.', 'Turn reminders off in Menu → Desk & feel.')}</p>`, () => {
+    $('#rm9Back').onclick = closeModal; $('#rm9Go').onclick = () => { closeModal(); UI.skip9 = 1; returnJob(); };
+    document.querySelectorAll('[data-rm9]').forEach(b => b.onclick = () => { closeModal(); list[+b.dataset.rm9].fix(); }); }); };
+document.head.insertAdjacentHTML('beforeend', '<style>.rm9{display:grid;gap:8px;margin:10px 0 16px}.rm9r{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 0 #e6dac4;font-weight:700}.rm9r span{flex:1}</style>');
 
 // ===== MAIN =====
 let lastTs = 0;

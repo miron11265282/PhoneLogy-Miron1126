@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   console.log('conflicts', await p.evaluate(() => CHARS.filter(c => c.gen && /^g\d/.test(c.id) && ((c.look.kid && c.look.wrink) || (!c.male && (c.look.beard || c.look.mus)) || (!c.male && /Школьник\.|Пенсионер\.|Студент,|Пришёл/.test(c.bio.ru)) || (c.look.kid && /Помнит|Студент/.test(c.bio.ru)))).map(c => c.id + ' ' + c.ru + ' ' + c.bio.ru)));
   console.log('anya', await p.evaluate(() => CHARS.filter(c => c.ru === 'Аня').map(c => c.bio.ru).join(' / ')));
   console.log('gender', await p.evaluate(() => [genderRu('Здрасте! Я сам пришёл! Ну, почти сам.', 0), genderRu('Я забыл(а) пароль', 0), genderRu('Я забыл(а) пароль', 1)].join(' | ')));
-  await p.evaluate(() => { S.name = 'Тест'; S.tut = 1; S.started = true; S.set.voice = false; S.set.noEvt = true; S.lang = 'ru'; applyLang(); S.money = 1500; S.level = 4; S.day = 12; });
+  await p.evaluate(() => { S.name = 'Тест'; S.tut = 1; S.m9 = 1; S.started = true; S.set.voice = false; S.set.noEvt = true; S.lang = 'ru'; applyLang(); S.money = 1500; S.level = 4; S.day = 12; });
   await p.click('#tPlay'); await p.waitForTimeout(1200); await p.evaluate(() => { closeModal(); S.queue = [genJob(), genJob()]; callCustomer(0); acceptJob(); });
   await p.waitForTimeout(800); await p.screenshot({ path: 'shots/v86_desk.png' });
   await p.keyboard.press('Tab'); await p.waitForTimeout(300); await p.screenshot({ path: 'shots/v86_menu.png' }); await p.click('[data-mn="bWs"]'); await p.waitForTimeout(300); console.log('menu opens', await p.evaluate(() => !!UI.modal));
