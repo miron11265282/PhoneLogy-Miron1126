@@ -76,8 +76,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '11.3';
+const GAME_VER = '11.4';
 const WHATS_NEW = [
+  ["🤝", "Ремонт вдвоём: положи телефон на стол, получи код из 6 знаков и отправь другу (Меню → Ремонт вдвоём)", "Repair together: put a phone on the desk, get a 6-character code and send it to a friend (Menu → Repair together)"],
+  ["🪛", "Друг видит тот же телефон вживую: откручивает винты и отключает шлейфы, а ты видишь это у себя", "Your friend sees the same phone live: removes screws and unplugs connectors, and you see it on your desk"],
+  ["📍", "Клик в любое место телефона показывает другу точку кружком", "Clicking anywhere on the phone shows your friend a ring at that spot"],
+  ["⭐", "Помощник получает опыт за помощь и достижение «Вдвоём веселее»", "The helper gets XP and the Better together achievement"],
   ["📗", "Сезон 2 сюжета: 6 глав про тетрадь Михалыча, старую рацию М-1 и сеть «ТехноГигант» через дорогу", "Story season 2: 6 chapters about Mikhalych's notebook, the old M-1 radio and the TechnoGiant chain across the street"],
   ["👥", "4 новых героя: Вера, Семёныч, Глеб и Лиза", "4 new characters: Vera, Semyonych, Gleb and Liza"],
   ["🔧", "Задания сезона: починить рации и радиотелефоны, сделать ремонты на 5 звёзд, оживить М-1", "Season tasks: fix walkie-talkies and cordless phones, make five-star repairs, revive the M-1"],
