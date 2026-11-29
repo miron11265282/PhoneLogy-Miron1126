@@ -76,8 +76,17 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '11.4';
+const GAME_VER = '11.5';
 const WHATS_NEW = [
+  ["💡", "Подсказки при наведении на инструменты, нужный для следующего шага инструмент мягко светится", "Tooltips on tools; the tool for the next step glows softly"],
+  ["🛒", "Кнопка «Купить недостающую деталь» прямо на столе", "A Buy the missing part button right on the desk"],
+  ["⌨", "F1 — все клавиши на одной карточке", "F1 shows every key on one card"],
+  ["🔍", "Поиск и «Недавние» в меню", "Search and Recent in the menu"],
+  ["🕰", "Часы и погода в плашке дня, при наведении видно, сколько заработано сегодня", "Clock and weather in the day pill, hover shows today's earnings"],
+  ["📝", "Заметка к каждому заказу", "A personal note on every order"],
+  ["🖱", "Колесо мыши над панелью меняет инструмент, правый клик по столу берёт руку, клик мимо окна закрывает его", "Mouse wheel over the dock switches tools, right click picks the hand, clicking outside closes a window"],
+  ["🔋", "Режим экономии батареи и режим «меньше движения»", "Battery saver and reduce motion modes"],
+  ["🔔", "Тихий звон на важных событиях, точка автосохранения, заметная рамка фокуса для клавиатуры", "A soft chime on important events, an autosave dot, a clear keyboard focus ring"],
   ["🤝", "Ремонт вдвоём: положи телефон на стол, получи код из 6 знаков и отправь другу (Меню → Ремонт вдвоём)", "Repair together: put a phone on the desk, get a 6-character code and send it to a friend (Menu → Repair together)"],
   ["🪛", "Друг видит тот же телефон вживую: откручивает винты и отключает шлейфы, а ты видишь это у себя", "Your friend sees the same phone live: removes screws and unplugs connectors, and you see it on your desk"],
   ["📍", "Клик в любое место телефона показывает другу точку кружком", "Clicking anywhere on the phone shows your friend a ring at that spot"],
