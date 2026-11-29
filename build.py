@@ -1,5 +1,5 @@
 import re, json, shutil, os, zipfile
-order=['data','engine','content','social','draw','draw2','variants','gadgets','icons','portrait','input','audio','hack','ui','extra','people','phoneos','phoneos2','assist','bench','city','ui6','gfx','online','workshop','story','comfort','life','rest','mobile','repair2','people2','biz8','gfx8','modes8','prog8','credits8','ui86','feel9','icons9','content9','master9','comfort9','remind9','repair10','help10','feel10','customers10','workshop10','main']
+order=['data','engine','content','social','draw','draw2','variants','gadgets','icons','portrait','input','audio','hack','ui','extra','people','phoneos','phoneos2','assist','bench','city','ui6','gfx','online','workshop','story','comfort','life','rest','mobile','repair2','people2','biz8','gfx8','modes8','prog8','credits8','ui86','feel9','icons9','content9','master9','comfort9','remind9','repair10','help10','feel10','customers10','workshop10','story10','games10','main']
 js='\n'.join(open(f'src/{n}.js').read() for n in order)
 html=open('src/shell.html').read()
 fonts=open('fonts/fonts.css').read()

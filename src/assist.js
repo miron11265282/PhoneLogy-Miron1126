@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '10.3';
+const GAME_VER = '10.4';
 const WHATS_NEW = [
+  ["📔", "Дневник мастера (клавиша D): сам записывает итоги каждого дня, можно дописать своё", "Master's diary (key D): logs each day, add your own notes"],
+  ["✉", "Раз в три дня приходят письма от мамы, Михалыча, сестры, бабушки и друга детства", "Every three days letters arrive from mum, Mikhalych, your sister, grandma and a childhood friend"],
+  ["🏙", "Каждый день новый городской слух о технике", "A new town rumour about gadgets every day"],
+  ["🧥", "Глава 3: раз в неделю приходит незнакомец в плаще со старой техникой. Почини пять его вещей и узнай его тайну", "Chapter 3: a stranger in a coat brings old devices weekly. Fix five to learn his secret"],
+  ["🎮", "Комната отдыха (клавиша A): пасьянс «Гольф», падающие детали, паяльный пазл, сортировка винтов и пинбол с рекордами", "Break room (key A): golf solitaire, falling parts, solder puzzle, screw sorting and pinball with high scores"],
   ["🌃", "В окне город: днём дома, ночью огоньки в окнах, по улице ходят прохожие, в дождь с зонтиками", "The window shows the city: lit windows at night, passers-by, umbrellas in the rain"],
   ["🌧", "Капли дождя стекают по стеклу", "Raindrops run down the glass"],
   ["📻", "Радио на столе: нажми, ручка повернётся и включится следующая песня", "A desk radio: click it, the knob turns and the next song plays"],
