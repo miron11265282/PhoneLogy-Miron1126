@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '10.1';
+const GAME_VER = '10.2';
 const WHATS_NEW = [
+  ["🛋", "Очередь ждёт на диванчиках", "The queue waits on sofas"],
+  ["📞", "Клиент может позвонить во время ремонта. Пообещал «почти готово» — успей за пару минут и получи чаевые", "Customers may call mid-repair. Promise \"almost done\" and finish quickly for a tip"],
+  ["🍲", "Смешные поломки: борщ, стирка с джинсами, гусь против селфи", "Funny breakages: soup, the washing machine, a goose versus a selfie"],
+  ["🎁", "За отличный ремонт дарят варенье, пирожки, наклейки, а довольные приводят друзей", "Great repairs earn gifts like jam and pies, and happy customers send friends"],
+  ["👵", "Бабушки, которые всё нажали, подростки со сленгом, туристы с переводчиком и реплики про профессии", "Grannies who pressed everything, teens with slang, tourists with a translator, job talk"],
   ["📋", "Слева список заказа: поломки, сборка, калибровка, проверка. Пункты сами зачёркиваются", "A job checklist on the left ticks itself off"],
   ["📸", "После выдачи — фото «до и после», звёзды качества и таймлапс всего ремонта", "After hand-back: before/after photos, quality stars and a repair timelapse"],
   ["✨", "Телефон включился — тёплое свечение и надпись «Работает!»", "Power-on glow and an It works! sign"],

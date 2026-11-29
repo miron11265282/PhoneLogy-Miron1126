@@ -2,7 +2,7 @@ name: Windows EXE
 on:
   workflow_dispatch:
     inputs:
-      tag: { description: 'Release tag', default: 'v10.1.0' }
+      tag: { description: 'Release tag', default: 'v10.2.0' }
 permissions:
   contents: write
 jobs:
