@@ -23,7 +23,7 @@ function toast(text) {
 }
 function setupUpdates() {
   // portable exe cannot self-update; only the installed version does
-  if (!autoUpdater || !app.isPackaged || process.env.PORTABLE_EXECUTABLE_FILE) return;
+  if (!autoUpdater || !app.isPackaged || process.env.PORTABLE_EXECUTABLE_FILE || process.platform === 'darwin') return;
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = true;
   autoUpdater.on('update-available', i => toast('Найдено обновление ' + i.version + ', скачиваю… / Update ' + i.version + ' found, downloading…'));

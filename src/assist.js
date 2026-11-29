@@ -76,8 +76,10 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '7.7';
+const GAME_VER = '7.8';
 const WHATS_NEW = [
+  ['📱', 'Сенсорное управление: тап, удержание с ведением, долгое нажатие для меню детали, два пальца для зума. Играй на планшете и телефоне.', 'Touch controls: tap, hold and drag, long press for the part menu, two fingers to zoom. Play on tablets and phones.'],
+  ['💻', 'Новые версии: Android (.apk), Mac (Intel и M1–M4), Linux (AppImage и .deb). Ссылки на сайте.', 'New versions: Android (.apk), Mac (Intel and M1–M4), Linux (AppImage and .deb). Links on the website.'],
   ['🛋', 'После работы (клавиша N): своя квартира. Гитара (ритм-игра), кухня (готовка), удочка (рыбалка), игровой автомат (аркада), диван для отдыха.', 'After work (N key): your own apartment. Guitar (rhythm game), kitchen (cooking), fishing rod, arcade machine, a sofa to rest.'],
   ['🚶', 'Прогулки по городу: парк, набережная, рынок, кафе, площадь. Случайные встречи и находки.', 'Walks around town: park, embankment, market, café, square. Random encounters and finds.'],
   ['🤝', 'Дружба с постоянными клиентами: подарки, уровни дружбы, лучшие друзья приводят клиентов.', 'Friendships with regulars: gifts, friendship levels, best friends bring customers.'],
