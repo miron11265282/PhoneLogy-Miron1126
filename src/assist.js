@@ -76,8 +76,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '7.5';
+const GAME_VER = '7.6';
 const WHATS_NEW = [
+  ['🐕', 'Клиенты с питомцами: собака, кошка, попугай, хомяк и щенок мешают работать. Угости питомца, и он успокоится.', 'Customers with pets: a dog, cat, parrot, hamster or puppy gets in your way. Give it a treat to calm it down.'],
+  ['📈', 'Окно «Дела и деньги» (клавиша L): биржа с пятью компаниями, инфляция, оптовая карта, страховка, банкротство.', 'Business window (L key): a stock market with five companies, inflation, a wholesale card, insurance, bankruptcy.'],
+  ['🧺', 'Коллекции: монеты, SIM-карты, наклейки и записки, которые находятся внутри устройств.', 'Collections: coins, SIM cards, stickers and notes found inside devices.'],
+  ['📜', 'Сертификаты мастера по семействам устройств (+5%) и престиж на последнем уровне (+10% навсегда).', 'Master certificates per device family (+5%) and prestige at the top level (+10% forever).'],
   ['🧩', 'Окно «Удобство» (клавиша U): 3 слота сохранений, сохранение в файл и обратно, переназначение клавиш, три уровня сложности.', 'Comfort window (U key): 3 save slots, save to a file and back, key rebinding, three difficulty levels.'],
   ['↶', 'Ctrl+Z отменяет последнее действие с устройством. F2 — фоторежим, снимок стола в PNG.', 'Ctrl+Z undoes your last action on a device. F2 is photo mode: saves the desk as a PNG.'],
   ['✏️', 'Редакторы: создай своё устройство (основа, название, цвета) и своего клиента (внешность, характер, приветствие). Они начнут приходить в мастерскую.', 'Editors: create your own device (base, name, colours) and your own customer (look, personality, greeting). They will start visiting your shop.'],
