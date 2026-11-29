@@ -76,8 +76,20 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '12.2';
+const GAME_VER = '12.3';
 const WHATS_NEW = [
+  ["☰", "Новое меню: разделы слева, плитки справа, всё помещается без прокрутки", "New menu: sections on the left, tiles on the right, no scrolling"],
+  ["📝", "У каждой плитки короткое пояснение, что там внутри", "Every tile has a short line saying what is inside"],
+  ["🗂", "7 понятных разделов вместо длинного списка: Работа, Мастерская и деньги, Люди, Отдых, Успехи, Настройки", "7 clear sections instead of a long list"],
+  ["⭐", "Раздел «Главное»: основное, недавнее и избранное", "Start page: essentials, recent and favourites"],
+  ["☆", "Любую плитку можно закрепить звёздочкой в избранное", "Pin any tile to favourites with a star"],
+  ["🕘", "Недавно открытое показывается первым", "Recently opened comes first"],
+  ["🔍", "Поиск ищет и по названию, и по описанию (например «чай» или «пайка»)", "Search looks at names and descriptions"],
+  ["⏎", "Enter открывает первую найденную плитку", "Enter opens the first result"],
+  ["↕️", "Стрелки ↑ ↓ переключают разделы, Esc закрывает", "↑ ↓ switch sections, Esc closes"],
+  ["💾", "Меню помнит последний открытый раздел", "The menu remembers your last section"],
+  ["🧹", "Похожие пункты сгруппированы и переименованы короче: «Игры», «Коллекция», «Дневник», «Стол»", "Similar items grouped and renamed shorter"],
+  ["⌨️", "Клавиши показаны прямо на плитках", "Hotkeys shown on tiles"],
   ["🧾", "Чек после ремонта: работа, чаевые, доплата, время, звёзды", "Receipt after a repair: labor, tip, extra, time, stars"],
   ["🏅", "Личные рекорды скорости для каждого типа устройств", "Personal speed records for each device type"],
   ["🔥", "Серия довольных клиентов (4★+), каждые 5 подряд +$15", "Happy streak (4★+), +$15 for every 5 in a row"],
