@@ -76,8 +76,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '12.5';
+const GAME_VER = '12.6';
 const WHATS_NEW = [
+  ["🛠", "Карточка «Как починить» слева: 3 шага для сложных поломок и кнопка, которая сразу открывает нужную вкладку стенда или лаборатории", "A How to fix card with 3 steps and a button that opens the right bench or lab tab"],
+  ["🔌", "«Разъём шатается»: сними разъём в лоток → Стенд → «Пайка разъёма» → щёлкай по горящим контактам", "Loose port: tray → Bench → Port solder → click glowing pins"],
+  ["💡", "Подсказка «Дальше» теперь говорит не только деталь, но и что с ней делать", "The Next hint now says what to do with the part"],
+  ["📚", "Все 51 поломка получили понятное объяснение, в том числе чистка и замена", "All 51 faults have a clear explanation"],
   ["💡", "Подсказки новичку при первом открытии магазина, журнала, мастерской, города и других окон", "Beginner tips the first time you open key windows"],
   ["🔁", "Подсказки можно показать снова (Настройки)", "Tips can be shown again (Settings)"],
   ["🥧", "Событие дня: соседка с пирожками (+10% чаевых)", "Day event: neighbour's pies (+10% tips)"],
