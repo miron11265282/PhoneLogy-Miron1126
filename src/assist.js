@@ -76,8 +76,11 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '9.2';
+const GAME_VER = '9.3';
 const WHATS_NEW = [
+  ["🧑‍🔧", "При первом запуске игра спрашивает, кто работает в мастерской: мужчина или женщина, кожа, причёска, форма", "On first launch the game asks who runs the workshop: man or woman, skin, hair, uniform"],
+  ["🙂", "Мастер радуется удачному ремонту и переживает, если забыл отключить батарею", "Your master cheers good repairs and winces if you forget the battery"],
+  ["👤", "В профиле (P) теперь портрет мастера и кнопка «Изменить мастера»", "The profile (P) shows your master's portrait with an Edit button"],
   ["📟", "14 новых устройств: карманный питомец, пейджер, кассетный плеер, карманная приставка, робот-игрушка, голо-браслет, умные очки", "14 new devices: pocket pet, pager, cassette player, handheld console, robot toy, holo bracelet, smart glasses"],
   ["🏢", "Заказы от фирм: рабочие аппараты, оплата в полтора раза выше", "Company orders: work devices that pay 1.5x"],
   ["❄️", "Клиенты рассказывают про время года: мороз, дача, пляж, школа", "Customers talk about the season: frost, beach, school"],
