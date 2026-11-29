@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '8.4';
+const GAME_VER = '8.5';
 const WHATS_NEW = [
+  ["🎬", "Трейлер игры на сайте, новые скриншоты v8, тёмная тема сайта.", "Game trailer on the site, new v8 screenshots, dark site theme."],
+  ["🌐", "Страница «Сообщество»: живой рейтинг мастеров, отзывы игроков, моды и дневник разработки.", "Community page: live leaderboard, player reviews, mods and the dev diary."],
+  ["🎨", "Новый логотип и талисман Фоня — телефон, который сам себя чинит.", "New logo and the mascot Fonya, the phone that fixes itself."],
+  ["📜", "Титры игры (R → Разное или после финала кампании), отчёт об ошибке и анонимная статистика по желанию.", "Game credits (R → Misc or after the campaign finale), bug report and opt-in anonymous stats."],
+  ["🛒", "Готовы картинки и тексты для Steam, itch.io, Google Play, RuStore, Яндекс Игр и VK.", "Store images and texts ready for Steam, itch.io, Google Play, RuStore, Yandex Games and VK."],
   ["🎮", "Режимы (клавиша E): хардкор, дзен, реализм, выживание, бесконечный, вдвоём на одном ПК, сценарии с призами, головоломки со схемами, ремонт на скорость.", "Modes (key E): hardcore, zen, realism, survival, endless, hot-seat co-op, scenarios with prizes, circuit puzzles, speed repair."],
   ["🎓", "Обучение: анимированные видеоуроки, пошаговые подсказки, советы настоящего ремонта, энциклопедия деталей с картинками.", "Learning: animated video lessons, step-by-step hints, real repair tips, illustrated parts encyclopedia."],
   ["⌨️", "Поиск по меню Ctrl+K, режимы для дальтоников, скорость игры, автосохранение, инверсия зума.", "Menu search Ctrl+K, colour-blind modes, game speed, autosave, invert zoom."],

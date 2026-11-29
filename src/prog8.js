@@ -73,7 +73,7 @@ addEventListener('keydown', e => { if (e.target && /INPUT|SELECT|TEXTAREA/.test(
 function duckRain(ch) { for (let i = 0; i < 26; i++) { const d = document.createElement('div'); d.className = 'duck8'; d.textContent = ch || '🦆'; d.style.left = Math.random() * 100 + 'vw'; d.style.animationDelay = Math.random() * 1.2 + 's'; d.style.fontSize = (18 + Math.random() * 26) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 4200); } }
 let _logoN = 0, _logoT = 0; document.addEventListener('click', e => { const l = e.target.closest && e.target.closest('.logo,#logo,.brand,h1.title'); if (!l) return; const t = Date.now(); _logoN = t - _logoT < 900 ? _logoN + 1 : 1; _logoT = t; if (_logoN >= 7) { _logoN = 0; unlock('logo7'); duckRain('🦆'); SFX.ach && SFX.ach(); } });
 // ---- seasonal overlay ----
-setInterval(() => { const ev = EVT8(), on = ev && UI.screen === 'game' && !(S.set && S.set.noEvt); let el = document.getElementById('evt8'); if (!on) { if (el) el.remove(); return; } if (el) return;
+setInterval(() => { const ev = EVT8(), on = ev && UI.screen === 'game' && !UI.modal && !(S.set && S.set.noEvt); let el = document.getElementById('evt8'); if (!on) { if (el) el.remove(); return; } if (el) return;
   document.body.insertAdjacentHTML('beforeend', `<div id="evt8">${Array.from({ length: 14 }, (_, i) => `<span style="left:${(i * 7.3 + 3) % 100}vw;animation-delay:${(i * .77) % 9}s;animation-duration:${9 + (i % 5) * 2}s">${ev.fx}</span>`).join('')}</div>`);
   const P = P8(), k = ev.id + new Date().getFullYear(); if (!P.egg[k]) { P.egg[k] = 1; save(); setTimeout(() => toast(`${ev.ic} ${tr(...ev.n)}! ${tr('Оплата за ремонт +', 'Repair pay +')}${Math.round(ev.pay * 100)}%`), 3200); } }, 2000);
 // ---- decals (146) ----
@@ -204,9 +204,9 @@ const PG_T = {
     <div class="crow"><b>🎉 ${tr('Праздничные события', 'Holiday events')}</b><span>${EVT8() ? EVT8().ic + ' ' + tr(...EVT8().n) : tr('Сейчас праздника нет', 'No holiday right now')}</span><button class="btn sm ${s.noEvt ? '' : 'pri'}" id="mE">${s.noEvt ? tr('Выкл', 'Off') : tr('Вкл', 'On')}</button></div>
     <div class="crow"><b>📈 ${tr('Анонимная статистика', 'Anonymous analytics')}</b><span>${tr('Только тип устройства, оценка и день. Помогает балансу. По умолчанию выключено.', 'Only device type, rating and day. Helps balance. Off by default.')}</span><button class="btn sm ${s.analytics ? 'pri' : ''}" id="mA">${s.analytics ? tr('Вкл', 'On') : tr('Выкл', 'Off')}</button></div>
     <div class="crow"><b>🐞 ${tr('Нашёл ошибку?', 'Found a bug?')}</b><span>${tr('Отправь разработчику', 'Send it to the developer')}</span><button class="btn sm" id="mB">${tr('Сообщить', 'Report')}</button></div>
-    <div class="crow"><b>📅 ${tr('Серия входов', 'Login streak')}</b><span>${P8().streak} ${tr('дн., рекорд ', 'days, best ')}${P8().best}</span></div>`;
+    <div class="crow"><b>🎬 ${tr('Титры', 'Credits')}</b><span>${tr('Кто сделал игру. Фоня передаёт привет!', 'Who made the game. Fonya says hi!')}</span><button class="btn sm" id="mC">▶</button></div><div class="crow"><b>📅 ${tr('Серия входов', 'Login streak')}</b><span>${P8().streak} ${tr('дн., рекорд ', 'days, best ')}${P8().best}</span></div>`;
     $('#mR').onclick = () => { s.rumble = s.rumble === false; rumble(.6, 200); save(); PG_T.misc(el); }; $('#mS').onchange = e => { s.uiScale = +e.target.value; applyScale(); save(); };
-    $('#mE').onclick = () => { s.noEvt = !s.noEvt; save(); PG_T.misc(el); }; $('#mA').onclick = () => { s.analytics = !s.analytics; save(); PG_T.misc(el); }; $('#mB').onclick = () => bugReport(); } };
+    $('#mE').onclick = () => { s.noEvt = !s.noEvt; save(); PG_T.misc(el); }; $('#mA').onclick = () => { s.analytics = !s.analytics; save(); PG_T.misc(el); }; $('#mB').onclick = () => bugReport(); $('#mC').onclick = () => showCredits(); } };
 const typeName8 = t => TYPES[t] ? L(TYPES[t]) : t;
 function decalURL(d) { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'); d.forEach((v, i) => { if (v) { g.fillStyle = DCOLS[v]; g.fillRect(i % 16, Math.floor(i / 16), 1, 1); } }); return c.toDataURL(); }
 // ---- key R + button + login streak at start ----
