@@ -76,8 +76,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '9.1';
+const GAME_VER = '9.2';
 const WHATS_NEW = [
+  ["📟", "14 новых устройств: карманный питомец, пейджер, кассетный плеер, карманная приставка, робот-игрушка, голо-браслет, умные очки", "14 new devices: pocket pet, pager, cassette player, handheld console, robot toy, holo bracelet, smart glasses"],
+  ["🏢", "Заказы от фирм: рабочие аппараты, оплата в полтора раза выше", "Company orders: work devices that pay 1.5x"],
+  ["❄️", "Клиенты рассказывают про время года: мороз, дача, пляж, школа", "Customers talk about the season: frost, beach, school"],
+  ["👋", "Раз в неделю приходит привет от Мирона, автора игры, и чаевые", "Once a week a hello from Miron, the game's author, with a tip"],
   ["✏️", "Значки в меню, в верхней панели и в заголовках окон теперь нарисованы от руки, а не эмодзи", "Menu, top bar and window title icons are now hand-drawn instead of emoji"],
   ["🎨", "Тёплые цвета значков под стиль стола", "Warm icon colours that match the desk"],
   ["🔍", "Стол сам приближает телефон, детали подсвечиваются под курсором", "The desk zooms to the phone, parts glow under the cursor"],
