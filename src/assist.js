@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '10.5';
+const GAME_VER = '10.6';
 const WHATS_NEW = [
+  ["🎪", "Раз в месяц большое событие на 3 дня: ярмарка, ретро-фестиваль, конкурс мастеров, выпускной, ливни. Цель и приз", "A big 3-day event every month: fair, retro festival, repair contest, graduation, downpours. Goal and prize"],
+  ["💌", "Открытка другу: картинка мастерской со спрятанным сохранением. Перетащи её в игру, чтобы открыть", "Postcard for a friend: a workshop picture with the save hidden inside. Drop it into the game to open"],
+  ["🥚", "6 секретов электроники, спрятанных в игре", "6 hidden electronics secrets"],
+  ["☕", "Режим «Просто отдохнуть»: мастерская закрыта, клиентов нет, очередь ждёт", "Just relax mode: workshop closed, no customers, the queue waits"],
+  ["🏅", "3 новых достижения", "3 new achievements"],
   ["📖", "Книга рецептов: каждая освоенная поломка записывается с шагами; коллекция редких устройств", "Recipe book: every fault you master is saved with steps; rare device collection"],
   ["🎵", "Ещё 4 песни: Чайный перерыв, Первый снег, Рыночный день, Ночная смена (всего 12)", "4 more songs: Tea Break, First Snow, Market Day, Night Shift (12 total)"],
   ["💿", "Проигрыватель пластинок вместо радио на столе (улучшение)", "Record player replaces the desk radio (upgrade)"],
