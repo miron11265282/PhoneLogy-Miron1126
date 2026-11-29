@@ -77,11 +77,11 @@ function speak(text, ch, onend) {
 
 // ---------- radio ----------
 const BUILTIN = [
-  { id: 'b1', t: 'Kitchen Light', a: 'PhoneLogy Studio', src: 'music/kitchen-light.mp3', lic: 'CC0' },
-  { id: 'b2', t: 'Velvet Static', a: 'PhoneLogy Studio', src: 'music/velvet-static.mp3', lic: 'CC0' },
-  { id: 'b3', t: 'Rain on the Window', a: 'PhoneLogy Studio', src: 'music/rain-window.mp3', lic: 'CC0' },
-  { id: 'b4', t: 'Neon Heartbeat', a: 'PhoneLogy Studio', src: 'music/neon-heartbeat.mp3', lic: 'CC0' },
-  { id: 'b5', t: 'Last Bus Home', a: 'PhoneLogy Studio', src: 'music/last-bus.mp3', lic: 'CC0' },
+  { id: 'b1', t: 'Утро в мастерской', a: 'PhoneLogy Studio', src: 'music/workshop-morning.mp3', lic: 'CC0' },
+  { id: 'b2', t: 'Тёплый паяльник', a: 'PhoneLogy Studio', src: 'music/warm-iron.mp3', lic: 'CC0' },
+  { id: 'b3', t: 'Дождь за окном', a: 'PhoneLogy Studio', src: 'music/rain-outside.mp3', lic: 'CC0' },
+  { id: 'b4', t: 'Пятничный вечер', a: 'PhoneLogy Studio', src: 'music/friday-evening.mp3', lic: 'CC0' },
+  { id: 'b5', t: 'Последний автобус', a: 'PhoneLogy Studio', src: 'music/last-bus.mp3', lic: 'CC0' },
 ];
 const IDB = {
   db: null,

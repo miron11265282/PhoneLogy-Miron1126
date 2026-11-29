@@ -1,6 +1,6 @@
 // ===== v8.3 LOOK & SOUND: light and glare that follow the mouse, 3D view, smoother part lifting, more particles, people in the shop, seasons in the window,
 // graphics styles, photo mode with filters, 4K, new tracks, richer tool sounds, street ambience, adaptive music, radio DJ =====
-BUILTIN.push({ id: 'b6', t: 'Solder Smoke', a: 'PhoneLogy Studio', src: 'music/solder-smoke.mp3', lic: 'CC0' }, { id: 'b7', t: 'Morning Shift', a: 'PhoneLogy Studio', src: 'music/morning-shift.mp3', lic: 'CC0' }, { id: 'b8', t: 'Night Market', a: 'PhoneLogy Studio', src: 'music/night-market.mp3', lic: 'CC0' });
+BUILTIN.push({ id: 'b6', t: 'Кот на стопке плат', a: 'PhoneLogy Studio', src: 'music/cat-on-boards.mp3', lic: 'CC0' }, { id: 'b7', t: 'Старое радио', a: 'PhoneLogy Studio', src: 'music/old-radio.mp3', lic: 'CC0' }, { id: 'b8', t: 'Дорога домой', a: 'PhoneLogy Studio', src: 'music/way-home.mp3', lic: 'CC0' });
 try { Radio.rebuild(); } catch (e) {}
 ACH.push(['view3d', 'Со всех сторон', 'All around', 'Покрути устройство в 3D', 'Spin a device in 3D'], ['filter', 'Фотограф', 'Photographer', 'Сделай снимок с фильтром', 'Take a photo with a filter'], ['gstyle', 'Свой стиль', 'Own style', 'Смени стиль графики', 'Change the graphics style'], ['dj', 'В эфире', 'On air', 'Послушай ведущего радио', 'Listen to the radio host']);
 const G8 = () => { const s = S.set; if (s.g8 === undefined) Object.assign(s, { g8: 1, gstyle: 'cozy', res: 'auto', fxLvl: 1, glare: 1, seasons: 1, amb: .35, dj: 1, adapt: 1, people: 1 }); return s; };

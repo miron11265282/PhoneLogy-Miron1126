@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '8.6';
+const GAME_VER = '9.0';
 const WHATS_NEW = [
+  ["🔍", "Стол сам приближает телефон, детали подсвечиваются под курсором", "The desk zooms to the phone, parts glow under the cursor"],
+  ["🔌", "Шлейфы щёлкают при подключении и пружинят при отключении, винты дают искры и отдачу", "Cables click in and spring out, screws spark"],
+  ["💡", "Кнопка «Что дальше?» (клавиша ?) подсказывает следующий шаг", "«What next?» button (key ?) shows the next step"],
+  ["🪵", "Поверхность стола на выбор: коврик, дерево, металл; тёплая лампа", "Desk surface: mat, wood or metal; warm lamp"],
+  ["🎸", "8 новых песен: гитара, флейта, пианино, виолончель, скрипка, вибрафон, джазовое трио", "8 new songs: guitar, flute, piano, cello, violin, vibraphone, jazz trio"],
   ["☰", "Новый чистый интерфейс: вместо 25 значков одна кнопка «Меню» (клавиша Tab) с понятными разделами и подписями.", "New clean interface: one Menu button (Tab) with clear labelled sections instead of 25 icons."],
   ["🧴", "Приклеить деталь теперь просто: на неприклеенной батарее или стекле появляется жёлтая кнопка «Приклеить».", "Gluing is easy now: a yellow Glue it button appears on any unglued battery or glass."],
   ["🧹", "Стол без мусора: пустой лоток и магнитный коврик не рисуют лишние ячейки, мультиметр виден только со щупом.", "A tidy desk: the empty tray and magnetic mat hide unused cells, the multimeter shows only with the probe."],
