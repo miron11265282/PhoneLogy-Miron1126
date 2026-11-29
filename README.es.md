@@ -12,6 +12,11 @@
 <a href="https://github.com/miron11265282/PhoneLogy-Miron1126/commits/main"><img src="https://img.shields.io/github/last-commit/miron11265282/PhoneLogy-Miron1126?style=flat-square&color=6b8f71" alt="last commit"></a>
 <img src="https://img.shields.io/github/repo-size/miron11265282/PhoneLogy-Miron1126?style=flat-square&color=b08968" alt="size">
 </p>
+<p align="center">
+<a href="https://t.me/miron1126"><img src="https://img.shields.io/badge/Telegram-@miron1126-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
+<a href="https://github.com/miron11265282"><img src="https://img.shields.io/badge/GitHub-miron11265282-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
+<a href="https://github.com/miron11265282/PhoneLogy-Miron1126/stargazers"><img src="https://img.shields.io/github/stars/miron11265282/PhoneLogy-Miron1126?style=flat-square&color=f2c14e&label=⭐" alt="stars"></a>
+</p>
 
 <p align="center">
 <a href="https://miron11265282.github.io/PhoneLogy-Miron1126/play/"><img src="https://img.shields.io/badge/▶_Jugar_en_el_navegador-2f7d6d?style=for-the-badge" alt="Play" height="38"></a>

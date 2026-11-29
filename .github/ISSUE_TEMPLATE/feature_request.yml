@@ -1,0 +1,20 @@
+name: 💡 Идея · Feature idea
+description: Предложи новое устройство, поломку, клиента или фишку · Suggest something new
+labels: [idea]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Что это? · Kind
+      options: [📱 Новое устройство · Device, 🔧 Поломка · Fault, 🙂 Клиент или история · Customer, 🏠 Мастерская · Workshop, 🎵 Музыка · Music, 🧩 Удобство · Quality of life, ✨ Другое · Other]
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: Идея · Idea
+      placeholder: Например, ретро-плеер с кассетой, у которого зажевало плёнку
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Почему будет круто · Why it would be fun

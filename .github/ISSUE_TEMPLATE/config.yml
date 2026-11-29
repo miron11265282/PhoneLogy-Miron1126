@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 💬 Telegram автора · Author's Telegram
+    url: https://t.me/miron1126
+    about: Быстрые вопросы, идеи и просто поболтать · Quick questions and chat
+  - name: ▶ Играть в браузере · Play in browser
+    url: https://miron11265282.github.io/PhoneLogy-Miron1126/play/
+    about: Самая новая версия игры · The latest version
+  - name: 📖 Вики · Wiki
+    url: https://miron11265282.github.io/PhoneLogy-Miron1126/wiki.html
+    about: Устройства, поломки, инструменты · Devices, faults, tools
