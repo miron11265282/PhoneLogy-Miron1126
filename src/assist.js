@@ -76,8 +76,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '15.6';
+const GAME_VER = '15.7';
 const WHATS_NEW = [
+  ["⚡", "Корпус и детали устройства кэшируются картинкой — разборка рисуется в 2–4 раза быстрее", "The device frame and parts are cached as bitmaps: disassembly draws 2-4x faster"],
+  ["🖥", "На 2K и 4K экранах холст больше не раздувается: качество то же, нагрузка меньше", "On 2K/4K screens the canvas no longer balloons: same look, less load"],
+  ["✨", "Пульсирующие кнопки больше не перерисовывают всю верхнюю панель каждый кадр", "Pulsing buttons no longer repaint the whole top bar every frame"],
+  ["🧰", "Мультиметр и радио больше не налезают на кнопки слева", "The multimeter and radio no longer overlap the left buttons"],
+  ["🧴", "Клей наносится на экран айфонов всегда: по краю, в приоткрытую щель и на открытый экран", "Glue always applies to iPhone screens: on the edge, in a half-pried gap and on an open display"],
+  ["🌅", "Оттенок времени суток больше не мутнит интерфейс", "The time-of-day tint no longer washes out the interface"],
   ["⚡", "Свет лампы, виньетка и зерно больше не перерисовываются на весь экран каждый кадр — кадр в 4 раза быстрее", "Lamp light, vignette and grain are no longer redrawn full-screen every frame: frames are 4x faster"],
   ["🖥", "Холст больше не рисуется в 1.5 раза крупнее экрана", "The canvas is no longer drawn 1.5x larger than the screen"],
   ["🎮", "Версия для Windows теперь использует видеокарту, даже если браузер считал её неподходящей", "The Windows app now uses the graphics card even if Chromium had blocklisted it"],

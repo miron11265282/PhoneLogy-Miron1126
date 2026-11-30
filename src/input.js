@@ -60,7 +60,7 @@ function hitAll(p) {
   }
   // battery tabs
   const bat = compDef(ph, 'battery');
-  if (bat.glue === 'tabs' && bat.side === side && installed(ph, 'battery') && !ph.slots.battery.free && ph.slots.battery.sealed && exposed(ph, 'battery')) {
+  if (bat && bat.glue === 'tabs' && bat.side === side && installed(ph, 'battery') && !ph.slots.battery.free && ph.slots.battery.sealed && exposed(ph, 'battery')) {
     const r = compRect(ph, bat, P);
     for (let i = 0; i < 2; i++) { if (ph.slots.battery.tabs[i] === 2) continue; const tx = r.x + r.w * (.3 + i * .4); if (Math.abs(p.x - tx) < 14 && p.y > r.y + r.h - 12 && p.y < r.y + r.h + 22) out.push({ type: 'tab', i }); }
   }
