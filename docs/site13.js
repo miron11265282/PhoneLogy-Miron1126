@@ -110,9 +110,9 @@ let GH = null;
 const mb = b => (b / 1048576).toFixed(0) + ' ' + T('МБ', 'MB');
 async function live() {
   try {
-    if (!GH) { const [r, g] = await Promise.all([fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`).then(x => x.json()), fetch(`https://api.github.com/repos/${REPO}`).then(x => x.json())]); let n = 0; const sz = {}; for (const x of r) for (const a of x.assets) { n += a.download_count; if (x === r[0]) sz[a.name] = a.size; } GH = { n, v: r[0].tag_name, d: r[0].published_at, sz, s: g.stargazers_count, f: g.forks_count }; }
+    if (!GH) { const [r, g] = await Promise.all([fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`).then(x => x.json()), fetch(`https://api.github.com/repos/${REPO}`).then(x => x.json())]); let n = 0; const sz = {}; for (const x of r) for (const a of x.assets) { n += a.download_count; if (!sz[a.name]) sz[a.name] = [a.size, a.browser_download_url, x !== r[0] && x.tag_name]; } GH = { n, v: r[0].tag_name, d: r[0].published_at, sz, s: g.stargazers_count, f: g.forks_count }; }
     $('#mVer').textContent = GH.v.replace(/\.0$/, ''); $('#mDate').textContent = new Date(GH.d).toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long' }); $('#mDl').textContent = GH.n.toLocaleString(); $('#mStar').textContent = GH.s;
-    $$('.plat[data-f]').forEach(p => { const s = GH.sz[p.dataset.f]; p.querySelector('.sz').textContent = s ? mb(s) : T('скоро', 'soon'); });
+    $$('.plat[data-f]').forEach(p => { const s = GH.sz[p.dataset.f]; p.querySelector('.sz').textContent = s ? mb(s[0]) + (s[2] ? ' · ' + s[2] : '') : T('скоро', 'soon'); if (s && s[2]) { p.href = s[1]; const m = $('#dlMain'); if (m && m.href.endsWith('/' + p.dataset.f)) m.href = s[1]; } });
   } catch (e) {}
 }
 const sbGet = (q, h) => fetch(SB.url + '/rest/v1/' + q, { headers: Object.assign({ apikey: SB.key, Authorization: 'Bearer ' + SB.key }, h || {}) });
