@@ -76,8 +76,15 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '14.3';
+const GAME_VER = '15.0';
 const WHATS_NEW = [
+  ["🎙", "10 новых видов периферии: студийные микрофоны, наушники, веб-камеры, графические планшеты, проекторы, игровые рули, USB-хабы, саундбары, механические клавиатуры и звуковые карты", "10 new peripheral types: studio mics, headphones, webcams, drawing tablets, projectors, racing wheels, USB docks, soundbars, mechanical keyboards and audio interfaces"],
+  ["🖥", "39 новых моделей, включая игровые и ультраширокие мониторы, принтеры, мыши и клавиатуры", "39 new models, including gaming and ultrawide monitors, printers, mice and keyboards"],
+  ["🔌", "Подключение: кнопка «🔌 Подкл.» — выбери кабель (USB-C, HDMI, джек, XLR, USB-A) и куда подключать; живой тест на экране показывает поломку", "Plug in: the \"🔌 Plug\" button lets you pick a cable (USB-C, HDMI, jack, XLR, USB-A) and a host; a live test screen shows the fault"],
+  ["✔", "Проверенное на тестовом ПК устройство клиент оплачивает на 8% дороже", "A device tested on the test PC pays 8% more"],
+  ["🧩", "11 новых деталей и 21 поломка: капсюли, излучатели, матрицы, сенсорные сетки, моторы отдачи, переключатели, аудиочипы, кабели", "11 new parts and 21 faults: capsules, drivers, sensors, digitizers, FFB motors, switch plates, audio chips, cables"],
+  ["🪑", "«Мой стол» в меню: своя периферия у рабочего места, каждый уровень даёт бонус к оплате", "\"My desk\" in the menu: your own peripherals at the bench, every level adds a bonus to pay"],
+  ["🏆", "4 новых достижения и клавиатуры теперь разбираются до конца", "4 new achievements, and keyboards now come fully apart"],
   ["🎨", "В «Вид и звук» (X) можно выключить новую графику v14, если компьютер слабый", "In Look & sound (X) you can turn off the new v14 graphics on a slow computer"],
   ["🧤", "Там же переключатель «Аккуратный ремонт»: зоны шлейфов, перегрев батареи и шкала аккуратности", "There is also a Careful repair switch: ribbon zones, battery heat and the care meter"],
   ["🏷", "Подписи разъёмов не вылезают за край платы", "Connector labels no longer run off the board edge"],

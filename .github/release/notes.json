@@ -64,7 +64,8 @@
   "14.0": "New graphics",
   "14.1": "Realistic models and careful repair",
   "14.2": "Current diagnostics",
-  "14.3": "v14 polish"
+  "14.3": "v14 polish",
+  "15.0": "Peripherals"
  },
  "titles_ru": {
   "7.8": "Сенсорное управление, Android, Mac и Linux",
@@ -97,7 +98,8 @@
   "14.0": "Новая графика",
   "14.1": "Реалистичные модели и аккуратный ремонт",
   "14.2": "Диагностика током",
-  "14.3": "Шлифовка v14"
+  "14.3": "Шлифовка v14",
+  "15.0": "Периферия"
  },
  "items": {
   "7.8": [
@@ -325,6 +327,7 @@
   "14.0": "docs:v14_gfx.jpg",
   "14.1": "docs:v14_care.jpg",
   "14.2": "docs:v14_psu.jpg",
-  "14.3": "docs:v14_gfx.jpg"
+  "14.3": "docs:v14_gfx.jpg",
+  "15.0": "docs:v15_peri.jpg"
  }
 }
