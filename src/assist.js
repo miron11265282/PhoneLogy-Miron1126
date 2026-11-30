@@ -76,8 +76,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '15.0';
+const GAME_VER = '15.1';
 const WHATS_NEW = [
+  ["▦", "«Мои проекты» на каждом устройстве: PhoneLogy, Flash Lab 7, TechShop, Нумерология, miron1126mess и TechVerse", "\"My projects\" on every device: PhoneLogy, Flash Lab 7, TechShop, Numerology, miron1126mess and TechVerse"],
+  ["▶", "У каждого проекта мини-версия: число судьбы, чат с Фоней и Бусей, кейсы с ОС, сборка ПК, прошивка и угадайка поломок", "Each project has a mini version: destiny number, chat with Fonya and Busya, OS cases, a PC build, flashing and a fault quiz"],
+  ["🌐", "Встроенный браузер в системе каждого устройства: открывает только miron11265282.github.io, остальные сайты заблокированы", "A built-in browser in every device OS: it opens only miron11265282.github.io, other sites are blocked"],
+  ["📱", "Окно браузера в форме устройства: телефон, планшет, ноутбук или монитор", "The browser window takes the device's shape: phone, tablet, laptop or monitor"],
+  ["📡", "Без интернета проекты всё равно можно попробовать", "Without internet you can still try the projects"],
+  ["🏆", "2 новых достижения", "2 new achievements"],
   ["🎙", "10 новых видов периферии: студийные микрофоны, наушники, веб-камеры, графические планшеты, проекторы, игровые рули, USB-хабы, саундбары, механические клавиатуры и звуковые карты", "10 new peripheral types: studio mics, headphones, webcams, drawing tablets, projectors, racing wheels, USB docks, soundbars, mechanical keyboards and audio interfaces"],
   ["🖥", "39 новых моделей, включая игровые и ультраширокие мониторы, принтеры, мыши и клавиатуры", "39 new models, including gaming and ultrawide monitors, printers, mice and keyboards"],
   ["🔌", "Подключение: кнопка «🔌 Подкл.» — выбери кабель (USB-C, HDMI, джек, XLR, USB-A) и куда подключать; живой тест на экране показывает поломку", "Plug in: the \"🔌 Plug\" button lets you pick a cable (USB-C, HDMI, jack, XLR, USB-A) and a host; a live test screen shows the fault"],
