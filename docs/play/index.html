@@ -4874,8 +4874,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '15.8';
+const GAME_VER = '15.9';
 const WHATS_NEW = [
+  ["🌐", "Сайт игры: блок с новым установщиком, свежие цифры в README на 5 языках", "Game site: a new installer block, fresh numbers in the README in 5 languages"],
+  ["🗂", "Сайт-портфолио и профиль GitHub: новые цифры (553 устройства, 309 достижений), v15 в таймлайне, без чая", "Portfolio site and GitHub profile: new numbers (553 devices, 309 achievements), v15 in the timeline, no tea"],
+  ["🔕", "Старое окно «Что нового в версии 13» больше не всплывает само", "The old “What is new in v13” window no longer pops up by itself"],
+  ["📦", "Сборки для Mac, Linux и Android снова лежат в последнем релизе", "Mac, Linux and Android builds are back in the latest release"],
   ["🎁", "Новый установщик для Windows: своя картинка сбоку, шапка, иконка, приветствие на русском, игра запускается сразу после установки", "New Windows installer: custom side art, header, icon, Russian welcome text, the game starts right after install"],
   ["🧘", "Всё про чай убрано: вместо чайной паузы — короткий перерыв (потянуться, пройтись, посмотреть в окно)", "Everything about tea is gone: the tea break is now a short break (stretch, walk, look out the window)"],
   ["📝", "Реплики клиентов, отзывы, новости, советы и названия песен переписаны без чая", "Customer lines, reviews, news, tips and song titles rewritten without tea"],
@@ -10767,7 +10771,7 @@ Object.entries({ sol: '♠️', fall: '🧱', pipe: '🧩', sort: '🗃️', pin
 // 4-5. a tour of everything new in v13
 const TOUR13 = [['🎛', 'Новые устройства', 'New devices', '10 видов: плеер, пейджер, мышка…', '10 types: player, pager, mouse…', () => openGuides12('gadget13')], ['🏙', 'Город', 'City', '9 новых мест и доска заказов', '9 new places and a job board', () => openCity('board')], ['🧡', 'Уют и ремонт', 'Cosiness', 'Мебель и ремонт мастерской', 'Furniture and renovation', () => openWorkshop('cosy')], ['📖', 'Истории района', 'Stories', '6 соседей и их истории', '6 neighbours and their stories', () => openTales13()], ['🎮', 'Мини-игры', 'Mini-games', '10 новых игр и игра дня', '10 new games and a game of the day', () => openGames10()], ['📜', 'Задания', 'Quests', 'Путь мастера и 4 альбома', 'Master\'s path and 4 albums', () => openQuests13()], ['🎧', 'Атмосфера', 'Atmosphere', 'Звуки комнаты и снег в окне', 'Room sounds and snow in the window', () => openAtmo13()], ['🧰', 'Удобство', 'Convenience', 'Колесо действий и наборы настроек', 'Action wheel and presets', () => openEase13()], ['🤝', 'Друзья', 'Friends', 'Письма, подарки, цель недели', 'Letters, gifts, team goal', () => openFriends13()]];
 function openTour13() { S.tour13 = 1; save(); modal(`<h2>✨ ${tr('Что нового в версии 13', 'What is new in version 13')}</h2><p class="dim">${tr('Щёлкни по карточке, чтобы сразу открыть.', 'Click a card to open it right away.')}</p><div class="flat">${TOUR13.map((t, i) => `<button class="flc on" data-tr13="${i}"><b>${t[0]} ${tr(t[1], t[2])}</b><span>${tr(t[3], t[4])}</span></button>`).join('')}</div>`, () => document.querySelectorAll('[data-tr13]').forEach(b => b.onclick = () => { closeModal(); try { TOUR13[+b.dataset.tr13][5](); } catch (e) {} })); }
-setInterval(() => { try { if (S && S.started && UI.screen === 'game' && !UI.modal && !S.tour13 && !S.set.noEvt && S.tut !== 0 && S.day > 1) openTour13(); } catch (e) {} }, 4000);
+setInterval(() => { try { if (S && S.started && UI.screen === 'game' && !UI.modal && !S.tour13 && String(GAME_VER).startsWith('13.') && !S.set.noEvt && S.tut !== 0 && S.day > 1) openTour13(); } catch (e) {} }, 4000);
 if (typeof MENU12 !== 'undefined') { MENU12.find(g => g[0] === 'home')[4].unshift('bTour13'); MI12.bTour13 = ['✨', 'Что нового в v13', 'What is new in v13', 'Экскурсия по всем новинкам', 'A tour of everything new']; }
 setInterval(() => { const j = document.getElementById('bJournal'); if (j && !document.getElementById('bTour13')) { j.insertAdjacentHTML('beforebegin', '<button class="tb" id="bTour13" title="What is new">✨</button>'); document.getElementById('bTour13').onclick = openTour13; } }, 1500);
 // 6. long press on touch screens opens the action wheel

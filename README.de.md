@@ -31,13 +31,13 @@
 ## ✨ Features
 
 - 🛠 Echte Reparatur: Heißluft, Saugnapf, Plektrum, Schrauben, Flexkabel, Multimeter, Wärmebildkamera, Mikrolöten
-- 📱 267 Geräte: Smartphones, Klapphandys, Foldables, Tablets, Uhren, Laptops, Konsolen, Retro und 36 Gadgets
+- 📱 553 Geräte: Smartphones, Klapphandys, Foldables, Tablets, Uhren, Laptops, Konsolen, Retro und 36 Gadgets
 - 🧭 Schritt-für-Schritt-Reparaturplan für alle 51 Defekte
 - 🙂 Hunderte Kunden mit eigenen Gesichtern, Charakteren und Stimmen
 - 📖 Story-Kampagne mit 8 Kapiteln und 3 Enden
 - 🏠 Eigene Werkstatt: Möbel, Personal, Filialen, Deko
 - 🌐 Online-Rangliste, Wochenturnier, Koop-Reparatur
-- 🏆 205 Erfolge
+- 🏆 309 Erfolge
 
 ## ⬇ Download
 

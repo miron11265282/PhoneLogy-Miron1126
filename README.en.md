@@ -40,15 +40,15 @@
 | | |
 |---|---|
 | 🛠 **Real repair** | Heat the glue, lift the glass with a suction cup and pick, undo screws, unplug cables. 10 tools, multimeter, magnifier, thermal camera, micro-soldering, reballing, calibration. |
-| 📱 **267 devices** | Smartphones, feature phones, flip phones, foldables, tablets, watches, laptops, consoles, retro and 36 gadgets: drones, headphones, VR, scooters… each with its own insides. |
-| 🧭 **Helpful, not naggy** | A live repair plan for all 51 faults, a how-to-fix card, a guide book and a tutorial. Stuck? Press `?`. |
+| 📱 **553 devices** | Smartphones, feature phones, flip phones, foldables, tablets, watches, laptops, consoles, retro and 36 gadgets: drones, headphones, VR, scooters… each with its own insides. |
+| 🧭 **Helpful, not naggy** | A live repair plan for all 92 faults, a how-to-fix card, a guide book and a tutorial. Stuck? Press `?`. |
 | 🙂 **Living customers** | Hundreds of people with their own faces, tempers and voices: haggling, small talk, reviews, regulars, pets, parody stars, warranty complaints. |
 | 📖 **Story** | The 8-chapter campaign «Shadows of the District» with three endings, «Season 2: Mikhalych's Notebook», hacking, stolen phones and IMEI checks. |
-| 🏠 **Your workshop** | Furniture, rooms, staff and apprentices, branches, a sign, mat patterns, a plant on the window, a cozy tea corner. |
+| 🏠 **Your workshop** | Furniture, rooms, staff and apprentices, branches, a sign, mat patterns, a plant on the window, a cozy corner. |
 | 💰 **Business** | Shop, flea market, auction, bank, stock market, insurance, taxes, career and prestige. |
 | 🎸 **After work** | Your flat, guitar, cooking, fishing, arcades, city walks, a radio that plays your own mp3s. |
 | 🌐 **Online** | Global leaderboard, weekly tournament, daily challenge, friends and guilds, co-op repair. |
-| 🏆 **205 achievements** | Trophies, stickers, collections, titles and workshop stats. |
+| 🏆 **309 achievements** | Trophies, stickers, collections, titles and workshop stats. |
 | 🧩 **Comfort** | 3 save slots, `Ctrl+Z`, key rebinding, difficulty, themes, large text, gamepad, touch controls, mods and editors. |
 
 ## ⬇ Download

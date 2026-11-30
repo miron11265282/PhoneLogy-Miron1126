@@ -76,8 +76,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '15.8';
+const GAME_VER = '15.9';
 const WHATS_NEW = [
+  ["🌐", "Сайт игры: блок с новым установщиком, свежие цифры в README на 5 языках", "Game site: a new installer block, fresh numbers in the README in 5 languages"],
+  ["🗂", "Сайт-портфолио и профиль GitHub: новые цифры (553 устройства, 309 достижений), v15 в таймлайне, без чая", "Portfolio site and GitHub profile: new numbers (553 devices, 309 achievements), v15 in the timeline, no tea"],
+  ["🔕", "Старое окно «Что нового в версии 13» больше не всплывает само", "The old “What is new in v13” window no longer pops up by itself"],
+  ["📦", "Сборки для Mac, Linux и Android снова лежат в последнем релизе", "Mac, Linux and Android builds are back in the latest release"],
   ["🎁", "Новый установщик для Windows: своя картинка сбоку, шапка, иконка, приветствие на русском, игра запускается сразу после установки", "New Windows installer: custom side art, header, icon, Russian welcome text, the game starts right after install"],
   ["🧘", "Всё про чай убрано: вместо чайной паузы — короткий перерыв (потянуться, пройтись, посмотреть в окно)", "Everything about tea is gone: the tea break is now a short break (stretch, walk, look out the window)"],
   ["📝", "Реплики клиентов, отзывы, новости, советы и названия песен переписаны без чая", "Customer lines, reviews, news, tips and song titles rewritten without tea"],
