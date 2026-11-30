@@ -2,6 +2,7 @@
 ACH.push(['care14', 'Ювелир', 'Jeweler', 'Верни 10 устройств с аккуратностью 100%', 'Return 10 devices with 100% care'],
   ['slow14', 'Тише едешь', 'Slow and steady', 'Пройди медиатором над шлейфом медленно', 'Slide the pick slowly over a ribbon']);
 const C14 = () => { if (!S.c14) S.c14 = { clean: 0, best: 0, total: 0 }; return S.c14; };
+const CARE14on = () => !(S && S.set && S.set.care14 === false);
 const CARE14 = { spd: 0, lastT: 0, warnT: 0, mist: null, ph: null };
 function care14(ph) { if (ph.care14 == null) ph.care14 = 100; return ph.care14; }
 function careHit14(ph, n, why) { if (!ph) return; ph.care14 = Math.max(0, care14(ph) - n); (ph.careLog14 = ph.careLog14 || []).push(why); }
@@ -21,7 +22,7 @@ pryMove = function (p, d) {
   const now = performance.now(), dt = Math.max(8, now - (CARE14.lastT || now - 16)); CARE14.lastT = now;
   CARE14.spd = CARE14.spd * .7 + (d / dt) * .3;
   const ph = PH();
-  if (ph && UI.screen === 'game') {
+  if (ph && UI.screen === 'game' && CARE14on()) {
     const P = phoneRect(ph);
     for (const c of T_(ph).comps) {
       if (c.side !== ph.side || c.glue !== 'pry' || !installed(ph, c.id)) continue;
@@ -51,7 +52,7 @@ pryMove = function (p, d) {
 const _tickHeat14 = tickHeat;
 tickHeat = function (dt) {
   _tickHeat14.apply(this, arguments);
-  const ph = PH(); if (!ph) return;
+  const ph = PH(); if (!ph || !CARE14on()) return;
   const sl = ph.slots.battery, bc = T_(ph).comps.find(c => c.id === 'battery');
   ph.batHeat14 = Math.max(0, (ph.batHeat14 || 0) - dt * .6);
   if (!bc || !installed(ph, 'battery') || UI.tool !== 'heat' || !UI.mouse.down) return;
@@ -71,7 +72,7 @@ function tickCare14() {
 // pay: clean work earns a bonus, sloppy work costs a star
 { const _ojr14 = onJobReturn; onJobReturn = function (c, ph, res) {
   const r = _ojr14.apply(this, arguments);
-  try { if (ph && res && !c.tut) { const k = care14(ph), C = C14(); C.total++;
+  try { if (ph && res && !c.tut && CARE14on()) { const k = care14(ph), C = C14(); C.total++;
     if (k >= 95) { const b = Math.round((c.price || 0) * .1); res.tip = (res.tip || 0) + b; C.clean++; C.best = Math.max(C.best, C.clean); res.notes && res.notes.push(tr('Аккуратная работа: +', 'Clean work: +') + money(b)); if (k === 100) { C.perfect = (C.perfect || 0) + 1; if (C.perfect >= 10) unlock('care14'); } }
     else { C.clean = 0; if (k < 60) { res.stars = Math.max(1, (res.stars || 1) - 1); res.notes && res.notes.push(tr('Клиент заметил следы ремонта (аккуратность ', 'The customer saw repair marks (care ') + k + '%)'); } } } } catch (e) {}
   return r; }; }
@@ -79,7 +80,7 @@ function tickCare14() {
 const _drawPhone14 = drawPhone;
 drawPhone = function (ph) {
   _drawPhone14.apply(this, arguments);
-  if (!ph || UI.screen !== 'game') return;
+  if (!ph || UI.screen !== 'game' || !CARE14on()) return;
   const P = phoneRect(ph);
   if (ph.scr14 && ph.scr14.length) { X.save(); X.lineCap = 'round'; for (const s of ph.scr14) { const x = P.x + s.x * P.w, y = P.y + s.y * P.h; X.strokeStyle = 'rgba(255,255,255,.55)'; X.lineWidth = 1; X.beginPath(); X.moveTo(x, y); X.lineTo(x + Math.cos(s.a) * s.l, y + Math.sin(s.a) * s.l); X.stroke(); X.strokeStyle = 'rgba(0,0,0,.25)'; X.beginPath(); X.moveTo(x + .8, y + .8); X.lineTo(x + .8 + Math.cos(s.a) * s.l, y + .8 + Math.sin(s.a) * s.l); X.stroke(); } X.restore(); }
   for (const c of T_(ph).comps) {
@@ -107,7 +108,7 @@ drawCursor = function () {
     X.save(); X.lineCap = 'round'; X.lineWidth = 5; X.strokeStyle = 'rgba(0,0,0,.35)'; X.beginPath(); X.arc(x, y, 14, Math.PI * .75, Math.PI * 2.25); X.stroke();
     X.strokeStyle = v < .55 ? '#6ccf8a' : v < .9 ? '#f2c14e' : '#ef6a4c'; X.beginPath(); X.arc(x, y, 14, Math.PI * .75, Math.PI * (.75 + 1.5 * v)); X.stroke(); X.restore();
   }
-  if (!ph || !S.counter || S.counter.phone !== ph.uid || S.counter.tut) return;
+  if (!ph || !CARE14on() || !S.counter || S.counter.phone !== ph.uid || S.counter.tut) return;
   const k = care14(ph), P0 = phoneRect(ph), x = Math.min(740, P0.x + P0.w + 24), y = 140, w = 194, h = 26;
   X.save(); X.fillStyle = 'rgba(28,22,16,.62)'; rr(x, y, w, h, 13); X.fill();
   X.fillStyle = 'rgba(255,255,255,.12)'; rr(x + 120, y + 9, 64, 8, 4); X.fill();

@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '14.2';
+const GAME_VER = '14.3';
 const WHATS_NEW = [
+  ["🎨", "В «Вид и звук» (X) можно выключить новую графику v14, если компьютер слабый", "In Look & sound (X) you can turn off the new v14 graphics on a slow computer"],
+  ["🧤", "Там же переключатель «Аккуратный ремонт»: зоны шлейфов, перегрев батареи и шкала аккуратности", "There is also a Careful repair switch: ribbon zones, battery heat and the care meter"],
+  ["🏷", "Подписи разъёмов не вылезают за край платы", "Connector labels no longer run off the board edge"],
+  ["🔍", "Надпись про шлейф на подложке, хорошо читается на любом стекле", "The ribbon label sits on a backing and reads well on any glass"],
+  ["✅", "Проверены все 50 типов устройств: спереди, сзади и в разборе", "All 50 device types checked: front, back and opened"],
   ["⚡", "Новая кнопка «Ток» на столе: диагностика по графику потребления", "New Current button on the desk: diagnose by the current graph"],
   ["🔌", "USB-тестер через разъём: видно сломанный разъём (0 A), грязь (ток прыгает), порванный шлейф и изношенную батарею", "USB tester through the port: shows a broken port (0 A), dirt (jumping current), a torn ribbon and a worn battery"],
   ["🔋", "Лабораторный блок питания на разъём батареи: живой график загрузки телефона", "Bench supply on the battery socket: a live graph of the phone booting"],

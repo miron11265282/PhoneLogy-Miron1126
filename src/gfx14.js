@@ -384,3 +384,4 @@ DR.bracket = function (ph, c, it, P) {
   X.save(); rr(P.x, P.y, P.w, P.h, 5); X.clip(); X.globalAlpha = .8; X.fillStyle = g14brushed(); X.fillRect(P.x, P.y, P.w, P.h); X.restore();
   X.strokeStyle = 'rgba(0,0,0,.18)'; X.lineWidth = 1; X.beginPath(); X.moveTo(P.x + 12, P.y + P.h / 2); X.lineTo(P.x + P.w - 12, P.y + P.h / 2); X.stroke(); X.strokeStyle = 'rgba(255,255,255,.4)'; X.beginPath(); X.moveTo(P.x + 12, P.y + P.h / 2 + 1); X.lineTo(P.x + P.w - 12, P.y + P.h / 2 + 1); X.stroke();
 };
+setTimeout(() => { try { if (S.set.g14 === undefined) S.set.g14 = true; if (S.set.care14 === undefined) S.set.care14 = true; } catch (e) {} }, 900);

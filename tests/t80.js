@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
     const i = dangerSeg14(ph, c); out.seg = i; const P = phoneRect(ph), rc = compRect(ph, c, P), s = segPoint(rc, i);
     UI.tool = 'pick'; render(1 / 60);
     // fast strokes over the ribbon edge
-    let t = 0; for (let k = 0; k < 40 && !itemOf(ph, 'display').faults.includes('screen_lines'); k++) { CARE14.lastT = performance.now() - 5; pryMove({ x: s.x + (k % 2 ? 6 : -6), y: s.y + (k % 2 ? 6 : -6) }, 30); }
+    let t = 0; for (let k = 0; k < 40 && !itemOf(ph, 'display').faults.includes('screen_lines'); k++) { sl.pry[i] = 0; sl._tore14 = 0; CARE14.lastT = performance.now() - 5; pryMove({ x: s.x + (k % 2 ? 6 : -6), y: s.y + (k % 2 ? 6 : -6) }, 30); }
     out.torn = itemOf(ph, 'display').faults.includes('screen_lines');
     render(1 / 60); out.care = care14(ph);
     // heat over the battery
