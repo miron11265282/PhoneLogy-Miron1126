@@ -76,8 +76,15 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '14.1';
+const GAME_VER = '14.2';
 const WHATS_NEW = [
+  ["⚡", "Новая кнопка «Ток» на столе: диагностика по графику потребления", "New Current button on the desk: diagnose by the current graph"],
+  ["🔌", "USB-тестер через разъём: видно сломанный разъём (0 A), грязь (ток прыгает), порванный шлейф и изношенную батарею", "USB tester through the port: shows a broken port (0 A), dirt (jumping current), a torn ribbon and a worn battery"],
+  ["🔋", "Лабораторный блок питания на разъём батареи: живой график загрузки телефона", "Bench supply on the battery socket: a live graph of the phone booting"],
+  ["📈", "Каждая поломка рисует свой график: КЗ упирается в лимит, коррозия даёт утечку, память и прошивка зависают по-своему", "Every fault draws its own curve: a short hits the limit, corrosion leaks, storage and firmware hang their own way"],
+  ["💡", "Ступенька подсветки показывает, жив ли дисплей и подключён ли он", "The backlight step shows if the display is alive and connected"],
+  ["📷", "Кнопки Камера, Звук и Вибро: у живого модуля на графике всплеск, у мёртвого — нет", "Camera, Sound and Vibro buttons: a working module spikes on the graph, a dead one does not"],
+  ["🏆", "Найденные током поломки отмечаются как известные; достижения «Электрик» и «Осциллограф в голове»", "Faults found by current are marked as known; achievements Electrician and Scope in the head"],
   ["📷", "Камера внутри стоит ровно под своим блоком на спинке (у телефонов с открытием спереди — сверху справа), а не посередине", "The camera inside now sits right under its bump on the back (top right on front-opening phones), not in the middle"],
   ["🔭", "Линзы в модуле камеры расположены так же, как снаружи: в ряд, по диагонали, квадратом", "Lenses in the camera module follow the outside layout: in a row, diagonal, square"],
   ["🏷", "Маркировки: номера чипов, подписи разъёмов (J-BATT, J-LCM, J-CAM), шлейфы FPC, щиты RF, характеристики камер", "Markings: chip part numbers, connector labels (J-BATT, J-LCM, J-CAM), FPC ribbons, RF shields, camera specs"],

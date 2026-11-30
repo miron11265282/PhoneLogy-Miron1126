@@ -62,7 +62,8 @@
   "13.9": "Polish of everything",
   "13.10": "34 radio songs and a new website",
   "14.0": "New graphics",
-  "14.1": "Realistic models and careful repair"
+  "14.1": "Realistic models and careful repair",
+  "14.2": "Current diagnostics"
  },
  "titles_ru": {
   "7.8": "Сенсорное управление, Android, Mac и Linux",
@@ -93,7 +94,8 @@
   "13.9": "Шлифовка всего",
   "13.10": "34 песни на радио и новый сайт",
   "14.0": "Новая графика",
-  "14.1": "Реалистичные модели и аккуратный ремонт"
+  "14.1": "Реалистичные модели и аккуратный ремонт",
+  "14.2": "Диагностика током"
  },
  "items": {
   "7.8": [
@@ -319,6 +321,7 @@
   "13.9": "media:menu",
   "13.10": "docs:v13_radio.jpg",
   "14.0": "docs:v14_gfx.jpg",
-  "14.1": "docs:v14_care.jpg"
+  "14.1": "docs:v14_care.jpg",
+  "14.2": "docs:v14_psu.jpg"
  }
 }
