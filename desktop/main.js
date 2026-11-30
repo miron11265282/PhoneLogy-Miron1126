@@ -3,6 +3,8 @@ const path = require('path');
 let autoUpdater = null;
 try { autoUpdater = require('electron-updater').autoUpdater; } catch (e) {}
 Menu.setApplicationMenu(null);
+// use the graphics card even if Chromium put it on its blocklist, and rasterize canvas on the GPU
+app.commandLine.appendSwitch('ignore-gpu-blocklist'); app.commandLine.appendSwitch('enable-gpu-rasterization'); app.commandLine.appendSwitch('enable-zero-copy');
 let win;
 function create() {
   win = new BrowserWindow({

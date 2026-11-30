@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '15.5';
+const GAME_VER = '15.6';
 const WHATS_NEW = [
+  ["⚡", "Свет лампы, виньетка и зерно больше не перерисовываются на весь экран каждый кадр — кадр в 4 раза быстрее", "Lamp light, vignette and grain are no longer redrawn full-screen every frame: frames are 4x faster"],
+  ["🖥", "Холст больше не рисуется в 1.5 раза крупнее экрана", "The canvas is no longer drawn 1.5x larger than the screen"],
+  ["🎮", "Версия для Windows теперь использует видеокарту, даже если браузер считал её неподходящей", "The Windows app now uses the graphics card even if Chromium had blocklisted it"],
+  ["🪶", "Лёгкая графика: включается сама, если игра тормозит; переключатель в Настройки → Вид", "Light graphics: turns on by itself if the game is slow; toggle in Settings → Look"],
+  ["✨", "Слой анимаций скрыт, когда ничего не летит; убрано дорогое смешивание оттенка", "The animation layer hides when idle; costly tint blending removed"],
   ["📦", "200 новых моделей от 20 новых выдуманных брендов во всех видах гаджетов — в игре теперь 553 устройства и 71 вид", "200 new models from 20 new made-up brands across every gadget type: the game now has 553 devices of 71 types"],
   ["💬", "40 новых разговоров с клиентами, у каждого 3 варианта ответа", "40 new customer conversations, each with 3 answers"],
   ["⭐", "60 новых отзывов и 50 новых реплик клиентов: стримеры, врачи, повара, фотографы, музыканты", "60 new reviews and 50 new customer lines: streamers, doctors, cooks, photographers, musicians"],
