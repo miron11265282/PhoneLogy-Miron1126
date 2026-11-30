@@ -76,8 +76,15 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '15.1';
+const GAME_VER = '15.2';
 const WHATS_NEW = [
+  ["🌳", "Древо мастера: 57 навыков в 7 ветках — руки, диагностика, электрика, периферия, люди, бизнес и уют", "Master tree: 57 skills in 7 branches: hands, diagnostics, electrics, peripherals, people, business and coziness"],
+  ["⭐", "Уровень мастера до 100: качается от любого опыта, каждый уровень даёт 2 очка древа, каждый 10-й — ещё +3", "Master level up to 100: any XP raises it, every level gives 2 tree points, every 10th gives +3 more"],
+  ["🎉", "Анимация нового уровня с лучами и конфетти, значок 🌳 с уровнем и свободными очками в верхней панели", "A level-up animation with rays and confetti, and a 🌳 badge with your level and free points in the top bar"],
+  ["💰", "Навыки реально работают: быстрее винты и клей, сильнее чистка, больше оплата и чаевые, скидки на детали, доход каждый день, деньги за найденные поломки", "Skills really work: faster screws and glue, stronger cleaning, more pay and tips, parts discounts, daily income, money for every fault found"],
+  ["🔮", "Навыки-вершины: «Золотые руки», «Рентген», «Повелитель тока», «Любимый мастер», «Сеть мастерских» и другие", "Capstones: Golden hands, X-ray, Lord of current, Beloved repairer, Workshop chain and more"],
+  ["🗺", "Древо можно масштабировать колёсиком и двигать мышью; первый сброс очков бесплатно", "Zoom the tree with the wheel and drag it with the mouse; the first reset is free"],
+  ["🏆", "5 новых достижений; весь прошлый опыт засчитан — старые сохранения сразу получают уровни", "5 new achievements; all past XP counts, so old saves get levels right away"],
   ["▦", "«Мои проекты» на каждом устройстве: PhoneLogy, Flash Lab 7, TechShop, Нумерология, miron1126mess и TechVerse", "\"My projects\" on every device: PhoneLogy, Flash Lab 7, TechShop, Numerology, miron1126mess and TechVerse"],
   ["▶", "У каждого проекта мини-версия: число судьбы, чат с Фоней и Бусей, кейсы с ОС, сборка ПК, прошивка и угадайка поломок", "Each project has a mini version: destiny number, chat with Fonya and Busya, OS cases, a PC build, flashing and a fault quiz"],
   ["🌐", "Встроенный браузер в системе каждого устройства: открывает только miron11265282.github.io, остальные сайты заблокированы", "A built-in browser in every device OS: it opens only miron11265282.github.io, other sites are blocked"],
