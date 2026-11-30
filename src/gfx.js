@@ -3,7 +3,7 @@ const GFX = { smoke: [], motes: [], noise: null };
 function noiseCanvas(n, a) { const c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), d = g.createImageData(n, n), r = rng(42); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = a; } g.putImageData(d, 0, 0); return c; }
 // ---- desk & mat ----
 buildDesk = function () {
-  const key = 'v7' + (S.decor.desk || 'oak') + (S.decor.mat || '');
+  const key = 'v14' + (S.decor.desk || 'oak') + (S.decor.mat || '');
   if (deskCache && deskKey === key) return; deskKey = key;
   const c = document.createElement('canvas'); c.width = SW * 2; c.height = SH * 2; const g = c.getContext('2d'); g.scale(2, 2);
   const base = { oak: ['#6e4428', '#5b371f', '#82552f'], birch: ['#c9a36d', '#b48e5a', '#d9b984'], walnut: ['#47291a', '#371f13', '#583524'], cherry: ['#76372a', '#632c21', '#894533'], pine: ['#d6ab72', '#c39a62', '#e4bf88'], slate: ['#454a50', '#3a3e44', '#535960'] }[S.decor.desk || 'oak'];
@@ -23,26 +23,7 @@ buildDesk = function () {
     g.fillStyle = 'rgba(15,7,2,.55)'; g.fillRect(0, y0 + 134, SW, 2); g.fillStyle = 'rgba(255,235,200,.08)'; g.fillRect(0, y0 + 136, SW, 1.5);
   }
   g.globalAlpha = .5; g.drawImage(noiseCanvas(256, 22), 0, 0, SW, SH); g.globalAlpha = 1;
-  // mat: soft silicone repair mat
-  const mc = S.decor.mat || '#2f6157', light = lum(mc) > .45, M = MAT;
-  g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 34; g.shadowOffsetY = 14; g.fillStyle = shade(mc, -.25); g.beginPath(); g.roundRect(M.x, M.y, M.w, M.h, 24); g.fill(); g.restore();
-  g.fillStyle = shade(mc, -.12); g.beginPath(); g.roundRect(M.x, M.y, M.w, M.h, 24); g.fill();
-  const mg = g.createRadialGradient(M.x + M.w * .38, M.y + M.h * .35, 60, M.x + M.w * .5, M.y + M.h * .5, M.w * .8); mg.addColorStop(0, shade(mc, .12)); mg.addColorStop(.6, mc); mg.addColorStop(1, shade(mc, -.18));
-  g.fillStyle = mg; g.beginPath(); g.roundRect(M.x + 4, M.y + 4, M.w - 8, M.h - 8, 21); g.fill();
-  g.save(); g.beginPath(); g.roundRect(M.x + 4, M.y + 4, M.w - 8, M.h - 8, 21); g.clip();
-  g.globalAlpha = .55; g.drawImage(noiseCanvas(128, 18), M.x, M.y, M.w, M.h); g.globalAlpha = 1;
-  const gc = light ? '0,0,0' : '255,255,255';
-  for (let x = M.x + 14; x < M.x + M.w; x += 20) { const major = !((x - M.x - 14) % 100); g.strokeStyle = `rgba(${gc},${major ? .09 : .035})`; g.lineWidth = major ? 1.2 : .8; g.beginPath(); g.moveTo(x, M.y); g.lineTo(x, M.y + M.h); g.stroke(); }
-  for (let y = M.y + 14; y < M.y + M.h; y += 20) { const major = !((y - M.y - 14) % 100); g.strokeStyle = `rgba(${gc},${major ? .09 : .035})`; g.lineWidth = major ? 1.2 : .8; g.beginPath(); g.moveTo(M.x, y); g.lineTo(M.x + M.w, y); g.stroke(); }
-  // screw pockets (embossed)
-  for (let i = 0; i < 8; i++) { const x = M.x + 360 + i * 46, y = M.y + M.h - 56; const pg = g.createRadialGradient(x - 3, y - 3, 2, x, y, 16); pg.addColorStop(0, 'rgba(0,0,0,.32)'); pg.addColorStop(1, 'rgba(0,0,0,.08)'); g.fillStyle = pg; g.beginPath(); g.arc(x, y, 15, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 1.2; g.beginPath(); g.arc(x, y, 15, .2, 2.9); g.stroke(); }
-  g.strokeStyle = `rgba(${gc},.1)`; g.lineWidth = 1.5; g.setLineDash([5, 7]); g.beginPath(); g.roundRect(M.x + 700, M.y + 120, 120, 250, 20); g.stroke(); g.beginPath(); g.roundRect(M.x + 700, M.y + 420, 160, 100, 12); g.stroke(); g.setLineDash([]);
-  g.restore();
-  // raised rim
-  g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 2; g.beginPath(); g.roundRect(M.x + 6, M.y + 6, M.w - 12, M.h - 12, 19); g.stroke();
-  g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 2; g.beginPath(); g.roundRect(M.x + 9, M.y + 9, M.w - 18, M.h - 18, 17); g.stroke();
-  g.fillStyle = `rgba(${gc},.28)`; g.font = '800 11px Nunito, sans-serif'; g.textAlign = 'right'; g.fillText('ESD SAFE  ·  PHONELOGY  ·  1 □ = 5 mm', M.x + M.w - 26, M.y + M.h - 15);
-  for (let x = M.x + 30; x < M.x + M.w - 30; x += 10) { g.fillStyle = `rgba(${gc},.2)`; g.fillRect(x, M.y + M.h - 32, 1, (x - M.x) % 50 ? 4 : 9); }
+  drawMat14(g, MAT, S.decor.mat || '#2f6157');
   deskCache = c;
 };
 // ---- soft ambient shadow + glass reflection around the device ----

@@ -60,7 +60,8 @@
   "13.7": "Convenience",
   "13.8": "Online and friends",
   "13.9": "Polish of everything",
-  "13.10": "34 radio songs and a new website"
+  "13.10": "34 radio songs and a new website",
+  "14.0": "New graphics"
  },
  "titles_ru": {
   "7.8": "Сенсорное управление, Android, Mac и Linux",
@@ -89,7 +90,8 @@
   "13.7": "Удобство",
   "13.8": "Онлайн и друзья",
   "13.9": "Шлифовка всего",
-  "13.10": "34 песни на радио и новый сайт"
+  "13.10": "34 песни на радио и новый сайт",
+  "14.0": "Новая графика"
  },
  "items": {
   "7.8": [
@@ -313,6 +315,7 @@
   "13.7": "media:menu",
   "13.8": "media:repair",
   "13.9": "media:menu",
-  "13.10": "docs:v13_radio.jpg"
+  "13.10": "docs:v13_radio.jpg",
+  "14.0": "docs:v14_gfx.jpg"
  }
 }

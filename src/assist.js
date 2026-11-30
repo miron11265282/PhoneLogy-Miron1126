@@ -76,8 +76,18 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '13.10';
+const GAME_VER = '14.0';
 const WHATS_NEW = [
+  ["📱", "У устройств появилась толщина: видно боковину, мягкую тень от лампы и плотную тень под корпусом", "Devices now have thickness: you can see the side wall, a soft lamp shadow and a tight contact shadow"],
+  ["🪞", "Матовое стекло на спинке: зерно, мягкий свет сверху слева и отражение окна", "Frosted back glass: fine grain, soft light from the upper left and a window reflection"],
+  ["📷", "Настоящие линзы камер: металлическое кольцо, просветлённое стекло с цветными бликами, блок камер с объёмом", "Real camera lenses: metal ring, coated glass with colored glints, camera bumps with depth"],
+  ["🔩", "Металлическая рамка с фаской и шлифовкой, кнопки выступают из корпуса", "Metal frames with a chamfer and brushed finish, side buttons stick out"],
+  ["🟩", "Новый коврик: линейка по краю, круги рабочей зоны, следы от ножа", "New cutting mat: ruler along the edge, work-zone circles, old knife marks"],
+  ["🧩", "Новые платы: медные дорожки под маской, конденсаторы и резисторы с металлическими краями, позолоченные площадки, маркировка", "New boards: copper traces under the mask, capacitors and resistors with metal ends, gold pads, silkscreen"],
+  ["🔋", "Батарея в фольге со складками и наклейкой со штрихкодом; экраны-щиты из штампованной стали", "Foil-wrapped battery with wrinkles and a barcode label; stamped steel RF shields"],
+  ["🎞", "Шлейфы просвечивают и показывают дорожки, разъёмы с металлической рамкой поднимаются с тенью", "Ribbon cables are translucent with visible traces, connectors have metal frames and lift with a shadow"],
+  ["🔊", "Динамик, вибромотор, камера и скобы — объёмные, с материалами и тенями", "Speaker, haptic motor, camera and brackets now have depth, materials and shadows"],
+  ["☎️", "Кнопочные телефоны: мягкий пластик, шов крышки батареи и рифлёная зона под палец", "Feature phones: soft-touch plastic, battery door seam and grip ridges"],
   ["🎵", "22 новые песни на радио: фортепиано, гитары, саксофон, виолончель, аккордеон", "22 new radio songs: piano, guitars, sax, cello, accordion"],
   ["🎚️", "Фильтр радио по жанрам: спокойное, джаз, фолк, вальс, босса-нова…", "Radio genre filter: calm, jazz, folk, waltz, bossa nova…"],
   ["🌍", "Названия всех песен на английском", "English titles for every song"],
