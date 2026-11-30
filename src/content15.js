@@ -3,9 +3,9 @@
 const BR15 = ['Нордлайт', 'Пиксельмаш', 'Ультрон', 'Кедр', 'Вихрь', 'Лунный Кот', 'Сигма', 'Пингвин', 'Тесла-ка', 'Орбита', 'Кварц', 'Бобр', 'Фотон', 'Север', 'Атом', 'Комета', 'Ёжик', 'Зенит', 'Радуга', 'Медуза'];
 const SR15 = ['Мини', 'Про', 'Лайт', 'Макс', 'Нео', 'Эйр', 'Ультра', 'Плюс', 'Го', 'Икс'];
 const COL15 = ['#2a2c30', '#e9eaec', '#c0392b', '#2a6fc0', '#3a8a5a', '#e8743b', '#8a5ac0', '#e9b03b', '#5a5d63', '#c9ced6', '#1aa0a0', '#f2a6c6'];
-{ const skip = new Set(['mp3', 'tama']); const types = Object.keys(GSPEC).filter(t => !skip.has(t) && MODELS.some(m => m.type === t)); let n = 0, i = 0;
+{ const skip = new Set(['mp3', 'tama', 'robot']); const types = Object.keys(GSPEC).filter(t => !skip.has(t) && MODELS.some(m => m.type === t)); let n = 0, i = 0;
   while (n < 200 && i < 2000) { const t = types[i % types.length], ref = MODELS.filter(m => m.type === t), base = ref[(i >> 3) % ref.length], s = GSPEC[t]; i++;
-    const name = BR15[(i * 7) % BR15.length] + ' ' + SR15[(i * 3) % SR15.length] + ' ' + (2 + (i % 9)); if (MODELS.some(m => m.name === name)) continue;
+    const name = BR15[i % BR15.length] + ' ' + SR15[Math.floor(i / BR15.length) % SR15.length] + ' ' + (2 + (i * 7) % 9); if (MODELS.some(m => m.name === name)) continue;
     const tier = clamp(base.tier + ((i % 3) - 1), 1, 5), col = COL15[(i * 5) % COL15.length];
     MODELS.push({ id: 'c15_' + t + n, name, fam: 'cl', type: t, front: 'g_' + t, cam: 'none', tier, val: Math.round(base.val * (.7 + (i % 7) * .1)), col, frame: shade(col, -.15), w: s[0], h: s[1], r: s[2] }); n++; } }
 // ---- 40 conversations (customer question + 3 answers) ----
@@ -78,6 +78,9 @@ const ACH15 = [];
   [[10, 'Коллекционер v15', 'v15 collector'], [40, 'Архивариус v15', 'v15 archivist']].forEach(([n, ru, en]) => ACH15.push(['cm15_' + n, ru, en, 'Почини ' + n + ' новых моделей v15', 'Fix ' + n + ' new v15 models', () => Object.keys(S.c15m || {}).length >= n]));
   [['proj6', 'Все мини-игры', 'All mini games', 'Сыграй все мини-версии проектов', 'Play all project mini versions', () => S.w15 && Object.keys(S.w15.tried || {}).length >= 6], ['bonus10', 'Бонусная десятка', 'Bonus ten', 'Получи 10% бонуса за стол и древо', 'Get a 10% bonus from desk and tree', () => (typeof desk15Bonus === 'function' ? desk15Bonus() : 0) + (typeof fx15 === 'function' ? fx15('pay') : 0) >= .1],
     ['fix15all', 'Всё будущее', 'All of the future', 'Почини все 12 видов новой техники', 'Fix all 12 new tech types', () => typeof NEWT15 !== 'undefined' && NEWT15.every(t => (S.t153 || {})[t])], ['found30', 'Глаз-алмаз', 'Eagle eye', 'Найди 30 поломок тестами', 'Find 30 faults by tests', () => ((S.p15 || {}).found || 0) + ((S.p14 || {}).found || 0) >= 30]].forEach(a => ACH15.push(['x15_' + a[0], a[1], a[2], a[3], a[4], a[5]]));
+  if (typeof TB15 !== 'undefined') { TB15.forEach(b => { const cap = TN15.find(n => n[1] === b[0] && n[2] === 5); ACH15.push(['cap15_' + b[0], 'Вершина: ' + b[3], 'Summit: ' + b[4], 'Изучи «' + cap[8] + '»', 'Learn ' + cap[9], () => S.t15 && (S.t15.n || {})[cap[0]] > 0]); });
+    ACH15.push(['x15_br7', 'Все ветки', 'Every branch', 'Изучи хотя бы по одному узлу в каждой из 7 веток', 'Learn at least one node in each of the 7 branches', () => S.t15 && TB15.every(b => TN15.some(n => n[1] === b[0] && (S.t15.n || {})[n[0]] > 0))], ['x15_cap3', 'Три вершины', 'Three summits', 'Изучи 3 навыка-вершины', 'Learn 3 capstones', () => S.t15 && TN15.filter(n => n[2] === 5 && (S.t15.n || {})[n[0]] > 0).length >= 3]); }
+  ACH15.push(['x15_per10', 'Друг периферии', 'Peripheral pal', 'Почини 10 устройств периферии', 'Fix 10 peripheral devices', () => typeof PERI15 !== 'undefined' && PERI15.reduce((a, t) => a + ((S.c155 || {})[t] || 0), 0) >= 10]);
   ACH15.forEach(a => ACH.push([a[0], a[1], a[2], a[3], a[4]])); }
 { const _oj = onJobReturn; onJobReturn = function (c, ph, res) { const r = _oj.apply(this, arguments); try { if (res && res.stars >= 3) { const m = MODEL(c.model); S.c155 = S.c155 || {}; S.c155[m.type] = (S.c155[m.type] || 0) + 1; if (/^(p15|t15|c15)_/.test(m.id)) { S.c15m = S.c15m || {}; S.c15m[m.id] = 1; } } } catch (e) {} return r; }; }
 setInterval(() => { try { if (!S || !S.started) return; for (const a of ACH15) if (!(S.ach || {})[a[0]] && a[5]()) unlock(a[0]); } catch (e) {} }, 3000);
