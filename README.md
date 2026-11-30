@@ -109,4 +109,6 @@ node tests/t65.js                        # тесты Playwright (tests/t*.js)
 
 Все устройства, марки и люди в игре вымышлены, логотипов нет. Звёзды — выдуманные пародии. Музыка своя, CC0.
 
+<p align="center"><sub>🎮 Другие проекты: <a href="https://github.com/miron11265282/FlashLab-Miron1126">⚡ Flash Lab</a> · <a href="https://github.com/miron11265282/TechShop-Miron1126">🖥 TechShop</a> · <a href="https://github.com/miron11265282/miron1126mess">💬 miron1126mess</a> · <a href="https://github.com/miron11265282/TechVerse-Miron1126">🧩 TechVerse</a> · <a href="https://github.com/miron11265282/Numerology-miron1126">🔮 Нумерология</a> · <a href="https://miron11265282.github.io/">🌐 Все проекты</a></sub></p>
+
 <p align="center"><img src="docs/img/mascot.svg" width="90" alt="Фоня"><br><sub>Фоня передаёт привет 👋 · Сделано с ☕ Miron1126</sub></p>
