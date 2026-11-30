@@ -8,7 +8,7 @@ app.commandLine.appendSwitch('ignore-gpu-blocklist'); app.commandLine.appendSwit
 let win;
 function create() {
   win = new BrowserWindow({
-    width: 1600, height: 900, fullscreen: true, backgroundColor: '#2b1d16', title: 'PhoneLogy ' + app.getVersion(),
+    width: 1600, height: 900, fullscreen: true, show: false, backgroundColor: '#1d130d', title: 'PhoneLogy ' + app.getVersion(),
     icon: path.join(__dirname, 'app', 'icon-512.png'),
     webPreferences: { contextIsolation: true, backgroundThrottling: false }
   });
@@ -16,6 +16,9 @@ function create() {
   win.webContents.on('before-input-event', (e, i) => {
     if (i.type === 'keyDown' && i.key === 'F11') { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); }
   });
+  // show the window only once the first frame (the boot logo) is painted: no white or half-drawn frame at start
+  win.once('ready-to-show', () => win.show());
+  setTimeout(() => { if (win && !win.isVisible()) win.show(); }, 4000);
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
 }
 function toast(text) {

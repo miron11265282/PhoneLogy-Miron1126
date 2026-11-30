@@ -76,8 +76,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '15.9';
+const GAME_VER = '16.0';
 const WHATS_NEW = [
+  ["🚀", "Чистый запуск: первым кадром сразу идёт логотип, без полуготового экрана. Версия для Windows открывает окно, только когда картинка готова", "Clean start: the logo is the very first frame, no half-drawn screen. The Windows app opens its window only when the picture is ready"],
+  ["🎬", "Заставка видна всегда, даже с быстрым стартом", "The splash always shows, even with quick start"],
+  ["☰", "Меню стало понятнее: раздел «Сейчас пригодится» с подсказками, что делать, понятные названия плиток, пояснение к каждому разделу", "A clearer menu: a 'Useful right now' block with what to do next, clear tile names, a line explaining each section"],
+  ["✨", "Плитка «Что нового» показывает только свежие изменения", "The 'What's new' tile shows only the latest changes"],
+  ["📈", "Счётчик FPS в углу: Настройки → Графика и тема", "FPS counter in the corner: Settings → Graphics & theme"],
+  ["🍎", "Сборки для Mac на Apple Silicon (arm64) и Intel (x64)", "Mac builds for Apple Silicon (arm64) and Intel (x64)"],
   ["🌐", "Сайт игры: блок с новым установщиком, свежие цифры в README на 5 языках", "Game site: a new installer block, fresh numbers in the README in 5 languages"],
   ["🗂", "Сайт-портфолио и профиль GitHub: новые цифры (553 устройства, 309 достижений), v15 в таймлайне, без чая", "Portfolio site and GitHub profile: new numbers (553 devices, 309 achievements), v15 in the timeline, no tea"],
   ["🔕", "Старое окно «Что нового в версии 13» больше не всплывает само", "The old “What is new in v13” window no longer pops up by itself"],

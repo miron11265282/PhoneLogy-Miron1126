@@ -74,7 +74,8 @@
   "15.6": "Performance: 3-4x FPS",
   "15.7": "Even faster + fixes",
   "15.8": "Beautiful installer, no tea",
-  "15.9": "Sites and profile"
+  "15.9": "Sites and profile",
+  "16.0": "Clean start and a clearer menu"
  },
  "titles_ru": {
   "7.8": "Сенсорное управление, Android, Mac и Linux",
@@ -117,7 +118,8 @@
   "15.6": "Оптимизация: в 3–4 раза больше FPS",
   "15.7": "Ещё быстрее + исправления",
   "15.8": "Красивый установщик, без чая",
-  "15.9": "Сайты и профиль"
+  "15.9": "Сайты и профиль",
+  "16.0": "Чистый запуск и понятное меню"
  },
  "items": {
   "7.8": [
@@ -355,6 +357,7 @@
   "15.6": "docs:v15_more.jpg",
   "15.7": "docs:v15_more.jpg",
   "15.8": "docs:v15_installer.png",
-  "15.9": "docs:v15_installer.png"
+  "15.9": "docs:v15_installer.png",
+  "16.0": "docs:v15_more.jpg"
  }
 }

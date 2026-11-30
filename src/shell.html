@@ -254,8 +254,15 @@ body[data-theme=dark] .btn,body[data-theme=neon] .btn{color:var(--ink)}
 .chF{display:flex;gap:8px;margin:8px 0}.chF input,.chF select{flex:1;padding:10px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.15);font:700 14px Nunito;background:#fff;color:#222}
 .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.vcard{border:0;border-radius:14px;background:var(--paper2);padding:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);font:inherit}.vcard .va{font-size:30px}.vcard small{color:var(--dim)}
 .visit{display:flex;gap:16px;align-items:center;border-radius:16px;padding:16px;margin-top:10px;color:#fff}.visit .big{font-size:56px}.visit p{color:#eef}
+#boot16{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 40%,#3a281e,#140c08);display:flex;align-items:center;justify-content:center;transition:opacity .5s;pointer-events:none}
+#boot16.out{opacity:0}#boot16 .b{display:flex;flex-direction:column;align-items:center;gap:14px}
+#boot16 .n{font:900 64px/1 Nunito,'Segoe UI',sans-serif;color:#fbf1e1;letter-spacing:.5px}#boot16 .n i{font-style:normal;color:#f39a5c}
+#boot16 .bar{width:220px;height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}#boot16 .bar i{display:block;height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,#f2c14e,#e8743b);animation:bt16 1s ease-in-out infinite}
+@keyframes bt16{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+#boot16 svg{filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
 </style></head>
 <body>
+<div id="boot16"><div class="b"><svg viewBox="0 0 120 120" width="120" height="120"><rect x="34" y="10" width="52" height="100" rx="12" fill="#2b2f36" stroke="#e8743b" stroke-width="5"/><rect x="41" y="20" width="38" height="70" rx="5" fill="#f5ead8"/><circle cx="60" cy="100" r="4" fill="#e8743b"/><circle cx="60" cy="55" r="13" fill="#c0c6cc"/><path d="M53 55h14M60 48v14" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/></svg><div class="n">Phone<i>Logy</i></div><div class="bar"><i></i></div></div></div>
 <div id="stage">
  <canvas id="cv"></canvas>
  <div id="top">

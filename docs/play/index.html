@@ -284,8 +284,15 @@ body[data-theme=dark] .btn,body[data-theme=neon] .btn{color:var(--ink)}
 .chF{display:flex;gap:8px;margin:8px 0}.chF input,.chF select{flex:1;padding:10px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.15);font:700 14px Nunito;background:#fff;color:#222}
 .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.vcard{border:0;border-radius:14px;background:var(--paper2);padding:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);font:inherit}.vcard .va{font-size:30px}.vcard small{color:var(--dim)}
 .visit{display:flex;gap:16px;align-items:center;border-radius:16px;padding:16px;margin-top:10px;color:#fff}.visit .big{font-size:56px}.visit p{color:#eef}
+#boot16{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 40%,#3a281e,#140c08);display:flex;align-items:center;justify-content:center;transition:opacity .5s;pointer-events:none}
+#boot16.out{opacity:0}#boot16 .b{display:flex;flex-direction:column;align-items:center;gap:14px}
+#boot16 .n{font:900 64px/1 Nunito,'Segoe UI',sans-serif;color:#fbf1e1;letter-spacing:.5px}#boot16 .n i{font-style:normal;color:#f39a5c}
+#boot16 .bar{width:220px;height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}#boot16 .bar i{display:block;height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,#f2c14e,#e8743b);animation:bt16 1s ease-in-out infinite}
+@keyframes bt16{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+#boot16 svg{filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
 </style></head>
 <body>
+<div id="boot16"><div class="b"><svg viewBox="0 0 120 120" width="120" height="120"><rect x="34" y="10" width="52" height="100" rx="12" fill="#2b2f36" stroke="#e8743b" stroke-width="5"/><rect x="41" y="20" width="38" height="70" rx="5" fill="#f5ead8"/><circle cx="60" cy="100" r="4" fill="#e8743b"/><circle cx="60" cy="55" r="13" fill="#c0c6cc"/><path d="M53 55h14M60 48v14" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/></svg><div class="n">Phone<i>Logy</i></div><div class="bar"><i></i></div></div></div>
 <div id="stage">
  <canvas id="cv"></canvas>
  <div id="top">
@@ -4874,8 +4881,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '15.9';
+const GAME_VER = '16.0';
 const WHATS_NEW = [
+  ["🚀", "Чистый запуск: первым кадром сразу идёт логотип, без полуготового экрана. Версия для Windows открывает окно, только когда картинка готова", "Clean start: the logo is the very first frame, no half-drawn screen. The Windows app opens its window only when the picture is ready"],
+  ["🎬", "Заставка видна всегда, даже с быстрым стартом", "The splash always shows, even with quick start"],
+  ["☰", "Меню стало понятнее: раздел «Сейчас пригодится» с подсказками, что делать, понятные названия плиток, пояснение к каждому разделу", "A clearer menu: a 'Useful right now' block with what to do next, clear tile names, a line explaining each section"],
+  ["✨", "Плитка «Что нового» показывает только свежие изменения", "The 'What's new' tile shows only the latest changes"],
+  ["📈", "Счётчик FPS в углу: Настройки → Графика и тема", "FPS counter in the corner: Settings → Graphics & theme"],
+  ["🍎", "Сборки для Mac на Apple Silicon (arm64) и Intel (x64)", "Mac builds for Apple Silicon (arm64) and Intel (x64)"],
   ["🌐", "Сайт игры: блок с новым установщиком, свежие цифры в README на 5 языках", "Game site: a new installer block, fresh numbers in the README in 5 languages"],
   ["🗂", "Сайт-портфолио и профиль GitHub: новые цифры (553 устройства, 309 достижений), v15 в таймлайне, без чая", "Portfolio site and GitHub profile: new numbers (553 devices, 309 achievements), v15 in the timeline, no tea"],
   ["🔕", "Старое окно «Что нового в версии 13» больше не всплывает само", "The old “What is new in v13” window no longer pops up by itself"],
@@ -8180,7 +8193,7 @@ function openLook() { const s = G8();
     <div class="calr"><b>🖥 ${tr('Чёткость', 'Resolution')}</b>${sel('res', [['auto', ['Авто', 'Auto']], ['high', ['Высокая', 'High']], ['ultra', ['4K', '4K']]])}</div>
     <div class="calr"><b>✨ ${tr('Частицы', 'Particles')}</b>${sel('fxLvl', [[0, ['Выкл', 'Off']], [1, ['Обычно', 'Normal']], [2, ['Много', 'Lots']]])}</div>
     <div class="calr"><b>🌫 ${tr('Эмбиент улицы', 'Street ambience')}</b><input type="range" min="0" max="1" step=".05" value="${s.amb}" data-gr="amb"></div>
-    <div>${chk('g14', tr('Новая графика v14 (на слабом компьютере можно выключить)', 'New v14 graphics (turn off on a slow computer)'))}${chk('care14', tr('Аккуратный ремонт: шлейфы под стеклом, перегрев батареи, шкала аккуратности', 'Careful repair: ribbons under glass, battery heat, care meter'))}${chk('anim15', tr('Анимации: искры, монетки, вспышка при включении', 'Animations: sparks, coins, power-on flash'))}${chk('lite15', tr('⚡ Лёгкая графика: быстрее на слабом компьютере', '⚡ Light graphics: faster on a slow computer'))}${chk('glare', tr('Блики и свет на устройстве', 'Glare & light on the device'))}${chk('seasons', tr('Времена года в окне', 'Seasons in the window'))}${chk('people', tr('Очередь людей в мастерской', 'People waiting in the shop'))}${chk('adapt', tr('Музыка подстраивается под ситуацию', 'Adaptive music'))}${chk('dj', tr('Ведущий радио между треками', 'Radio host between tracks'))}${chk('voiceStory', tr('Озвучка сюжета и писем', 'Voiced story and letters'))}</div>
+    <div>${chk('g14', tr('Новая графика v14 (на слабом компьютере можно выключить)', 'New v14 graphics (turn off on a slow computer)'))}${chk('care14', tr('Аккуратный ремонт: шлейфы под стеклом, перегрев батареи, шкала аккуратности', 'Careful repair: ribbons under glass, battery heat, care meter'))}${chk('anim15', tr('Анимации: искры, монетки, вспышка при включении', 'Animations: sparks, coins, power-on flash'))}${chk('lite15', tr('⚡ Лёгкая графика: быстрее на слабом компьютере', '⚡ Light graphics: faster on a slow computer'))}${chk('fps16', tr('Показывать FPS в углу', 'Show FPS in the corner'))}${chk('glare', tr('Блики и свет на устройстве', 'Glare & light on the device'))}${chk('seasons', tr('Времена года в окне', 'Seasons in the window'))}${chk('people', tr('Очередь людей в мастерской', 'People waiting in the shop'))}${chk('adapt', tr('Музыка подстраивается под ситуацию', 'Adaptive music'))}${chk('dj', tr('Ведущий радио между треками', 'Radio host between tracks'))}${chk('voiceStory', tr('Озвучка сюжета и писем', 'Voiced story and letters'))}</div>
     <div class="row3"><button class="btn" id="lk3d">🧊 ${tr('3D-вид устройства (V)', '3D device view (V)')}</button><button class="btn" id="lkPh">📸 ${tr('Фоторежим (F2)', 'Photo mode (F2)')}</button></div>`, () => {
     document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { s.gstyle = b.dataset.st; applyStyle(); unlock('gstyle'); save(); openLook(); });
     document.querySelectorAll('[data-gs]').forEach(b => b.onchange = () => { const k = b.dataset.gs; s[k] = k === 'fxLvl' ? +b.value : b.value; if (k === 'res') fit(); save(); });
@@ -12287,6 +12300,67 @@ if (typeof DR10 !== 'undefined') { DR10.x = 56; DR10.y = 476; }
     if (!h || h.type !== 'comp' && h.type !== 'slot' && h.type !== 'hinge') { const need = typeof needGlue === 'function' ? needGlue(ph) : []; const c = need.find(c => inR(p, compRect(ph, c), 24)) || (need.length === 1 ? need[0] : null); if (c) { glueNow86(ph, c.id); return; } }
   } catch (e) {}
   return _ga15.apply(this, arguments); }; }
+
+// ===== v16.0: clean start (boot logo instead of a half-drawn frame), a clearer menu, small comforts =====
+// ---- boot logo: it is the very first frame, then it fades into the splash or straight into the game ----
+function bootOut16(ms) { const b = document.getElementById('boot16'); if (!b || b.dataset.out) return; b.dataset.out = 1; setTimeout(() => { b.classList.add('out'); setTimeout(() => b.remove(), 600); }, ms || 0); }
+if (navigator.webdriver && !location.search.includes('splash')) bootOut16(0);
+{ const _ss16 = showSplash; showSplash = function () { const quick = S && S.set && S.set.quick9; const r = _ss16.apply(this, arguments); bootOut16(quick ? 1000 : 350); return r; }; }
+setTimeout(() => bootOut16(0), 5000);
+
+// ---- menu: names that say what is inside, one line about each section, and a smart first page ----
+const REN16 = {
+  bSet: ['⚙️', 'Основные настройки', 'Main settings', 'Язык, сложность, сохранение', 'Language, difficulty, saving'],
+  bLook: ['🎨', 'Графика и тема', 'Graphics & theme', 'Тема, размер текста, качество, лёгкая графика', 'Theme, text size, quality, light graphics'],
+  bFeel9: ['🪵', 'Свет и поверхность стола', 'Desk light & surface', 'Коврик, дерево или металл, лампа', 'Mat, wood or metal, the lamp'],
+  bCf: ['🧩', 'Сохранения, клавиши, моды', 'Saves, keys & mods', 'Слоты сохранений, свои клавиши, моды', 'Save slots, your own keys, mods'],
+  bEase13: ['🧰', 'Быстрые действия', 'Quick actions', 'Колесо действий, смета, наборы настроек', 'Action wheel, estimate, setting presets'],
+  bWs: ['🏠', 'Мастерская', 'Workshop', 'Комнаты, мебель, ученики, вывеска', 'Rooms, furniture, apprentices, sign', 'W'],
+  bDeco12: ['🖼️', 'Оформление стола', 'Desk decor', 'Узор коврика, рамки, цветок, кот', 'Mat pattern, frames, a plant, the cat'],
+  bDesk15: ['🖥️', 'Мой стол: периферия', 'My desk: peripherals', 'Свои монитор, клавиатура, микрофон дают бонус', 'Your own monitor, keyboard, mic give a bonus'],
+  bLife: ['📈', 'Банк и биржа', 'Bank & stocks', 'Вклады, акции, страховка, оптовые закупки', 'Savings, stocks, insurance, bulk buying', 'L'],
+  bBiz: ['🏢', 'Бизнес', 'Business', 'Филиалы и реклама', 'Branches and ads', 'G'],
+  bProg: ['🏅', 'Трофеи', 'Trophies', 'Трофеи за ремонт и звания', 'Repair trophies and titles', 'R'],
+  bExtra10: ['📅', 'Выходной и события', 'Day off & events', 'Отдохнуть день, события месяца', 'Take a day off, monthly events'],
+  bCozy12: ['🕯️', 'Уютный уголок', 'Cozy corner', 'Перерыв, заметки, письма, звуки комнаты', 'Break, notes, letters, room sounds'],
+  bWn16: ['✨', 'Что нового', "What's new", 'Свежие изменения в игре', 'Latest changes in the game']
+};
+Object.keys(REN16).forEach(k => { if (k === 'bWn16' || MI12[k]) MI12[k] = REN16[k]; });
+const SEC16 = { work: ['Всё для ремонта: детали, свои телефоны, стенд для пайки и диагностика.', 'Everything for repairs: parts, your phones, the soldering bench, diagnostics.'],
+  shop: ['Как выглядит и растёт твоя мастерская, и откуда берутся деньги.', 'How your workshop looks and grows, and where the money comes from.'],
+  story: ['Соседи, сюжет и всё, что ты уже сделал.', 'Neighbours, the story and everything you have done.'],
+  rest: ['Отдохнуть между заказами: мини-игры, радио, браузер, квартира.', 'Rest between jobs: mini-games, radio, browser, your flat.'],
+  prog: ['Награды, задания, древо мастера и игра с друзьями онлайн.', 'Awards, quests, the master tree and playing with friends online.'],
+  set: ['Как игра выглядит, звучит и управляется.', 'How the game looks, sounds and is controlled.'] };
+try { const h = MENU12.find(g => g[0] === 'home'); h[4] = [...h[4].filter(id => id !== 'bTour13'), 'bWn16']; h[2] = ['Главное', 'Start']; h[3] = ['Что сделать сейчас', 'What to do now'];
+  const st = MENU12.find(g => g[0] === 'set'); const order = ['bSet', 'bLook', 'bAtmo13', 'bFeel9', 'bEase13', 'bCf', 'bHelp', 'bFull']; st[4] = [...order.filter(id => st[4].includes(id)), ...st[4].filter(id => !order.includes(id))];
+  const sh = MENU12.find(g => g[0] === 'shop'); const o2 = ['bWs', 'bDeco12', 'bDesk15', 'bCity', 'bBiz', 'bLife', 'bCareer11']; sh[4] = [...o2.filter(id => sh[4].includes(id)), ...sh[4].filter(id => !o2.includes(id))];
+  const pr = MENU12.find(g => g[0] === 'prog'); pr[4] = ['bTree15', ...pr[4].filter(id => id !== 'bTree15')];
+  CORE12.splice(0, CORE12.length, 'bTree15', 'bShop', 'bGuide12', 'bQuests13', 'bJournal', 'bRadio', 'bWs', 'bSet', 'bWn16'); } catch (e) {}
+// hidden button for the "what's new" tile: only the latest changes, not the whole history
+setInterval(() => { const t13 = document.getElementById('bTour13'); if (t13) t13.remove(); const j = document.getElementById('bJournal'); if (j && !document.getElementById('bWn16')) { j.insertAdjacentHTML('beforebegin', '<button class="tb" id="bWn16" title="What\'s new" style="display:none"></button>'); document.getElementById('bWn16').onclick = () => modal(`<h2>✨ ${tr('Что нового', "What's new")} <small>v${GAME_VER}</small></h2><div class="wn">${WHATS_NEW.slice(0, 10).map(w => `<div><span>${w[0]}</span><p>${esc(tr(w[1], w[2]))}</p></div>`).join('')}</div><button class="btn pri" id="wnOk" style="margin-top:14px;width:100%">${tr('Играть', 'Play')}</button>`, () => { $('#wnOk').onclick = closeModal; }); } }, 700);
+// "what to do now": up to 3 tips picked from the game state, each one a click away
+function now16() { const out = [], ph = typeof PH === 'function' ? PH() : null;
+  try { if (typeof T15 === 'function' && typeof pts15 === 'function' && typeof spent15 === 'function') { const t = T15(), free = pts15(mlv15(t.xp).l) - spent15(); if (free > 0) out.push(['bTree15', '🌳', tr('Есть свободные очки навыков: ' + free, 'Free skill points: ' + free)]); } } catch (e) {}
+  try { if (!ph && !S.counter && S.queue && S.queue.length) out.push([null, '👋', tr('Клиент ждёт: позови его справа', 'A customer is waiting: call them on the right')]); } catch (e) {}
+  try { if (ph && typeof needGlue === 'function' && needGlue(ph).length) out.push([null, '🧴', tr('Деталь стоит без клея: возьми клей (0)', 'A part has no glue: take the glue (0)')]); } catch (e) {}
+  try { const C = typeof C12 === 'function' ? C12() : null; if (C && C.mail && C.mail.some(m => m.u)) out.push(['bCozy12', '💌', tr('Новое письмо в уютном уголке', 'A new letter in the cozy corner')]); } catch (e) {}
+  try { if (S.money >= 300 && !(S.p15 && S.p15.desk && Object.keys(S.p15.desk).length)) out.push(['bDesk15', '🖥️', tr('Собери свой стол: он даёт бонус к оплате', 'Build your desk: it adds a pay bonus')]); } catch (e) {}
+  return out.slice(0, 3); }
+{ const _b12 = body12; body12 = function (q) { let h = _b12.apply(this, arguments); if (q && q.trim()) return h; const g = MENU12.find(x => x[0] === TAB12);
+  if (TAB12 === 'home') { const n = now16(); if (n.length) h = `<h3>👉 ${tr('Сейчас пригодится', 'Useful right now')}</h3><div class="now16">${n.map(x => `<button class="nw" ${x[0] ? `data-mn="${x[0]}"` : 'data-close="1"'}><span>${x[1]}</span>${esc(x[2])}</button>`).join('')}</div>` + h; }
+  else if (SEC16[TAB12]) h = `<p class="sec16">${tr(...SEC16[TAB12])}</p>` + h;
+  return h; }; }
+{ const _bd12 = bind12; bind12 = function () { _bd12.apply(this, arguments); document.querySelectorAll('.mn12 [data-close]').forEach(b => b.onclick = () => closeModal()); }; }
+document.head.insertAdjacentHTML('beforeend', `<style>
+.mn12 .sec16{margin:-2px 0 14px;font:600 14px Nunito;color:#6b5a48}
+.now16{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}.now16 .nw{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:14px;padding:12px 16px;background:#fff1d6;box-shadow:0 2px 0 #ecd3a3;font:800 15px Nunito;color:#2b2018;cursor:pointer}
+.now16 .nw:hover{background:#ffe8bd}.now16 .nw span{font-size:22px}
+#fps16{position:fixed;left:8px;bottom:8px;z-index:150;background:rgba(20,12,8,.7);color:#bff0c8;font:800 12px ui-monospace,monospace;padding:3px 8px;border-radius:8px;pointer-events:none}
+</style>`);
+// ---- small comforts ----
+// FPS counter (Settings → Graphics): helps to see whether the game runs smoothly
+(function fps16() { let n = 0, t0 = performance.now(); const step = now => { n++; if (now - t0 >= 1000) { const on = S && S.set && S.set.fps16; let el = document.getElementById('fps16'); if (on && !el) { document.body.insertAdjacentHTML('beforeend', '<div id="fps16"></div>'); el = document.getElementById('fps16'); } if (el) { if (!on) el.remove(); else el.textContent = 'FPS ' + Math.round(n * 1000 / (now - t0)); } n = 0; t0 = now; } requestAnimationFrame(step); }; requestAnimationFrame(step); })();
 
 // ===== MAIN =====
 let lastTs = 0;
