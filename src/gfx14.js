@@ -244,6 +244,7 @@ shield = function (x, y, w, h) {
   X.save(); rr(x + 1.5, y + 1.5, w - 3, h - 3, 2.5); X.clip(); X.globalAlpha = .8; X.fillStyle = g14brushed(); X.fillRect(x, y, w, h); X.globalAlpha = 1; X.restore();
   X.strokeStyle = 'rgba(255,255,255,.7)'; X.lineWidth = 1; X.beginPath(); X.moveTo(x + 2, y + h - 2); X.lineTo(x + 2, y + 2); X.lineTo(x + w - 2, y + 2); X.stroke();
   X.strokeStyle = 'rgba(0,0,0,.35)'; X.beginPath(); X.moveTo(x + w - 1.5, y + 2); X.lineTo(x + w - 1.5, y + h - 1.5); X.lineTo(x + 2, y + h - 1.5); X.stroke();
+  if (w > 50 && h > 30) { X.fillStyle = 'rgba(40,44,50,.4)'; X.font = '700 6px monospace'; X.textAlign = 'left'; X.fillText('RF-' + (Math.abs(Math.round(x * 3 + y * 5)) % 900 + 100) + '  ⏚', x + 5, y + h - 5); }
   if (w > 26 && h > 18) { X.fillStyle = 'rgba(40,44,50,.35)'; for (let yy = y + 6; yy < y + h - 5; yy += 7) for (let xx = x + 6; xx < x + w - 5; xx += 7) { X.beginPath(); X.arc(xx, yy, .9, 0, 7); X.fill(); } }
 };
 // chip: epoxy body, pin-1 dot, laser text, gold leads
@@ -254,6 +255,7 @@ chip = function (x, y, w, h, label) {
   const g = X.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#34363b'); g.addColorStop(.5, '#1b1c20'); g.addColorStop(1, '#101114'); X.fillStyle = g; rr(x, y, w, h, 2); X.fill();
   X.strokeStyle = 'rgba(255,255,255,.12)'; X.lineWidth = .8; rr(x + .5, y + .5, w - 1, h - 1, 2); X.stroke();
   X.fillStyle = 'rgba(255,255,255,.22)'; X.beginPath(); X.arc(x + 3, y + 3, Math.min(1.2, h / 6), 0, 7); X.fill();
+  if (!label && w > 14 && h > 9) { const k = Math.abs(Math.round(x * 7 + y * 13)); label = ['APL1W07', '338S00', 'SDR865', 'K4UBE3', 'TPS6519', 'CS42L83', 'BCM4387', 'SN2600'][k % 8]; }
   if (label && h > 7) { X.fillStyle = 'rgba(220,225,230,.5)'; X.font = `700 ${Math.min(7, h * .45)}px monospace`; X.textAlign = 'left'; X.fillText(label, x + 3, y + h / 2 + 2.5); }
 };
 // connectors: board socket with metal frame, ribbon with a stiffener that lifts when undone
@@ -284,6 +286,8 @@ drawConns = function (ph, P, side) {
       X.fillStyle = 'rgba(255,255,255,.28)'; X.fillRect(r.x + 3, r.y + 2, r.w - 6, 1.2);
       X.restore();
     }
+    const lft = r.x + r.w > P.x + P.w * .78; X.fillStyle = 'rgba(240,240,230,.55)'; X.font = '700 6px monospace'; X.textAlign = lft ? 'right' : 'left';
+    X.fillText(({ battery: 'J-BATT', display: 'J-LCM', camera: 'J-CAM', flex: 'J-FPC', port: 'J-USB', speaker: 'J-SPK', taptic: 'J-HAP' })[cn.link] || ('J' + (cn.id.length * 317 % 9000)), lft ? r.x - 5 : r.x + r.w + 4, r.y + r.h / 2 + 2);
     if (UI.hover && UI.hover.type === 'conn' && UI.hover.id === cn.id) { X.strokeStyle = '#ffd98a'; X.lineWidth = 2; rr(r.x - 5, r.y - 5, r.w + 10, r.h + 10, 4); X.stroke(); }
   }
 };
@@ -327,6 +331,7 @@ DR.flex = function (ph, c, it, P, m) {
   X.strokeStyle = 'rgba(255,205,120,.6)'; X.lineWidth = .7;
   for (let i = 1; i < n; i++) { X.beginPath(); if (vert) { X.moveTo(P.x + P.w * i / n, P.y + 4); X.lineTo(P.x + P.w * i / n, P.y + P.h - 4); } else { X.moveTo(P.x + 4, P.y + P.h * i / n); X.lineTo(P.x + P.w - 4, P.y + P.h * i / n); } X.stroke(); }
   X.fillStyle = 'rgba(255,255,255,.22)'; if (vert) X.fillRect(P.x + 1.5, P.y + 3, 1.2, P.h - 6); else X.fillRect(P.x + 3, P.y + 1.5, P.w - 6, 1.2);
+  X.save(); X.fillStyle = 'rgba(60,30,5,.55)'; X.font = '700 6px monospace'; X.textAlign = 'center'; X.translate(P.x + P.w / 2, P.y + P.h / 2); if (vert) X.rotate(-Math.PI / 2); X.fillText('FPC-' + (ph.seed % 90 + 10) + ' REV.A', 0, 2); X.restore();
   if (it.faults.includes('flex_torn')) { const y = P.y + P.h * .55; X.fillStyle = '#2b2e33'; X.beginPath(); X.moveTo(P.x - 1, y - 3); for (let i = 0; i <= 6; i++) X.lineTo(P.x + P.w * i / 6, y + (i % 2 ? 6 : -2)); X.lineTo(P.x + P.w + 1, y + 10); for (let i = 6; i >= 0; i--) X.lineTo(P.x + P.w * i / 6, y + 9 + (i % 2 ? 4 : -1)); X.closePath(); X.fill(); }
 };
 // small modules: plastic/metal housings with depth
@@ -354,13 +359,23 @@ DR.taptic = function (ph, c, it, P) {
   X.fillStyle = 'rgba(30,32,36,.65)'; X.font = '800 8px monospace'; X.textAlign = 'center'; X.fillText('HAPTIC', P.x + P.w * .41, P.y + P.h / 2 + 3);
   const gg = X.createLinearGradient(0, P.y + P.h / 2 - 4, 0, P.y + P.h / 2 + 4); gg.addColorStop(0, '#f2d58a'); gg.addColorStop(1, '#b8902f'); X.fillStyle = gg; rr(P.x + P.w - 13, P.y + P.h / 2 - 4, 8, 8, 2); X.fill();
 };
+// lens layout of each camera bump, in module coordinates (x, y, radius share)
+const CAMLAY14 = { single: [[.5, .5, .3]], none: [[.5, .5, .26]], dualH: [[.3, .5, .24], [.7, .5, .24]], bar: [[.3, .5, .24], [.7, .5, .24]], dualV: [[.5, .27, .22], [.5, .73, .22]],
+  tripleV: [[.42, .18, .17], [.42, .5, .17], [.42, .82, .17], [.84, .2, .06]], square2: [[.3, .3, .22], [.3, .72, .22], [.76, .26, .08]], diag2: [[.3, .3, .22], [.7, .7, .22], [.76, .26, .08]],
+  square3: [[.28, .27, .2], [.28, .73, .2], [.74, .5, .2], [.76, .17, .07]], square4: [[.3, .3, .2], [.3, .72, .2], [.72, .3, .14], [.72, .72, .14]],
+  dotted: [[.3, .17, .15], [.3, .5, .15], [.3, .83, .15], [.74, .28, .1], [.74, .55, .1]] };
+const CAMTXT14 = ['48MP WIDE  f/1.8', '12MP ULTRA  f/2.2', '12MP TELE  3x', '50MP OIS', '8MP  f/2.0'];
 DR.camera = function (ph, c, it, P, m) {
   if (!G14on()) return DRcam0_14.apply(this, arguments);
   module14(P, '#24262b', 6);
-  const n = ['square3', 'tripleV', 'dotted', 'square4'].includes(m.cam) ? 3 : ['single', 'none'].includes(m.cam) ? 1 : 2;
-  const r = Math.min(P.w, P.h) * (n === 1 ? .3 : .24), vx = P.w > P.h * 1.3;
-  for (let i = 0; i < n; i++) { const x = P.x + (vx ? P.w * (i + .5) / n : P.w * .42), y = P.y + (vx ? P.h * .46 : P.h * (i + .5) / n); const bg = X.createLinearGradient(x - r * 1.3, y - r * 1.3, x + r * 1.3, y + r * 1.3); bg.addColorStop(0, '#5a5e66'); bg.addColorStop(1, '#16171a'); X.fillStyle = bg; rr(x - r * 1.25, y - r * 1.25, r * 2.5, r * 2.5, 4); X.fill(); lens(x, y, r); }
-  const fx = P.x + P.w - 7, fy = P.y + P.h * .35; const fg = X.createLinearGradient(fx, 0, fx + 10, 0); fg.addColorStop(0, '#b8691a'); fg.addColorStop(1, '#e9a34a'); X.fillStyle = fg; X.fillRect(fx, fy, 11, 10);
+  const lay = CAMLAY14[m.cam] || CAMLAY14.dualV, mir = c.side === 'front', s = Math.min(P.w, P.h);
+  lay.forEach(([fx, fy, fr], i) => {
+    const x = P.x + (mir ? 1 - fx : fx) * P.w, y = P.y + fy * P.h, r = fr * s * (lay.length > 2 ? 1.25 : 1);
+    if (fr <= .1) { const g = X.createRadialGradient(x - 1, y - 1, .5, x, y, r); g.addColorStop(0, '#5a5f68'); g.addColorStop(1, '#101114'); X.fillStyle = g; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); return; }
+    const bg = X.createLinearGradient(x - r * 1.3, y - r * 1.3, x + r * 1.3, y + r * 1.3); bg.addColorStop(0, '#5a5e66'); bg.addColorStop(1, '#16171a'); X.fillStyle = bg; rr(x - r * 1.22, y - r * 1.22, r * 2.44, r * 2.44, 4); X.fill(); lens(x, y, r);
+  });
+  if (P.w > 50) { X.fillStyle = 'rgba(230,232,236,.45)'; X.font = `700 ${Math.max(5, P.w / 22)}px monospace`; X.textAlign = mir ? 'right' : 'left'; X.fillText(CAMTXT14[ph.seed % CAMTXT14.length], mir ? P.x + P.w - 4 : P.x + 4, P.y + P.h - 3); }
+  const fx = mir ? P.x - 4 : P.x + P.w - 7, fy = P.y + P.h * .82; const fg = X.createLinearGradient(fx, 0, fx + 10, 0); fg.addColorStop(0, '#b8691a'); fg.addColorStop(1, '#e9a34a'); X.fillStyle = fg; X.fillRect(fx, fy, 11, 8);
 };
 DR.bracket = function (ph, c, it, P) {
   if (!G14on()) return DRbr0_14.apply(this, arguments);

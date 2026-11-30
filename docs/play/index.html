@@ -2319,7 +2319,13 @@ function tplBuild(m) {
       if (/triple|square3|dotted|square4/.test(m.cam)) C0('camera').r[3] = .32;
       if (r() < .35) { const a = C0('speaker'); a.screws = a.screws.slice(0, 2).concat([[.5, .94]]); }
     }
-    if (m.fam === 'fr' && !/^aiFone/.test(m.name) && r() < .5) mirrorT(T);
+    if (m.fam === 'fr') { // v14: the rear camera sits under its bump (top-right seen from the front); display/battery sockets under the bracket below it
+      const cam = C0('camera'), br = C0('bracket'), big = /square3|tripleV|dotted|square4/.test(m.cam);
+      cam.r = [.60, .05, .92, big ? .24 : .22]; cam.screws = [[.63, .07]];
+      const y0 = cam.r[3] + .02; br.r = [.58, y0, .93, y0 + .14]; br.screws = [[.61, y0 + .015], [.90, y0 + .015], [.61, y0 + .125], [.90, y0 + .125]];
+      const P0 = { c_cam: [.86, y0 + .02], c_dsp1: [.70, y0 + .03], c_dsp2: [.80, y0 + .095], c_bat: [.635, y0 + .1] };
+      for (const k of T.conns) if (P0[k.id]) k.p = P0[k.id];
+    }
     if (m.fam === 'lp') {
       C0('battery').r = [.17, .55, .83, .91]; C0('battery').screws = [[.2, .6], [.5, .585], [.8, .6]];
       if (/MakBuk/.test(m.name)) C0('battery').look = 'cells';
@@ -4868,8 +4874,17 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '14.0';
+const GAME_VER = '14.1';
 const WHATS_NEW = [
+  ["📷", "Камера внутри стоит ровно под своим блоком на спинке (у телефонов с открытием спереди — сверху справа), а не посередине", "The camera inside now sits right under its bump on the back (top right on front-opening phones), not in the middle"],
+  ["🔭", "Линзы в модуле камеры расположены так же, как снаружи: в ряд, по диагонали, квадратом", "Lenses in the camera module follow the outside layout: in a row, diagonal, square"],
+  ["🏷", "Маркировки: номера чипов, подписи разъёмов (J-BATT, J-LCM, J-CAM), шлейфы FPC, щиты RF, характеристики камер", "Markings: chip part numbers, connector labels (J-BATT, J-LCM, J-CAM), FPC ribbons, RF shields, camera specs"],
+  ["🟧", "Под одним краем стекла идёт шлейф: зона подсвечена, там медиатор нужно вести медленно, иначе порвёшь", "A ribbon runs under one edge of the glass: the zone is highlighted, go slowly with the pick there or you will tear it"],
+  ["⏱", "У медиатора появилась скорость: шкала у курсора, спешка царапает рамку", "The pick now has speed: a gauge next to the cursor, rushing scratches the frame"],
+  ["🔥", "Если долго греть феном над батареей, она вздуется. Грей края", "Keep the heat gun over the battery too long and it swells. Heat the edges"],
+  ["✨", "Шкала «Аккуратность» для каждого заказа: любая ошибка её снижает", "A Care meter for every job: every mistake lowers it"],
+  ["💰", "Аккуратность от 95% даёт +10% к оплате, ниже 60% клиент замечает следы и снимает звезду", "95% care or more gives +10% pay, below 60% the customer sees repair marks and takes a star"],
+  ["🏆", "Достижения «Ювелир» и «Тише едешь»", "Achievements Jeweler and Slow and steady"],
   ["📱", "У устройств появилась толщина: видно боковину, мягкую тень от лампы и плотную тень под корпусом", "Devices now have thickness: you can see the side wall, a soft lamp shadow and a tight contact shadow"],
   ["🪞", "Матовое стекло на спинке: зерно, мягкий свет сверху слева и отражение окна", "Frosted back glass: fine grain, soft light from the upper left and a window reflection"],
   ["📷", "Настоящие линзы камер: металлическое кольцо, просветлённое стекло с цветными бликами, блок камер с объёмом", "Real camera lenses: metal ring, coated glass with colored glints, camera bumps with depth"],
@@ -11008,6 +11023,7 @@ shield = function (x, y, w, h) {
   X.save(); rr(x + 1.5, y + 1.5, w - 3, h - 3, 2.5); X.clip(); X.globalAlpha = .8; X.fillStyle = g14brushed(); X.fillRect(x, y, w, h); X.globalAlpha = 1; X.restore();
   X.strokeStyle = 'rgba(255,255,255,.7)'; X.lineWidth = 1; X.beginPath(); X.moveTo(x + 2, y + h - 2); X.lineTo(x + 2, y + 2); X.lineTo(x + w - 2, y + 2); X.stroke();
   X.strokeStyle = 'rgba(0,0,0,.35)'; X.beginPath(); X.moveTo(x + w - 1.5, y + 2); X.lineTo(x + w - 1.5, y + h - 1.5); X.lineTo(x + 2, y + h - 1.5); X.stroke();
+  if (w > 50 && h > 30) { X.fillStyle = 'rgba(40,44,50,.4)'; X.font = '700 6px monospace'; X.textAlign = 'left'; X.fillText('RF-' + (Math.abs(Math.round(x * 3 + y * 5)) % 900 + 100) + '  ⏚', x + 5, y + h - 5); }
   if (w > 26 && h > 18) { X.fillStyle = 'rgba(40,44,50,.35)'; for (let yy = y + 6; yy < y + h - 5; yy += 7) for (let xx = x + 6; xx < x + w - 5; xx += 7) { X.beginPath(); X.arc(xx, yy, .9, 0, 7); X.fill(); } }
 };
 // chip: epoxy body, pin-1 dot, laser text, gold leads
@@ -11018,6 +11034,7 @@ chip = function (x, y, w, h, label) {
   const g = X.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#34363b'); g.addColorStop(.5, '#1b1c20'); g.addColorStop(1, '#101114'); X.fillStyle = g; rr(x, y, w, h, 2); X.fill();
   X.strokeStyle = 'rgba(255,255,255,.12)'; X.lineWidth = .8; rr(x + .5, y + .5, w - 1, h - 1, 2); X.stroke();
   X.fillStyle = 'rgba(255,255,255,.22)'; X.beginPath(); X.arc(x + 3, y + 3, Math.min(1.2, h / 6), 0, 7); X.fill();
+  if (!label && w > 14 && h > 9) { const k = Math.abs(Math.round(x * 7 + y * 13)); label = ['APL1W07', '338S00', 'SDR865', 'K4UBE3', 'TPS6519', 'CS42L83', 'BCM4387', 'SN2600'][k % 8]; }
   if (label && h > 7) { X.fillStyle = 'rgba(220,225,230,.5)'; X.font = `700 ${Math.min(7, h * .45)}px monospace`; X.textAlign = 'left'; X.fillText(label, x + 3, y + h / 2 + 2.5); }
 };
 // connectors: board socket with metal frame, ribbon with a stiffener that lifts when undone
@@ -11048,6 +11065,8 @@ drawConns = function (ph, P, side) {
       X.fillStyle = 'rgba(255,255,255,.28)'; X.fillRect(r.x + 3, r.y + 2, r.w - 6, 1.2);
       X.restore();
     }
+    const lft = r.x + r.w > P.x + P.w * .78; X.fillStyle = 'rgba(240,240,230,.55)'; X.font = '700 6px monospace'; X.textAlign = lft ? 'right' : 'left';
+    X.fillText(({ battery: 'J-BATT', display: 'J-LCM', camera: 'J-CAM', flex: 'J-FPC', port: 'J-USB', speaker: 'J-SPK', taptic: 'J-HAP' })[cn.link] || ('J' + (cn.id.length * 317 % 9000)), lft ? r.x - 5 : r.x + r.w + 4, r.y + r.h / 2 + 2);
     if (UI.hover && UI.hover.type === 'conn' && UI.hover.id === cn.id) { X.strokeStyle = '#ffd98a'; X.lineWidth = 2; rr(r.x - 5, r.y - 5, r.w + 10, r.h + 10, 4); X.stroke(); }
   }
 };
@@ -11091,6 +11110,7 @@ DR.flex = function (ph, c, it, P, m) {
   X.strokeStyle = 'rgba(255,205,120,.6)'; X.lineWidth = .7;
   for (let i = 1; i < n; i++) { X.beginPath(); if (vert) { X.moveTo(P.x + P.w * i / n, P.y + 4); X.lineTo(P.x + P.w * i / n, P.y + P.h - 4); } else { X.moveTo(P.x + 4, P.y + P.h * i / n); X.lineTo(P.x + P.w - 4, P.y + P.h * i / n); } X.stroke(); }
   X.fillStyle = 'rgba(255,255,255,.22)'; if (vert) X.fillRect(P.x + 1.5, P.y + 3, 1.2, P.h - 6); else X.fillRect(P.x + 3, P.y + 1.5, P.w - 6, 1.2);
+  X.save(); X.fillStyle = 'rgba(60,30,5,.55)'; X.font = '700 6px monospace'; X.textAlign = 'center'; X.translate(P.x + P.w / 2, P.y + P.h / 2); if (vert) X.rotate(-Math.PI / 2); X.fillText('FPC-' + (ph.seed % 90 + 10) + ' REV.A', 0, 2); X.restore();
   if (it.faults.includes('flex_torn')) { const y = P.y + P.h * .55; X.fillStyle = '#2b2e33'; X.beginPath(); X.moveTo(P.x - 1, y - 3); for (let i = 0; i <= 6; i++) X.lineTo(P.x + P.w * i / 6, y + (i % 2 ? 6 : -2)); X.lineTo(P.x + P.w + 1, y + 10); for (let i = 6; i >= 0; i--) X.lineTo(P.x + P.w * i / 6, y + 9 + (i % 2 ? 4 : -1)); X.closePath(); X.fill(); }
 };
 // small modules: plastic/metal housings with depth
@@ -11118,13 +11138,23 @@ DR.taptic = function (ph, c, it, P) {
   X.fillStyle = 'rgba(30,32,36,.65)'; X.font = '800 8px monospace'; X.textAlign = 'center'; X.fillText('HAPTIC', P.x + P.w * .41, P.y + P.h / 2 + 3);
   const gg = X.createLinearGradient(0, P.y + P.h / 2 - 4, 0, P.y + P.h / 2 + 4); gg.addColorStop(0, '#f2d58a'); gg.addColorStop(1, '#b8902f'); X.fillStyle = gg; rr(P.x + P.w - 13, P.y + P.h / 2 - 4, 8, 8, 2); X.fill();
 };
+// lens layout of each camera bump, in module coordinates (x, y, radius share)
+const CAMLAY14 = { single: [[.5, .5, .3]], none: [[.5, .5, .26]], dualH: [[.3, .5, .24], [.7, .5, .24]], bar: [[.3, .5, .24], [.7, .5, .24]], dualV: [[.5, .27, .22], [.5, .73, .22]],
+  tripleV: [[.42, .18, .17], [.42, .5, .17], [.42, .82, .17], [.84, .2, .06]], square2: [[.3, .3, .22], [.3, .72, .22], [.76, .26, .08]], diag2: [[.3, .3, .22], [.7, .7, .22], [.76, .26, .08]],
+  square3: [[.28, .27, .2], [.28, .73, .2], [.74, .5, .2], [.76, .17, .07]], square4: [[.3, .3, .2], [.3, .72, .2], [.72, .3, .14], [.72, .72, .14]],
+  dotted: [[.3, .17, .15], [.3, .5, .15], [.3, .83, .15], [.74, .28, .1], [.74, .55, .1]] };
+const CAMTXT14 = ['48MP WIDE  f/1.8', '12MP ULTRA  f/2.2', '12MP TELE  3x', '50MP OIS', '8MP  f/2.0'];
 DR.camera = function (ph, c, it, P, m) {
   if (!G14on()) return DRcam0_14.apply(this, arguments);
   module14(P, '#24262b', 6);
-  const n = ['square3', 'tripleV', 'dotted', 'square4'].includes(m.cam) ? 3 : ['single', 'none'].includes(m.cam) ? 1 : 2;
-  const r = Math.min(P.w, P.h) * (n === 1 ? .3 : .24), vx = P.w > P.h * 1.3;
-  for (let i = 0; i < n; i++) { const x = P.x + (vx ? P.w * (i + .5) / n : P.w * .42), y = P.y + (vx ? P.h * .46 : P.h * (i + .5) / n); const bg = X.createLinearGradient(x - r * 1.3, y - r * 1.3, x + r * 1.3, y + r * 1.3); bg.addColorStop(0, '#5a5e66'); bg.addColorStop(1, '#16171a'); X.fillStyle = bg; rr(x - r * 1.25, y - r * 1.25, r * 2.5, r * 2.5, 4); X.fill(); lens(x, y, r); }
-  const fx = P.x + P.w - 7, fy = P.y + P.h * .35; const fg = X.createLinearGradient(fx, 0, fx + 10, 0); fg.addColorStop(0, '#b8691a'); fg.addColorStop(1, '#e9a34a'); X.fillStyle = fg; X.fillRect(fx, fy, 11, 10);
+  const lay = CAMLAY14[m.cam] || CAMLAY14.dualV, mir = c.side === 'front', s = Math.min(P.w, P.h);
+  lay.forEach(([fx, fy, fr], i) => {
+    const x = P.x + (mir ? 1 - fx : fx) * P.w, y = P.y + fy * P.h, r = fr * s * (lay.length > 2 ? 1.25 : 1);
+    if (fr <= .1) { const g = X.createRadialGradient(x - 1, y - 1, .5, x, y, r); g.addColorStop(0, '#5a5f68'); g.addColorStop(1, '#101114'); X.fillStyle = g; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); return; }
+    const bg = X.createLinearGradient(x - r * 1.3, y - r * 1.3, x + r * 1.3, y + r * 1.3); bg.addColorStop(0, '#5a5e66'); bg.addColorStop(1, '#16171a'); X.fillStyle = bg; rr(x - r * 1.22, y - r * 1.22, r * 2.44, r * 2.44, 4); X.fill(); lens(x, y, r);
+  });
+  if (P.w > 50) { X.fillStyle = 'rgba(230,232,236,.45)'; X.font = `700 ${Math.max(5, P.w / 22)}px monospace`; X.textAlign = mir ? 'right' : 'left'; X.fillText(CAMTXT14[ph.seed % CAMTXT14.length], mir ? P.x + P.w - 4 : P.x + 4, P.y + P.h - 3); }
+  const fx = mir ? P.x - 4 : P.x + P.w - 7, fy = P.y + P.h * .82; const fg = X.createLinearGradient(fx, 0, fx + 10, 0); fg.addColorStop(0, '#b8691a'); fg.addColorStop(1, '#e9a34a'); X.fillStyle = fg; X.fillRect(fx, fy, 11, 8);
 };
 DR.bracket = function (ph, c, it, P) {
   if (!G14on()) return DRbr0_14.apply(this, arguments);
@@ -11132,6 +11162,124 @@ DR.bracket = function (ph, c, it, P) {
   const g = X.createLinearGradient(P.x, P.y, P.x + P.w, P.y + P.h); g.addColorStop(0, '#eef0f3'); g.addColorStop(.55, '#b0b6be'); g.addColorStop(1, '#868c94'); X.fillStyle = g; rr(P.x + 1, P.y + 1, P.w - 2, P.h - 2, 4.5); X.fill();
   X.save(); rr(P.x, P.y, P.w, P.h, 5); X.clip(); X.globalAlpha = .8; X.fillStyle = g14brushed(); X.fillRect(P.x, P.y, P.w, P.h); X.restore();
   X.strokeStyle = 'rgba(0,0,0,.18)'; X.lineWidth = 1; X.beginPath(); X.moveTo(P.x + 12, P.y + P.h / 2); X.lineTo(P.x + P.w - 12, P.y + P.h / 2); X.stroke(); X.strokeStyle = 'rgba(255,255,255,.4)'; X.beginPath(); X.moveTo(P.x + 12, P.y + P.h / 2 + 1); X.lineTo(P.x + P.w - 12, P.y + P.h / 2 + 1); X.stroke();
+};
+
+// ===== v14.1 CAREFUL REPAIR: ribbon zones under glued glass, pick speed, battery heat, care score that changes the pay =====
+ACH.push(['care14', 'Ювелир', 'Jeweler', 'Верни 10 устройств с аккуратностью 100%', 'Return 10 devices with 100% care'],
+  ['slow14', 'Тише едешь', 'Slow and steady', 'Пройди медиатором над шлейфом медленно', 'Slide the pick slowly over a ribbon']);
+const C14 = () => { if (!S.c14) S.c14 = { clean: 0, best: 0, total: 0 }; return S.c14; };
+const CARE14 = { spd: 0, lastT: 0, warnT: 0, mist: null, ph: null };
+function care14(ph) { if (ph.care14 == null) ph.care14 = 100; return ph.care14; }
+function careHit14(ph, n, why) { if (!ph) return; ph.care14 = Math.max(0, care14(ph) - n); (ph.careLog14 = ph.careLog14 || []).push(why); }
+// the ribbon of a glued panel runs under one edge segment: find it
+function dangerSeg14(ph, c) {
+  const T = T_(ph); let tx, ty;
+  const cn = T.conns.find(k => k.link === c.id);
+  if (cn) { tx = cn.p[0]; ty = cn.p[1]; }
+  else { const f = T.comps.find(k => k.kind === 'flex' && k.side === c.side) || T.comps.find(k => k.kind === 'plate'); if (!f) return -1; tx = (f.r[0] + f.r[2]) / 2; ty = (f.r[1] + f.r[3]) / 2; }
+  const r = { x: c.r[0], y: c.r[1], w: c.r[2] - c.r[0], h: c.r[3] - c.r[1] }; let best = -1, bd = 1e9;
+  for (let i = 0; i < 12; i++) { const s = segPoint(r, i), d = Math.hypot(s.x - tx, (s.y - ty) * .7); if (d < bd) { bd = d; best = i; } }
+  return best;
+}
+// pick: speed matters. Fast over the ribbon edge tears it; fast anywhere scratches the frame
+const _pryMove14 = pryMove;
+pryMove = function (p, d) {
+  const now = performance.now(), dt = Math.max(8, now - (CARE14.lastT || now - 16)); CARE14.lastT = now;
+  CARE14.spd = CARE14.spd * .7 + (d / dt) * .3;
+  const ph = PH();
+  if (ph && UI.screen === 'game') {
+    const P = phoneRect(ph);
+    for (const c of T_(ph).comps) {
+      if (c.side !== ph.side || c.glue !== 'pry' || !installed(ph, c.id)) continue;
+      const sl = ph.slots[c.id]; if (!sl.gap || sl.free) continue;
+      const i = dangerSeg14(ph, c); if (i < 0 || sl.pry[i] >= 1) continue;
+      const r = compRect(ph, c, P), s = segPoint(r, i), horiz = i < 3 || (i >= 6 && i < 9), segLen = horiz ? r.w / 3 : r.h / 3;
+      const near = horiz ? Math.abs(p.y - s.y) < 22 && Math.abs(p.x - s.x) < segLen / 2 : Math.abs(p.x - s.x) < 22 && Math.abs(p.y - s.y) < segLen / 2;
+      if (!near) continue;
+      if (CARE14.spd > 1.15 && !sl._tore14) {
+        if (R() < .5) { sl._tore14 = 1; const T = T_(ph); let it = null, f = null;
+          if (c.kind === 'display') { it = itemOf(ph, c.id); f = 'screen_lines'; }
+          else { const fc = T.comps.find(k => k.kind === 'flex' && installed(ph, k.id)); if (fc) { it = itemOf(ph, fc.id); f = 'flex_torn'; } }
+          SFX.crack(); fxSpark(UI.mouse.x, UI.mouse.y, '#ffb36b', 10); S.stats.mistakes = (S.stats.mistakes || 0) + 1;
+          if (it && f && FAULTS[f] && !it.faults.includes(f)) { it.faults.push(f); toast(tr('Ой! Медиатор зацепил шлейф под краем — ', 'Oops! The pick caught the ribbon under the edge — ') + L(FAULTS[f].sym).toLowerCase() + tr('. Над шлейфом веди медленно.', '. Go slowly over the ribbon.')); }
+          else toast(tr('Медиатор задел шлейф, но повезло. Над оранжевой зоной — медленно!', 'The pick touched the ribbon, lucky this time. Go slowly over the orange zone!'));
+        } else if (now - CARE14.warnT > 1500) { CARE14.warnT = now; toast(tr('Тише! Под этим краем шлейф', 'Easy! There is a ribbon under this edge')); SFX.nope(); }
+      } else if (CARE14.spd < .6 && sl.pry[i] > .9 && !sl._slow14) { sl._slow14 = 1; unlock('slow14'); }
+    }
+    if (CARE14.spd > 1.9 && R() < .04 * Math.min(3, d / 10)) {
+      const near = T_(ph).comps.some(c => c.side === ph.side && c.glue === 'pry' && installed(ph, c.id) && ph.slots[c.id].gap && !ph.slots[c.id].free);
+      if (near) { (ph.scr14 = ph.scr14 || []).push({ x: clamp((p.x - P.x) / P.w, 0, 1), y: clamp((p.y - P.y) / P.h, 0, 1), a: R() * 3.14, l: 6 + R() * 10 }); careHit14(ph, 4, 'scratch'); if (now - CARE14.warnT > 2500) { CARE14.warnT = now; toast(tr('Медиатор соскользнул и поцарапал рамку. Не спеши.', 'The pick slipped and scratched the frame. Take it slow.')); } }
+    }
+  }
+  return _pryMove14.apply(this, arguments);
+};
+// heat gun over the battery: battery swells if you keep it there
+const _tickHeat14 = tickHeat;
+tickHeat = function (dt) {
+  _tickHeat14.apply(this, arguments);
+  const ph = PH(); if (!ph) return;
+  const sl = ph.slots.battery, bc = T_(ph).comps.find(c => c.id === 'battery');
+  ph.batHeat14 = Math.max(0, (ph.batHeat14 || 0) - dt * .6);
+  if (!bc || !installed(ph, 'battery') || UI.tool !== 'heat' || !UI.mouse.down) return;
+  const p = UI.pm || UI.mouse, gt = glueTarget(ph, p); if (!gt || gt.side !== bc.side || gt.id === 'battery') return;
+  if (!inR(p, compRect(ph, bc))) return;
+  ph.batHeat14 += dt * 1.6;
+  if (ph.batHeat14 > 2.5 && !ph._bw14) { ph._bw14 = 1; toast(tr('Под этим местом батарея! Грей края, а не середину.', 'The battery is right under here! Heat the edges, not the middle.')); SFX.nope(); }
+  if (ph.batHeat14 > 6) { ph.batHeat14 = 0; ph._bw14 = 0; const it = itemOf(ph, 'battery'); if (it && FAULTS.bat_swollen && !it.faults.includes('bat_swollen')) { it.faults.push('bat_swollen'); S.stats.mistakes = (S.stats.mistakes || 0) + 1; toast(tr('Перегрел батарею — она вздулась. Теперь её только менять.', 'You overheated the battery and it swelled. It must be replaced now.')); fxSpark(UI.mouse.x, UI.mouse.y, '#ff8a5c', 12); SFX.crack(); } }
+};
+// every mistake on the active device costs care (cracks, sparks, overheating, torn tabs and ribbons)
+function tickCare14() {
+  const ph = UI.screen === 'game' ? PH() : null, m = (S && S.stats && S.stats.mistakes) || 0;
+  if (ph !== CARE14.ph) { CARE14.ph = ph; CARE14.mist = m; return; }
+  if (ph && CARE14.mist != null && m > CARE14.mist) careHit14(ph, 22 * (m - CARE14.mist), 'mistake');
+  CARE14.mist = m;
+}
+// pay: clean work earns a bonus, sloppy work costs a star
+{ const _ojr14 = onJobReturn; onJobReturn = function (c, ph, res) {
+  const r = _ojr14.apply(this, arguments);
+  try { if (ph && res && !c.tut) { const k = care14(ph), C = C14(); C.total++;
+    if (k >= 95) { const b = Math.round((c.price || 0) * .1); res.tip = (res.tip || 0) + b; C.clean++; C.best = Math.max(C.best, C.clean); res.notes && res.notes.push(tr('Аккуратная работа: +', 'Clean work: +') + money(b)); if (k === 100) { C.perfect = (C.perfect || 0) + 1; if (C.perfect >= 10) unlock('care14'); } }
+    else { C.clean = 0; if (k < 60) { res.stars = Math.max(1, (res.stars || 1) - 1); res.notes && res.notes.push(tr('Клиент заметил следы ремонта (аккуратность ', 'The customer saw repair marks (care ') + k + '%)'); } } } } catch (e) {}
+  return r; }; }
+// ---- drawing: ribbon zone, frame scratches, pick speed, care pill ----
+const _drawPhone14 = drawPhone;
+drawPhone = function (ph) {
+  _drawPhone14.apply(this, arguments);
+  if (!ph || UI.screen !== 'game') return;
+  const P = phoneRect(ph);
+  if (ph.scr14 && ph.scr14.length) { X.save(); X.lineCap = 'round'; for (const s of ph.scr14) { const x = P.x + s.x * P.w, y = P.y + s.y * P.h; X.strokeStyle = 'rgba(255,255,255,.55)'; X.lineWidth = 1; X.beginPath(); X.moveTo(x, y); X.lineTo(x + Math.cos(s.a) * s.l, y + Math.sin(s.a) * s.l); X.stroke(); X.strokeStyle = 'rgba(0,0,0,.25)'; X.beginPath(); X.moveTo(x + .8, y + .8); X.lineTo(x + .8 + Math.cos(s.a) * s.l, y + .8 + Math.sin(s.a) * s.l); X.stroke(); } X.restore(); }
+  for (const c of T_(ph).comps) {
+    if (c.side !== ph.side || c.glue !== 'pry' || !installed(ph, c.id)) continue;
+    const sl = ph.slots[c.id]; if (!sl.gap || sl.free) continue;
+    const i = dangerSeg14(ph, c); if (i < 0 || sl.pry[i] >= 1) continue;
+    const r = compRect(ph, c, P), s = segPoint(r, i), horiz = i < 3 || (i >= 6 && i < 9), L0 = (horiz ? r.w : r.h) / 3;
+    const pulse = .55 + .25 * Math.sin(tNow / 250);
+    X.save(); X.translate(s.x, s.y); X.rotate(horiz ? 0 : Math.PI / 2);
+    X.fillStyle = `rgba(255,150,60,${pulse * .45})`; rr(-L0 / 2, -6, L0, 12, 6); X.fill();
+    X.strokeStyle = `rgba(255,170,90,${pulse})`; X.lineWidth = 1.5; X.setLineDash([5, 4]); rr(-L0 / 2, -6, L0, 12, 6); X.stroke(); X.setLineDash([]);
+    X.restore();
+    { const tx = tr('шлейф — медленно', 'ribbon — slowly'); X.font = '800 10px Nunito'; X.textAlign = 'center'; const lx = s.x + (horiz ? 0 : (s.x > P.x + P.w / 2 ? -52 : 52)), ly = s.y + (horiz ? (s.y > P.y + P.h / 2 ? -14 : 22) : 4); const tw = X.measureText(tx).width + 14; X.fillStyle = 'rgba(40,24,10,.75)'; rr(lx - tw / 2, ly - 11, tw, 16, 8); X.fill(); X.fillStyle = '#ffd7a8'; X.fillText(tx, lx, ly + 1); }
+  }
+  if (ph.batHeat14 > .3 && installed(ph, 'battery')) { const bc = T_(ph).comps.find(c => c.id === 'battery'); if (bc && bc.side === ph.side) { const b = compRect(ph, bc, P), a = Math.min(1, ph.batHeat14 / 6); X.save(); X.shadowColor = `rgba(255,90,40,${a})`; X.shadowBlur = 18; X.strokeStyle = `rgba(255,${Math.round(170 - a * 120)},60,${.4 + a * .5})`; X.lineWidth = 3; rr(b.x, b.y, b.w, b.h, 8); X.stroke(); X.restore(); } }
+};
+const _drawCursor14 = drawCursor;
+drawCursor = function () {
+  _drawCursor14.apply(this, arguments);
+  try { tickCare14(); } catch (e) {}
+  if (UI.screen !== 'game') return;
+  const ph = PH();
+  if (ph && UI.tool === 'pick' && UI.mouse.down && T_(ph).comps.some(c => c.glue === 'pry' && ph.slots[c.id] && ph.slots[c.id].gap && !ph.slots[c.id].free)) {
+    const v = clamp(CARE14.spd / 2, 0, 1), x = UI.mouse.x + 26, y = UI.mouse.y - 26;
+    X.save(); X.lineCap = 'round'; X.lineWidth = 5; X.strokeStyle = 'rgba(0,0,0,.35)'; X.beginPath(); X.arc(x, y, 14, Math.PI * .75, Math.PI * 2.25); X.stroke();
+    X.strokeStyle = v < .55 ? '#6ccf8a' : v < .9 ? '#f2c14e' : '#ef6a4c'; X.beginPath(); X.arc(x, y, 14, Math.PI * .75, Math.PI * (.75 + 1.5 * v)); X.stroke(); X.restore();
+  }
+  if (!ph || !S.counter || S.counter.phone !== ph.uid || S.counter.tut) return;
+  const k = care14(ph), P0 = phoneRect(ph), x = Math.min(740, P0.x + P0.w + 24), y = 140, w = 194, h = 26;
+  X.save(); X.fillStyle = 'rgba(28,22,16,.62)'; rr(x, y, w, h, 13); X.fill();
+  X.fillStyle = 'rgba(255,255,255,.12)'; rr(x + 120, y + 9, 64, 8, 4); X.fill();
+  X.fillStyle = k >= 95 ? '#6ccf8a' : k >= 60 ? '#f2c14e' : '#ef6a4c'; rr(x + 120, y + 9, 64 * k / 100, 8, 4); X.fill();
+  X.fillStyle = '#f6efe3'; X.font = '800 11.5px Nunito'; X.textAlign = 'left'; X.fillText(tr('Аккуратность ', 'Care ') + k + '%', x + 12, y + 17.5);
+  X.restore();
 };
 
 // ===== MAIN =====

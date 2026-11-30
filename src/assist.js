@@ -76,8 +76,17 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '14.0';
+const GAME_VER = '14.1';
 const WHATS_NEW = [
+  ["📷", "Камера внутри стоит ровно под своим блоком на спинке (у телефонов с открытием спереди — сверху справа), а не посередине", "The camera inside now sits right under its bump on the back (top right on front-opening phones), not in the middle"],
+  ["🔭", "Линзы в модуле камеры расположены так же, как снаружи: в ряд, по диагонали, квадратом", "Lenses in the camera module follow the outside layout: in a row, diagonal, square"],
+  ["🏷", "Маркировки: номера чипов, подписи разъёмов (J-BATT, J-LCM, J-CAM), шлейфы FPC, щиты RF, характеристики камер", "Markings: chip part numbers, connector labels (J-BATT, J-LCM, J-CAM), FPC ribbons, RF shields, camera specs"],
+  ["🟧", "Под одним краем стекла идёт шлейф: зона подсвечена, там медиатор нужно вести медленно, иначе порвёшь", "A ribbon runs under one edge of the glass: the zone is highlighted, go slowly with the pick there or you will tear it"],
+  ["⏱", "У медиатора появилась скорость: шкала у курсора, спешка царапает рамку", "The pick now has speed: a gauge next to the cursor, rushing scratches the frame"],
+  ["🔥", "Если долго греть феном над батареей, она вздуется. Грей края", "Keep the heat gun over the battery too long and it swells. Heat the edges"],
+  ["✨", "Шкала «Аккуратность» для каждого заказа: любая ошибка её снижает", "A Care meter for every job: every mistake lowers it"],
+  ["💰", "Аккуратность от 95% даёт +10% к оплате, ниже 60% клиент замечает следы и снимает звезду", "95% care or more gives +10% pay, below 60% the customer sees repair marks and takes a star"],
+  ["🏆", "Достижения «Ювелир» и «Тише едешь»", "Achievements Jeweler and Slow and steady"],
   ["📱", "У устройств появилась толщина: видно боковину, мягкую тень от лампы и плотную тень под корпусом", "Devices now have thickness: you can see the side wall, a soft lamp shadow and a tight contact shadow"],
   ["🪞", "Матовое стекло на спинке: зерно, мягкий свет сверху слева и отражение окна", "Frosted back glass: fine grain, soft light from the upper left and a window reflection"],
   ["📷", "Настоящие линзы камер: металлическое кольцо, просветлённое стекло с цветными бликами, блок камер с объёмом", "Real camera lenses: metal ring, coated glass with colored glints, camera bumps with depth"],

@@ -175,7 +175,13 @@ function tplBuild(m) {
       if (/triple|square3|dotted|square4/.test(m.cam)) C0('camera').r[3] = .32;
       if (r() < .35) { const a = C0('speaker'); a.screws = a.screws.slice(0, 2).concat([[.5, .94]]); }
     }
-    if (m.fam === 'fr' && !/^aiFone/.test(m.name) && r() < .5) mirrorT(T);
+    if (m.fam === 'fr') { // v14: the rear camera sits under its bump (top-right seen from the front); display/battery sockets under the bracket below it
+      const cam = C0('camera'), br = C0('bracket'), big = /square3|tripleV|dotted|square4/.test(m.cam);
+      cam.r = [.60, .05, .92, big ? .24 : .22]; cam.screws = [[.63, .07]];
+      const y0 = cam.r[3] + .02; br.r = [.58, y0, .93, y0 + .14]; br.screws = [[.61, y0 + .015], [.90, y0 + .015], [.61, y0 + .125], [.90, y0 + .125]];
+      const P0 = { c_cam: [.86, y0 + .02], c_dsp1: [.70, y0 + .03], c_dsp2: [.80, y0 + .095], c_bat: [.635, y0 + .1] };
+      for (const k of T.conns) if (P0[k.id]) k.p = P0[k.id];
+    }
     if (m.fam === 'lp') {
       C0('battery').r = [.17, .55, .83, .91]; C0('battery').screws = [[.2, .6], [.5, .585], [.8, .6]];
       if (/MakBuk/.test(m.name)) C0('battery').look = 'cells';
