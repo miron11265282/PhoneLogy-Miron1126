@@ -76,8 +76,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '15.3';
+const GAME_VER = '15.4';
 const WHATS_NEW = [
+  ["🎻", "24 новые песни на живых инструментах — на радио теперь 58 песен, 45 минут новой музыки", "24 new songs on real instruments: the radio now has 58 songs, 45 minutes of new music"],
+  ["🎷", "Новые голоса: виолончель, аккордеон, флейта, саксофон, труба с сурдиной, кларнет, гобой, вибрафон, маримба", "New voices: cello, accordion, flute, sax, muted trumpet, clarinet, oboe, vibraphone, marimba"],
+  ["🪕", "И ещё: губная гармошка, банджо, челеста, калимба, стил-пэн и японское кото", "And more: harmonica, banjo, celesta, kalimba, steel pan and the Japanese koto"],
+  ["🎧", "Два новых жанра на радио: «Струнные и духовые» и «Со всего мира», значок v15 у новых песен", "Two new radio genres: Strings & winds and World, with a v15 badge on new songs"],
+  ["🌐", "Все 58 песен можно послушать на сайте игры", "All 58 songs can be played on the game site"],
+  ["🏆", "Новое достижение «Меломан»", "New achievement: Music lover"],
   ["🚀", "12 видов новой техники: голофоны, сворачиваемые телефоны, смарт-очки и кольца, робопсы, 3D-принтеры, мини-аркады, портативные консоли, спутниковые телефоны, ИИ-значки, перчатки с отдачей и умные зеркала", "12 new tech types: hologram phones, rollables, smart glasses and rings, robot dogs, 3D printers, mini arcades, handhelds, satellite phones, AI pins, haptic gloves and smart mirrors"],
   ["✨", "27 моделей с живой анимацией: голограмма вращается, экран разворачивается, робопёс шевелит лапами и хвостом, сопло принтера ездит и печатает слои, аркада мигает «INSERT COIN»", "27 models with live animation: a spinning hologram, an unrolling screen, a robot dog wagging legs and tail, a printer nozzle laying layers, an arcade blinking INSERT COIN"],
   ["🧩", "4 новые детали и 8 поломок: голопроектор, мотор рулона, сервопривод, экструдер", "4 new parts and 8 faults: hologram emitter, roll motor, servo, extruder"],

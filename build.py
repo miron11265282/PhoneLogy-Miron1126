@@ -1,5 +1,5 @@
 import re, json, shutil, os, zipfile
-order=['data','engine','content','social','draw','draw2','variants','gadgets','icons','portrait','input','audio','hack','ui','extra','people','phoneos','phoneos2','assist','bench','city','ui6','gfx','online','workshop','story','comfort','life','rest','mobile','repair2','people2','biz8','gfx8','modes8','prog8','credits8','ui86','feel9','icons9','content9','devices11','master9','comfort9','remind9','repair10','help10','feel10','customers10','workshop10','story10','games10','progress10','extra10','ui11','repair11','career11','story11','coop11','polish11','ui12','cozy12','work12','menu12','deco12','ease12','fix12','plan12','ui13','dev13','town13','tales13','fun13','quests13','atmo13','ease13','friends13','polish13','radio13','gfx14','care14','psu14','periph15','projects15','tree15','tech15','main']
+order=['data','engine','content','social','draw','draw2','variants','gadgets','icons','portrait','input','audio','hack','ui','extra','people','phoneos','phoneos2','assist','bench','city','ui6','gfx','online','workshop','story','comfort','life','rest','mobile','repair2','people2','biz8','gfx8','modes8','prog8','credits8','ui86','feel9','icons9','content9','devices11','master9','comfort9','remind9','repair10','help10','feel10','customers10','workshop10','story10','games10','progress10','extra10','ui11','repair11','career11','story11','coop11','polish11','ui12','cozy12','work12','menu12','deco12','ease12','fix12','plan12','ui13','dev13','town13','tales13','fun13','quests13','atmo13','ease13','friends13','polish13','radio13','gfx14','care14','psu14','periph15','projects15','tree15','tech15','radio15','main']
 js='\n'.join(open(f'src/{n}.js').read() for n in order)
 html=open('src/shell.html').read()
 fonts=open('fonts/fonts.css').read()
@@ -15,7 +15,7 @@ sw="""const C='phonelogy-v9';const F=['./','./index.html','./manifest.webmanifes
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;const html=e.request.mode==='navigate'||u.pathname.endsWith('.html')||u.pathname.endsWith('/');if(html){e.respondWith(fetch(e.request).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp));return n;}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))));return;}e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp));return n;})));});
-""" % ','.join("'./music/%s'"%t for t in tracks if not t.startswith('r13-'))
+""" % ','.join("'./music/%s'"%t for t in tracks if not t.startswith(('r13-','r15-')))
 open('out/sw.js','w').write(sw)
 readme="""PhoneLogy — уютная мастерская по ремонту телефонов (Miron1126PhoneLogy)
 =====================================================================
