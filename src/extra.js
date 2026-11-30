@@ -23,7 +23,7 @@ function goFull() { const el = document.documentElement; try { if (!document.ful
 function toggleFull() { try { if (document.fullscreenElement) document.exitFullscreen(); else goFull(); } catch (e) {} }
 
 // ---------- workshop name ----------
-const NAME_IDEAS = [['Мастерская Буси', "Busya's Workshop"], ['Винтик и Шпунтик', 'Nuts & Bolts'], ['Тёплый паяльник', 'Warm Iron'], ['Добрый винт', 'Kind Screw'], ['Кот и отвёртка', 'Cat & Screwdriver'], ['Ламповая починка', 'Lamp-lit Repairs'], ['Чай и платы', 'Tea & Boards'], ['Вторая жизнь', 'Second Life'], ['Уголок Мирона', "Miron's Corner"], ['Мастерская под лампой', 'Under the Lamp']];
+const NAME_IDEAS = [['Мастерская Буси', "Busya's Workshop"], ['Винтик и Шпунтик', 'Nuts & Bolts'], ['Тёплый паяльник', 'Warm Iron'], ['Добрый винт', 'Kind Screw'], ['Кот и отвёртка', 'Cat & Screwdriver'], ['Ламповая починка', 'Lamp-lit Repairs'], ['Паяльник и платы', 'Solder & Boards'], ['Вторая жизнь', 'Second Life'], ['Уголок Мирона', "Miron's Corner"], ['Мастерская под лампой', 'Under the Lamp']];
 function askWorkshopName(after) {
   const idea = pick(NAME_IDEAS);
   modal(`<h2>${svgUI('shelf', 26)} ${tr('Как назовёшь мастерскую?', 'Name your workshop')}</h2>

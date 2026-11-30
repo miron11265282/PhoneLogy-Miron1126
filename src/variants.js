@@ -12,7 +12,7 @@ Object.assign(KINDS, {
   pipe: { ru: 'Тепловая трубка', en: 'Heat pipe', price: 19 },
 });
 Object.assign(FAULTS, {
-  keypad_dirty: { part: 'keypad', fix: 'clean', vis: 'open', labor: 15, sym: { ru: 'Кнопки западают', en: 'Sticky keys' }, say: [{ ru: 'Кнопки залипают, пролил(а) сладкий чай.', en: 'The keys stick, I spilled sweet tea.' }, { ru: 'Половина кнопок не нажимается.', en: 'Half of the keys do not press.' }] },
+  keypad_dirty: { part: 'keypad', fix: 'clean', vis: 'open', labor: 15, sym: { ru: 'Кнопки западают', en: 'Sticky keys' }, say: [{ ru: 'Кнопки залипают, пролил(а) сладкую газировку.', en: 'The keys stick, I spilled sweet soda.' }, { ru: 'Половина кнопок не нажимается.', en: 'Half of the keys do not press.' }] },
   no_signal: { part: 'antenna', fix: 'replace', vis: 'power', labor: 20, sym: { ru: 'Нет сети', en: 'No signal' }, say: [{ ru: 'Палочки сети пропали совсем.', en: 'The signal bars are gone.' }] },
   hinge_flex: { part: 'hinge', fix: 'replace', vis: 'power', labor: 40, sym: { ru: 'Гаснет экран при открытии', en: 'Screen dies when opened' }, say: [{ ru: 'Открываю — экран мигает и гаснет.', en: 'When I open it, the screen flickers and dies.' }] },
   wheel_dead: { part: 'wheel', fix: 'replace', vis: 'power', labor: 25, sym: { ru: 'Колесо не крутится', en: 'Wheel does not respond' }, say: [{ ru: 'Кручу колесо — а песни не листаются.', en: 'I spin the wheel and the songs do not scroll.' }] },

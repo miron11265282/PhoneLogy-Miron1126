@@ -7,7 +7,7 @@ const R15 = [
   { id: 'r15_5', ru: 'Флейта и дождь', en: 'Flute and Rain', src: 'music/r15-flute-and-rain.mp3', g: 'calm' },
   { id: 'r15_6', ru: 'Полуночный саксофон', en: 'Midnight Sax', src: 'music/r15-midnight-sax.mp3', g: 'jazz' },
   { id: 'r15_7', ru: 'Труба с сурдиной', en: 'Muted Trumpet', src: 'music/r15-muted-trumpet.mp3', g: 'jazz' },
-  { id: 'r15_8', ru: 'Кларнет и чай', en: 'Clarinet and Tea', src: 'music/r15-clarinet-tea.mp3', g: 'calm' },
+  { id: 'r15_8', ru: 'Кларнет у окна', en: 'Clarinet by the Window', src: 'music/r15-clarinet-window.mp3', g: 'calm' },
   { id: 'r15_9', ru: 'Точки вибрафона', en: 'Vibraphone Dots', src: 'music/r15-vibraphone-dots.mp3', g: 'lounge' },
   { id: 'r15_10', ru: 'Рынок маримбы', en: 'Marimba Market', src: 'music/r15-marimba-market.mp3', g: 'world' },
   { id: 'r15_11', ru: 'Утро гобоя', en: 'Oboe Morning', src: 'music/r15-oboe-morning.mp3', g: 'strings' },

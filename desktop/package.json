@@ -1,7 +1,7 @@
 {
   "name": "phonelogy",
   "productName": "PhoneLogy",
-  "version": "15.7.0",
+  "version": "15.8.0",
   "description": "PhoneLogy — cozy phone repair workshop",
   "author": "Miron1126",
   "main": "main.js",
@@ -26,7 +26,7 @@
       "buildResources": "build"
     },
     "win": {
-      "icon": "build/icon.png",
+      "icon": "build/icon.ico",
       "target": [
         "nsis",
         "portable"
@@ -38,7 +38,23 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "PhoneLogy",
-      "artifactName": "PhoneLogy-Setup.exe"
+      "artifactName": "PhoneLogy-Setup.exe",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/installerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "license": "build/license.txt",
+      "installerLanguages": [
+        "ru_RU",
+        "en_US"
+      ],
+      "language": "1049",
+      "runAfterFinish": true,
+      "menuCategory": false,
+      "deleteAppDataOnUninstall": false,
+      "uninstallDisplayName": "PhoneLogy"
     },
     "portable": {
       "artifactName": "PhoneLogy-Portable.exe"

@@ -21,7 +21,7 @@ SONGS3 = {
    A=['Bbm7', 'Eb7', 'Abmaj7', 'Dbmaj7', 'Gbmaj7', 'Cm7', 'F7', 'Bbm7'], B=['Ebm7', 'Ab7', 'Dbmaj7', 'Gbmaj7', 'Cm7', 'F7', 'Bbm7', 'F7']),
  'r15-muted-trumpet': G(t=('Труба с сурдиной', 'Muted Trumpet'), g='jazz', bpm=96, m=4, swing=.15, key='F', mode='maj', style='jazz', feel='swing', prog={1: 0, 2: 59, 3: 32}, drums='kit',
    A=['Fmaj7', 'D7', 'Gm7', 'C7', 'Am7', 'D7', 'Gm7', 'C7'], B=['Bbmaj7', 'Bbm7', 'Am7', 'D7', 'Gm7', 'C7', 'Fmaj7', 'C7']),
- 'r15-clarinet-tea': G(t=('Кларнет и чай', 'Clarinet and Tea'), g='calm', bpm=84, m=4, key='Eb', mode='maj', style='piano', feel='walk', prog={1: 0, 2: 71, 3: 32, 4: 48},
+ 'r15-clarinet-window': G(t=('Кларнет и чай', 'Clarinet and Tea'), g='calm', bpm=84, m=4, key='Eb', mode='maj', style='piano', feel='walk', prog={1: 0, 2: 71, 3: 32, 4: 48},
    A=['Eb', 'Cm', 'Ab', 'Bb', 'Eb', 'Gm', 'Ab', 'Bb'], B=['Ab', 'Bb', 'Gm', 'Cm', 'Fm', 'Bb', 'Eb', 'Bb']),
  'r15-vibraphone-dots': G(t=('Точки вибрафона', 'Vibraphone Dots'), g='lounge', bpm=100, m=4, key='D', mode='dor', style='rhodes', feel='dance', prog={1: 11, 2: 11, 3: 33}, drums='kit',
    A=['Dm7', 'G7', 'Dm7', 'G7', 'Bbmaj7', 'A7', 'Dm7', 'A7'], B=['Gm7', 'C7', 'Fmaj7', 'Bbmaj7', 'Em7', 'A7', 'Dm7', 'A7']),

@@ -76,8 +76,11 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '15.7';
+const GAME_VER = '15.8';
 const WHATS_NEW = [
+  ["🎁", "Новый установщик для Windows: своя картинка сбоку, шапка, иконка, приветствие на русском, игра запускается сразу после установки", "New Windows installer: custom side art, header, icon, Russian welcome text, the game starts right after install"],
+  ["🧘", "Всё про чай убрано: вместо чайной паузы — короткий перерыв (потянуться, пройтись, посмотреть в окно)", "Everything about tea is gone: the tea break is now a short break (stretch, walk, look out the window)"],
+  ["📝", "Реплики клиентов, отзывы, новости, советы и названия песен переписаны без чая", "Customer lines, reviews, news, tips and song titles rewritten without tea"],
   ["⚡", "Корпус и детали устройства кэшируются картинкой — разборка рисуется в 2–4 раза быстрее", "The device frame and parts are cached as bitmaps: disassembly draws 2-4x faster"],
   ["🖥", "На 2K и 4K экранах холст больше не раздувается: качество то же, нагрузка меньше", "On 2K/4K screens the canvas no longer balloons: same look, less load"],
   ["✨", "Пульсирующие кнопки больше не перерисовывают всю верхнюю панель каждый кадр", "Pulsing buttons no longer repaint the whole top bar every frame"],
@@ -551,7 +554,7 @@ const WHATS_NEW = [
   ["⭐", "Раздел «Главное»: основное, недавнее и избранное", "Start page: essentials, recent and favourites"],
   ["☆", "Любую плитку можно закрепить звёздочкой в избранное", "Pin any tile to favourites with a star"],
   ["🕘", "Недавно открытое показывается первым", "Recently opened comes first"],
-  ["🔍", "Поиск ищет и по названию, и по описанию (например «чай» или «пайка»)", "Search looks at names and descriptions"],
+  ["🔍", "Поиск ищет и по названию, и по описанию (например «радио» или «пайка»)", "Search looks at names and descriptions"],
   ["⏎", "Enter открывает первую найденную плитку", "Enter opens the first result"],
   ["↕️", "Стрелки ↑ ↓ переключают разделы, Esc закрывает", "↑ ↓ switch sections, Esc closes"],
   ["💾", "Меню помнит последний открытый раздел", "The menu remembers your last section"],
@@ -582,8 +585,8 @@ const WHATS_NEW = [
   ["📋", "Новая плитка меню «Статистика, подарки, наклейки» и кнопка 📊", "New menu tile and a 📊 button"],
   ["🪟", "Чек не перекрывает окна: ждёт, пока окно закроется", "The receipt waits until windows close"],
   ["⏱️", "Время за работой считается в статистике", "Time at work is counted in stats"],
-  ["🕯️", "Новое меню «Уютный уголок» (кнопка 🕯️): чай, заметки, письма, фото, звуки", "New Cozy corner menu (🕯️): tea, notes, letters, photos, sounds"],
-  ["☕", "Чайная пауза: 4 напитка, после чая следующий клиент даёт +10% чаевых", "Tea break: 4 drinks, the next customer tips +10%"],
+  ["🕯️", "Новое меню «Уютный уголок» (кнопка 🕯️): перерыв, заметки, письма, фото, звуки", "New Cozy corner menu (🕯️): break, notes, letters, photos, sounds"],
+  ["🧘", "Короткий перерыв: после него следующий клиент даёт +10% чаевых", "Short break: the next customer tips +10%"],
   ["📝", "Стикеры на стол: до 6 заметок, можно двигать мышкой, сохраняются", "Desk sticky notes: up to 6, draggable, saved"],
   ["💌", "Письма благодарности от довольных клиентов", "Thank-you letters from happy customers"],
   ["📸", "Стена фото клиентов с 5 звёздами", "Photo wall of 5-star customers"],
@@ -595,7 +598,7 @@ const WHATS_NEW = [
   ["📦", "Каждую неделю посылка от бабушки Нины: +$30", "A weekly parcel from Grandma Nina: +$30"],
   ["☑️", "Блокнот на пустом столе сам отмечает выполненное и показывает мысль дня", "The desk notebook ticks done tasks and shows a thought of the day"],
   ["✨", "Пылинки в свете лампы", "Dust motes in the lamp light"],
-  ["🛋️", "Пустая очередь — уютная картинка и кнопки «Чай» и «Заметка»", "Empty queue shows a cozy picture with Tea and Note buttons"],
+  ["🛋️", "Пустая очередь — уютная картинка и кнопки «Перерыв» и «Заметка»", "Empty queue shows a cozy picture with Break and Note buttons"],
   ["🌇", "Свет в комнате мягко меняется утром и вечером", "The room light shifts in the morning and evening"],
   ["🌿", "Напоминание размяться каждые 45 минут (можно выключить)", "A stretch reminder every 45 minutes (can be turned off)"],
   ["📄", "Бумажная фактура у окон и карточек", "Paper texture on windows and cards"],
@@ -605,7 +608,7 @@ const WHATS_NEW = [
   ["⌨️", "Заметная рамка фокуса для клавиатуры", "Clear keyboard focus ring"],
   ["🔈", "Тихий звук страницы при открытии окна", "A soft page sound when a window opens"],
   ["⚙️", "Настройки уюта: приветствие, свет, перерывы", "Cozy settings: greeting, light, breaks"],
-  ["🏆", "Достижения «Чайный мастер» и «Почтальон»", "Achievements Tea master and Postman"],
+  ["🏆", "Достижения «Мастер отдыха» и «Почтальон»", "Achievements Rest master and Postman"],
   ["🖱️", "Меню: новая плитка «Уютный уголок»", "Menu: new Cozy corner tile"],
   ["🔤", "Весь текст читается во всех 6 темах: тёмные чернила на тёплой бумаге (проверено автотестом на 14 экранах)", "All text is readable in all 6 themes: dark ink on warm paper (checked on 14 screens)"],
   ["🌙", "Вечерние темы больше не красят окна в чёрное — они только приглушают свет в комнате", "Evening themes no longer turn windows black, they only dim the room"],
@@ -658,7 +661,7 @@ const WHATS_NEW = [
   ["☕", "Режим «Просто отдохнуть»: мастерская закрыта, клиентов нет, очередь ждёт", "Just relax mode: workshop closed, no customers, the queue waits"],
   ["🏅", "3 новых достижения", "3 new achievements"],
   ["📖", "Книга рецептов: каждая освоенная поломка записывается с шагами; коллекция редких устройств", "Recipe book: every fault you master is saved with steps; rare device collection"],
-  ["🎵", "Ещё 4 песни: Чайный перерыв, Первый снег, Рыночный день, Ночная смена (всего 12)", "4 more songs: Tea Break, First Snow, Market Day, Night Shift (12 total)"],
+  ["🎵", "Ещё 4 песни: Перерыв, Первый снег, Рыночный день, Ночная смена (всего 12)", "4 more songs: Short Break, First Snow, Market Day, Night Shift (12 total)"],
   ["💿", "Проигрыватель пластинок вместо радио на столе (улучшение)", "Record player replaces the desk radio (upgrade)"],
   ["🌇", "Мастерская мягко меняет цвет утром, днём, вечером и ночью", "Workshop tint follows morning, day, evening and night"],
   ["🪟", "Плавное появление окон и меню", "Smooth window and menu animations"],

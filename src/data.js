@@ -295,7 +295,7 @@ const LETTERS = [
  {day:3,from:'mih',ru:'Купи биты Pentalobe и Tri-point, без них aiFone не открыть. Кот Винтик, кстати, скучает. Купи ему лежанку, он сам придёт. — М.',en:'Buy Pentalobe and Tri-point bits, you cannot open an aiFone without them. Vintik the cat misses the place, by the way. Get him a bed and he will come. — M.'},
  {day:5,from:'kira',ru:'Мой пост про тебя набрал 40 тысяч лайков! Жди новых клиентов 💖 — Кира',en:'My post about you got 40k likes! Expect new customers 💖 — Kira'},
  {day:6,from:'ten',ru:'Я видел твою работу. Купи ноутбук для разблокировки — у меня будут для тебя задачки. Только честные. — Т.',en:'I have seen your work. Get an unlock laptop — I will have puzzles for you. Honest ones only. — S.'},
- {day:8,from:'mih',ru:'Слышал, ты уже чинишь эти новомодные с тремя камерами. Горжусь. Не забывай про перерывы и чай. — Михалыч',en:'I hear you fix those fancy triple-camera ones now. Proud of you. Do not forget breaks and tea. — Mikhalych'},
+ {day:8,from:'mih',ru:'Слышал, ты уже чинишь эти новомодные с тремя камерами. Горжусь. Не забывай про перерывы. — Михалыч',en:'I hear you fix those fancy triple-camera ones now. Proud of you. Do not forget to take breaks. — Mikhalych'},
  {day:12,from:'ark',ru:'Коллега, приглашаю на городскую ярмарку мастеров. Мастерская уровня 8 получит звание «Золотые руки». — А.',en:'Colleague, you are invited to the city makers fair. A level 8 workshop earns the "Golden Hands" title. — A.'},
 ];
 

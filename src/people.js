@@ -2,7 +2,7 @@
 TRAITS.star = { ru: 'Звезда. Платит щедро, но капризничает.', en: 'A celebrity. Pays well, but is fussy.', tip: 2.2, pay: 1.6, loud: 1, custom: .6 };
 LIKES.star = 'joke';
 TLINES.greet.star = [['Тише, тише, без автографов! Мне срочно нужен лучший мастер города.', 'Easy, no autographs! I urgently need the best repairman in town.'], ['Мои подписчики ждут! Телефон должен работать через час.', 'My followers are waiting! The phone must work within the hour.'], ['Я тут инкогнито. Ну, почти. Почините, а я вас упомяну в сторис.', 'I am incognito here. Well, almost. Fix it and I will mention you in my stories.']];
-TLINES.thanks.star = [['Великолепно! Расскажу о вас миллиону подписчиков!', 'Magnificent! I will tell a million followers about you!'], ['Это шедевр. Держите на чай, и ни в чём себе не отказывайте.', 'A masterpiece. Here is a tip, treat yourself.']];
+TLINES.thanks.star = [['Великолепно! Расскажу о вас миллиону подписчиков!', 'Magnificent! I will tell a million followers about you!'], ['Это шедевр. Держите сверху, и ни в чём себе не отказывайте.', 'A masterpiece. Here is a tip, treat yourself.']];
 TLINES.sad.star = [['Мой менеджер будет в ярости. И подписчики тоже.', 'My manager will be furious. And so will my followers.']];
 TLINES.haggle.star = [['Я звезда, мне положена скидка. {p}, и я вас прорекламирую.', 'I am a star, I deserve a discount. {p} and I will promote you.']];
 const STAR_DEFS = [
