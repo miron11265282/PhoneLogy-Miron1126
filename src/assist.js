@@ -76,8 +76,10 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '16.0';
+const GAME_VER = '16.1';
 const WHATS_NEW = [
+  ["🎮", "Связь с Miron Hub: в оверлее Hub по Shift+Tab видно твои достижения, уровень, деньги, день и FPS", "Miron Hub link: press Shift+Tab in Hub's overlay to see your achievements, level, money, day and FPS"],
+  ["🏆", "Все 309 достижений игры показываются в Hub со значками и подсказками", "All 309 achievements show up in Hub with icons and hints"],
   ["🚀", "Чистый запуск: первым кадром сразу идёт логотип, без полуготового экрана. Версия для Windows открывает окно, только когда картинка готова", "Clean start: the logo is the very first frame, no half-drawn screen. The Windows app opens its window only when the picture is ready"],
   ["🎬", "Заставка видна всегда, даже с быстрым стартом", "The splash always shows, even with quick start"],
   ["☰", "Меню стало понятнее: раздел «Сейчас пригодится» с подсказками, что делать, понятные названия плиток, пояснение к каждому разделу", "A clearer menu: a 'Useful right now' block with what to do next, clear tile names, a line explaining each section"],

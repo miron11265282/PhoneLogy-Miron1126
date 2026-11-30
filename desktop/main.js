@@ -1,4 +1,5 @@
-const { app, BrowserWindow, Menu, shell, dialog } = require('electron');
+const { app, BrowserWindow, Menu, shell, dialog, ipcMain } = require('electron');
+const fs = require('fs');
 const path = require('path');
 let autoUpdater = null;
 try { autoUpdater = require('electron-updater').autoUpdater; } catch (e) {}
@@ -10,7 +11,7 @@ function create() {
   win = new BrowserWindow({
     width: 1600, height: 900, fullscreen: true, show: false, backgroundColor: '#1d130d', title: 'PhoneLogy ' + app.getVersion(),
     icon: path.join(__dirname, 'app', 'icon-512.png'),
-    webPreferences: { contextIsolation: true, backgroundThrottling: false }
+    webPreferences: { contextIsolation: true, backgroundThrottling: false, preload: path.join(__dirname, 'preload.js') }
   });
   win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('before-input-event', (e, i) => {
@@ -44,5 +45,17 @@ function setupUpdates() {
   setTimeout(check, 4000);
   setInterval(check, 30 * 60 * 1000);
 }
+// Miron Hub читает этот файл и показывает достижения в оверлее (Shift+Tab)
+let hubT = null, hubData = null;
+ipcMain.on('hub-report', (_, d) => {
+  hubData = d; clearTimeout(hubT);
+  hubT = setTimeout(() => {
+    try {
+      const dir = path.join(app.getPath('appData'), 'MironHub', 'games');
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'phonelogy.json'), JSON.stringify(hubData));
+    } catch (e) {}
+  }, 500);
+});
 app.whenReady().then(() => { create(); setupUpdates(); });
 app.on('window-all-closed', () => app.quit());
