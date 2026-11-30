@@ -76,8 +76,15 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '15.2';
+const GAME_VER = '15.3';
 const WHATS_NEW = [
+  ["🚀", "12 видов новой техники: голофоны, сворачиваемые телефоны, смарт-очки и кольца, робопсы, 3D-принтеры, мини-аркады, портативные консоли, спутниковые телефоны, ИИ-значки, перчатки с отдачей и умные зеркала", "12 new tech types: hologram phones, rollables, smart glasses and rings, robot dogs, 3D printers, mini arcades, handhelds, satellite phones, AI pins, haptic gloves and smart mirrors"],
+  ["✨", "27 моделей с живой анимацией: голограмма вращается, экран разворачивается, робопёс шевелит лапами и хвостом, сопло принтера ездит и печатает слои, аркада мигает «INSERT COIN»", "27 models with live animation: a spinning hologram, an unrolling screen, a robot dog wagging legs and tail, a printer nozzle laying layers, an arcade blinking INSERT COIN"],
+  ["🧩", "4 новые детали и 8 поломок: голопроектор, мотор рулона, сервопривод, экструдер", "4 new parts and 8 faults: hologram emitter, roll motor, servo, extruder"],
+  ["💥", "Анимации везде: искры, когда снимаешь деталь, зелёные кольца, когда ставишь, вспышка при включении, монетки летят в кошелёк", "Animations everywhere: sparks when a part comes out, green rings when it goes in, a power-on flash, coins flying to your wallet"],
+  ["🎨", "У периферии без экрана теперь видна лицевая сторона: клавиши, амбушюры, решётки, руль", "Screenless peripherals now show their face: keys, ear cups, grilles, the wheel"],
+  ["⚙️", "Анимации можно выключить в «Вид и звук»", "Animations can be turned off in Look & sound"],
+  ["🏆", "2 новых достижения и +$40 за первый ремонт каждого вида", "2 new achievements and +$40 for the first repair of each type"],
   ["🌳", "Древо мастера: 57 навыков в 7 ветках — руки, диагностика, электрика, периферия, люди, бизнес и уют", "Master tree: 57 skills in 7 branches: hands, diagnostics, electrics, peripherals, people, business and coziness"],
   ["⭐", "Уровень мастера до 100: качается от любого опыта, каждый уровень даёт 2 очка древа, каждый 10-й — ещё +3", "Master level up to 100: any XP raises it, every level gives 2 tree points, every 10th gives +3 more"],
   ["🎉", "Анимация нового уровня с лучами и конфетти, значок 🌳 с уровнем и свободными очками в верхней панели", "A level-up animation with rays and confetti, and a 🌳 badge with your level and free points in the top bar"],

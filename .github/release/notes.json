@@ -67,7 +67,8 @@
   "14.3": "v14 polish",
   "15.0": "Peripherals",
   "15.1": "My projects & browser",
-  "15.2": "Master tree"
+  "15.2": "Master tree",
+  "15.3": "Future tech & animations"
  },
  "titles_ru": {
   "7.8": "Сенсорное управление, Android, Mac и Linux",
@@ -103,7 +104,8 @@
   "14.3": "Шлифовка v14",
   "15.0": "Периферия",
   "15.1": "Мои проекты и браузер",
-  "15.2": "Древо мастера"
+  "15.2": "Древо мастера",
+  "15.3": "Техника будущего и анимации"
  },
  "items": {
   "7.8": [
@@ -334,6 +336,7 @@
   "14.3": "docs:v14_gfx.jpg",
   "15.0": "docs:v15_peri.jpg",
   "15.1": "docs:v15_proj.jpg",
-  "15.2": "docs:v15_tree.jpg"
+  "15.2": "docs:v15_tree.jpg",
+  "15.3": "docs:v15_tech.jpg"
  }
 }
