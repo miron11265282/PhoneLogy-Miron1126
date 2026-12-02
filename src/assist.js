@@ -76,8 +76,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '16.5';
+const GAME_VER = '16.6';
 const WHATS_NEW = [
+  ["🗣", "Новая озвучка: у каждого клиента свой постоянный голос, интонация зависит от настроения (грустный говорит тише и медленнее), между фразами паузы, вопросы звучат как вопросы", "New voices: every customer keeps their own voice, the tone follows their mood (sad means slower and lower), pauses between sentences, questions sound like questions"],
+  ["🐾", "Режим «Бормотание»: уютные придуманные голоса, собранные из гласных реальной фразы. Работает на любом компьютере, даже без системных голосов", "Babble mode: cozy made-up voices built from the vowels of the real line. Works on any computer, even without system voices"],
+  ["🔧", "Звуки инструментов: трещотка отвёртки, гул фена, скрип медиатора по краю (громче, когда спешишь), чпок присоски, шорох кисти, пшик изопропила, звон винта в ячейке, выдавливание клея", "Tool sounds: screwdriver ratchet, heat gun hum, the pick scraping the edge (louder when you rush), suction pop, brush rustle, isopropyl spray, screw clink in the tray, glue squeeze"],
+  ["⚙", "В Настройках: выбор голосов (Авто / Речь / Бормотание), кнопка «Послушать» и выключатель звуков инструментов", "In Settings: voice style (Auto / Speech / Babble), a Listen button and a tool-sound switch"],
   ["📖", "5 новых постоянных клиентов со своими историями по 4 визита: Лена-фотограф с дронами, школьник Миша, бабушка Вера с умной колонкой, диджей Тим и Ника-курьер. Они возвращаются, помнят прошлый ремонт, а в финале дарят подарок", "5 new regulars with 4-visit stories: Lena the drone photographer, schoolkid Misha, Grandma Vera and her smart speaker, DJ Tim and Nika the courier. They come back, remember the last repair and bring a gift at the end"],
   ["🏁", "Задания недели: три цели, одинаковые у всех игроков, награда за каждую и бонус за всю неделю (Меню → Люди и сюжет)", "Weekly goals: three targets, the same for every player, a reward for each and a bonus for the whole week (Menu → People & story)"],
   ["🔗", "Обмен мастерскими по коду: скопируй свой код и отправь другу, вставь код друга — и загляни к нему в гости. Своя мастерская не меняется, кнопка «Домой» возвращает всё", "Workshop exchange by code: copy yours and send it, paste a friend's code to visit them. Your own shop stays the same, Go home brings it back"],
