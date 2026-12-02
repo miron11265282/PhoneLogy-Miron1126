@@ -76,8 +76,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '16.3';
+const GAME_VER = '16.4';
 const WHATS_NEW = [
+  ["🚁", "Дроны теперь похожи на дроны: корпус, четыре луча, моторы с защитой винтов и камера на носу. Внутри — батарея, передатчик, регулятор моторов, провода к моторам по лучам", "Drones look like drones: a body, four arms, guarded motors and a nose camera. Inside: battery, transmitter, motor controller and wires along the arms"],
+  ["🎧", "Наушники — это кейс-таблетка: два наушника лежат в ложементе с контактами, под ним батарея кейса и плата", "Earbuds come in a pill case: two buds sit in a cradle with charging pins, the case battery and board are underneath"],
+  ["🔊", "Портативная колонка — капсула с резиновыми торцами и тканевой решёткой; внутри два круглых динамика, батарея из банок и Bluetooth-антенна", "Portable speakers are capsules with rubber ends and a fabric grille; inside are two round drivers, a cell pack and a Bluetooth antenna"],
+  ["🔵", "Умная колонка круглая: ткань сверху, световое кольцо, а внутри — плата микрофонов, большой динамик, Wi-Fi и антенна", "Smart speakers are round: fabric top, a light ring, and inside a mic board, a big driver, Wi-Fi and an antenna"],
+  ["🆕", "12 новых моделей: Skylark Mini 4, Kestrel Air 2, Hornet FPV, Pebble Buds, Orbit Pods Pro, Wave Tube, Boom Roll 3, Hearth Mini, Home Sphere и другие", "12 new models: Skylark Mini 4, Kestrel Air 2, Hornet FPV, Pebble Buds, Orbit Pods Pro, Wave Tube, Boom Roll 3, Hearth Mini, Home Sphere and more"],
+  ["💾", "Устройства, которые уже лежали у тебя в работе, разбираются по-старому — сохранения не ломаются", "Devices already in progress keep their old layout, so saves stay safe"],
   ["🔄", "Устройство можно поворачивать прямо во время разборки: кнопки ⟲ ⟳ у «Перевернуть», клавиши [ и ] или Shift + колесо", "Rotate the device while you work: ⟲ ⟳ next to Flip, the [ and ] keys or Shift + wheel"],
   ["🧊", "Ctrl + тяни мышью — наклон устройства в 3D с видимым торцом; отпустишь — встанет обратно", "Ctrl + drag tilts the device in 3D with its side visible; let go and it settles back"],
   ["🔁", "Переворот (F) теперь объёмный: телефон поворачивается ребром, видна толщина корпуса", "Flipping (F) is now 3D: the device turns on its edge and you see its thickness"],

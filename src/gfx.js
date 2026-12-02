@@ -49,9 +49,9 @@ drawPhone = function (ph) {
 const _drawItemG = drawItem;
 drawItem = function (ph, c, it, P, m, opt) {
   const big = P && P.inPhone && P.w > phoneRect(ph).w * .82, rad = big ? (P.r || 10) : 6;
-  if (P && P.inPhone && !big) { X.save(); X.shadowColor = 'rgba(0,0,0,.38)'; X.shadowBlur = 7; X.shadowOffsetY = 2.5; X.fillStyle = 'rgba(0,0,0,.4)'; rr(P.x + 1, P.y + 1, P.w - 2, P.h - 2, rad); X.fill(); X.restore(); }
+  if (P && P.inPhone && !big && !(c && (c.noBase16 || c.kind === 'rotor' || c.kind === 'lens'))) { X.save(); X.shadowColor = 'rgba(0,0,0,.38)'; X.shadowBlur = 7; X.shadowOffsetY = 2.5; X.fillStyle = 'rgba(0,0,0,.4)'; rr(P.x + 1, P.y + 1, P.w - 2, P.h - 2, rad); X.fill(); X.restore(); }
   _drawItemG.apply(this, arguments);
-  if (P && P.w > 20 && P.h > 20) { X.save(); rr(P.x, P.y, P.w, P.h, P.inPhone ? rad : Math.min(10, P.r || 10)); X.clip(); const g = X.createLinearGradient(P.x, P.y, P.x + P.w * .5, P.y + P.h); g.addColorStop(0, 'rgba(255,255,255,.1)'); g.addColorStop(.4, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.08)'); X.fillStyle = g; X.fillRect(P.x, P.y, P.w, P.h); X.restore(); }
+  if (P && P.w > 20 && P.h > 20 && !(c && (c.noBase16 || c.kind === 'rotor'))) { X.save(); rr(P.x, P.y, P.w, P.h, P.inPhone ? rad : Math.min(10, P.r || 10)); X.clip(); const g = X.createLinearGradient(P.x, P.y, P.x + P.w * .5, P.y + P.h); g.addColorStop(0, 'rgba(255,255,255,.1)'); g.addColorStop(.4, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.08)'); X.fillStyle = g; X.fillRect(P.x, P.y, P.w, P.h); X.restore(); }
 };
 // ---- organizer and tray: real materials ----
 drawOrganizer = function (ph) {

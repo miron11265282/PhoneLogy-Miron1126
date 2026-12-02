@@ -35,7 +35,7 @@ function partPrice(kind, model) { return Math.round(KINDS[kind].price * tierMul(
 
 function makePhone(modelId, faults, opts = {}) {
   const m = MODEL(modelId), T = tplV(modelId);
-  const ph = { tv: 2, uid: uid(), model: modelId, fam: m.fam, side: T.view, slots: {}, conns: {}, items: {}, tray: [],
+  const ph = { tv: typeof G16 !== 'undefined' && G16[m.type] ? 3 : 2, uid: uid(), model: modelId, fam: m.fam, side: T.view, slots: {}, conns: {}, items: {}, tray: [],
     shell: { back: [], front: [] }, custom: null, faults: faults.slice(), owner: opts.owner || 'me', job: opts.job || null, locked: !!opts.locked, seed: Math.floor(R() * 1e6) };
   for (const c of T.comps) {
     const it = { uid: uid(), kind: c.kind, comp: c.id, faults: [], dirt: [], isNew: false };
@@ -81,7 +81,7 @@ function makePhone(modelId, faults, opts = {}) {
 
 // ---------- queries ----------
 const PH = () => S.phones.find(p => p.uid === S.active) || null;
-const T_ = ph => ph.tv === 2 ? tplV(ph.model) : TPL[ph.fam];
+const T_ = ph => ph.tv === 3 ? tplV(ph.model) : ph.tv === 2 ? ((typeof oldTpl16 === 'function' && oldTpl16(ph.model)) || tplV(ph.model)) : TPL[ph.fam];
 const compDef = (ph, id) => T_(ph).comps.find(c => c.id === id);
 const itemOf = (ph, cid) => ph.items[ph.slots[cid].item] || null;
 const installed = (ph, cid) => !!ph.slots[cid].item;
