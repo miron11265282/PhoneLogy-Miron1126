@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '16.4';
+const GAME_VER = '16.5';
 const WHATS_NEW = [
+  ["📖", "5 новых постоянных клиентов со своими историями по 4 визита: Лена-фотограф с дронами, школьник Миша, бабушка Вера с умной колонкой, диджей Тим и Ника-курьер. Они возвращаются, помнят прошлый ремонт, а в финале дарят подарок", "5 new regulars with 4-visit stories: Lena the drone photographer, schoolkid Misha, Grandma Vera and her smart speaker, DJ Tim and Nika the courier. They come back, remember the last repair and bring a gift at the end"],
+  ["🏁", "Задания недели: три цели, одинаковые у всех игроков, награда за каждую и бонус за всю неделю (Меню → Люди и сюжет)", "Weekly goals: three targets, the same for every player, a reward for each and a bonus for the whole week (Menu → People & story)"],
+  ["🔗", "Обмен мастерскими по коду: скопируй свой код и отправь другу, вставь код друга — и загляни к нему в гости. Своя мастерская не меняется, кнопка «Домой» возвращает всё", "Workshop exchange by code: copy yours and send it, paste a friend's code to visit them. Your own shop stays the same, Go home brings it back"],
+  ["🎫", "На карточке заказа видно, какой это визит в истории клиента (например 2/4)", "The job ticket shows which visit of a customer's story it is (like 2/4)"],
+  ["🏅", "3 новых достижения: «Неделя закрыта», «В гостях», «Свой человек»", "3 new achievements: Week done, Guest, One of us"],
   ["🚁", "Дроны теперь похожи на дроны: корпус, четыре луча, моторы с защитой винтов и камера на носу. Внутри — батарея, передатчик, регулятор моторов, провода к моторам по лучам", "Drones look like drones: a body, four arms, guarded motors and a nose camera. Inside: battery, transmitter, motor controller and wires along the arms"],
   ["🎧", "Наушники — это кейс-таблетка: два наушника лежат в ложементе с контактами, под ним батарея кейса и плата", "Earbuds come in a pill case: two buds sit in a cradle with charging pins, the case battery and board are underneath"],
   ["🔊", "Портативная колонка — капсула с резиновыми торцами и тканевой решёткой; внутри два круглых динамика, батарея из банок и Bluetooth-антенна", "Portable speakers are capsules with rubber ends and a fabric grille; inside are two round drivers, a cell pack and a Bluetooth antenna"],
