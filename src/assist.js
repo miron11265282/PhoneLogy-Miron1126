@@ -76,8 +76,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '16.1';
+const GAME_VER = '16.2';
 const WHATS_NEW = [
+  ["🩹", "Исправлено: при вскрытии медиатором мастер больше не говорит «батарею надо было отключить» — фраза срабатывала на любой треск", "Fixed: prying a case open no longer makes the master say \"unplug the battery first\" — it fired on every crack sound"],
+  ["🖐", "Медиатор при вскрытии работает только по краю панели и не дёргает шлейфы рядом", "While prying, the pick works on the panel edge only and never toggles nearby cables"],
+  ["💡", "Ошибки больше ничего не ломают: шлейф без отключённой батареи, холодный клей, перегрев, резкий медиатор — только подсказка, что сделать лучше", "Mistakes no longer break parts: cables before the battery, cold adhesive, overheating, a rushed pick — you just get a hint"],
+  ["🛠", "Стенд: у каждой вкладки объяснение, что это, и пошаговый список — текущий шаг подсвечен, сделанные зачёркиваются", "Bench: every tab explains what it is for and shows a step list — the current step is highlighted, finished ones crossed out"],
+  ["🎯", "Калибровка руками: тачскрин — нажми 5 крестиков, батарея — зарядка до 100%, стики — обведи круг. Если устройство не собрано или выключено, стенд скажет, чего не хватает, и даст кнопку «Включить»", "Hands-on calibration: tap 5 crosses for touch, charge the battery to 100%, circle the sticks. If the device is not assembled or is off, the bench says what is missing and offers a Power on button"],
+  ["🌡", "Тепловизор при включении объясняет цвета: красное — горячая, скорее всего сломанная деталь", "The thermal camera explains its colours: red is a hot, probably faulty part"],
   ["🎮", "Связь с Miron Hub: в оверлее Hub по Shift+Tab видно твои достижения, уровень, деньги, день и FPS", "Miron Hub link: press Shift+Tab in Hub's overlay to see your achievements, level, money, day and FPS"],
   ["🏆", "Все 309 достижений игры показываются в Hub со значками и подсказками", "All 309 achievements show up in Hub with icons and hints"],
   ["🚀", "Чистый запуск: первым кадром сразу идёт логотип, без полуготового экрана. Версия для Windows открывает окно, только когда картинка готова", "Clean start: the logo is the very first frame, no half-drawn screen. The Windows app opens its window only when the picture is ready"],

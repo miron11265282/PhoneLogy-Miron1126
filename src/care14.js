@@ -32,18 +32,13 @@ pryMove = function (p, d) {
       const near = horiz ? Math.abs(p.y - s.y) < 22 && Math.abs(p.x - s.x) < segLen / 2 : Math.abs(p.x - s.x) < 22 && Math.abs(p.y - s.y) < segLen / 2;
       if (!near) continue;
       if (CARE14.spd > 1.15 && !sl._tore14) {
-        if (R() < .5) { sl._tore14 = 1; const T = T_(ph); let it = null, f = null;
-          if (c.kind === 'display') { it = itemOf(ph, c.id); f = 'screen_lines'; }
-          else { const fc = T.comps.find(k => k.kind === 'flex' && installed(ph, k.id)); if (fc) { it = itemOf(ph, fc.id); f = 'flex_torn'; } }
-          SFX.crack(); fxSpark(UI.mouse.x, UI.mouse.y, '#ffb36b', 10); S.stats.mistakes = (S.stats.mistakes || 0) + 1;
-          if (it && f && FAULTS[f] && !it.faults.includes(f)) { it.faults.push(f); toast(tr('Ой! Медиатор зацепил шлейф под краем — ', 'Oops! The pick caught the ribbon under the edge — ') + L(FAULTS[f].sym).toLowerCase() + tr('. Над шлейфом веди медленно.', '. Go slowly over the ribbon.')); }
-          else toast(tr('Медиатор задел шлейф, но повезло. Над оранжевой зоной — медленно!', 'The pick touched the ribbon, lucky this time. Go slowly over the orange zone!'));
+        if (R() < .5) { sl._tore14 = 1; hint16('ribbon', tr('Подсказка: под этим краем шлейф. Веди медиатор медленно, ничего не порвалось.', 'Hint: a ribbon runs under this edge. Slide the pick slowly, nothing tore.'));
         } else if (now - CARE14.warnT > 1500) { CARE14.warnT = now; toast(tr('Тише! Под этим краем шлейф', 'Easy! There is a ribbon under this edge')); SFX.nope(); }
       } else if (CARE14.spd < .6 && sl.pry[i] > .9 && !sl._slow14) { sl._slow14 = 1; unlock('slow14'); }
     }
     if (CARE14.spd > 1.9 && R() < .04 * Math.min(3, d / 10)) {
       const near = T_(ph).comps.some(c => c.side === ph.side && c.glue === 'pry' && installed(ph, c.id) && ph.slots[c.id].gap && !ph.slots[c.id].free);
-      if (near) { (ph.scr14 = ph.scr14 || []).push({ x: clamp((p.x - P.x) / P.w, 0, 1), y: clamp((p.y - P.y) / P.h, 0, 1), a: R() * 3.14, l: 6 + R() * 10 }); careHit14(ph, 4, 'scratch'); if (now - CARE14.warnT > 2500) { CARE14.warnT = now; toast(tr('Медиатор соскользнул и поцарапал рамку. Не спеши.', 'The pick slipped and scratched the frame. Take it slow.')); } }
+      if (near && now - CARE14.warnT > 2500) { CARE14.warnT = now; hint16('fast', tr('Подсказка: не спеши с медиатором, так легче.', 'Hint: no need to rush with the pick.')); }
     }
   }
   return _pryMove14.apply(this, arguments);
@@ -60,7 +55,7 @@ tickHeat = function (dt) {
   if (!inR(p, compRect(ph, bc))) return;
   ph.batHeat14 += dt * 1.6;
   if (ph.batHeat14 > 2.5 && !ph._bw14) { ph._bw14 = 1; toast(tr('Под этим местом батарея! Грей края, а не середину.', 'The battery is right under here! Heat the edges, not the middle.')); SFX.nope(); }
-  if (ph.batHeat14 > 6) { ph.batHeat14 = 0; ph._bw14 = 0; const it = itemOf(ph, 'battery'); if (it && FAULTS.bat_swollen && !it.faults.includes('bat_swollen')) { it.faults.push('bat_swollen'); S.stats.mistakes = (S.stats.mistakes || 0) + 1; toast(tr('Перегрел батарею — она вздулась. Теперь её только менять.', 'You overheated the battery and it swelled. It must be replaced now.')); fxSpark(UI.mouse.x, UI.mouse.y, '#ff8a5c', 12); SFX.crack(); } }
+  if (ph.batHeat14 > 6) { ph.batHeat14 = 0; ph._bw14 = 0; const it = itemOf(ph, 'battery'); hint16('bheat', tr('Подсказка: под этим местом батарея, грей края экрана, а не середину.', 'Hint: the battery is under here, heat the edges, not the middle.')); }
 };
 // every mistake on the active device costs care (cracks, sparks, overheating, torn tabs and ribbons)
 function tickCare14() {

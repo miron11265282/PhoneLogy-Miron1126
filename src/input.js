@@ -270,11 +270,7 @@ function toggleConn(ph, id) {
   if (!installed(ph, cn.link)) { toast(tr('Сначала поставь деталь: ', 'Install the part first: ') + connLabel(ph, cn)); return; }
   if (ph.conns[id]) {
     if (cn.link !== 'battery' && T_(ph).conns.some(c => c.link === 'battery' && ph.conns[c.id])) {
-      const it = itemOf(ph, cn.link), FX0 = { display: 'screen_lines', camera: 'cam_dead', port: 'port_broken', subboard: 'port_broken', flex: 'flex_torn', fan: 'fan_dead', joy: 'stick_drift', speaker: 'spk_dead', taptic: 'taptic_dead' };
-      const f = it && FX0[it.kind];
-      fxSpark(UI.mouse.x, UI.mouse.y, '#9fd8ff', 16); SFX.crack(); unlock('nobat'); S.stats.mistakes = (S.stats.mistakes || 0) + 1;
-      if (f && FAULTS[f] && !it.faults.includes(f) && R() < .7) { it.faults.push(f); toast(tr('ИСКРА! Батарея была подключена — ', 'SPARK! The battery was connected — ') + L(KINDS[it.kind]) + tr(' сгорел(а). Всегда сначала отключай батарею!', ' is fried. Always disconnect the battery first!')); }
-      else toast(tr('Искра! Повезло, ничего не сгорело. Сначала отключай батарею!', 'Spark! Lucky, nothing burned. Disconnect the battery first!'));
+      hint16('bat', tr('Подсказка: сначала отключи батарею, потом остальные шлейфы. Сейчас ничего не сломалось.', 'Hint: unplug the battery first, then the other cables. Nothing broke this time.'), 'Батарею лучше отключать первой.', 'Unplug the battery first next time.');
     }
     ph.conns[id] = false; SFX.pop(); ph.powered = false;
   } else { ph.conns[id] = true; SFX.snap(); }
@@ -301,7 +297,7 @@ function tickHeat(dt) {
   const avg = sl.heat.reduce((a, b) => a + b, 0) / 18;
   UI.heatInfo = { c: c.id, avg };
   if (avg > .97) { sl._over = (sl._over || 0) + dt; if (sl._over > 1.4 && !sl._ow) { sl._ow = 1; toast(tr('Осторожно! Ещё чуть-чуть — и перегреешь деталь', 'Careful! A bit more and you will overheat it')); SFX.nope(); }
-    if (sl._over > 3.2) { sl._over = 0; sl._ow = 0; const it = itemOf(ph, c.id); const f = c.kind === 'display' ? 'screen_lines' : null; if (it && f && !it.faults.includes(f)) { it.faults.push(f); toast(tr('Перегрел! Экран пошёл полосами — придётся менять.', 'Overheated! The screen now shows lines — it needs replacing.')); fxSpark(UI.mouse.x, UI.mouse.y, '#ff8a5c', 14); SFX.crack(); S.stats.mistakes = (S.stats.mistakes || 0) + 1; unlock('oops'); } } }
+    if (sl._over > 3.2) { sl._over = 0; sl._ow = 0; const it = itemOf(ph, c.id); const f = c.kind === 'display' ? 'screen_lines' : null; if (it && f) hint16('heat', tr('Подсказка: деталь уже горячая. Отпусти фен, клей и так мягкий.', 'Hint: the part is hot enough. Let go of the heat gun, the adhesive is soft.')); } }
   else { sl._over = 0; sl._ow = 0; }
   if (avg >= .8 && !sl._warmed) { sl._warmed = 1; toast(tr('Клей размягчился! Возьми присоску (4)', 'Adhesive is soft! Take the suction cup (4)')); SFX.ding(); checkTut(); }
 }
@@ -340,8 +336,8 @@ function pryMove(p, d) {
       const segLen = (i < 3 || (i >= 6 && i < 9)) ? r.w / 3 : r.h / 3;
       const horiz = (i < 3 || (i >= 6 && i < 9));
       const near = horiz ? Math.abs(p.y - s.y) < 22 && Math.abs(p.x - s.x) < segLen / 2 : Math.abs(p.x - s.x) < 22 && Math.abs(p.y - s.y) < segLen / 2;
-      if (near && sl.pry[i] < 1 && !sl._cracked && sl.heat.reduce((a, b) => a + b, 0) / 18 < .4 && R() < d * .006) { sl._cracked = 1; const it = itemOf(ph, c.id); const f = c.kind === 'display' ? 'screen_crack' : c.kind === 'backglass' ? 'back_crack' : null; if (it && f && !it.faults.includes(f)) { it.faults.push(f); SFX.crack(); toast(tr('Хрусь! Клей остыл, и стекло треснуло. Грей перед медиатором!', 'Crack! The adhesive cooled and the glass cracked. Heat before prying!')); S.stats.mistakes = (S.stats.mistakes || 0) + 1; unlock('oops'); } }
-      if (near && sl.pry[i] < 1) { sl.pry[i] = Math.min(1, sl.pry[i] + d / (segLen * .6)); if (sl.pry[i] >= 1) { SFX.crack(); const q = fromPh(s); fxSpark(q.x, q.y, '#fff', 4); } }
+      if (near && sl.pry[i] < 1 && !sl._cracked && sl.heat.reduce((a, b) => a + b, 0) / 18 < .4 && R() < d * .006) { sl._cracked = 1; const it = itemOf(ph, c.id); const f = c.kind === 'display' ? 'screen_crack' : c.kind === 'backglass' ? 'back_crack' : null; if (it && f) hint16('cold', tr('Подсказка: клей остыл, идёт туго. Прогрей край феном (3).', 'Hint: the adhesive cooled and is stiff. Warm the edge with the heat gun (3).')); }
+      if (near && sl.pry[i] < 1) { sl.pry[i] = Math.min(1, sl.pry[i] + d / (segLen * .6)); if (sl.pry[i] >= 1) { SFX.snap(); const q = fromPh(s); fxSpark(q.x, q.y, '#fff', 4); } }
     }
     if (sl.pry.every(v => v >= 1)) {
       if (c.hinge) { sl.hinged = true; sl.free = true; toast(tr('Экран открыт, как книжка. Сними защиту разъёмов и отключи батарею', 'Display opened like a book. Remove the bracket and disconnect the battery')); }

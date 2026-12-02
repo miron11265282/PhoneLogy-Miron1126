@@ -20,4 +20,4 @@ function masterSay9(mood, ru, en) { if (S.set && S.set.master9 === false) return
 const M9_GOOD = [['Чисто сделано!', 'Clean job!'], ['Вот это я понимаю ремонт.', 'Now that is a repair.'], ['Клиент будет доволен.', 'The customer will be happy.'], ['Руки помнят!', 'The hands remember!']];
 const M9_OK = [['Сойдёт, но можно лучше.', 'It will do, but could be better.'], ['В следующий раз аккуратнее.', 'Be more careful next time.']];
 const _onRet94 = onJobReturn; onJobReturn = function (c, ph, res) { _onRet94.apply(this, arguments); if (!res) return; const l = pick(res.stars >= 3 ? M9_GOOD : M9_OK); masterSay9(res.stars >= 3 ? 'happy' : 'sad', l[0], l[1]); };
-const _crack94 = SFX.crack; SFX.crack = function () { _crack94.apply(this, arguments); masterSay9('sad', 'Ай! Батарею надо было отключить первой.', 'Ouch! The battery should have been unplugged first.'); };
+// v16.2: убрано — фраза про батарею срабатывала на любой треск (в том числе при вскрытии медиатором)
