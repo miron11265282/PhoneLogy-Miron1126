@@ -76,8 +76,18 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '16.6';
+const GAME_VER = '16.7';
 const WHATS_NEW = [
+  ["🔢", "Номера на шлейфах: батарея — «1», остальные — «2», пока батарея подключена; при наведении подпись, что это и в каком порядке", "Cable numbers: the battery is 1, the rest are 2 while it is plugged in; hover for a label"],
+  ["📊", "Счётчики над столом: сколько деталей снято, сколько винтов выкручено и сколько места в лотке (краснеет, когда почти полный)", "Counters above the desk: parts removed, screws out, tray space (turns red when nearly full)"],
+  ["🖱", "Двойной клик: свободная деталь сама падает в лоток, а деталь из лотка встаёт на место (устройство само перевернётся на нужную сторону)", "Double-click: a loose part drops into the tray, a tray part goes back in (the device flips to the right side by itself)"],
+  ["✨", "Подсветка причины: если деталь не снимается, мигают её винты или проклеенный край; когда всё собрано — искры и «Собрано!»", "Shows the reason: if a part will not lift, its screws or glued edge blink; a finished assembly sparkles"],
+  ["🔁", "Кнопка «Перевернуть» мигает, когда на этой стороне больше нечего делать; «Стенд» мигает, когда ждёт калибровка", "Flip pulses when this side is done; the Bench pulses when calibration is waiting"],
+  ["🚁", "Включённый дрон парит и крутит винты, колонка качает басом, умная колонка светится кольцом", "A powered drone hovers and spins its props, a speaker thumps, a smart speaker glows"],
+  ["⌨", "Ctrl+0 — сбросить вид, ` — режим фокуса, колесо над ⟲⟳ — поворот; каждое устройство помнит свой поворот; карточка «Клавиши v16» в меню", "Ctrl+0 resets the view, ` is focus mode, wheel over ⟲⟳ rotates; each device remembers its rotation; a v16 keys card in the menu"],
+  ["🏁", "Прогресс заданий недели всплывает сразу, а постоянный клиент при входе показывает, какой это визит его истории", "Weekly goal progress pops up right away, and a regular shows which visit of their story this is"],
+  ["📥", "Наведи на деталь в лотке — видно название, цену новой и найденную поломку", "Hover a tray part to see its name, the price of a new one and any known fault"],
+  ["⚙", "Настройки «Удобства v16»: тёплый свет, подсказки, номера шлейфов и счётчики можно выключить; 2 новых достижения", "Settings → v16 comforts: switch off warm light, hints, cable numbers or counters; 2 new achievements"],
   ["🗣", "Новая озвучка: у каждого клиента свой постоянный голос, интонация зависит от настроения (грустный говорит тише и медленнее), между фразами паузы, вопросы звучат как вопросы", "New voices: every customer keeps their own voice, the tone follows their mood (sad means slower and lower), pauses between sentences, questions sound like questions"],
   ["🐾", "Режим «Бормотание»: уютные придуманные голоса, собранные из гласных реальной фразы. Работает на любом компьютере, даже без системных голосов", "Babble mode: cozy made-up voices built from the vowels of the real line. Works on any computer, even without system voices"],
   ["🔧", "Звуки инструментов: трещотка отвёртки, гул фена, скрип медиатора по краю (громче, когда спешишь), чпок присоски, шорох кисти, пшик изопропила, звон винта в ячейке, выдавливание клея", "Tool sounds: screwdriver ratchet, heat gun hum, the pick scraping the edge (louder when you rush), suction pop, brush rustle, isopropyl spray, screw clink in the tray, glue squeeze"],
