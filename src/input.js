@@ -5,8 +5,11 @@ function toStage(e) { const r = document.getElementById('stage').getBoundingClie
 const VIEW = { z: 1, px: 0, py: 0 };
 const CLIP = { x: 114, y: 68, w: 1054, h: 814 };
 const inPanel = p => inR(p, ORG) || inR(p, METER) || inR(p, TRAY) || (p.x < 322 && p.y > 580);
-const toPh = p => ({ x: PHC.x + (p.x - PHC.x - VIEW.px) / VIEW.z, y: PHC.y + (p.y - PHC.y - VIEW.py) / VIEW.z });
-const fromPh = p => ({ x: PHC.x + VIEW.px + (p.x - PHC.x) * VIEW.z, y: PHC.y + VIEW.py + (p.y - PHC.y) * VIEW.z });
+// v16.3: device rotation (VIEW.rot) around the device centre
+function rotC16() { const ph = typeof PH === 'function' && UI.screen === 'game' ? PH() : null; if (!ph) return PHC; const m = MODEL(ph.model); return { x: devCX(m), y: PHC.y }; }
+const rotP16 = (p, a) => { if (!a) return p; const c = rotC16(), cs = Math.cos(a), sn = Math.sin(a), dx = p.x - c.x, dy = p.y - c.y; return { x: c.x + dx * cs - dy * sn, y: c.y + dx * sn + dy * cs }; };
+const toPh = p => rotP16({ x: PHC.x + (p.x - PHC.x - VIEW.px) / VIEW.z, y: PHC.y + (p.y - PHC.y - VIEW.py) / VIEW.z }, -(VIEW.rot || 0));
+const fromPh = p => { p = rotP16(p, VIEW.rot || 0); return { x: PHC.x + VIEW.px + (p.x - PHC.x) * VIEW.z, y: PHC.y + VIEW.py + (p.y - PHC.y) * VIEW.z }; };
 function clampView() { const lim = 260 * VIEW.z; VIEW.px = clamp(VIEW.px, -lim, lim); VIEW.py = clamp(VIEW.py, -lim, lim); if (VIEW.z <= 1.001) { VIEW.px *= .0; VIEW.py *= .0; } }
 function zoomAt(m, f) {
   const pp = toPh(m); VIEW.z = clamp(VIEW.z * f, 1, 2.6);

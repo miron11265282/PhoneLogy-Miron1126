@@ -76,8 +76,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '16.2';
+const GAME_VER = '16.3';
 const WHATS_NEW = [
+  ["🔄", "Устройство можно поворачивать прямо во время разборки: кнопки ⟲ ⟳ у «Перевернуть», клавиши [ и ] или Shift + колесо", "Rotate the device while you work: ⟲ ⟳ next to Flip, the [ and ] keys or Shift + wheel"],
+  ["🧊", "Ctrl + тяни мышью — наклон устройства в 3D с видимым торцом; отпустишь — встанет обратно", "Ctrl + drag tilts the device in 3D with its side visible; let go and it settles back"],
+  ["🔁", "Переворот (F) теперь объёмный: телефон поворачивается ребром, видна толщина корпуса", "Flipping (F) is now 3D: the device turns on its edge and you see its thickness"],
+  ["🕯", "Уютный тёплый свет: мягкое пятно света на коврике, тёплые края кадра и мягкая тень под устройством", "Cozy warm light: a soft pool of light on the mat, warm edges and a soft shadow under the device"],
+  ["🫳", "Физика: снятая деталь падает в лоток по дуге, защёлки крышки щёлкают по очереди, а если перевернуть открытое устройство — незакреплённые детали выпадут на коврик", "Physics: removed parts drop into the tray in an arc, cover latches pop one by one, and flipping an open device spills loose parts onto the mat"],
+  ["🧵", "Шлейф, который забыли отключить, тянется за деталью — видно, что мешает. Ничего не рвётся, только подсказка", "A cable you forgot to unplug stretches after the part so you can see what is holding it. Nothing tears, you just get a hint"],
   ["🩹", "Исправлено: при вскрытии медиатором мастер больше не говорит «батарею надо было отключить» — фраза срабатывала на любой треск", "Fixed: prying a case open no longer makes the master say \"unplug the battery first\" — it fired on every crack sound"],
   ["🖐", "Медиатор при вскрытии работает только по краю панели и не дёргает шлейфы рядом", "While prying, the pick works on the panel edge only and never toggles nearby cables"],
   ["💡", "Ошибки больше ничего не ломают: шлейф без отключённой батареи, холодный клей, перегрев, резкий медиатор — только подсказка, что сделать лучше", "Mistakes no longer break parts: cables before the battery, cold adhesive, overheating, a rushed pick — you just get a hint"],
