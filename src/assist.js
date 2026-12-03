@@ -76,8 +76,15 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.1';
+const GAME_VER = '17.2';
 const WHATS_NEW = [
+  ["🔋", "Тестер аккумуляторов (клавиша Q): здоровье в процентах, циклы зарядки и вердикт — менять или нет", "Battery tester (Q): health in percent, charge cycles and a replace-or-not verdict"],
+  ["🪡", "Пинцет (клавиша E): снимает пылинки с деталей по одной, точно и тихо", "Tweezers (E): pick dust specks off parts one by one, precisely"],
+  ["🔥", "Паяльник (клавиша G): пайка материнской платы на столе — зажми каждый контакт, пока он не засияет. Без ошибок и штрафов", "Soldering iron (G): bench soldering of the board — hold each pad until it glows. No mistakes, no penalties"],
+  ["🧑‍🔧", "Ученик: нанимается один раз, сам убирает пылинки на столе и растёт в уровнях (кнопка в верхней панели)", "Apprentice: hire once, he picks dust off the desk by himself and levels up (button in the top bar)"],
+  ["🙏", "Просьбы клиентов: иногда просят заодно убрать пылинки — награда +$15, если не сделал, просто подсказка", "Customer requests: some ask for a dust-free job — +$15 reward, only a hint if skipped"],
+  ["♿", "Доступность: подписи у кнопок-значков, озвучка уведомлений, меньше анимации при выключенных эффектах системы", "Accessibility: labels on icon buttons, screen-reader toasts, less motion with reduced-motion on"],
+  ["🏆", "5 новых достижений", "5 new achievements"],
   ["🏹", "Панель инструментов изогнута дугой в мягкой стеклянной рамке — нужный инструмент всегда под рукой", "The tool dock curves in an arc inside a soft glass frame"],
   ["🪵", "Магазин, барахолка и «Мои телефоны» — теперь витрины: товары стоят на деревянных полках", "Shop, flea market and My phones are display shelves: goods sit on wooden planks"],
   ["💬", "Подсказка стала облачком с хвостиком, а карточка клиента — с белой рамкой и жирным именем", "The hint is a speech bubble with a tail, and the customer card has a white frame and a bold name"],

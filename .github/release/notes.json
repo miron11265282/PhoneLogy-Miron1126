@@ -84,7 +84,8 @@
     "16.0": "Clean start and a clearer menu",
     "16.1": "Friends with Miron Hub",
     "17.0": "A new orange look: buttons, icons, dark theme",
-    "17.1": "One look everywhere: arc dock, shelves, bubbles"
+    "17.1": "One look everywhere: arc dock, shelves, bubbles",
+    "17.2": "New tools, an apprentice and customer requests"
   },
   "titles_ru": {
     "16.7": "30 полезных мелочей",
@@ -137,7 +138,8 @@
     "16.0": "Чистый запуск и понятное меню",
     "16.1": "Дружба с Miron Hub",
     "17.0": "Новый оранжевый дизайн: кнопки, значки, тёмная тема",
-    "17.1": "Единый вид: дуга инструментов, полки, подсказки"
+    "17.1": "Единый вид: дуга инструментов, полки, подсказки",
+    "17.2": "Новые инструменты, ученик и просьбы клиентов"
   },
   "items": {
     "7.8": [
