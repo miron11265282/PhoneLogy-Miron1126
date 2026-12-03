@@ -159,3 +159,38 @@ function speedCheck179() {
   }, 4000); }
 addEventListener('keydown', e => { if (e.key === 'F9' && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { e.preventDefault(); speedCheck179(); } });
 document.head.insertAdjacentHTML('beforeend', '<style>.tbl179{border-collapse:collapse;margin:8px 0;font:600 14px Onest,sans-serif}.tbl179 td{padding:3px 14px 3px 0;border-bottom:1px solid rgba(0,0,0,.08)}</style>');
+// ===== v17.12: a part drawn under a soft shadow (tray, dragging) used to blur every tiny stroke of it — 400+ blurred
+// shapes a frame on some covers, which dropped the game to ~15 fps while taking a device apart.
+// Now the shadow is cast once from the part's outline, and the part itself is drawn without it.
+{ const _di179 = drawItem; drawItem = function (ph, c, it, P) {
+    if (!(X.shadowBlur > 0) || !P || !(P.w > 0)) return _di179.apply(this, arguments);
+    const t = X.getTransform(), far = 10000, sx = X.shadowOffsetX, sy = X.shadowOffsetY;
+    X.save(); X.shadowOffsetX = sx + far * t.a; X.shadowOffsetY = sy + far * t.b; X.fillStyle = '#000'; rr(P.x - far, P.y, P.w, P.h, Math.min(P.r || 10, P.w / 2, P.h / 2)); X.fill(); X.restore();
+    X.save(); X.shadowColor = 'rgba(0,0,0,0)'; X.shadowBlur = 0; try { return _di179.apply(this, arguments); } finally { X.restore(); } }; }
+// the tray and the drag preview call the part painters directly, so the same guard sits on every painter
+const shadowOnce179 = fn => function (ph, c, it, P) {
+  if (!(X.shadowBlur > 0) || !P || !(P.w > 0)) return fn.apply(this, arguments);
+  const t = X.getTransform(), far = 10000, sx = X.shadowOffsetX, sy = X.shadowOffsetY;
+  X.save(); X.shadowOffsetX = sx + far * t.a; X.shadowOffsetY = sy + far * t.b; X.fillStyle = '#000'; rr(P.x - far, P.y, P.w, P.h, Math.max(0, Math.min(P.r || 10, P.w / 2, P.h / 2))); X.fill(); X.restore();
+  X.save(); X.shadowColor = 'rgba(0,0,0,0)'; X.shadowBlur = 0; try { return fn.apply(this, arguments); } finally { X.restore(); } };
+for (const k of Object.keys(DR)) if (typeof DR[k] === 'function') DR[k] = shadowOnce179(DR[k]);
+// ===== v17.12: the warm room light is baked into the desk picture once, instead of a full-screen blend every frame;
+// the garland glow uses four ready-made glow sprites instead of 22 new gradients a frame
+{ const _dlAll179 = drawLights, _bd179 = buildDesk; let ck = '';
+  const cozyOn = () => UI.screen === 'game' && !(S.set && S.set.cozy16 === false);
+  buildDesk = function () {
+    const night = typeof isNight === 'function' ? isNight() : false, key = SW + 'x' + SH + (night ? 'n' : 'd') + cozyOn();
+    if (key !== ck) { ck = key; deskCache = null; deskKey = ''; }
+    const before = deskCache; _bd179.apply(this, arguments);
+    if (deskCache && deskCache !== before && cozyOn()) { const g = deskCache.getContext('2d'), oldX = X, own = S.owned.lights; S.owned.lights = false; X = g; g.save(); g.setTransform(deskCache.width / SW, 0, 0, deskCache.height / SH, 0, 0);
+      try { _dlAll179(); } catch (e) {} finally { g.restore(); X = oldX; S.owned.lights = own; } } };
+  const cols = ['#ffd27a', '#ff9fb2', '#9fe3ff', '#c3ff9f'], spr = cols.map(c => { const s = document.createElement('canvas'); s.width = s.height = 48; const g = s.getContext('2d'), gr = g.createRadialGradient(24, 24, 1, 24, 24, 22); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 48, 48); return s; });
+  drawLights = function () {
+    if (!cozyOn()) return _dlAll179.apply(this, arguments);
+    if (!S.owned.lights) return;
+    X.strokeStyle = 'rgba(40,30,20,.7)'; X.lineWidth = 1.5; X.beginPath(); for (let x = 110; x <= 1170; x += 10) X.lineTo(x, 60 + Math.sin(x / 70) * 8 + 8); X.stroke();
+    for (let i = 0, x = 130; x < 1170; x += 48, i++) { const y = 60 + Math.sin(x / 70) * 8 + 14, on = .6 + .4 * Math.sin(tNow / 600 + i);
+      X.globalAlpha = on * .5; X.drawImage(spr[i % 4], x - 24, y - 24); X.globalAlpha = 1; X.fillStyle = cols[i % 4]; X.beginPath(); X.ellipse(x, y, 4, 6, 0, 0, 7); X.fill(); } }; }
+// the soft shadow under a device was 8 stacked translucent shapes a frame; now it is painted once and reused
+{ const _ss179 = softShadow14; softShadow14 = function (x, y, w, h, r, dx, dy, spread, a) { const args = arguments; if (typeof cache15 !== 'function' || !(w > 0 && h > 0)) return _ss179.apply(this, args);
+    const pad = spread + Math.abs(dx) + Math.abs(dy) + 4; cache15(['ss', x, y, w, h, r, dx, dy, spread, a].join(), { x, y, w, h }, pad, () => _ss179.apply(this, args)); }; }

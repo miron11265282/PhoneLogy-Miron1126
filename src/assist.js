@@ -76,8 +76,11 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.11';
+const GAME_VER = '17.12';
 const WHATS_NEW = [
+  ["🔧", "Найден тормоз при разборке: снятая деталь в лотке рисовалась с отдельной размытой тенью у каждого мелкого штриха, до 400 размытий за кадр. Теперь тень одна на всю деталь", "Found the slowdown while taking devices apart: a removed part in the tray had a separate blurred shadow for every tiny stroke, up to 400 blurs a frame. Now there is one shadow per part"],
+  ["💡", "Тёплый свет комнаты рисуется один раз вместе со столом, а не поверх всего экрана в каждом кадре", "The warm room light is drawn once together with the desk instead of over the whole screen every frame"],
+  ["🎄", "Гирлянда и мягкая тень под устройством рисуются из готовых картинок", "The garland and the soft shadow under a device are drawn from ready images"],
   ["⏱", "F9 — проверка скорости: за 4 секунды игра показывает кадры в секунду, сколько времени уходит на каждую часть стола и какая видеокарта используется", "F9 runs a speed check: in 4 seconds the game shows frames per second, how long each part of the desk takes and which graphics card is used"],
   ["🖥", "Если игра рисует без видеокарты, проверка прямо об этом скажет и предложит лёгкую графику", "If the game draws without the graphics card, the check says so and offers light graphics"],
   ["📐", "Стол рисуется в чуть меньшем разрешении на больших мониторах: на 2К и 4К заметно быстрее, разница на глаз почти не видна", "The desk is drawn at a slightly lower resolution on large monitors: much faster on 2K and 4K, hardly visible by eye"],
