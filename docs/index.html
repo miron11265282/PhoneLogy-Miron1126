@@ -5,12 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PhoneLogy — уютная мастерская по ремонту телефонов</title>
 <meta name="description" content="PhoneLogy — бесплатный уютный симулятор мастерской по ремонту телефонов. Разбирай технику по слоям, чини, общайся с соседями. Windows, Mac, Linux, Android и браузер.">
-<meta name="theme-color" content="#f26b2a">
+<meta name="theme-color" content="#f2f1ee">
 <meta property="og:title" content="PhoneLogy — уютная мастерская по ремонту телефонов"><meta property="og:description" content="Разбирай, чини, слушай дождь и радио. Бесплатно, без таймеров."><meta property="og:image" content="img/v13_open.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="artifact-thumbnail" href="img/v13_open.jpg"><link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Nunito:wght@600;700;800;900&display=swap">
-<link rel="stylesheet" href="site13.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&family=Unbounded:wght@600;800&display=swap"><link rel="stylesheet" href="site17.css">
+<link rel="preload" href="fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="site13.css"><link rel="stylesheet" href="site17.css"><link rel="stylesheet" href="site18.css">
 <script>document.documentElement.dataset.theme = localStorage.getItem('plSiteTheme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')</script>
 </head>
 <body>
@@ -34,24 +32,26 @@
 
 <main id="main">
 <!-- HERO -->
-<section class="hero"><div class="wrap heroin">
- <div>
-  <span class="stamp" data-ru="🔧 бесплатно · без таймеров · RU / EN" data-en="🔧 free · no timers · RU / EN"></span>
-  <h1 data-ru="Своя мастерская, <em>где чинят телефоны</em> под тихую музыку" data-en="Your own little shop <em>for fixing phones</em> to quiet music"></h1>
-  <p class="lead" data-ru="Клиент приносит разбитый телефон и рассказывает свою историю. Ты прогреваешь клей, снимаешь экран, ищешь, что сломалось, и отдаёшь как новый. За окном дождь, по радио — живая музыка." data-en="A customer brings a broken phone and tells you their story. You warm the glue, lift the screen, find what broke and hand it back like new. Rain outside, warm music on the radio."></p>
-  <div class="cta"><a class="btn go" href="play/">▶ <span data-ru="Играть в браузере" data-en="Play in browser"></span></a><a class="btn" id="dlMain" href="#download">⬇ <span>Скачать</span></a><a class="btn ghost" href="#download" data-ru="Все сборки: Windows, Mac, Linux, Android" data-en="All builds: Windows, Mac, Linux, Android"></a></div>
-  <div class="meta"><span><span data-ru="Версия" data-en="Version"></span> <b id="mVer">v13</b></span><span><span data-ru="вышла" data-en="released"></span> <b id="mDate">—</b></span><span><b id="mDl">—</b> <span data-ru="скачиваний" data-en="downloads"></span></span><span>★ <b id="mStar">—</b> <span data-ru="на GitHub" data-en="on GitHub"></span></span></div>
-  <p class="hand" style="margin-top:18px" data-ru="↓ ниже — всё, что пригодится" data-en="↓ everything useful is below"></p>
+<section class="hero"><div class="wrap">
+<div class="bgrid">
+ <div class="bt bhi">
+  <h1 data-ru="Своя мастерская, где чинят телефоны под тихую музыку" data-en="Your own little shop for fixing phones to quiet music"></h1>
+  <div>
+   <p class="lead" data-ru="Клиент приносит разбитый телефон и рассказывает свою историю. Ты прогреваешь клей, снимаешь экран, находишь поломку и отдаёшь телефон как новый. Бесплатно и без таймеров." data-en="A customer brings a broken phone and tells you their story. You warm the glue, lift the screen, find the fault and hand it back like new. Free, no timers."></p>
+   <div class="cta"><a class="btn go" href="play/" data-ru="Играть в браузере" data-en="Play in browser"></a><a class="btn" id="dlMain" href="#download"><span>Скачать</span></a></div>
+   <div class="meta"><span><span data-ru="Версия" data-en="Version"></span> <b id="mVer">v17</b></span><span><span data-ru="вышла" data-en="released"></span> <b id="mDate">—</b></span><span><b id="mDl">—</b> <span data-ru="скачиваний" data-en="downloads"></span></span><span><b id="mStar">—</b> <span data-ru="звёзд" data-en="stars"></span></span></div>
+  </div>
  </div>
- <div class="bench">
-  <span class="tag2" data-ru="так выглядит игра" data-en="this is the actual game"></span>
-  <figure class="pol" style="margin:0"><img src="img/v13_open.jpg" alt="PhoneLogy: ремонт телефона" style="aspect-ratio:4/3"><figcaption data-ru="экран снят, ищем, что сломалось" data-en="screen off, looking for the fault"></figcaption></figure>
-  <div class="sticky" data-ru="Новое в v17: оранжевый дизайн, тёмная тема и 100 новых моделей!" data-en="New in v17: orange redesign, dark theme and 100 new models!"></div>
- </div>
+ <a class="bt bpic bbig" href="play/"><img src="img/v17_main.jpg" alt="PhoneLogy: разобранный телефон на коврике, справа клиентка" width="1280" height="720" fetchpriority="high"><span class="blb" data-ru="Так выглядит игра<small>Телефон разобран, ищем поломку</small>" data-en="This is the actual game<small>Phone opened, looking for the fault</small>"></span></a>
+ <div class="bt bdark"><b>553</b><span data-ru="устройства: телефоны, ноутбуки, часы, консоли" data-en="devices: phones, laptops, watches, consoles"></span></div>
+ <a class="bt bpic" href="#radio"><img src="img/v13_radio_s.jpg" alt="Радио в мастерской" width="640" height="360" loading="lazy"><span class="blb" data-ru="Радио" data-en="Radio"></span></a>
+ <a class="bt byel" href="#radio"><b data-ru="58 песен на живых инструментах" data-en="58 songs on real instruments"></b><span data-ru="Слушать" data-en="Listen"></span></a>
+ <a class="bt bpic" href="#shots"><img src="img/v13_city_s.jpg" alt="Город с местами для выездов" width="640" height="360" loading="lazy"><span class="blb" data-ru="Город" data-en="City"></span></a>
+ <a class="bt bpic bwide" href="#shots"><img src="img/v14_gfx.jpg" alt="Телефон в разборе: корпус, плата, батарея" width="1160" height="700" loading="lazy"><span class="blb" data-ru="Разборка по слоям" data-en="Layer by layer"></span></a>
+ <div class="bt bsoft"><b>270+</b><span data-ru="клиентов со своими историями" data-en="customers with their own stories"></span></div>
+ <div class="bt bmint"><b>0</b><span data-ru="таймеров. Чини сколько хочешь" data-en="timers. Take your time"></span></div>
 </div>
-<div class="wrap"><div class="ruler reveal">
- <div><b>553</b><span data-ru="устройств" data-en="devices"></span></div><div><b>270+</b><span data-ru="клиентов" data-en="customers"></span></div><div><b>58</b><span data-ru="песни" data-en="songs"></span></div><div><b>37</b><span data-ru="мини-игр" data-en="mini-games"></span></div><div><b>9</b><span data-ru="мест в городе" data-en="city spots"></span></div><div><b>0</b><span data-ru="таймеров" data-en="timers"></span></div>
-</div></div></section>
+</div></section>
 
 <!-- HOW -->
 <section class="sec" id="how"><div class="wrap">
