@@ -76,8 +76,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.6';
+const GAME_VER = '17.7';
 const WHATS_NEW = [
+  ["🏝", "Внизу вместо длинной панели теперь «остров»: тонкая капсула с текущим инструментом, при наведении курсора она плавно раскрывается", "At the bottom, the long toolbar is now an island: a slim capsule with the current tool that smoothly expands when the cursor reaches it"],
+  ["🧰", "В раскрытом острове все 13 инструментов и все действия: «Ток», «Перевернуть», поворот, «Включить», «Что дальше?»", "The open island holds all 13 tools and every action: Current, Flip, rotate, Power, What next"],
+  ["🧼", "Левый столбец кнопок и нижняя панель убраны со стола — места для работы стало заметно больше", "The left column of buttons and the bottom bar are gone from the desk — much more room to work"],
+  ["⌨", "Остров открывается и с клавиатуры: Tab (или Enter на капсуле), клавиши инструментов работают как раньше и обновляют капсулу", "The island also opens from the keyboard: Tab (or Enter on the capsule); tool keys work as before and update the capsule"],
   ["🎨", "Полностью новый стиль без «шаблонного» вида: плоские бумажные бирки с тёмным контуром и жёсткой тенью вместо глянцевых таблеток и градиентов", "A fully new style without the templated look: flat paper tags with an ink outline and a hard shadow instead of glossy pills and gradients"],
   ["🔤", "Новые шрифты: Onest для текста и Unbounded для заголовков и названия", "New fonts: Onest for text and Unbounded for headings and the title"],
   ["📐", "Оранжевая верхняя панель с линейкой по нижнему краю, жёлтая бирка с деньгами, окна на бумаге с тёмной рамкой, магазин без деревянных полок", "An orange top bar with a ruler edge, a yellow money tag, paper windows with an ink frame, a shop without wooden shelves"],
