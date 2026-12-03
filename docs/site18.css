@@ -147,3 +147,84 @@ body *:not(h1):not(h2):not(h3):not(.logo):not(.logo *){font-family:var(--body)!i
 .inst15{background:var(--soft)!important;border:0!important;box-shadow:none!important;border-radius:22px!important}
 .inst15 *{color:var(--ink)!important}.inst15 p,.inst15 span{color:var(--ink2)!important}
 .sticky,.sticky *,.note.y,.note.y *{color:#17181a!important}
+
+/* ===== v18.1: блоки ниже первого экрана тоже бенто ===== */
+.sec>.wrap>h2{margin-bottom:10px!important}
+.sec .lead{font-size:17px;margin-bottom:6px}
+/* секции-галереи без белой подложки: плитки лежат прямо на фоне */
+#how>.wrap,#shots>.wrap,#download>.wrap{background:none;padding:40px 6px 0}
+
+/* как проходит день: 4 шага-плитки */
+.strip{gap:14px!important;margin-top:22px!important}
+.strip>div{background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.strip .pol{border-radius:0!important;background:none!important}
+.strip .pol img{aspect-ratio:4/3;height:auto}
+.strip .pol figcaption{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.93)!important;color:var(--ink)!important;border-radius:999px;padding:6px 12px!important;font-size:13px!important}
+.strip p{margin:0!important;padding:16px 18px 20px;display:flex;gap:12px;align-items:flex-start;font-size:15px!important}
+.num{flex:none;width:30px!important;height:30px!important;font:800 14px/1 var(--head)!important;margin:0!important}
+
+/* стена фото: мозаика */
+.wall{columns:auto!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;grid-auto-flow:dense;gap:14px!important;margin-top:22px!important}
+.wall .pol{margin:0!important;border-radius:24px!important;cursor:zoom-in;transition:transform .25s cubic-bezier(.2,.7,.3,1)!important}
+.wall .pol:hover{transform:scale(.985)!important}
+.wall .pol img{position:absolute;inset:0;height:100%!important;width:100%}
+.wall .pol figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.93)!important;color:var(--ink)!important;border-radius:14px;padding:7px 12px!important;font-size:13px!important}
+.wall .pol:nth-child(1),.wall .pol:nth-child(8){grid-column:span 2;grid-row:span 2}
+.wall .pol:nth-child(5),.wall .pol:nth-child(11){grid-column:span 2}
+
+/* радио: тёмный плеер + чистый список */
+.deck{grid-template-columns:360px 1fr!important;gap:14px!important;margin-top:22px!important}
+.cass{background:var(--dark)!important;color:#fff!important;border-radius:28px!important;padding:26px!important;box-shadow:none!important;top:84px!important}
+.cass .tape{display:block!important;background:#26292e;border-radius:18px;padding:16px 18px;color:#fff}
+.cass .gen{font:600 13px var(--body)!important;color:#a7abb2!important}
+.cass .lab{font:700 20px/1.2 var(--head)!important;color:#fff!important;letter-spacing:-.02em;margin-top:4px}
+.reel{background:radial-gradient(circle,#fff 6px,#17181a 7px 10px,#3a3e45 11px 24px,#17181a 25px)!important}
+.ctl .ic{background:#2e3137!important;color:#fff!important;border-radius:999px!important}
+.ctl .ic.big{background:var(--rust)!important}
+#pBar{height:6px!important;background:#33363c!important;border:0!important;border-radius:9px!important;padding:0!important}
+#pBar i{background:var(--rust)!important}
+.tm,.vol{color:#a7abb2!important;font-family:var(--body)!important}
+.vol input{accent-color:var(--rust)}
+.chip{border:0!important;background:var(--soft)!important;font:600 13px var(--body)!important;padding:7px 13px!important}
+.chip.on{background:var(--ink)!important;color:var(--card)!important}
+.songs li{border-bottom:0!important;border-radius:14px!important;padding:9px 12px!important}
+.songs li:hover{background:var(--soft)!important}
+.songs li.cur{background:#ffe9dd!important;box-shadow:none!important}
+html[data-theme=dark] .songs li.cur{background:#3a2a22!important}
+.songs .t{font-weight:700!important}
+
+/* что нового */
+#new .note{background:var(--soft)!important;padding:24px 28px!important}
+.check li:before{content:""!important;left:-22px!important;top:.45em;width:10px;height:10px;border-radius:50%;background:var(--rust)}
+
+/* первые полчаса: шаги кружками */
+#help .note ol{counter-reset:s;list-style:none;padding-left:0!important}
+#help .note li{counter-increment:s;position:relative;padding:6px 0 6px 42px}
+#help .note li::before{content:counter(s);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--rust);color:#fff;display:grid;place-items:center;font:800 13px/1 var(--head)}
+#help .tip{background:var(--yel)!important;padding:26px!important}
+#help .tip small{display:block;font-weight:700;color:#7a5b00!important;margin-bottom:6px}
+#help .tip #tipT{font:700 20px/1.3 var(--head)!important;letter-spacing:-.02em}
+#help .tip .btn{background:#fff!important;margin-top:14px}
+
+/* один момент движения: плитки первого экрана появляются по очереди */
+@media (prefers-reduced-motion:no-preference){
+ .bgrid>.bt{animation:bin .6s cubic-bezier(.2,.7,.3,1) both}
+ .bgrid>.bt:nth-child(2){animation-delay:.06s}.bgrid>.bt:nth-child(3){animation-delay:.12s}.bgrid>.bt:nth-child(4){animation-delay:.16s}
+ .bgrid>.bt:nth-child(5){animation-delay:.2s}.bgrid>.bt:nth-child(6){animation-delay:.24s}.bgrid>.bt:nth-child(7){animation-delay:.28s}
+ .bgrid>.bt:nth-child(8){animation-delay:.32s}.bgrid>.bt:nth-child(9){animation-delay:.36s}
+}
+@keyframes bin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+
+@media (max-width:1020px){
+ .deck{grid-template-columns:1fr!important}
+ .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .strip{grid-template-columns:1fr 1fr!important}
+}
+@media (max-width:620px){
+ .wall{grid-auto-rows:150px;gap:10px!important}
+ .strip{grid-template-columns:1fr!important}
+ #how>.wrap,#shots>.wrap,#download>.wrap{padding:30px 12px 0;margin:0!important}
+}
+.strip .pol figcaption,.wall .pol figcaption{right:auto!important;width:auto!important;max-width:calc(100% - 24px);height:auto!important;min-height:0!important;bottom:auto;line-height:1.3!important;transform:none!important}
+.wall .pol figcaption{top:auto!important;bottom:12px!important}
+.strip .pol{position:relative}
