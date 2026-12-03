@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.5';
+const GAME_VER = '17.6';
 const WHATS_NEW = [
+  ["🎨", "Полностью новый стиль без «шаблонного» вида: плоские бумажные бирки с тёмным контуром и жёсткой тенью вместо глянцевых таблеток и градиентов", "A fully new style without the templated look: flat paper tags with an ink outline and a hard shadow instead of glossy pills and gradients"],
+  ["🔤", "Новые шрифты: Onest для текста и Unbounded для заголовков и названия", "New fonts: Onest for text and Unbounded for headings and the title"],
+  ["📐", "Оранжевая верхняя панель с линейкой по нижнему краю, жёлтая бирка с деньгами, окна на бумаге с тёмной рамкой, магазин без деревянных полок", "An orange top bar with a ruler edge, a yellow money tag, paper windows with an ink frame, a shop without wooden shelves"],
+  ["🧰", "Панель инструментов — бумажный лоток; заставка с крупным названием и честной кнопкой", "The tool dock is a paper tray; a title screen with a large name and a plain button"],
+  ["🌐", "Сайт переделан в тот же стиль: оранжевая шапка, бирки, карточки с контуром, жёлтое выделение в заголовке", "The site is redone in the same style: orange header, tags, outlined cards, a yellow highlight in the headline"],
   ["🌐", "Сайт и все его страницы переделаны в новом стиле: сочный оранжевый, кремовая бумага, объёмные кнопки-«таблетки», шрифт Rubik", "The site and all its pages are redone in the new style: juicy orange, cream paper, volumetric pill buttons, Rubik font"],
   ["🏠", "Онлайн → Гости: список мастерских с сортировкой (недавние, уровень, доход, ремонты) и поиском по имени", "Online → Visits: a workshop list with sorting (recent, level, income, repairs) and name search"],
   ["🥇", "Турнир недели: пьедестал с тройкой лидеров и счётчик дней до конца недели", "Weekly tournament: a podium for the top three and a days-left counter"],
