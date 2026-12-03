@@ -76,8 +76,14 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '16.7';
+const GAME_VER = '17.0';
 const WHATS_NEW = [
+  ["🎨", "Весь интерфейс переделан: сочный оранжевый, кремовый фон окон, мягкие объёмные кнопки-«таблетки» с пружинящим нажатием", "The whole interface is redone: juicier orange, cream windows, soft volumetric pill buttons with a springy press"],
+  ["🖼", "Все значки нарисованы заново в одном стиле (около 75 штук) вместо смайликов — на кнопках, в меню и в окнах", "All icons are redrawn in one style (about 75) instead of emoji — on buttons, in menus and windows"],
+  ["🔤", "Новый, более круглый и дружелюбный шрифт для текста и заголовков, читается лучше", "A new rounder, friendlier font for text and headings that reads better"],
+  ["🌙", "Тёмная тема: кнопка-луна в верхней панели или Ctrl+D; окна и меню под неё подстроены", "Dark theme: moon button in the top bar or Ctrl+D; windows and menus are tuned for it"],
+  ["🪟", "Окна открываются с мягкой анимацией, у каждого оранжевая полоска сверху и скруглённые углы", "Windows open with a soft animation, each with an orange stripe on top and rounded corners"],
+  ["🏆", "Новое достижение за смену темы", "A new achievement for switching the theme"],
   ["🔢", "Номера на шлейфах: батарея — «1», остальные — «2», пока батарея подключена; при наведении подпись, что это и в каком порядке", "Cable numbers: the battery is 1, the rest are 2 while it is plugged in; hover for a label"],
   ["📊", "Счётчики над столом: сколько деталей снято, сколько винтов выкручено и сколько места в лотке (краснеет, когда почти полный)", "Counters above the desk: parts removed, screws out, tray space (turns red when nearly full)"],
   ["🖱", "Двойной клик: свободная деталь сама падает в лоток, а деталь из лотка встаёт на место (устройство само перевернётся на нужную сторону)", "Double-click: a loose part drops into the tray, a tray part goes back in (the device flips to the right side by itself)"],
