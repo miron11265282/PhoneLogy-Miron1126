@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.2';
+const GAME_VER = '17.3';
 const WHATS_NEW = [
+  ["📱", "100 новых моделей с выдуманными марками: телефоны, планшеты, часы, колонки и другая техника", "100 new models from made-up brands: phones, tablets, watches, speakers and other gear"],
+  ["💌", "5 новых постоянных клиентов с историями: курьер Томас, Галина Петровна, стример Руслан, студентка Даша и механик Артём", "5 new regulars with their own stories: courier Tomas, Galina Petrovna, streamer Ruslan, student Dasha and mechanic Artem"],
+  ["🗺", "4 новых места на карте: Музей гаджетов, Пекарня, «Мои клиенты» (прогресс историй) и Гараж Артёма", "4 new map places: Gadget museum, Bakery, My regulars (story progress) and Artem's garage"],
+  ["🎁", "Новый год: клиенты иногда дарят подарки (+$8) в праздничные дни", "New Year: customers sometimes give gifts (+$8) on holiday days"],
+  ["🏆", "50 новых достижений: уровни, дни, заработок, починки, соседи, музей, гараж и коллекция", "50 new achievements: levels, days, earnings, fixes, neighbours, museum, garage and collection"],
   ["🔋", "Тестер аккумуляторов (клавиша Q): здоровье в процентах, циклы зарядки и вердикт — менять или нет", "Battery tester (Q): health in percent, charge cycles and a replace-or-not verdict"],
   ["🪡", "Пинцет (клавиша E): снимает пылинки с деталей по одной, точно и тихо", "Tweezers (E): pick dust specks off parts one by one, precisely"],
   ["🔥", "Паяльник (клавиша G): пайка материнской платы на столе — зажми каждый контакт, пока он не засияет. Без ошибок и штрафов", "Soldering iron (G): bench soldering of the board — hold each pad until it glows. No mistakes, no penalties"],
