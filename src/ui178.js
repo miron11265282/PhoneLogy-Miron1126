@@ -55,7 +55,7 @@ html body .tab.on{transform:translateY(1px)}
 #island17:not(.open) #rail .tool{transform:translateY(10px)!important;opacity:0}
 ${Array.from({ length: 14 }, (_, i) => `#island17.open #rail .tool:nth-child(${i + 1}){transition-delay:${(i * 0.018).toFixed(3)}s}`).join('')}
 #island17 #rail .tool.on::after{content:'';position:absolute;left:50%;bottom:-7px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#f26b2a}
-#island17 .isA .isZ:empty{display:none}
+#island17 .isA .isZ:empty{display:none}#island17 .isC{animation:none}
 #island17 .isA{gap:6px;padding:0 14px 14px}#island17 .isA .pbtn{padding:0 11px!important}
 /* 30. island chevron hint */
 #island17 .isS::after{content:'';display:block;margin-left:auto;width:8px;height:8px;border-right:2px solid rgba(247,241,227,.5);border-bottom:2px solid rgba(247,241,227,.5);transform:rotate(-135deg) translate(-2px,-2px);transition:transform .3s}
@@ -115,3 +115,23 @@ if (navigator.webdriver) document.body.classList.add('wd178');
   }, 250); }
 // island: picking a tool closes it a moment later, so the desk is free again
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#island17 #rail .tool'); if (!t) return; const isl = document.getElementById('island17'); setTimeout(() => { if (isl && !isl.matches(':hover')) isl.classList.remove('open'); }, 500); });
+// ===== v17.10: steady frame rate =====
+// 1) the game draws at most 60 frames a second, also on 120/144 Hz screens (it used to draw twice as often there)
+// 2) if frames still come late, the desk is drawn at a lower resolution step by step, and goes back up when there is room
+{ const _fr179 = frame; let last = 0, hist = [], lowT = 0, hiT = 0;
+  frame = function (ts) {
+    const cap = (S && S.set && S.set.fps179) || 60, step = 1000 / cap;
+    if (last && ts - last < step - 3) { requestAnimationFrame(frame); return; }
+    const gap = last ? ts - last : step; last = ts; _fr179(ts);
+    if (navigator.webdriver || !S || !S.set || S.set.lite15 || S.set.dyn179 === false || UI.screen !== 'game' || UI.modal || document.hidden) { hist.length = 0; return; }
+    hist.push(gap); if (hist.length > 40) hist.shift(); if (hist.length < 40) return;
+    const avg = hist.reduce((a, b) => a + b, 0) / hist.length;
+    if (avg > step * 1.3) { if (!lowT) lowT = ts; else if (ts - lowT > 1500 && RS179 > .6) { RS179 = Math.max(.6, RS179 - .1); fit(); hist.length = 0; lowT = 0; } } else lowT = 0;
+    if (avg < step * 1.08 && RS179 < 1) { if (!hiT) hiT = ts; else if (ts - hiT > 8000) { RS179 = Math.min(1, RS179 + .1); fit(); hist.length = 0; hiT = 0; } } else hiT = 0;
+  }; }
+// settings: frame cap and auto quality
+if (typeof openSettings === 'function') { const _os179 = openSettings; openSettings = function () { _os179.apply(this, arguments); const box = document.querySelector('#modal .mbox'); if (!box || box.querySelector('#fps179')) return;
+  const cap = S.set.fps179 || 60, dyn = S.set.dyn179 !== false;
+  box.insertAdjacentHTML('beforeend', `<div class="set" id="fps179"><label>${tr('Кадров в секунду', 'Frames per second')}</label><span>${[30, 60].map(v => `<button class="btn sm ${cap === v ? 'pri' : ''}" data-f179="${v}">${v}</button>`).join(' ')}</span></div><div class="set"><label>${tr('Снижать качество, если тормозит', 'Lower quality when slow')}</label><button class="btn sm ${dyn ? 'pri' : ''}" id="dyn179">${dyn ? tr('Вкл', 'On') : tr('Выкл', 'Off')}</button></div>`);
+  box.querySelectorAll('[data-f179]').forEach(b => b.onclick = () => { S.set.fps179 = +b.dataset.f179; save(); openSettings(); });
+  box.querySelector('#dyn179').onclick = () => { S.set.dyn179 = !dyn; if (!S.set.dyn179 && RS179 < 1) { RS179 = 1; fit(); } save(); openSettings(); }; }; }

@@ -1,10 +1,12 @@
 // ===== v15.6: performance — cached light layers, sane resolution, idle fx canvas, auto light mode =====
+// v17.10: dynamic render scale, lowered by ui178.js when frames run late
+var RS179 = 1;
 const PF15 = { lamp: null, lk: '', glow: null, gk: '', fr: [], t0: 0, warned: false };
 const lite15 = () => !!(S && S.set && S.set.lite15);
 // resolution: no forced 1.5x supersampling; cap at 2x (1x in light mode)
 const _fit15 = fit;
 fit = function () { _fit15.apply(this, arguments); const s = typeof S !== 'undefined' && S && S.set; if (s && s.res && s.res !== 'auto' && !s.lite15) return;
-  const d = s && s.lite15 ? 1 : Math.max(1, Math.min(2, (devicePixelRatio || 1) * SCALE, Math.sqrt(2.6e6 / (SW * SH)))); if (Math.abs(d - DPR) < .01) return;
+  const d = s && s.lite15 ? 1 : Math.max(RS179 < 1 ? .55 : 1, RS179 * Math.min(2, (devicePixelRatio || 1) * SCALE, Math.sqrt(2.6e6 / (SW * SH)))); if (Math.abs(d - DPR) < .01) return;
   DPR = d; cv.width = Math.round(SW * DPR); cv.height = Math.round(SH * DPR); if (typeof deskCache !== 'undefined') deskCache = null; PF15.lk = ''; PF15.gk = ''; };
 function layer15(old) { const c = old && old.width === cv.width && old.height === cv.height ? old : document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const g = c.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0); return [c, g]; }
 // lamp pool + vignette + night tint + film grain: drawn once into a layer, then one drawImage per frame

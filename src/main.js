@@ -47,7 +47,7 @@ function render(dt) {
   drawFX(dt);
   drawCursor();
   // portrait
-  if (pctx) drawPortrait(pctx, panelChar(), curMood, performance.now() < talkUntil, ts0());
+  if (pctx) { const tk = performance.now() < talkUntil; if (tk || frame.n % 2 === 0) drawPortrait(pctx, panelChar(), curMood, tk, ts0()); } // v17.10: a quiet portrait is drawn every second frame
 }
 const ts0 = () => performance.now();
 let _demo = null;

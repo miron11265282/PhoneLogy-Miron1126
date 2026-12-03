@@ -76,8 +76,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.9';
+const GAME_VER = '17.10';
 const WHATS_NEW = [
+  ["🎞", "Игра рисует не больше 60 кадров в секунду, даже на мониторах 120 и 144 Гц. Раньше там она рисовала вдвое чаще и грузила видеокарту зря", "The game draws at most 60 frames a second, also on 120 and 144 Hz monitors. It used to draw twice as often there and load the GPU for nothing"],
+  ["📉", "Авто-качество: если кадры опаздывают, стол рисуется в чуть меньшем разрешении, а когда запас появляется — качество возвращается", "Auto quality: if frames run late, the desk is drawn at a slightly lower resolution and goes back up when there is room"],
+  ["⚙", "В настройках: 30 или 60 кадров и выключатель авто-качества", "In settings: 30 or 60 frames and an auto quality switch"],
+  ["🙂", "Портрет клиента и снег за окном рисуются реже, когда стоят на месте, и не рисуются под открытым окном", "The customer portrait and the snow outside are drawn less often when still, and not at all under an open window"],
   ["🚀", "Главный тормоз найден: детали устройства перерисовывались с нуля в каждом кадре из-за внутреннего таймера. Теперь они рисуются один раз и берутся из памяти, кадров в секунду заметно больше", "Found the main slowdown: device parts were redrawn from scratch every frame because of an internal timer. Now they are drawn once and reused, so the frame rate is much higher"],
   ["🧹", "Меньше мусора в памяти: игра больше не создаёт сотни временных картинок в секунду, поэтому нет подёргиваний от очистки памяти", "Less memory churn: the game no longer creates hundreds of temporary images per second, so there are no hitches from memory cleanup"],
   ["🪟", "Окна больше не дёргаются: анимация играет только при открытии, а не при каждом обновлении (стенд, вкладки, магазин)", "Windows no longer jitter: the animation plays only when a window opens, not on every refresh (bench, tabs, shop)"],
