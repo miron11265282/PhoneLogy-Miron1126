@@ -135,3 +135,27 @@ if (typeof openSettings === 'function') { const _os179 = openSettings; openSetti
   box.insertAdjacentHTML('beforeend', `<div class="set" id="fps179"><label>${tr('Кадров в секунду', 'Frames per second')}</label><span>${[30, 60].map(v => `<button class="btn sm ${cap === v ? 'pri' : ''}" data-f179="${v}">${v}</button>`).join(' ')}</span></div><div class="set"><label>${tr('Снижать качество, если тормозит', 'Lower quality when slow')}</label><button class="btn sm ${dyn ? 'pri' : ''}" id="dyn179">${dyn ? tr('Вкл', 'On') : tr('Выкл', 'Off')}</button></div>`);
   box.querySelectorAll('[data-f179]').forEach(b => b.onclick = () => { S.set.fps179 = +b.dataset.f179; save(); openSettings(); });
   box.querySelector('#dyn179').onclick = () => { S.set.dyn179 = !dyn; if (!S.set.dyn179 && RS179 < 1) { RS179 = 1; fit(); } save(); openSettings(); }; }; }
+// ===== v17.11: speed check (F9) — shows where a frame's time goes on this computer, so a screenshot tells what to fix =====
+function gpuName179() { try { const c = document.createElement('canvas'), gl = c.getContext('webgl') || c.getContext('experimental-webgl'); if (!gl) return tr('нет WebGL', 'no WebGL'); const e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } catch (e) { return '?'; } }
+function speedCheck179() {
+  if (UI.screen !== 'game') { toast(tr('Проверка скорости работает за столом', 'The speed check works at the desk')); return; }
+  closeModal(); toast(tr('Проверяю скорость 4 секунды, не трогай мышь…', 'Checking speed for 4 seconds, keep the mouse still…'));
+  const names = ['buildDesk', 'drawLights', 'drawPhone', 'drawOrganizer', 'drawTray', 'drawMeter', 'drawDecor', 'drawLamp', 'drawFX', 'drawCursor', 'drawPortrait'], T = {}, keep = {};
+  names.forEach(n => { if (typeof window[n] !== 'function') return; keep[n] = window[n]; window[n] = function () { const t = performance.now(); try { return keep[n].apply(this, arguments); } finally { T[n] = (T[n] || 0) + performance.now() - t; } }; });
+  const _r = render; let rt = 0, rn = 0; render = function () { const t = performance.now(); try { return _r.apply(this, arguments); } finally { rt += performance.now() - t; rn++; } };
+  const f0 = frame.n, t0 = performance.now(); let lt = 0, lj = 0;
+  const lagT = setInterval(() => { const n = performance.now(); if (lt) lj = Math.max(lj, n - lt - 50); lt = n; }, 50);
+  setTimeout(() => { clearInterval(lagT); Object.assign(window, keep); render = _r; const s = (performance.now() - t0) / 1000, fps = (frame.n - f0) / s, per = rn ? rt / rn : 0;
+    const rows = Object.entries(T).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${k}</td><td>${(v / Math.max(1, rn)).toFixed(2)} ${tr('мс', 'ms')}</td></tr>`).join('');
+    const gpu = gpuName179(), soft = /swiftshader|llvmpipe|basic render|software/i.test(gpu);
+    modal(`<h2>${tr('Проверка скорости', 'Speed check')}</h2>
+      <p><b>${fps.toFixed(0)} ${tr('кадров в секунду', 'frames per second')}</b> · ${tr('на рисование кадра уходит', 'drawing one frame takes')} <b>${per.toFixed(1)} ${tr('мс', 'ms')}</b> · ${tr('самая долгая пауза', 'longest stall')} ${Math.round(lj)} ${tr('мс', 'ms')}</p>
+      <p>${tr('Видеокарта', 'Graphics card')}: <b>${esc(gpu)}</b>${soft ? ` — <b style="color:#b3311b">${tr('игра рисует без видеокарты, поэтому тормозит. Обнови драйвер видеокарты или включи «Лёгкую графику».', 'the game draws without the graphics card, which is why it is slow. Update the graphics driver or turn on light graphics.')}</b>` : ''}</p>
+      <p class="dim">${tr('Холст', 'Canvas')} ${cv.width}×${cv.height}, ${tr('масштаб', 'scale')} ${DPR.toFixed(2)} (${tr('авто', 'auto')} ${RS179.toFixed(1)}), devicePixelRatio ${devicePixelRatio}, ${tr('экран', 'screen')} ${screen.width}×${screen.height}, ${tr('лёгкая графика', 'light graphics')}: ${S.set.lite15 ? tr('вкл', 'on') : tr('выкл', 'off')}, ${tr('графика v14', 'v14 graphics')}: ${S.set.g14 === false ? tr('выкл', 'off') : tr('вкл', 'on')}</p>
+      <table class="tbl179">${rows}</table>
+      <p class="dim">${tr('Если медленно, пришли скриншот этого окна разработчику.', 'If it is slow, send a screenshot of this window to the developer.')}</p>
+      <div class="row"><button class="btn pri" id="lite179">${S.set.lite15 ? tr('Выключить лёгкую графику', 'Turn light graphics off') : tr('Включить лёгкую графику', 'Turn light graphics on')}</button></div>`, () => {
+        document.getElementById('lite179').onclick = () => { S.set.lite15 = !S.set.lite15; try { applyLite15(); } catch (e) {} fit(); save(); closeModal(); toast(S.set.lite15 ? tr('Лёгкая графика включена', 'Light graphics on') : tr('Лёгкая графика выключена', 'Light graphics off')); }; });
+  }, 4000); }
+addEventListener('keydown', e => { if (e.key === 'F9' && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { e.preventDefault(); speedCheck179(); } });
+document.head.insertAdjacentHTML('beforeend', '<style>.tbl179{border-collapse:collapse;margin:8px 0;font:600 14px Onest,sans-serif}.tbl179 td{padding:3px 14px 3px 0;border-bottom:1px solid rgba(0,0,0,.08)}</style>');

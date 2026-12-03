@@ -76,8 +76,11 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.10';
+const GAME_VER = '17.11';
 const WHATS_NEW = [
+  ["⏱", "F9 — проверка скорости: за 4 секунды игра показывает кадры в секунду, сколько времени уходит на каждую часть стола и какая видеокарта используется", "F9 runs a speed check: in 4 seconds the game shows frames per second, how long each part of the desk takes and which graphics card is used"],
+  ["🖥", "Если игра рисует без видеокарты, проверка прямо об этом скажет и предложит лёгкую графику", "If the game draws without the graphics card, the check says so and offers light graphics"],
+  ["📐", "Стол рисуется в чуть меньшем разрешении на больших мониторах: на 2К и 4К заметно быстрее, разница на глаз почти не видна", "The desk is drawn at a slightly lower resolution on large monitors: much faster on 2K and 4K, hardly visible by eye"],
   ["🎞", "Игра рисует не больше 60 кадров в секунду, даже на мониторах 120 и 144 Гц. Раньше там она рисовала вдвое чаще и грузила видеокарту зря", "The game draws at most 60 frames a second, also on 120 and 144 Hz monitors. It used to draw twice as often there and load the GPU for nothing"],
   ["📉", "Авто-качество: если кадры опаздывают, стол рисуется в чуть меньшем разрешении, а когда запас появляется — качество возвращается", "Auto quality: if frames run late, the desk is drawn at a slightly lower resolution and goes back up when there is room"],
   ["⚙", "В настройках: 30 или 60 кадров и выключатель авто-качества", "In settings: 30 or 60 frames and an auto quality switch"],
