@@ -48,6 +48,8 @@ if (typeof AN15 !== 'undefined') { const _b15 = burst15, _c15 = coins15; burst15
   else PF15.t0 = 0; watch(); }); })();
 setTimeout(() => { try { if (lite15()) applyLite15(); else fit(); } catch (e) {} }, 0);
 // ---- bitmap cache for the parts that do not change between frames: phone frame and unpowered parts ----
+// v17.8: timers like _idle change every frame; they never change the picture, so they stay out of the cache key (they made every part redraw each frame)
+const KEY15 = (k, v) => k[0] === '_' ? undefined : typeof v === 'number' && !Number.isInteger(v) ? Math.round(v * 20) / 20 : v;
 const IC15 = new Map(); let IC15sig = { n: -1, k: '' };
 const ANIM15K = new Set(['display', 'fan', 'holo', 'rollmotor', 'servo', 'lamp', 'ffb', 'sensor', 'capsule', 'driver', 'extruder', 'vibro', 'led']);
 function cache15(key, P, pad, fn) {
@@ -61,8 +63,8 @@ function cache15(key, P, pad, fn) {
 { const _df15 = drawFrame; drawFrame = function (ph, P, m, side) { const a = arguments; return cache15(['f', ph.uid, ph.model, side, P.x, P.y, P.w, P.h, P.r, m.frame, typeof G14on === 'function' && G14on()].join(), P, 90, () => _df15.apply(this, a)); }; }
 { const _di15 = drawItem; drawItem = function (ph, c, it, P, m, opt) { const a = arguments;
     if (!P || !c || !it || ph.powered || ANIM15K.has(c.kind) || ANIM15K.has(it.kind) || (c.kind === 'cover' && typeof NEWT15 !== 'undefined' && (NEWT15.includes(m && m.type) || (typeof NEW15 !== 'undefined' && NEW15.includes(m && m.type))))) return _di15.apply(this, a);
-    if (IC15sig.n !== frame.n || IC15sig.u !== ph.uid) { let k = ''; try { k = JSON.stringify(ph.slots) + ph.side + (ph.tray || []).length; } catch (e) { k = Math.random(); } IC15sig = { n: frame.n, u: ph.uid, k }; }
-    let ik; try { ik = JSON.stringify(it) + JSON.stringify(opt || 0); } catch (e) { return _di15.apply(this, a); }
+    if (IC15sig.n !== frame.n || IC15sig.u !== ph.uid) { let k = ''; try { k = JSON.stringify(ph.slots, KEY15) + ph.side + (ph.tray || []).length; } catch (e) { k = Math.random(); } IC15sig = { n: frame.n, u: ph.uid, k }; }
+    let ik; try { ik = JSON.stringify(it, KEY15) + JSON.stringify(opt || 0, KEY15); } catch (e) { return _di15.apply(this, a); }
     return cache15(['i', ph.uid, c.id, P.x, P.y, P.w, P.h, P.r, P.inPhone ? 1 : 0, ik, IC15sig.k].join('~'), P, 20, () => _di15.apply(this, a)); }; }
 // ---- layout: the multimeter and the desk radio no longer pile up with the left buttons ----
 Object.assign(METER, { x: 736, y: 688, w: 194, h: 112 });

@@ -76,8 +76,10 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.8';
+const GAME_VER = '17.9';
 const WHATS_NEW = [
+  ["🚀", "Главный тормоз найден: детали устройства перерисовывались с нуля в каждом кадре из-за внутреннего таймера. Теперь они рисуются один раз и берутся из памяти, кадров в секунду заметно больше", "Found the main slowdown: device parts were redrawn from scratch every frame because of an internal timer. Now they are drawn once and reused, so the frame rate is much higher"],
+  ["🧹", "Меньше мусора в памяти: игра больше не создаёт сотни временных картинок в секунду, поэтому нет подёргиваний от очистки памяти", "Less memory churn: the game no longer creates hundreds of temporary images per second, so there are no hitches from memory cleanup"],
   ["🪟", "Окна больше не дёргаются: анимация играет только при открытии, а не при каждом обновлении (стенд, вкладки, магазин)", "Windows no longer jitter: the animation plays only when a window opens, not on every refresh (bench, tabs, shop)"],
   ["📌", "Сверху больше не мигают кнопки: видны только Меню, Журнал и Магазин, остальное в меню", "Top bar buttons no longer flash: only Menu, Journal and Shop are shown, the rest is in the menu"],
   ["⚡", "Меньше лишней работы в фоне: остров и подушка-нагреватель больше не перебирают всю сцену каждые доли секунды", "Less background work: the island and the heating pad no longer scan the whole scene several times a second"],
