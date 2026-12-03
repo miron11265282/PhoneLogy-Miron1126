@@ -96,7 +96,7 @@ setTimeout(() => { const st = document.getElementById('stage'); if (st) dress17(
 // ---- dark theme ----
 function applyDark17() { const on = !!(S && S.set && S.set.dark17); document.body.classList.toggle('dark17', on); const b = document.getElementById('bTheme17'); if (b) b.innerHTML = ICON17.svg(on ? 'sun' : 'moon'); }
 function toggleDark17() { S.set.dark17 = !S.set.dark17; save(); applyDark17(); SFX.click && SFX.click(); toast(S.set.dark17 ? tr('Тёмная тема включена', 'Dark theme on') : tr('Светлая тема включена', 'Light theme on')); }
-setInterval(() => { const top = document.getElementById('top'); if (top && !document.getElementById('bTheme17')) { const b = document.createElement('button'); b.className = 'tb'; b.id = 'bTheme17'; b.setAttribute('aria-label', 'Theme'); b.title = tr('Тёмная / светлая тема (Ctrl+D)', 'Dark / light theme (Ctrl+D)'); b.onclick = toggleDark17; const j = document.getElementById('bJournal'); top.insertBefore(b, j || null); } applyDark17(); }, 500);
+setInterval(() => { const top = document.getElementById('top'); if (top && !document.getElementById('bTheme17')) { const b = document.createElement('button'); b.className = 'tb hid86'; b.id = 'bTheme17'; b.setAttribute('aria-label', 'Theme'); b.title = tr('Тёмная / светлая тема (Ctrl+D)', 'Dark / light theme (Ctrl+D)'); b.onclick = toggleDark17; const j = document.getElementById('bJournal'); top.insertBefore(b, j || null); } applyDark17(); }, 500);
 addEventListener('keydown', e => { if (e.ctrlKey && !e.shiftKey && (e.key === 'd' || e.key === 'D' || e.key === 'в' || e.key === 'В') && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { e.preventDefault(); toggleDark17(); } });
 // ---- look ----
 document.head.insertAdjacentHTML('beforeend', `<style id="ui17">

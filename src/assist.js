@@ -76,8 +76,16 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.7';
+const GAME_VER = '17.8';
 const WHATS_NEW = [
+  ["🪟", "Окна больше не дёргаются: анимация играет только при открытии, а не при каждом обновлении (стенд, вкладки, магазин)", "Windows no longer jitter: the animation plays only when a window opens, not on every refresh (bench, tabs, shop)"],
+  ["📌", "Сверху больше не мигают кнопки: видны только Меню, Журнал и Магазин, остальное в меню", "Top bar buttons no longer flash: only Menu, Journal and Shop are shown, the rest is in the menu"],
+  ["⚡", "Меньше лишней работы в фоне: остров и подушка-нагреватель больше не перебирают всю сцену каждые доли секунды", "Less background work: the island and the heating pad no longer scan the whole scene several times a second"],
+  ["⌨", "Tab снова открывает меню (остров больше не перехватывает клавишу)", "Tab opens the menu again (the island no longer steals the key)"],
+  ["🔍", "Масштаб теперь показан в острове, а не обрезан под ним", "Zoom is now shown inside the island instead of being cut off under it"],
+  ["🧩", "Счётчики «снято / винтов / лоток» больше не прячутся под подсказкой", "The removed / screws / tray counters no longer hide under the hint"],
+  ["✨", "50 мелочей дизайна: кнопки вдавливаются при нажатии, крестик поворачивается, деньги подпрыгивают, день перелистывается, карточка клиента выезжает, инструменты в острове выходят по очереди, ровные скроллбары, рамка фокуса для клавиатуры", "50 design touches: buttons press in, the close cross turns, money bounces, the day flips, the customer card slides in, island tools rise one by one, tidy scrollbars, a keyboard focus ring"],
+  ["♿", "Все новые анимации выключаются, если в системе выбрано «меньше движения»", "All new animations turn off when the system asks for reduced motion"],
   ["🏝", "Внизу вместо длинной панели теперь «остров»: тонкая капсула с текущим инструментом, при наведении курсора она плавно раскрывается", "At the bottom, the long toolbar is now an island: a slim capsule with the current tool that smoothly expands when the cursor reaches it"],
   ["🧰", "В раскрытом острове все 13 инструментов и все действия: «Ток», «Перевернуть», поворот, «Включить», «Что дальше?»", "The open island holds all 13 tools and every action: Current, Flip, rotate, Power, What next"],
   ["🧼", "Левый столбец кнопок и нижняя панель убраны со стола — места для работы стало заметно больше", "The left column of buttons and the bottom bar are gone from the desk — much more room to work"],

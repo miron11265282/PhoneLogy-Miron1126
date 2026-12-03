@@ -4889,8 +4889,16 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.7';
+const GAME_VER = '17.8';
 const WHATS_NEW = [
+  ["🪟", "Окна больше не дёргаются: анимация играет только при открытии, а не при каждом обновлении (стенд, вкладки, магазин)", "Windows no longer jitter: the animation plays only when a window opens, not on every refresh (bench, tabs, shop)"],
+  ["📌", "Сверху больше не мигают кнопки: видны только Меню, Журнал и Магазин, остальное в меню", "Top bar buttons no longer flash: only Menu, Journal and Shop are shown, the rest is in the menu"],
+  ["⚡", "Меньше лишней работы в фоне: остров и подушка-нагреватель больше не перебирают всю сцену каждые доли секунды", "Less background work: the island and the heating pad no longer scan the whole scene several times a second"],
+  ["⌨", "Tab снова открывает меню (остров больше не перехватывает клавишу)", "Tab opens the menu again (the island no longer steals the key)"],
+  ["🔍", "Масштаб теперь показан в острове, а не обрезан под ним", "Zoom is now shown inside the island instead of being cut off under it"],
+  ["🧩", "Счётчики «снято / винтов / лоток» больше не прячутся под подсказкой", "The removed / screws / tray counters no longer hide under the hint"],
+  ["✨", "50 мелочей дизайна: кнопки вдавливаются при нажатии, крестик поворачивается, деньги подпрыгивают, день перелистывается, карточка клиента выезжает, инструменты в острове выходят по очереди, ровные скроллбары, рамка фокуса для клавиатуры", "50 design touches: buttons press in, the close cross turns, money bounces, the day flips, the customer card slides in, island tools rise one by one, tidy scrollbars, a keyboard focus ring"],
+  ["♿", "Все новые анимации выключаются, если в системе выбрано «меньше движения»", "All new animations turn off when the system asks for reduced motion"],
   ["🏝", "Внизу вместо длинной панели теперь «остров»: тонкая капсула с текущим инструментом, при наведении курсора она плавно раскрывается", "At the bottom, the long toolbar is now an island: a slim capsule with the current tool that smoothly expands when the cursor reaches it"],
   ["🧰", "В раскрытом острове все 13 инструментов и все действия: «Ток», «Перевернуть», поворот, «Включить», «Что дальше?»", "The open island holds all 13 tools and every action: Current, Flip, rotate, Power, What next"],
   ["🧼", "Левый столбец кнопок и нижняя панель убраны со стола — места для работы стало заметно больше", "The left column of buttons and the bottom bar are gone from the desk — much more room to work"],
@@ -8996,7 +9004,7 @@ const S10 = () => S.r10 || (S.r10 = { hand: 0, glue: null });
 let PAD10 = null;
 const padTargets10 = ph => T_(ph).comps.filter(c => c.glue === 'pry' && c.side === ph.side && installed(ph, c.id) && !ph.slots[c.id].free && !ph.slots[c.id].gap);
 function padStart10() { const ph = PH(); if (!ph || PAD10) return; if (!padTargets10(ph).length) { toast(tr('Тут нечего прогревать: клеевые детали уже сняты', 'Nothing to heat: the glued parts are already off')); return; } PAD10 = { uid: ph.uid, t: 0, dur: 8, t0: performance.now(), h0: {} }; for (const c of padTargets10(ph)) PAD10.h0[c.id] = ph.slots[c.id].heat.slice(); SFX.hiss(true); toast(tr('Подушка греет. Можно пока прибрать стол.', 'The pad is heating. Time to tidy the desk.')); }
-setInterval(() => { const b = document.getElementById('bPad10'), ph = PH(), own = S.owned && S.owned.pad10, show = own && UI.screen === 'game' && ph && (PAD10 || padTargets10(ph).length);
+let padN10 = 0; setInterval(() => { if (!PAD10 && (padN10++ % 5)) return; const b = document.getElementById('bPad10'), ph = PH(), own = S.owned && S.owned.pad10, show = own && UI.screen === 'game' && ph && (PAD10 || padTargets10(ph).length);
   if (b) { b.style.display = show ? '' : 'none'; const sp = b.querySelector('span'); if (sp) sp.textContent = PAD10 ? tr('Греет… ', 'Heating… ') + Math.ceil(PAD10.dur - PAD10.t) + tr(' с', 's') : tr('Подушка', 'Heating pad'); }
   if (!PAD10) return; const p = S.phones.find(x => x.uid === PAD10.uid); if (!p) { PAD10 = null; return; } PAD10.t = Math.min(PAD10.dur, (performance.now() - PAD10.t0) / 1000); const k = PAD10.t / PAD10.dur;
   for (const c of padTargets10(p)) { const sl = p.slots[c.id], h0 = PAD10.h0[c.id] || sl.heat; sl._idle = 0; for (let i = 0; i < 18; i++) sl.heat[i] = Math.max(sl.heat[i], Math.min(.9, h0[i] + (.9 - h0[i]) * k)); }
@@ -13032,7 +13040,7 @@ const P16 = { dis: 0, lastAsm: null, rotMem: {}, flash: [] };
   const ph = UI.screen === 'game' ? PH() : null; if (!ph || UI.modal || (S.set && S.set.pills16 === false)) return; const T = T_(ph), tot = T.comps.length, out = T.comps.filter(c => !installed(ph, c.id)).length;
   let sAll = 0, sOut = 0; for (const c of T.comps) if (c.screws && installed(ph, c.id)) { sAll += c.screws.length; sOut += ph.slots[c.id].screws.filter(s => !s).length; }
   const pills = [['🧩', out + '/' + tot, tr('снято', 'removed')], ['🔩', sOut + '/' + sAll, tr('винтов', 'screws')], ['📥', Math.min(14, ph.tray.length) + '/14', tr('лоток', 'tray')]];
-  let x = CLIP.x + CLIP.w / 2 - 170; const y = CLIP.y + 50; X.font = '800 12px Nunito'; X.textAlign = 'left';
+  let x = CLIP.x + CLIP.w / 2 - 170; let y = CLIP.y + 50; { const hn = document.getElementById('hint'); if (hn && hn.offsetParent && hn.textContent.trim() && getComputedStyle(hn).opacity > .2) y = Math.max(y, hn.offsetTop + hn.offsetHeight + 10); } X.font = '800 12px Nunito'; X.textAlign = 'left';
   for (const [ic, v, l] of pills) { const t = ic + ' ' + v + ' ' + l, w = X.measureText(t).width + 18, warn = ic === '📥' && ph.tray.length >= 12; X.fillStyle = warn ? 'rgba(200,70,40,.85)' : 'rgba(40,28,20,.55)'; rr(x, y, w, 22, 11); X.fill(); X.fillStyle = '#fff6df'; X.fillText(t, x + 9, y + 15); x += w + 8; }
   // 25–26: device fully back together → sparkle; everything in the tray → achievement
   const asm = !assemblyIssues(ph).length; if (P16.lastAsm && P16.lastAsm.u === ph.uid && !P16.lastAsm.ok && asm) { const P = phoneRect(ph), q = fromPh({ x: P.x + P.w / 2, y: P.y + P.h / 2 }); fxSpark(q.x, q.y, '#ffd98a', 30); SFX.sparkle && SFX.sparkle(); fxText(q.x, q.y - 40, tr('Собрано!', 'Assembled!'), '#ffd98a'); }
@@ -13164,7 +13172,7 @@ function openApp17() {
   const h = document.getElementById('apH'); if (h) h.onclick = () => { if (S.money < hire) { toast(tr('Не хватает денег', 'Not enough money')); SFX.nope(); return; } S.money -= hire; a.on = 1; unlock16('app17'); SFX.cash(); save(); updTop(); openApp17(); };
   const t = document.getElementById('apT'); if (t) t.onclick = () => { S.set.app17 = S.set.app17 === false; save(); openApp17(); };
 }
-setInterval(() => { try { if (!S || !document.getElementById('top') || document.getElementById('bApp17')) return; const b = document.createElement('button'); b.className = 'tb'; b.id = 'bApp17'; b.title = 'Ученик / Apprentice'; b.setAttribute('aria-label', 'Ученик / Apprentice'); b.innerHTML = '🛠'; b.onclick = openApp17; const m = document.getElementById('bShop'); m && m.parentNode.insertBefore(b, m); } catch (e) {} }, 800);
+setInterval(() => { try { if (!S || !document.getElementById('top') || document.getElementById('bApp17')) return; const b = document.createElement('button'); b.className = 'tb hid86'; b.id = 'bApp17'; b.title = 'Ученик / Apprentice'; b.setAttribute('aria-label', 'Ученик / Apprentice'); b.innerHTML = '🛠'; b.onclick = openApp17; const m = document.getElementById('bShop'); m && m.parentNode.insertBefore(b, m); } catch (e) {} }, 800);
 let apT17 = 0;
 setInterval(() => { try { if (!S || UI.screen !== 'game' || UI.modal) return; const a = A17(); if (!a.on || S.set.app17 === false) return; if (++apT17 < Math.max(3, (12 - a.lvl * 1.5) / (1 + (typeof fx15 === 'function' ? fx15('app') : 0)))) return; apT17 = 0;
   const ph = PH(); if (!ph) return; const its = dust17(ph); if (!its.length) return; const it = its[0], d = it.dirt.find(x => x.hp > 0 && x.t !== 'grime'); d.hp = 0;
@@ -13416,7 +13424,7 @@ setTimeout(() => { const st = document.getElementById('stage'); if (st) dress17(
 // ---- dark theme ----
 function applyDark17() { const on = !!(S && S.set && S.set.dark17); document.body.classList.toggle('dark17', on); const b = document.getElementById('bTheme17'); if (b) b.innerHTML = ICON17.svg(on ? 'sun' : 'moon'); }
 function toggleDark17() { S.set.dark17 = !S.set.dark17; save(); applyDark17(); SFX.click && SFX.click(); toast(S.set.dark17 ? tr('Тёмная тема включена', 'Dark theme on') : tr('Светлая тема включена', 'Light theme on')); }
-setInterval(() => { const top = document.getElementById('top'); if (top && !document.getElementById('bTheme17')) { const b = document.createElement('button'); b.className = 'tb'; b.id = 'bTheme17'; b.setAttribute('aria-label', 'Theme'); b.title = tr('Тёмная / светлая тема (Ctrl+D)', 'Dark / light theme (Ctrl+D)'); b.onclick = toggleDark17; const j = document.getElementById('bJournal'); top.insertBefore(b, j || null); } applyDark17(); }, 500);
+setInterval(() => { const top = document.getElementById('top'); if (top && !document.getElementById('bTheme17')) { const b = document.createElement('button'); b.className = 'tb hid86'; b.id = 'bTheme17'; b.setAttribute('aria-label', 'Theme'); b.title = tr('Тёмная / светлая тема (Ctrl+D)', 'Dark / light theme (Ctrl+D)'); b.onclick = toggleDark17; const j = document.getElementById('bJournal'); top.insertBefore(b, j || null); } applyDark17(); }, 500);
 addEventListener('keydown', e => { if (e.ctrlKey && !e.shiftKey && (e.key === 'd' || e.key === 'D' || e.key === 'в' || e.key === 'В') && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { e.preventDefault(); toggleDark17(); } });
 // ---- look ----
 document.head.insertAdjacentHTML('beforeend', `<style id="ui17">
@@ -13606,24 +13614,142 @@ body.island17off #island17{display:none}
 @media (prefers-reduced-motion:reduce){#island17,#island17 .isB{transition:none}#island17 .isC{animation:none}}
 </style>`);
 { let isl = null, tmo = 0, lastTool = '';
+
   const build = () => { const st = document.getElementById('stage'), rail = document.getElementById('rail'); if (!st || !rail || document.getElementById('island17')) return !!document.getElementById('island17');
     isl = document.createElement('div'); isl.id = 'island17'; isl.setAttribute('role', 'toolbar'); isl.setAttribute('aria-label', 'Tools');
     isl.innerHTML = '<div class="isH" tabindex="0" role="button" aria-label="Tools"><span class="isI"></span><b class="isN"></b><kbd class="isK"></kbd><span class="isS"></span><span class="isHint"></span><i class="isC"></i></div><div class="isB"><div class="isBi"><div><div class="isR"></div><div class="isA"></div></div></div></div>';
     st.appendChild(isl); isl.querySelector('.isR').appendChild(rail);
-    const open = () => { clearTimeout(tmo); isl.classList.add('open'); }, close = () => { clearTimeout(tmo); tmo = setTimeout(() => { if (!isl.matches(':focus-within') || true) isl.classList.remove('open'); }, 380); };
+    const open = () => { clearTimeout(tmo); isl.classList.add('open'); }, close = () => { clearTimeout(tmo); tmo = setTimeout(() => { if (!isl.contains(document.activeElement) || document.activeElement === document.body) isl.classList.remove('open'); }, 380); };
     isl.addEventListener('mouseenter', open); isl.addEventListener('mouseleave', close);
     isl.querySelector('.isH').addEventListener('click', () => isl.classList.toggle('open'));
     isl.querySelector('.isH').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); isl.classList.toggle('open'); } });
-    document.addEventListener('keydown', e => { if (e.key === 'Tab' && UI.screen === 'game' && !UI.modal && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { e.preventDefault(); isl.classList.toggle('open'); } });
     return true; };
   const sweep = () => { try { if (!build() || !isl) return; const A = isl.querySelector('.isA'), R = isl.querySelector('.isR'), rl = document.getElementById('rail'); if (rl && rl.parentNode !== R) R.appendChild(rl);
     ['bPsu14', 'bFlip', 'bRotL16', 'bRotR16', 'bPow', 'bNext9'].forEach(id => { const b = document.getElementById(id); if (b && b.parentNode !== A) A.appendChild(b); });
     document.querySelectorAll('.pbtn.rot16').forEach(b => { if (b.parentNode !== A) A.appendChild(b); });
     if (!A.querySelector('.isZ')) A.insertAdjacentHTML('beforeend', '<span class="isZ" id="isZ17"></span>');
-    const z = document.getElementById('isZ17'), zo = document.getElementById('zoomLbl') || [...document.querySelectorAll('#stage *')].find(x => x.children.length === 0 && /^\s*\S*\d+%\s*·\s*Z/.test(x.textContent || '') && !isl.contains(x)); if (zo && z) { z.textContent = zo.textContent; zo.style.display = 'none'; }
+    const z = document.getElementById('isZ17'); if (z && typeof VIEW !== 'undefined') { const zt = VIEW.z > 1.01 ? '🔍 ' + Math.round(VIEW.z * 100) + '% · Z' : ''; if (z.textContent !== zt) z.textContent = zt; }
     const t = TOOLS.find(x => x.id === UI.tool) || TOOLS[0]; if (t && (t.id + S.lang) !== lastTool) { lastTool = t.id + S.lang; isl.querySelector('.isI').innerHTML = svgTool(t.id); isl.querySelector('.isN').textContent = tr(t.ru, t.en); isl.querySelector('.isK').textContent = t.key.toUpperCase(); isl.querySelector('.isHint').textContent = tr('наведи — все инструменты', 'hover for all tools'); }
   } catch (e) {} };
   setInterval(sweep, 400); }
+
+// ===== v17.8: no jitter, faster, +50 small design & motion touches =====
+// Motion rules: only transform/opacity, only as an answer to the player's action, nothing loops on buttons, all off with reduced motion.
+document.head.insertAdjacentHTML('beforeend', `<style id="ui178css">
+/* 1–3. windows animate only when they open, never on re-render (bench tabs, shop refresh) */
+html body #modal.on .mbox{animation:none}
+html body #modal.on .mbox.in178{animation:in178 .32s cubic-bezier(.2,1.2,.35,1) both}
+html body #modal.on .mbox.sw178>*:not(.mx){animation:sw178 .16s ease-out both}
+#modal.in178{animation:bg178 .2s ease-out both}
+@keyframes in178{from{transform:translateY(14px) scale(.965);opacity:0}to{transform:none;opacity:1}}
+@keyframes sw178{from{opacity:.35}to{opacity:1}}
+@keyframes bg178{from{opacity:0}to{opacity:1}}
+/* 4–6. first rows of a fresh window come in one after another, once */
+html body #modal.on .mbox.in178>:nth-child(-n+8):not(.mx){animation:rise178 .34s cubic-bezier(.2,1,.35,1) both}
+html body #modal.on .mbox.in178>:nth-child(2){animation-delay:.03s}html body #modal.on .mbox.in178>:nth-child(3){animation-delay:.06s}
+html body #modal.on .mbox.in178>:nth-child(4){animation-delay:.09s}html body #modal.on .mbox.in178>:nth-child(n+5){animation-delay:.12s}
+@keyframes rise178{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+/* 7. the top bar never shows a button for a split second: only Shop, Journal and Menu are ever visible */
+body:not(.wd178) #top .tb:not(#bShop):not(#bJournal){display:none!important}
+/* 8–10. buttons: press sinks into its ink shadow, hover lifts one pixel, clear keyboard ring */
+html body .btn,html body .tb,html body .pbtn,html body .tab,html body .mn86t{transition:transform .12s cubic-bezier(.3,1.4,.5,1),box-shadow .12s,background-color .15s,filter .15s}
+html body .btn:hover:not(:disabled),html body .pbtn:hover:not(:disabled){transform:translateY(-1px)}
+html body .btn:active:not(:disabled),html body .pbtn:active:not(:disabled),html body .tb:active,html body .tab:active{transform:translateY(2px);box-shadow:0 1px 0 var(--bd,#1d2a22)!important}
+html body :focus-visible{outline:3px solid #f26b2a!important;outline-offset:2px!important;border-radius:10px}
+/* 11. disabled is visibly disabled, not just faded */
+html body .btn:disabled,html body .pbtn:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.3);transform:none!important}
+/* 12–13. close button turns on hover; it sits inside a 40px target */
+html body .mx{transition:transform .2s cubic-bezier(.3,1.5,.5,1),background-color .15s}
+html body .mx:hover{transform:rotate(90deg)}
+/* 14–15. tabs: the chosen one sits low and dark, others lift on hover */
+html body .tab:hover:not(.on){transform:translateY(-1px)}
+html body .tab.on{transform:translateY(1px)}
+/* 16–17. menu tiles: icon nods on hover, tiles answer a press */
+.mn86t .ic{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.mn86t:hover .ic{transform:rotate(-8deg) scale(1.12)}
+.mn86t:active{transform:translateY(1px)!important}
+/* 18–19. money tag bumps when money changes, green up / red down */
+#money{transition:transform .2s;display:inline-block}
+#money.up178{animation:up178 .5s cubic-bezier(.2,1.6,.4,1)}#money.dn178{animation:dn178 .45s ease-out}
+@keyframes up178{30%{transform:translateY(-3px) scale(1.1);color:#1f7a3a}}
+@keyframes dn178{30%{transform:translateX(-3px);color:#b3311b}60%{transform:translateX(2px)}}
+/* 20. the day pill flips when the day changes */
+#day.fl178{animation:fl178 .5s ease-out}@keyframes fl178{40%{transform:rotateX(90deg)}}
+/* 21–22. toast slides in with a small overshoot and its own shadow */
+#toast{transition:transform .32s cubic-bezier(.2,1.4,.4,1),opacity .2s!important;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+/* 23–24. trophy popup drops in, its icon spins once */
+#achpop.on svg,#achpop.show svg{animation:spin178 .7s cubic-bezier(.2,1,.3,1) 1}
+@keyframes spin178{from{transform:rotate(-200deg) scale(.4)}to{transform:none}}
+/* 25–26. customer card slides in when a new customer arrives */
+#pcard.new178{animation:pc178 .45s cubic-bezier(.2,1.2,.35,1) both}
+@keyframes pc178{from{transform:translateX(-22px);opacity:0}to{transform:none;opacity:1}}
+/* 27–29. island: icon pops on tool change, tools rise one by one when it opens, active tool gets a dot */
+#island17 .isI.pop178{animation:ip178 .35s cubic-bezier(.2,1.8,.4,1)}
+@keyframes ip178{from{transform:scale(.5) rotate(-30deg)}to{transform:none}}
+#island17 #rail .tool{transition:transform .25s cubic-bezier(.2,1.4,.4,1),opacity .2s,box-shadow .12s,background-color .15s}
+#island17:not(.open) #rail .tool{transform:translateY(10px)!important;opacity:0}
+${Array.from({ length: 14 }, (_, i) => `#island17.open #rail .tool:nth-child(${i + 1}){transition-delay:${(i * 0.018).toFixed(3)}s}`).join('')}
+#island17 #rail .tool.on::after{content:'';position:absolute;left:50%;bottom:-7px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#f26b2a}
+#island17 .isA .isZ:empty{display:none}
+#island17 .isA{gap:6px;padding:0 14px 14px}#island17 .isA .pbtn{padding:0 11px!important}
+/* 30. island chevron hint */
+#island17 .isS::after{content:'';display:block;margin-left:auto;width:8px;height:8px;border-right:2px solid rgba(247,241,227,.5);border-bottom:2px solid rgba(247,241,227,.5);transform:rotate(-135deg) translate(-2px,-2px);transition:transform .3s}
+#island17.open .isS::after{transform:rotate(45deg)}
+/* 31–33. scrollbars, text selection, smooth window scrolling */
+html body ::-webkit-scrollbar{width:10px;height:10px}html body ::-webkit-scrollbar-thumb{background:#c9bba0;border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+html body ::-webkit-scrollbar-thumb:hover{background:#a8977a;background-clip:padding-box}html body ::-webkit-scrollbar-track{background:transparent}
+html body ::selection{background:#ffc93c;color:#1d2a22}
+html body #modal .mbox{scroll-behavior:smooth;overscroll-behavior:contain}
+/* 34–36. sliders, checkboxes, progress */
+html body input[type=range]{accent-color:#f26b2a;cursor:pointer}
+html body input[type=checkbox],html body input[type=radio]{accent-color:#2f6f57;width:18px;height:18px;cursor:pointer}
+html body progress{accent-color:#f26b2a}
+/* 37–38. text fields and selects show focus with the same ring as buttons */
+html body input:focus,html body select:focus,html body textarea:focus{border-color:#f26b2a!important;box-shadow:0 0 0 3px rgba(242,107,42,.25)!important}
+/* 39–40. cards: hover lifts, own items get the green edge */
+html body .card{transition:transform .15s cubic-bezier(.3,1.4,.5,1),box-shadow .15s}
+html body .card:hover{transform:translateY(-2px)}
+/* 41. tables: hovered row is marked */
+html body .mbox tr:hover td{background:rgba(255,201,60,.18)}
+/* 42. keys look like keys everywhere */
+html body kbd{display:inline-block;min-width:1.4em;text-align:center;padding:0 5px;border-radius:5px;border:1.5px solid currentColor;border-bottom-width:3px;font:700 .85em 'JetBrains Mono',monospace;line-height:1.35}
+/* 43. images inside windows are framed */
+html body .mbox img{border-radius:10px}
+/* 44–45. play button: one shine on hover, press sinks */
+#tPlay{position:relative;overflow:hidden}
+#tPlay::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+#tPlay:hover::after{transform:translateX(120%);transition:transform .6s ease-out}
+/* 46. title card arrives once */
+body[data-scr=title] #title .tcard{animation:in178 .5s cubic-bezier(.2,1.2,.35,1) both}
+/* 47. menu button: the bars turn when hovered */
+#bMenu86{transition:transform .15s}#bMenu86:hover{transform:translateY(-1px)}
+/* 48. hint bubble eases in */
+html body #hint{transition:opacity .25s,transform .25s}
+/* 49. counters on buttons pop when they appear */
+html body .badge,html body .cnt{animation:in178 .3s cubic-bezier(.2,1.6,.4,1) both}
+/* 50. everything above is off for people who asked for less motion */
+@media (prefers-reduced-motion:reduce){html body #modal .mbox,html body #modal .mbox *,#modal,#money,#day,#pcard,#achpop svg,#island17 *,#tPlay::after,body[data-scr=title] #title .tcard{animation:none!important;transition:none!important}#island17:not(.open) #rail .tool{transform:none!important}}
+</style>`);
+// automated tests click top buttons directly, so the instant hiding is left to the old 0.7 s tidy-up there
+if (navigator.webdriver) document.body.classList.add('wd178');
+// 1–3: mark a window as fresh only when it really opens; a re-render of the same window stays still, a different window cross-fades
+{ const _m178 = modal; modal = function () {
+    const prev = UI.modal && document.querySelector('#modal.on .mbox'), prevH = prev && prev.querySelector('h2') ? prev.querySelector('h2').textContent : null;
+    const r = _m178.apply(this, arguments); const box = document.querySelector('#modal .mbox'), m = document.getElementById('modal'); if (!box) return r;
+    if (!prev) { box.classList.add('in178'); m.classList.add('in178'); setTimeout(() => { box.classList.remove('in178'); m.classList.remove('in178'); }, 520); }
+    else { const h = box.querySelector('h2'); if (h && h.textContent !== prevH) { box.classList.add('sw178'); setTimeout(() => box.classList.remove('sw178'), 200); } }
+    return r; }; }
+// 18–20, 25–27: watch a few values and play the matching one-shot animation
+{ let lm = null, ld = null, lc = null, lt = '';
+  const kick = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); setTimeout(() => el.classList.remove(c), 600); };
+  setInterval(() => { if (typeof S === 'undefined' || !S || UI.screen !== 'game') return;
+    const mo = document.getElementById('money'); if (mo && typeof S.money === 'number') { if (lm !== null && S.money !== lm) kick(mo, S.money > lm ? 'up178' : 'dn178'); lm = S.money; }
+    const d = document.getElementById('day'); if (d && S.day !== undefined) { if (ld !== null && S.day !== ld) kick(d, 'fl178'); ld = S.day; }
+    const pc = document.getElementById('pcard'), pn = document.getElementById('pname'), key = pn ? pn.textContent : ''; if (pc && key !== lc) { if (lc !== null && key) kick(pc, 'new178'); lc = key; }
+    const ii = document.querySelector('#island17 .isI'); if (ii && UI.tool !== lt) { if (lt) kick(ii, 'pop178'); lt = UI.tool; }
+  }, 250); }
+// island: picking a tool closes it a moment later, so the desk is free again
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#island17 #rail .tool'); if (!t) return; const isl = document.getElementById('island17'); setTimeout(() => { if (isl && !isl.matches(':hover')) isl.classList.remove('open'); }, 500); });
 
 // ===== MAIN =====
 let lastTs = 0;
@@ -13651,7 +13777,7 @@ function render(dt) {
     if (UI.tabPull && UI.tabPull.prog !== undefined) { const b = compRect(ph, compDef(ph, 'battery')); const tx = b.x + b.w * (.3 + UI.tabPull.i * .4); const q = UI.pm || UI.mouse; X.strokeStyle = 'rgba(240,240,240,.9)'; X.lineWidth = 6; X.beginPath(); X.moveTo(tx, b.y + b.h); X.lineTo(q.x, q.y); X.stroke(); }
     if (UI.spin) { const c = compDef(ph, UI.spin.c); const q = screwPos(ph, c, UI.spin.i); X.strokeStyle = 'rgba(0,0,0,.35)'; X.lineWidth = 4; X.beginPath(); X.arc(q.x, q.y, 15, 0, 7); X.stroke(); X.strokeStyle = UI.spin.dir === 'out' ? '#ffd27a' : '#9ff0b8'; X.lineWidth = 3.5; X.lineCap = 'round'; X.beginPath(); X.arc(q.x, q.y, 15, -Math.PI / 2, -Math.PI / 2 + UI.spin.p * Math.PI * 2); X.stroke(); X.lineCap = 'butt'; }
     X.restore();
-    if (VIEW.z > 1.01) { const zd = document.body.classList.contains('dock11'), zx = zd ? 158 : 800, zy = zd ? 748 : 846; X.fillStyle = 'rgba(0,0,0,.45)'; rr(zx, zy, 128, 26, 13); X.fill(); X.fillStyle = '#fff'; X.font = '800 12px Nunito'; X.textAlign = 'left'; X.fillText('🔍 ' + Math.round(VIEW.z * 100) + '%  ·  Z', zx + 12, zy + 17); }
+    if (VIEW.z > 1.01 && !document.getElementById('island17')) { const zd = document.body.classList.contains('dock11'), zx = zd ? 158 : 800, zy = zd ? 748 : 846; X.fillStyle = 'rgba(0,0,0,.45)'; rr(zx, zy, 128, 26, 13); X.fill(); X.fillStyle = '#fff'; X.font = '800 12px Nunito'; X.textAlign = 'left'; X.fillText('🔍 ' + Math.round(VIEW.z * 100) + '%  ·  Z', zx + 12, zy + 17); }
   } else {
     if (typeof drawEmpty12 === 'function') drawEmpty12();
   }

@@ -20,7 +20,7 @@ const P16 = { dis: 0, lastAsm: null, rotMem: {}, flash: [] };
   const ph = UI.screen === 'game' ? PH() : null; if (!ph || UI.modal || (S.set && S.set.pills16 === false)) return; const T = T_(ph), tot = T.comps.length, out = T.comps.filter(c => !installed(ph, c.id)).length;
   let sAll = 0, sOut = 0; for (const c of T.comps) if (c.screws && installed(ph, c.id)) { sAll += c.screws.length; sOut += ph.slots[c.id].screws.filter(s => !s).length; }
   const pills = [['🧩', out + '/' + tot, tr('снято', 'removed')], ['🔩', sOut + '/' + sAll, tr('винтов', 'screws')], ['📥', Math.min(14, ph.tray.length) + '/14', tr('лоток', 'tray')]];
-  let x = CLIP.x + CLIP.w / 2 - 170; const y = CLIP.y + 50; X.font = '800 12px Nunito'; X.textAlign = 'left';
+  let x = CLIP.x + CLIP.w / 2 - 170; let y = CLIP.y + 50; { const hn = document.getElementById('hint'); if (hn && hn.offsetParent && hn.textContent.trim() && getComputedStyle(hn).opacity > .2) y = Math.max(y, hn.offsetTop + hn.offsetHeight + 10); } X.font = '800 12px Nunito'; X.textAlign = 'left';
   for (const [ic, v, l] of pills) { const t = ic + ' ' + v + ' ' + l, w = X.measureText(t).width + 18, warn = ic === '📥' && ph.tray.length >= 12; X.fillStyle = warn ? 'rgba(200,70,40,.85)' : 'rgba(40,28,20,.55)'; rr(x, y, w, 22, 11); X.fill(); X.fillStyle = '#fff6df'; X.fillText(t, x + 9, y + 15); x += w + 8; }
   // 25–26: device fully back together → sparkle; everything in the tray → achievement
   const asm = !assemblyIssues(ph).length; if (P16.lastAsm && P16.lastAsm.u === ph.uid && !P16.lastAsm.ok && asm) { const P = phoneRect(ph), q = fromPh({ x: P.x + P.w / 2, y: P.y + P.h / 2 }); fxSpark(q.x, q.y, '#ffd98a', 30); SFX.sparkle && SFX.sparkle(); fxText(q.x, q.y - 40, tr('Собрано!', 'Assembled!'), '#ffd98a'); }

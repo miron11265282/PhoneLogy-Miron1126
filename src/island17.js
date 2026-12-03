@@ -33,21 +33,21 @@ body.island17off #island17{display:none}
 @media (prefers-reduced-motion:reduce){#island17,#island17 .isB{transition:none}#island17 .isC{animation:none}}
 </style>`);
 { let isl = null, tmo = 0, lastTool = '';
+
   const build = () => { const st = document.getElementById('stage'), rail = document.getElementById('rail'); if (!st || !rail || document.getElementById('island17')) return !!document.getElementById('island17');
     isl = document.createElement('div'); isl.id = 'island17'; isl.setAttribute('role', 'toolbar'); isl.setAttribute('aria-label', 'Tools');
     isl.innerHTML = '<div class="isH" tabindex="0" role="button" aria-label="Tools"><span class="isI"></span><b class="isN"></b><kbd class="isK"></kbd><span class="isS"></span><span class="isHint"></span><i class="isC"></i></div><div class="isB"><div class="isBi"><div><div class="isR"></div><div class="isA"></div></div></div></div>';
     st.appendChild(isl); isl.querySelector('.isR').appendChild(rail);
-    const open = () => { clearTimeout(tmo); isl.classList.add('open'); }, close = () => { clearTimeout(tmo); tmo = setTimeout(() => { if (!isl.matches(':focus-within') || true) isl.classList.remove('open'); }, 380); };
+    const open = () => { clearTimeout(tmo); isl.classList.add('open'); }, close = () => { clearTimeout(tmo); tmo = setTimeout(() => { if (!isl.contains(document.activeElement) || document.activeElement === document.body) isl.classList.remove('open'); }, 380); };
     isl.addEventListener('mouseenter', open); isl.addEventListener('mouseleave', close);
     isl.querySelector('.isH').addEventListener('click', () => isl.classList.toggle('open'));
     isl.querySelector('.isH').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); isl.classList.toggle('open'); } });
-    document.addEventListener('keydown', e => { if (e.key === 'Tab' && UI.screen === 'game' && !UI.modal && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { e.preventDefault(); isl.classList.toggle('open'); } });
     return true; };
   const sweep = () => { try { if (!build() || !isl) return; const A = isl.querySelector('.isA'), R = isl.querySelector('.isR'), rl = document.getElementById('rail'); if (rl && rl.parentNode !== R) R.appendChild(rl);
     ['bPsu14', 'bFlip', 'bRotL16', 'bRotR16', 'bPow', 'bNext9'].forEach(id => { const b = document.getElementById(id); if (b && b.parentNode !== A) A.appendChild(b); });
     document.querySelectorAll('.pbtn.rot16').forEach(b => { if (b.parentNode !== A) A.appendChild(b); });
     if (!A.querySelector('.isZ')) A.insertAdjacentHTML('beforeend', '<span class="isZ" id="isZ17"></span>');
-    const z = document.getElementById('isZ17'), zo = document.getElementById('zoomLbl') || [...document.querySelectorAll('#stage *')].find(x => x.children.length === 0 && /^\s*\S*\d+%\s*·\s*Z/.test(x.textContent || '') && !isl.contains(x)); if (zo && z) { z.textContent = zo.textContent; zo.style.display = 'none'; }
+    const z = document.getElementById('isZ17'); if (z && typeof VIEW !== 'undefined') { const zt = VIEW.z > 1.01 ? '🔍 ' + Math.round(VIEW.z * 100) + '% · Z' : ''; if (z.textContent !== zt) z.textContent = zt; }
     const t = TOOLS.find(x => x.id === UI.tool) || TOOLS[0]; if (t && (t.id + S.lang) !== lastTool) { lastTool = t.id + S.lang; isl.querySelector('.isI').innerHTML = svgTool(t.id); isl.querySelector('.isN').textContent = tr(t.ru, t.en); isl.querySelector('.isK').textContent = t.key.toUpperCase(); isl.querySelector('.isHint').textContent = tr('наведи — все инструменты', 'hover for all tools'); }
   } catch (e) {} };
   setInterval(sweep, 400); }

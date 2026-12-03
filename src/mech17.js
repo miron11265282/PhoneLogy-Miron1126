@@ -74,7 +74,7 @@ function openApp17() {
   const h = document.getElementById('apH'); if (h) h.onclick = () => { if (S.money < hire) { toast(tr('Не хватает денег', 'Not enough money')); SFX.nope(); return; } S.money -= hire; a.on = 1; unlock16('app17'); SFX.cash(); save(); updTop(); openApp17(); };
   const t = document.getElementById('apT'); if (t) t.onclick = () => { S.set.app17 = S.set.app17 === false; save(); openApp17(); };
 }
-setInterval(() => { try { if (!S || !document.getElementById('top') || document.getElementById('bApp17')) return; const b = document.createElement('button'); b.className = 'tb'; b.id = 'bApp17'; b.title = 'Ученик / Apprentice'; b.setAttribute('aria-label', 'Ученик / Apprentice'); b.innerHTML = '🛠'; b.onclick = openApp17; const m = document.getElementById('bShop'); m && m.parentNode.insertBefore(b, m); } catch (e) {} }, 800);
+setInterval(() => { try { if (!S || !document.getElementById('top') || document.getElementById('bApp17')) return; const b = document.createElement('button'); b.className = 'tb hid86'; b.id = 'bApp17'; b.title = 'Ученик / Apprentice'; b.setAttribute('aria-label', 'Ученик / Apprentice'); b.innerHTML = '🛠'; b.onclick = openApp17; const m = document.getElementById('bShop'); m && m.parentNode.insertBefore(b, m); } catch (e) {} }, 800);
 let apT17 = 0;
 setInterval(() => { try { if (!S || UI.screen !== 'game' || UI.modal) return; const a = A17(); if (!a.on || S.set.app17 === false) return; if (++apT17 < Math.max(3, (12 - a.lvl * 1.5) / (1 + (typeof fx15 === 'function' ? fx15('app') : 0)))) return; apT17 = 0;
   const ph = PH(); if (!ph) return; const its = dust17(ph); if (!its.length) return; const it = its[0], d = it.dirt.find(x => x.hp > 0 && x.t !== 'grime'); d.hp = 0;
