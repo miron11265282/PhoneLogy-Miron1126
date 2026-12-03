@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.4';
+const GAME_VER = '17.5';
 const WHATS_NEW = [
+  ["🌐", "Сайт и все его страницы переделаны в новом стиле: сочный оранжевый, кремовая бумага, объёмные кнопки-«таблетки», шрифт Rubik", "The site and all its pages are redone in the new style: juicy orange, cream paper, volumetric pill buttons, Rubik font"],
+  ["🏠", "Онлайн → Гости: список мастерских с сортировкой (недавние, уровень, доход, ремонты) и поиском по имени", "Online → Visits: a workshop list with sorting (recent, level, income, repairs) and name search"],
+  ["🥇", "Турнир недели: пьедестал с тройкой лидеров и счётчик дней до конца недели", "Weekly tournament: a podium for the top three and a days-left counter"],
+  ["👋", "Приветствие v17 после обучения: что попробовать первым (тёмная тема, новые инструменты, ученик, мебель, город)", "A v17 welcome after the tutorial: what to try first (dark theme, new tools, apprentice, furniture, city)"],
+  ["♿", "У поля поиска есть подпись для экранных читалок, фокус на кнопках виден", "The search field has a label for screen readers, button focus is visible"],
   ["🖱", "Мебель в мастерской можно перетаскивать мышью, в том числе из запаса; два предмета меняются местами", "Drag furniture with the mouse, also from your stock; two items swap places"],
   ["🌳", "Древо мастера выросло до 9 веток и 73 навыков: новые ветки «Пайка» и «Команда» (ускоряет ученика)", "The master tree grew to 9 branches and 73 skills: new Soldering and Team branches (speeds up the apprentice)"],
   ["📖", "Альбом в мастерской: найденные редкие детали остаются навсегда, за полный альбом — $500", "A workshop album: found rare parts stay for good, a full album pays $500"],

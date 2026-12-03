@@ -4889,8 +4889,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.4';
+const GAME_VER = '17.5';
 const WHATS_NEW = [
+  ["🌐", "Сайт и все его страницы переделаны в новом стиле: сочный оранжевый, кремовая бумага, объёмные кнопки-«таблетки», шрифт Rubik", "The site and all its pages are redone in the new style: juicy orange, cream paper, volumetric pill buttons, Rubik font"],
+  ["🏠", "Онлайн → Гости: список мастерских с сортировкой (недавние, уровень, доход, ремонты) и поиском по имени", "Online → Visits: a workshop list with sorting (recent, level, income, repairs) and name search"],
+  ["🥇", "Турнир недели: пьедестал с тройкой лидеров и счётчик дней до конца недели", "Weekly tournament: a podium for the top three and a days-left counter"],
+  ["👋", "Приветствие v17 после обучения: что попробовать первым (тёмная тема, новые инструменты, ученик, мебель, город)", "A v17 welcome after the tutorial: what to try first (dark theme, new tools, apprentice, furniture, city)"],
+  ["♿", "У поля поиска есть подпись для экранных читалок, фокус на кнопках виден", "The search field has a label for screen readers, button focus is visible"],
   ["🖱", "Мебель в мастерской можно перетаскивать мышью, в том числе из запаса; два предмета меняются местами", "Drag furniture with the mouse, also from your stock; two items swap places"],
   ["🌳", "Древо мастера выросло до 9 веток и 73 навыков: новые ветки «Пайка» и «Команда» (ускоряет ученика)", "The master tree grew to 9 branches and 73 skills: new Soldering and Team branches (speeds up the apprentice)"],
   ["📖", "Альбом в мастерской: найденные редкие детали остаются навсегда, за полный альбом — $500", "A workshop album: found rare parts stay for good, a full album pays $500"],
@@ -13127,7 +13132,7 @@ document.addEventListener('mousedown', e => {
 }, true);
 function openSolder17(ph) {
   const done = new Set(); let held = -1, prog = [0, 0, 0, 0, 0, 0], tm = 0;
-  modal(`<h2>${svgUI('tools', 26)} ${tr('Пайка на столе', 'Bench soldering')}</h2><p class="dim">${tr('Зажми кнопку мыши на каждом контакте, пока он не вспыхнет золотом. Спешить некуда, ошибок нет.', 'Hold the mouse on each pad until it turns gold. No rush, no mistakes.')}${ph.sd17 ? ' ' + tr('(Эту плату уже паяли — награды не будет.)', '(Already soldered — no reward.)') : ''}</p><div class="pads17">${prog.map((_, i) => `<button class="pad17" data-p="${i}"><i></i></button>`).join('')}</div><button class="btn" id="sdX">${tr('Закрыть', 'Close')}</button>`, () => {});
+  modal(`<h2>🛠 ${tr('Пайка на столе', 'Bench soldering')}</h2><p class="dim">${tr('Зажми кнопку мыши на каждом контакте, пока он не вспыхнет золотом. Спешить некуда, ошибок нет.', 'Hold the mouse on each pad until it turns gold. No rush, no mistakes.')}${ph.sd17 ? ' ' + tr('(Эту плату уже паяли — награды не будет.)', '(Already soldered — no reward.)') : ''}</p><div class="pads17">${prog.map((_, i) => `<button class="pad17" data-p="${i}"><i></i></button>`).join('')}</div><button class="btn" id="sdX">${tr('Закрыть', 'Close')}</button>`, () => {});
   const pads = [...document.querySelectorAll('.pad17')];
   pads.forEach(b => { const i = +b.dataset.p; b.onmousedown = () => { held = i; }; b.onmouseenter = () => { if (UI.mouse.down) held = i; }; });
   const up = () => { held = -1; }; document.addEventListener('mouseup', up);
@@ -13144,13 +13149,13 @@ function openSolder17(ph) {
 // ---- apprentice ----
 function openApp17() {
   const a = A17(), hire = 150, nxt = a.lvl * 6;
-  modal(`<h2>${svgUI('tools', 26)} ${tr('Ученик', 'Apprentice')}</h2><div class="app17"><svg viewBox="0 0 64 64" width="84" height="84"><circle cx="32" cy="24" r="14" fill="#f3c9a0" stroke="#7a4a20" stroke-width="2"/><path d="M16 22c2-14 30-14 32 0z" fill="#ff8a1f" stroke="#7a3c00" stroke-width="2"/><circle cx="27" cy="25" r="2" fill="#333"/><circle cx="37" cy="25" r="2" fill="#333"/><path d="M27 31q5 4 10 0" fill="none" stroke="#7a4a20" stroke-width="2"/><rect x="16" y="40" width="32" height="20" rx="8" fill="#4aa3c9" stroke="#1d5f7d" stroke-width="2"/></svg><div>${a.on ? `<b>${tr('Уровень', 'Level')} ${a.lvl}</b> · ${a.xp}/${nxt}<p class="dim">${tr('Сам снимает пылинки с детали на столе. Чем выше уровень, тем чаще. Растёт от работы.', 'Picks dust specks off the desk part by himself. The higher the level, the faster. Grows from work.')}</p>` : `<p>${tr('Ученик будет сам убирать пылинки с деталей на столе и расти в мастера. Платить ему только один раз.', 'An apprentice picks dust specks off the desk and grows into a pro. One-time fee.')}</p>`}</div></div>
+  modal(`<h2>🛠 ${tr('Ученик', 'Apprentice')}</h2><div class="app17"><svg viewBox="0 0 64 64" width="84" height="84"><circle cx="32" cy="24" r="14" fill="#f3c9a0" stroke="#7a4a20" stroke-width="2"/><path d="M16 22c2-14 30-14 32 0z" fill="#ff8a1f" stroke="#7a3c00" stroke-width="2"/><circle cx="27" cy="25" r="2" fill="#333"/><circle cx="37" cy="25" r="2" fill="#333"/><path d="M27 31q5 4 10 0" fill="none" stroke="#7a4a20" stroke-width="2"/><rect x="16" y="40" width="32" height="20" rx="8" fill="#4aa3c9" stroke="#1d5f7d" stroke-width="2"/></svg><div>${a.on ? `<b>${tr('Уровень', 'Level')} ${a.lvl}</b> · ${a.xp}/${nxt}<p class="dim">${tr('Сам снимает пылинки с детали на столе. Чем выше уровень, тем чаще. Растёт от работы.', 'Picks dust specks off the desk part by himself. The higher the level, the faster. Grows from work.')}</p>` : `<p>${tr('Ученик будет сам убирать пылинки с деталей на столе и расти в мастера. Платить ему только один раз.', 'An apprentice picks dust specks off the desk and grows into a pro. One-time fee.')}</p>`}</div></div>
   <div class="row3">${a.on ? `<button class="btn ${S.set.app17 === false ? '' : 'pri'}" id="apT">${S.set.app17 === false ? tr('Работает: выкл', 'Working: off') : tr('Работает: вкл', 'Working: on')}</button>` : `<button class="btn pri" id="apH">${tr('Нанять', 'Hire')} · $${hire}</button>`}<button class="btn" id="apX">${tr('Закрыть', 'Close')}</button></div>`);
   document.getElementById('apX').onclick = closeModal;
   const h = document.getElementById('apH'); if (h) h.onclick = () => { if (S.money < hire) { toast(tr('Не хватает денег', 'Not enough money')); SFX.nope(); return; } S.money -= hire; a.on = 1; unlock16('app17'); SFX.cash(); save(); updTop(); openApp17(); };
   const t = document.getElementById('apT'); if (t) t.onclick = () => { S.set.app17 = S.set.app17 === false; save(); openApp17(); };
 }
-setInterval(() => { try { if (!S || !document.getElementById('top') || document.getElementById('bApp17')) return; const b = document.createElement('button'); b.className = 'tb'; b.id = 'bApp17'; b.title = 'Ученик / Apprentice'; b.setAttribute('aria-label', 'Ученик / Apprentice'); b.innerHTML = svgUI('tools', 22); b.onclick = openApp17; const m = document.getElementById('bShop'); m && m.parentNode.insertBefore(b, m); } catch (e) {} }, 800);
+setInterval(() => { try { if (!S || !document.getElementById('top') || document.getElementById('bApp17')) return; const b = document.createElement('button'); b.className = 'tb'; b.id = 'bApp17'; b.title = 'Ученик / Apprentice'; b.setAttribute('aria-label', 'Ученик / Apprentice'); b.innerHTML = '🛠'; b.onclick = openApp17; const m = document.getElementById('bShop'); m && m.parentNode.insertBefore(b, m); } catch (e) {} }, 800);
 let apT17 = 0;
 setInterval(() => { try { if (!S || UI.screen !== 'game' || UI.modal) return; const a = A17(); if (!a.on || S.set.app17 === false) return; if (++apT17 < Math.max(3, (12 - a.lvl * 1.5) / (1 + (typeof fx15 === 'function' ? fx15('app') : 0)))) return; apT17 = 0;
   const ph = PH(); if (!ph) return; const its = dust17(ph); if (!its.length) return; const it = its[0], d = it.dirt.find(x => x.hp > 0 && x.t !== 'grime'); d.hp = 0;
@@ -13267,6 +13272,42 @@ WS_T.album17 = function (el, W) { const P = P8(), A = AL17(); (P.rare || []).for
    <h3>${tr('Типы устройств, которые ты чинил', 'Device types you fixed')}</h3><div class="alb17">${types.length ? types.map(([t, k]) => `<div class="al"><i>🔧</i><b>${esc(typeName8(t))}</b><span>×${k}</span></div>`).join('') : `<p class="dim">${tr('Пока пусто — почини что-нибудь.', 'Empty so far — fix something.')}</p>`}</div>`; };
 ACH.push(['album17', 'Полный альбом', 'Full album', 'Найди все редкие детали', 'Find every rare part'], ['drag17', 'Перестановка', 'Rearranged', 'Перетащи мебель мышью', 'Drag furniture with the mouse']);
 { const _ow17 = openWorkshop; openWorkshop = function () { _ow17.apply(this, arguments); try { const nav = document.querySelector('.bnT'); if (nav && !nav.querySelector('[data-wt=album17]')) { nav.insertAdjacentHTML('beforeend', `<button class="btn ${UI.wsTab === 'album17' ? 'pri' : ''}" data-wt="album17">📖 ${tr('Альбом', 'Album')}</button>`); nav.querySelector('[data-wt=album17]').onclick = () => openWorkshop('album17'); } } catch (e) {} }; }
+
+// ===== v17.5: список онлайн-мастерских (сортировка и поиск), пьедестал недели, приветствие v17 =====
+// ---- workshops list: sort + search ----
+{ const _v17 = ON_T.visit; ON_T.visit = async function (el) {
+  const sort = UI.vSort17 || 'updated_at', orig = sbFetch;
+  sbFetch = (u, o) => orig(typeof u === 'string' ? u.replace('order=updated_at.desc&limit=24', 'order=' + sort + '.desc&limit=48') : u, o);
+  try { await _v17.call(this, el); } finally { sbFetch = orig; }
+  const S17 = [['updated_at', tr('Недавние', 'Recent')], ['level', tr('По уровню', 'By level')], ['earned', tr('По доходу', 'By income')], ['fixed', tr('По ремонтам', 'By repairs')]];
+  el.insertAdjacentHTML('afterbegin', `<div class="row3" style="margin-bottom:8px;flex-wrap:wrap">${S17.map(s => `<button class="btn sm ${sort === s[0] ? 'pri' : ''}" data-vs17="${s[0]}">${s[1]}</button>`).join('')}<input id="vq17" type="search" autocomplete="off" aria-label="${tr('Поиск мастерской', 'Search a workshop')}" placeholder="${tr('Найти мастерскую…', 'Find a workshop…')}" style="flex:1;min-width:140px;border:0;border-radius:999px;padding:9px 16px;font:700 14px inherit;background:#fff3e0;box-shadow:inset 0 2px 4px rgba(120,50,0,.15)"></div>`);
+  el.querySelectorAll('[data-vs17]').forEach(b => b.onclick = () => { UI.vSort17 = b.dataset.vs17; ON_T.visit(el); });
+  const q = el.querySelector('#vq17'); q.onkeydown = e => e.stopPropagation(); q.oninput = () => { const v = q.value.trim().toLowerCase(); el.querySelectorAll('.vcard').forEach(c => { c.style.display = !v || c.textContent.toLowerCase().includes(v) ? '' : 'none'; }); }; }; }
+// ---- weekly podium ----
+{ const _t17 = ON_T.tour; ON_T.tour = async function (el) {
+  let rows = null, orig = sbFetch; sbFetch = async (u, o) => { const r = await orig(u, o); if (typeof u === 'string' && /tour_pts/.test(u)) rows = r; return r; };
+  try { await _t17.call(this, el); } finally { sbFetch = orig; }
+  if (!rows || !rows.length) return; const top = rows.slice(0, 3), d = new Date(), left = (8 - (d.getUTCDay() || 7)) % 7 || 7;
+  const pod = [[1, top[1]], [0, top[0]], [2, top[2]]].filter(x => x[1]).map(([i, r]) => `<div class="pod17 p${i}"><span class="pa">${esc(r.ava || '🧑‍🔧')}</span><b>${esc(r.name || '—')}</b><small>${+r.tour_pts || 0} ${tr('очков', 'pts')}</small><div class="pb">${['🥇', '🥈', '🥉'][i]}</div></div>`).join('');
+  el.insertAdjacentHTML('afterbegin', `<div class="podium17">${pod}</div><p class="dim" style="text-align:center">${tr('До конца недели: ' + left + ' дн.', 'Days left this week: ' + left)}</p>`); }; }
+document.head.insertAdjacentHTML('beforeend', `<style id="late17">.podium17{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin:6px 0}.pod17{width:150px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}.pod17 .pa{font-size:34px}.pod17 b{font-size:14px}.pod17 small{color:var(--dim)}.pod17 .pb{width:100%;border-radius:16px 16px 0 0;font-size:30px;padding:8px 0;color:#fff;background:linear-gradient(#ff9a3c,#ff6a0d)}.pod17.p0 .pb{height:92px}.pod17.p1 .pb{height:66px;filter:saturate(.7)}.pod17.p2 .pb{height:48px;filter:saturate(.5)}
+.wel17 .wg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}.wel17 .wc17{border-radius:20px;padding:14px;background:linear-gradient(#fffdf8,#fff1dc);box-shadow:0 3px 8px rgba(80,35,0,.14)}.wel17 .wc17 b{display:block;font-size:16px;margin-bottom:4px}.wel17 .wc17 span{font-size:14px;color:var(--dim)}</style>`);
+// ---- welcome to v17 (once, after the tutorial is finished) ----
+function openWelcome17() {
+  const c = (ic, t, d) => `<div class="wc17"><b>${(UIC[ic] ? svgUI(ic, 20) : '🛠')} ${t}</b><span>${d}</span></div>`;
+  modal(`<div class="wel17"><h2>✨ ${tr('Добро пожаловать в v17!', 'Welcome to v17!')}</h2><p>${tr('Всё стало оранжевее и уютнее. Что попробовать первым:', 'Everything got warmer and cozier. Try these first:')}</p><div class="wg">
+   ${c('gear', tr('Тёмная тема', 'Dark theme'), tr('Кнопка-луна наверху или Ctrl+D.', 'The moon button on top or Ctrl+D.'))}
+   ${c('wrench', tr('Новые инструменты', 'New tools'), tr('Q — тестер батарей, E — пинцет, G — паяльник.', 'Q battery tester, E tweezers, G soldering iron.'))}
+   ${c('wrench', tr('Ученик', 'Apprentice'), tr('Нанимается кнопкой сверху и сам убирает пылинки.', 'Hire him from the top bar; he picks dust off.'))}
+   ${c('shop', tr('Мебель мышью', 'Drag furniture'), tr('В мастерской предметы можно перетаскивать.', 'Items can be dragged around in the workshop.'))}
+   ${c('flea', tr('Город', 'City'), tr('Четыре новых места и постоянные клиенты с историями.', 'Four new places and regulars with stories.'))}
+   ${c('trophy', tr('50 достижений', '50 achievements'), tr('Уровни, дни, заработок, музей и альбом деталей.', 'Levels, days, income, museum and the parts album.'))}
+  </div><button class="btn pri" id="w17ok">${tr('Поехали!', "Let's go!")}</button></div>`);
+  const b = document.getElementById('w17ok'); if (b) b.onclick = () => { S.set.w17 = 1; save(); closeModal(); };
+}
+let w17T = 0;
+setInterval(() => { try { if (!S || UI.screen !== "game" || UI.modal || S.set.w17 || S.set.noEvt || S.tut !== 1) return; if (++w17T < 3) return; S.set.w17 = 1; save(); openWelcome17(); } catch (e) {} }, 2500);
+ACH.push(['pod17', 'На пьедестале', 'On the podium', 'Попади в тройку недельного рейтинга', 'Reach the weekly top three']);
 
 // ===== v17.0: новый дизайн — сочный оранжевый, светлый кремовый фон, мягкие объёмные кнопки, свои иконки, тёмная тема, пружинящие кнопки =====
 const ICON17 = (() => {
