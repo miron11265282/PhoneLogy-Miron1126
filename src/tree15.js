@@ -58,7 +58,7 @@ function pos15(n) { const [, b, ring, side] = n; if (!b) return [0, 0]; const bi
 function openTree15() {
   const T = T15(); T15();
   modal(`<div class="tr15"><div class="hd"><div><h2>🌳 ${tr('Древо мастера', 'Master tree')}</h2><div class="lv"><b id="trL15"></b><div class="xb"><i id="trX15"></i></div><small id="trXs15"></small></div></div><div class="pt"><span id="trP15"></span><button class="btn sm" id="trR15">↺ ${tr('Сбросить', 'Reset')}</button></div></div>
-    <div class="bd"><svg id="trS15" viewBox="-560 -548 1120 1096"></svg><div class="side" id="trI15"></div></div><p class="dim">${tr('Колёсико — масштаб, тяни мышью — двигать. Опыт за любые дела качает уровень мастера, каждый уровень — 2 очка древа.', 'Wheel to zoom, drag to pan. XP from anything raises your master level, each level gives 2 tree points.')}</p></div>`, () => { draw15(); bindPan15(); });
+    <div class="bd"><svg id="trS15" viewBox="-620 -600 1240 1200"></svg><div class="side" id="trI15"></div></div><p class="dim">${tr('Колёсико — масштаб, тяни мышью — двигать. Опыт за любые дела качает уровень мастера, каждый уровень — 2 очка древа.', 'Wheel to zoom, drag to pan. XP from anything raises your master level, each level gives 2 tree points.')}</p></div>`, () => { draw15(); bindPan15(); });
 }
 function draw15() {
   const svg = $('#trS15'); if (!svg) return; const T = T15(), M = mlv15(T.xp), fr = free15();
@@ -66,7 +66,7 @@ function draw15() {
   let h = '<defs><radialGradient id="g15"><stop offset="0" stop-color="#fff7e6"/><stop offset="1" stop-color="#f1e2c4"/></radialGradient><filter id="gl15"><feGaussianBlur stdDeviation="4"/></filter></defs>';
   h += `<g transform="translate(${TV15.x} ${TV15.y}) scale(${TV15.s})">`;
   h += [1, 2, 3, 4, 5].map(r => `<circle r="${70 + r * 78}" class="ring"/>`).join('');
-  TB15.forEach((b, i) => { const a = i / TB15.length * Math.PI * 2 - Math.PI / 2, x = Math.cos(a) * 500, y = Math.sin(a) * 500; h += `<text x="${x.toFixed(0)}" y="${(y + 6).toFixed(0)}" class="bn" fill="${b[2]}">${b[1]} ${tr(b[3], b[4])}</text>`; });
+  TB15.forEach((b, i) => { const a = i / TB15.length * Math.PI * 2 - Math.PI / 2, x = Math.cos(a) * 545, y = Math.sin(a) * 545; h += `<text x="${x.toFixed(0)}" y="${(y + 6).toFixed(0)}" class="bn" fill="${b[2]}">${b[1]} ${tr(b[3], b[4])}</text>`; });
   for (const n of TN15) for (const p of parents15(n)) { const pn = TN15.find(q => q[0] === p), [x1, y1] = pos15(pn), [x2, y2] = pos15(n), on = (T.n[p] || 0) > 0 && (T.n[n[0]] || 0) > 0, col = n[1] ? TB15.find(b => b[0] === n[1])[2] : '#e8743b'; h += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="ed ${on ? 'on' : (T.n[p] || 0) > 0 ? 'av' : ''}" style="--c:${col}"/>`; }
   for (const n of TN15) { const [x, y] = pos15(n), r = n[2] === 0 ? 34 : n[2] === 5 ? 30 : 22, k = T.n[n[0]] || 0, col = n[1] ? TB15.find(b => b[0] === n[1])[2] : '#e8743b', can = open15(n) && k < n[4] && fr >= cost15(n);
     h += `<g class="nd ${k ? 'on' : ''} ${can ? 'can' : ''} ${open15(n) ? '' : 'lock'} ${TV15.sel === n[0] ? 'sel' : ''}" data-n="${n[0]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" style="--c:${col}">${k ? `<circle r="${r + 6}" class="glow" filter="url(#gl15)"/>` : ''}<circle r="${r}" class="bg"/><text class="ic" y="${r * .32}" font-size="${r * .95}">${n[7]}</text>${n[4] > 1 ? `<text class="rk" y="${r + 15}">${k}/${n[4]}</text>` : ''}</g>`; }
@@ -77,7 +77,7 @@ function draw15() {
 function info15() {
   const el = $('#trI15'); if (!el) return; const T = T15(), n = TN15.find(q => q[0] === TV15.sel), k = T.n[n[0]] || 0, br = n[1] ? TB15.find(b => b[0] === n[1]) : null, e = EFX15[n[5]], fr = free15(), can = open15(n) && k < n[4] && fr >= cost15(n);
   el.innerHTML = `<div class="ic" style="--c:${br ? br[2] : '#e8743b'}">${n[7]}</div><h3>${tr(n[8], n[9])}</h3><small>${br ? br[1] + ' ' + tr(br[3], br[4]) : tr('Корень', 'Root')} · ${tr('ранг', 'rank')} ${k}/${n[4]}</small>
-    ${n[0] === 'root' ? `<p>${tr('С этого всё начинается. Открывает все 7 веток.', 'Where it all begins. Opens all 7 branches.')}</p>` : `<p><b>${e[2](n[6])}</b> ${tr(e[0], e[1])} ${tr('за ранг', 'per rank')}</p><p class="dim">${tr('Сейчас всего от древа:', 'Total from the tree now:')} <b>${e[2](fx15(n[5]))}</b> ${tr(e[0], e[1])}</p>`}
+    ${n[0] === 'root' ? `<p>${tr('С этого всё начинается. Открывает все ветки.', 'Where it all begins. Opens all branches.')}</p>` : `<p><b>${e[2](n[6])}</b> ${tr(e[0], e[1])} ${tr('за ранг', 'per rank')}</p><p class="dim">${tr('Сейчас всего от древа:', 'Total from the tree now:')} <b>${e[2](fx15(n[5]))}</b> ${tr(e[0], e[1])}</p>`}
     <p class="dim">${tr('Стоимость', 'Cost')}: ${cost15(n)} ${tr('очк.', 'pt')}${open15(n) ? '' : ' · ' + tr('сначала изучи соседний узел ближе к центру', 'learn the neighbouring node closer to the centre first')}</p>
     <button class="btn pri" id="trB15" ${can ? '' : 'disabled'}>${k >= n[4] ? '✔ ' + tr('Изучено', 'Learned') : tr('Изучить', 'Learn')}</button>
     <div class="bon15"><h4>${tr('Твои бонусы', 'Your bonuses')}</h4>${Object.keys(EFX15).map(kk => { const v = fx15(kk); return v ? `<div><span>${tr(EFX15[kk][0], EFX15[kk][1])}</span><b>${EFX15[kk][2](v)}</b></div>` : ''; }).join('') || `<div class="dim">${tr('Пока пусто', 'Nothing yet')}</div>`}</div>`;

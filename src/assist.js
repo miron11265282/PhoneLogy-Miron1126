@@ -76,8 +76,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.3';
+const GAME_VER = '17.4';
 const WHATS_NEW = [
+  ["🖱", "Мебель в мастерской можно перетаскивать мышью, в том числе из запаса; два предмета меняются местами", "Drag furniture with the mouse, also from your stock; two items swap places"],
+  ["🌳", "Древо мастера выросло до 9 веток и 73 навыков: новые ветки «Пайка» и «Команда» (ускоряет ученика)", "The master tree grew to 9 branches and 73 skills: new Soldering and Team branches (speeds up the apprentice)"],
+  ["📖", "Альбом в мастерской: найденные редкие детали остаются навсегда, за полный альбом — $500", "A workshop album: found rare parts stay for good, a full album pays $500"],
+  ["🏆", "2 новых достижения: «Перестановка» и «Полный альбом»", "2 new achievements: Rearranged and Full album"],
   ["📱", "100 новых моделей с выдуманными марками: телефоны, планшеты, часы, колонки и другая техника", "100 new models from made-up brands: phones, tablets, watches, speakers and other gear"],
   ["💌", "5 новых постоянных клиентов с историями: курьер Томас, Галина Петровна, стример Руслан, студентка Даша и механик Артём", "5 new regulars with their own stories: courier Tomas, Galina Petrovna, streamer Ruslan, student Dasha and mechanic Artem"],
   ["🗺", "4 новых места на карте: Музей гаджетов, Пекарня, «Мои клиенты» (прогресс историй) и Гараж Артёма", "4 new map places: Gadget museum, Bakery, My regulars (story progress) and Artem's garage"],

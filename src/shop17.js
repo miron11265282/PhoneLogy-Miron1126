@@ -1,0 +1,39 @@
+// ===== v17.4: перетаскивание мебели, 2 новые ветки древа (Пайка, Команда), альбом редких деталей =====
+// ---- drag & drop furniture ----
+{ const _room17 = WS_T.room; WS_T.room = function (el, W) { _room17.apply(this, arguments);
+  const cells = [...el.querySelectorAll('.wc')]; if (!cells.length) return;
+  const cellAt = (x, y) => { const t = document.elementFromPoint(x, y); return t && t.closest ? t.closest('.wc') : null; };
+  let drag = null, ghost = null;
+  const start = (e, f, src) => { if (e.button !== 0) return; drag = { f, src, x: e.clientX, y: e.clientY, moved: 0 };
+    const mv = ev => { if (!drag) return; if (!drag.moved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 6) return; if (!drag.moved) { drag.moved = 1; ghost = document.createElement('div'); ghost.className = 'ghost17'; ghost.textContent = FURN.find(q => q[0] === f)[1]; document.body.appendChild(ghost); }
+      ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; cells.forEach(c => c.classList.remove('drop17')); const c = cellAt(ev.clientX, ev.clientY); if (c) c.classList.add('drop17'); };
+    const up = ev => { document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); if (ghost) ghost.remove(); ghost = null; const d = drag; drag = null; if (!d || !d.moved) return;
+      ev.preventDefault(); const c = cellAt(ev.clientX, ev.clientY); const clear = () => cells.forEach(q => q.classList.remove('drop17')); clear(); if (!c) return; const i = +c.dataset.c, x = i % 10, y = Math.floor(i / 10);
+      const other = W.furn.find(q => q.x === x && q.y === y); if (d.src === 'room') { const item = W.furn.find(q => q.id === d.f && q.x === d.fx && q.y === d.fy); if (!item) return; if (other && other !== item) { other.x = item.x; other.y = item.y; } item.x = x; item.y = y; }
+      else { if (other || !(W.inv[d.f] > 0)) return; W.furn.push({ id: d.f, x, y }); W.inv[d.f]--; if (W.furn.length >= 5) unlock('decor'); }
+      SFX.pop(); unlock16('drag17'); save(); try { WS_T.room(el, W); } catch (_) {} };
+    document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up); };
+  cells.forEach(c => { const i = +c.dataset.c, x = i % 10, y = Math.floor(i / 10), f = W.furn.find(q => q.x === x && q.y === y); if (f) c.addEventListener('mousedown', e => { start(e, f.id, 'room'); if (drag) { drag.fx = x; drag.fy = y; } }); c.setAttribute('aria-label', f ? tr('Предмет: перетащи или щёлкни', 'Item: drag or click') : tr('Пустая клетка', 'Empty cell')); });
+  el.querySelectorAll('[data-fu]').forEach(b => { if ((W.inv[b.dataset.fu] || 0) > 0) b.addEventListener('mousedown', e => start(e, b.dataset.fu, 'inv')); });
+  const p = el.querySelector('p.dim'); if (p && !p.dataset.d17) { p.dataset.d17 = 1; p.insertAdjacentHTML('beforeend', ' ' + tr('Предметы можно перетаскивать мышью, а два предмета — менять местами.', 'You can drag items with the mouse, and swap two items by dropping one on the other.')); } }; }
+document.head.insertAdjacentHTML('beforeend', `<style id="shop17">.ghost17{position:fixed;z-index:999;pointer-events:none;font-size:34px;transform:translate(-50%,-50%) scale(1.15);filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}.wc.drop17{outline:3px solid #ff8a1f;outline-offset:-3px;background:rgba(255,138,31,.25)}.wc.f{cursor:grab}
+.alb17{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.alb17 .al{position:relative;border-radius:18px;padding:14px 8px;text-align:center;background:linear-gradient(#fffdf8,#fff1dc);box-shadow:0 3px 8px rgba(80,35,0,.14)}.alb17 .al b{display:block;font-size:14px}.alb17 .al i{font-style:normal;font-size:38px;display:block}.alb17 .al .ic17,.alb17 .al .ic17 svg{width:42px;height:42px}.alb17 .al.no{filter:grayscale(1);opacity:.5}.alb17 .al span{font-size:12px;color:var(--dim)}</style>`);
+// ---- tree: 2 new branches ----
+TB15.push(['sold', '🔥', '#ff6a0d', 'Пайка', 'Soldering'], ['team', '🧑‍🔧', '#4aa3c9', 'Команда', 'Team']);
+EFX15.app = ['ученик работает быстрее', 'the apprentice works faster', v => '+' + Math.round(v * 100) + '%'];
+TN15.push(
+  ['s1', 'sold', 1, 0, 3, 'pay', .02, '🔥', 'Ровная пайка', 'Even solder'], ['s2a', 'sold', 2, -1, 3, 'learn', 2, '🔎', 'Видит трещины', 'Sees cracks'], ['s2b', 'sold', 2, 1, 3, 'xp', .03, '📐', 'Чертежи плат', 'Board schematics'],
+  ['s3a', 'sold', 3, -1, 2, 'hidden', .08, '🔬', 'Микроскоп', 'Microscope'], ['s3b', 'sold', 3, 1, 2, 'pay', .02, '🧲', 'Хороший флюс', 'Good flux'], ['s4a', 'sold', 4, -1, 3, 'learn', 3, '📟', 'Тепловизор', 'Thermal camera'], ['s4b', 'sold', 4, 1, 3, 'disc', .03, '📦', 'Оптовый припой', 'Bulk solder'], ['s5', 'sold', 5, 0, 1, 'pay', .06, '🏅', 'Мастер микропайки', 'Micro-soldering master'],
+  ['t1', 'team', 1, 0, 3, 'app', .15, '🧑‍🔧', 'Хороший наставник', 'Good mentor'], ['t2a', 'team', 2, -1, 3, 'tip', .02, '😊', 'Командный дух', 'Team spirit'], ['t2b', 'team', 2, 1, 3, 'xp', .03, '📚', 'Обучение', 'Training'],
+  ['t3a', 'team', 3, -1, 2, 'app', .15, '⚡', 'Быстрые руки ученика', "Apprentice's fast hands"], ['t3b', 'team', 3, 1, 2, 'mood', .03, '🤝', 'Встреча гостей', 'Greeting guests'], ['t4a', 'team', 4, -1, 3, 'daily', 3, '🪙', 'Доля от заказов', 'Share of orders'], ['t4b', 'team', 4, 1, 3, 'app', .15, '🎓', 'Выпускник', 'Graduate'], ['t5', 'team', 5, 0, 1, 'tip', .06, '🌟', 'Дружная мастерская', 'Friendly workshop'].concat([]));
+if (typeof MI12 !== 'undefined' && MI12.bTree15) MI12.bTree15 = ['🌳', 'Древо мастера', 'Master tree', TN15.length + ' навыков в ' + TB15.length + ' ветках', TN15.length + ' skills in ' + TB15.length + ' branches'];
+// ---- album of rare parts and device types ----
+const AL17 = () => { const P = P8(); P.alb17 = P.alb17 || { seen: {}, bonus: 0 }; return P.alb17; };
+WS_T.album17 = function (el, W) { const P = P8(), A = AL17(); (P.rare || []).forEach(r => { if (!A.seen[r.id]) A.seen[r.id] = r.d || S.day; });
+  const n = RARE8.filter(r => A.seen[r[0]]).length; if (n === RARE8.length && !A.bonus) { A.bonus = 1; S.money += 500; updTop(); toast(tr('Альбом собран! +$500', 'Album complete! +$500')); unlock16('album17'); } save();
+  const types = Object.entries(S.stats.types || {});
+  el.innerHTML = `<p class="dim">${tr('Редкие детали попадаются после отличных ремонтов. Каждая находка остаётся в альбоме навсегда. Соберёшь все — получишь $500.', 'Rare parts drop after great repairs. Every find stays in the album for good. Collect them all for $500.')}</p><div class="crow"><b>${tr('Собрано', 'Collected')}: ${n}/${RARE8.length}</b><div class="calb" style="flex:1"><i style="width:${n / RARE8.length * 100}%;background:#ff8a1f"></i></div></div>
+   <div class="alb17">${RARE8.map(r => `<div class="al ${A.seen[r[0]] ? '' : 'no'}"><i>${A.seen[r[0]] ? r[1] : '❔'}</i><b>${A.seen[r[0]] ? esc(tr(...r[2])) : tr('Не найдено', 'Not found')}</b><span>${A.seen[r[0]] ? tr('день', 'day') + ' ' + A.seen[r[0]] + ' · $' + r[3] : '???'}</span></div>`).join('')}</div>
+   <h3>${tr('Типы устройств, которые ты чинил', 'Device types you fixed')}</h3><div class="alb17">${types.length ? types.map(([t, k]) => `<div class="al"><i>🔧</i><b>${esc(typeName8(t))}</b><span>×${k}</span></div>`).join('') : `<p class="dim">${tr('Пока пусто — почини что-нибудь.', 'Empty so far — fix something.')}</p>`}</div>`; };
+ACH.push(['album17', 'Полный альбом', 'Full album', 'Найди все редкие детали', 'Find every rare part'], ['drag17', 'Перестановка', 'Rearranged', 'Перетащи мебель мышью', 'Drag furniture with the mouse']);
+{ const _ow17 = openWorkshop; openWorkshop = function () { _ow17.apply(this, arguments); try { const nav = document.querySelector('.bnT'); if (nav && !nav.querySelector('[data-wt=album17]')) { nav.insertAdjacentHTML('beforeend', `<button class="btn ${UI.wsTab === 'album17' ? 'pri' : ''}" data-wt="album17">📖 ${tr('Альбом', 'Album')}</button>`); nav.querySelector('[data-wt=album17]').onclick = () => openWorkshop('album17'); } } catch (e) {} }; }

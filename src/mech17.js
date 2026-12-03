@@ -76,7 +76,7 @@ function openApp17() {
 }
 setInterval(() => { try { if (!S || !document.getElementById('top') || document.getElementById('bApp17')) return; const b = document.createElement('button'); b.className = 'tb'; b.id = 'bApp17'; b.title = 'Ученик / Apprentice'; b.setAttribute('aria-label', 'Ученик / Apprentice'); b.innerHTML = svgUI('tools', 22); b.onclick = openApp17; const m = document.getElementById('bShop'); m && m.parentNode.insertBefore(b, m); } catch (e) {} }, 800);
 let apT17 = 0;
-setInterval(() => { try { if (!S || UI.screen !== 'game' || UI.modal) return; const a = A17(); if (!a.on || S.set.app17 === false) return; if (++apT17 < Math.max(4, 12 - a.lvl * 1.5)) return; apT17 = 0;
+setInterval(() => { try { if (!S || UI.screen !== 'game' || UI.modal) return; const a = A17(); if (!a.on || S.set.app17 === false) return; if (++apT17 < Math.max(3, (12 - a.lvl * 1.5) / (1 + (typeof fx15 === 'function' ? fx15('app') : 0)))) return; apT17 = 0;
   const ph = PH(); if (!ph) return; const its = dust17(ph); if (!its.length) return; const it = its[0], d = it.dirt.find(x => x.hp > 0 && x.t !== 'grime'); d.hp = 0;
   a.xp++; a.n++; if (a.xp >= a.lvl * 6) { a.xp = 0; a.lvl++; toast(tr('Ученик вырос: уровень ' + a.lvl + '!', 'Apprentice level ' + a.lvl + '!')); SFX.cash(); } else toast(tr('Ученик убрал пылинку', 'The apprentice picked a speck')); save(); } catch (e) {} }, 5000);
 // ---- customer requests ----

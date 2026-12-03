@@ -4889,8 +4889,12 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.3';
+const GAME_VER = '17.4';
 const WHATS_NEW = [
+  ["🖱", "Мебель в мастерской можно перетаскивать мышью, в том числе из запаса; два предмета меняются местами", "Drag furniture with the mouse, also from your stock; two items swap places"],
+  ["🌳", "Древо мастера выросло до 9 веток и 73 навыков: новые ветки «Пайка» и «Команда» (ускоряет ученика)", "The master tree grew to 9 branches and 73 skills: new Soldering and Team branches (speeds up the apprentice)"],
+  ["📖", "Альбом в мастерской: найденные редкие детали остаются навсегда, за полный альбом — $500", "A workshop album: found rare parts stay for good, a full album pays $500"],
+  ["🏆", "2 новых достижения: «Перестановка» и «Полный альбом»", "2 new achievements: Rearranged and Full album"],
   ["📱", "100 новых моделей с выдуманными марками: телефоны, планшеты, часы, колонки и другая техника", "100 new models from made-up brands: phones, tablets, watches, speakers and other gear"],
   ["💌", "5 новых постоянных клиентов с историями: курьер Томас, Галина Петровна, стример Руслан, студентка Даша и механик Артём", "5 new regulars with their own stories: courier Tomas, Galina Petrovna, streamer Ruslan, student Dasha and mechanic Artem"],
   ["🗺", "4 новых места на карте: Музей гаджетов, Пекарня, «Мои клиенты» (прогресс историй) и Гараж Артёма", "4 new map places: Gadget museum, Bakery, My regulars (story progress) and Artem's garage"],
@@ -11989,7 +11993,7 @@ function pos15(n) { const [, b, ring, side] = n; if (!b) return [0, 0]; const bi
 function openTree15() {
   const T = T15(); T15();
   modal(`<div class="tr15"><div class="hd"><div><h2>🌳 ${tr('Древо мастера', 'Master tree')}</h2><div class="lv"><b id="trL15"></b><div class="xb"><i id="trX15"></i></div><small id="trXs15"></small></div></div><div class="pt"><span id="trP15"></span><button class="btn sm" id="trR15">↺ ${tr('Сбросить', 'Reset')}</button></div></div>
-    <div class="bd"><svg id="trS15" viewBox="-560 -548 1120 1096"></svg><div class="side" id="trI15"></div></div><p class="dim">${tr('Колёсико — масштаб, тяни мышью — двигать. Опыт за любые дела качает уровень мастера, каждый уровень — 2 очка древа.', 'Wheel to zoom, drag to pan. XP from anything raises your master level, each level gives 2 tree points.')}</p></div>`, () => { draw15(); bindPan15(); });
+    <div class="bd"><svg id="trS15" viewBox="-620 -600 1240 1200"></svg><div class="side" id="trI15"></div></div><p class="dim">${tr('Колёсико — масштаб, тяни мышью — двигать. Опыт за любые дела качает уровень мастера, каждый уровень — 2 очка древа.', 'Wheel to zoom, drag to pan. XP from anything raises your master level, each level gives 2 tree points.')}</p></div>`, () => { draw15(); bindPan15(); });
 }
 function draw15() {
   const svg = $('#trS15'); if (!svg) return; const T = T15(), M = mlv15(T.xp), fr = free15();
@@ -11997,7 +12001,7 @@ function draw15() {
   let h = '<defs><radialGradient id="g15"><stop offset="0" stop-color="#fff7e6"/><stop offset="1" stop-color="#f1e2c4"/></radialGradient><filter id="gl15"><feGaussianBlur stdDeviation="4"/></filter></defs>';
   h += `<g transform="translate(${TV15.x} ${TV15.y}) scale(${TV15.s})">`;
   h += [1, 2, 3, 4, 5].map(r => `<circle r="${70 + r * 78}" class="ring"/>`).join('');
-  TB15.forEach((b, i) => { const a = i / TB15.length * Math.PI * 2 - Math.PI / 2, x = Math.cos(a) * 500, y = Math.sin(a) * 500; h += `<text x="${x.toFixed(0)}" y="${(y + 6).toFixed(0)}" class="bn" fill="${b[2]}">${b[1]} ${tr(b[3], b[4])}</text>`; });
+  TB15.forEach((b, i) => { const a = i / TB15.length * Math.PI * 2 - Math.PI / 2, x = Math.cos(a) * 545, y = Math.sin(a) * 545; h += `<text x="${x.toFixed(0)}" y="${(y + 6).toFixed(0)}" class="bn" fill="${b[2]}">${b[1]} ${tr(b[3], b[4])}</text>`; });
   for (const n of TN15) for (const p of parents15(n)) { const pn = TN15.find(q => q[0] === p), [x1, y1] = pos15(pn), [x2, y2] = pos15(n), on = (T.n[p] || 0) > 0 && (T.n[n[0]] || 0) > 0, col = n[1] ? TB15.find(b => b[0] === n[1])[2] : '#e8743b'; h += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="ed ${on ? 'on' : (T.n[p] || 0) > 0 ? 'av' : ''}" style="--c:${col}"/>`; }
   for (const n of TN15) { const [x, y] = pos15(n), r = n[2] === 0 ? 34 : n[2] === 5 ? 30 : 22, k = T.n[n[0]] || 0, col = n[1] ? TB15.find(b => b[0] === n[1])[2] : '#e8743b', can = open15(n) && k < n[4] && fr >= cost15(n);
     h += `<g class="nd ${k ? 'on' : ''} ${can ? 'can' : ''} ${open15(n) ? '' : 'lock'} ${TV15.sel === n[0] ? 'sel' : ''}" data-n="${n[0]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" style="--c:${col}">${k ? `<circle r="${r + 6}" class="glow" filter="url(#gl15)"/>` : ''}<circle r="${r}" class="bg"/><text class="ic" y="${r * .32}" font-size="${r * .95}">${n[7]}</text>${n[4] > 1 ? `<text class="rk" y="${r + 15}">${k}/${n[4]}</text>` : ''}</g>`; }
@@ -12008,7 +12012,7 @@ function draw15() {
 function info15() {
   const el = $('#trI15'); if (!el) return; const T = T15(), n = TN15.find(q => q[0] === TV15.sel), k = T.n[n[0]] || 0, br = n[1] ? TB15.find(b => b[0] === n[1]) : null, e = EFX15[n[5]], fr = free15(), can = open15(n) && k < n[4] && fr >= cost15(n);
   el.innerHTML = `<div class="ic" style="--c:${br ? br[2] : '#e8743b'}">${n[7]}</div><h3>${tr(n[8], n[9])}</h3><small>${br ? br[1] + ' ' + tr(br[3], br[4]) : tr('Корень', 'Root')} · ${tr('ранг', 'rank')} ${k}/${n[4]}</small>
-    ${n[0] === 'root' ? `<p>${tr('С этого всё начинается. Открывает все 7 веток.', 'Where it all begins. Opens all 7 branches.')}</p>` : `<p><b>${e[2](n[6])}</b> ${tr(e[0], e[1])} ${tr('за ранг', 'per rank')}</p><p class="dim">${tr('Сейчас всего от древа:', 'Total from the tree now:')} <b>${e[2](fx15(n[5]))}</b> ${tr(e[0], e[1])}</p>`}
+    ${n[0] === 'root' ? `<p>${tr('С этого всё начинается. Открывает все ветки.', 'Where it all begins. Opens all branches.')}</p>` : `<p><b>${e[2](n[6])}</b> ${tr(e[0], e[1])} ${tr('за ранг', 'per rank')}</p><p class="dim">${tr('Сейчас всего от древа:', 'Total from the tree now:')} <b>${e[2](fx15(n[5]))}</b> ${tr(e[0], e[1])}</p>`}
     <p class="dim">${tr('Стоимость', 'Cost')}: ${cost15(n)} ${tr('очк.', 'pt')}${open15(n) ? '' : ' · ' + tr('сначала изучи соседний узел ближе к центру', 'learn the neighbouring node closer to the centre first')}</p>
     <button class="btn pri" id="trB15" ${can ? '' : 'disabled'}>${k >= n[4] ? '✔ ' + tr('Изучено', 'Learned') : tr('Изучить', 'Learn')}</button>
     <div class="bon15"><h4>${tr('Твои бонусы', 'Your bonuses')}</h4>${Object.keys(EFX15).map(kk => { const v = fx15(kk); return v ? `<div><span>${tr(EFX15[kk][0], EFX15[kk][1])}</span><b>${EFX15[kk][2](v)}</b></div>` : ''; }).join('') || `<div class="dim">${tr('Пока пусто', 'Nothing yet')}</div>`}</div>`;
@@ -13148,7 +13152,7 @@ function openApp17() {
 }
 setInterval(() => { try { if (!S || !document.getElementById('top') || document.getElementById('bApp17')) return; const b = document.createElement('button'); b.className = 'tb'; b.id = 'bApp17'; b.title = 'Ученик / Apprentice'; b.setAttribute('aria-label', 'Ученик / Apprentice'); b.innerHTML = svgUI('tools', 22); b.onclick = openApp17; const m = document.getElementById('bShop'); m && m.parentNode.insertBefore(b, m); } catch (e) {} }, 800);
 let apT17 = 0;
-setInterval(() => { try { if (!S || UI.screen !== 'game' || UI.modal) return; const a = A17(); if (!a.on || S.set.app17 === false) return; if (++apT17 < Math.max(4, 12 - a.lvl * 1.5)) return; apT17 = 0;
+setInterval(() => { try { if (!S || UI.screen !== 'game' || UI.modal) return; const a = A17(); if (!a.on || S.set.app17 === false) return; if (++apT17 < Math.max(3, (12 - a.lvl * 1.5) / (1 + (typeof fx15 === 'function' ? fx15('app') : 0)))) return; apT17 = 0;
   const ph = PH(); if (!ph) return; const its = dust17(ph); if (!its.length) return; const it = its[0], d = it.dirt.find(x => x.hp > 0 && x.t !== 'grime'); d.hp = 0;
   a.xp++; a.n++; if (a.xp >= a.lvl * 6) { a.xp = 0; a.lvl++; toast(tr('Ученик вырос: уровень ' + a.lvl + '!', 'Apprentice level ' + a.lvl + '!')); SFX.cash(); } else toast(tr('Ученик убрал пылинку', 'The apprentice picked a speck')); save(); } catch (e) {} }, 5000);
 // ---- customer requests ----
@@ -13223,6 +13227,46 @@ A17T.push(['own17', 'Всё в одном месте', 'All in one place', 'Со
 A17T.push(['own17b', 'Коллекционер', 'Collector', 'Собери 50 достижений', 'Unlock 50 achievements', () => Object.keys(S.ach || {}).length >= 50]);
 ACH.push(...A17T.map(a => a.slice(0, 5)));
 setInterval(() => { try { if (!S || UI.screen !== 'game' || UI.modal) return; for (const a of A17T) if (!S.ach[a[0]] && a[5]()) { unlock16(a[0]); break; } } catch (e) {} }, 4000);
+
+// ===== v17.4: перетаскивание мебели, 2 новые ветки древа (Пайка, Команда), альбом редких деталей =====
+// ---- drag & drop furniture ----
+{ const _room17 = WS_T.room; WS_T.room = function (el, W) { _room17.apply(this, arguments);
+  const cells = [...el.querySelectorAll('.wc')]; if (!cells.length) return;
+  const cellAt = (x, y) => { const t = document.elementFromPoint(x, y); return t && t.closest ? t.closest('.wc') : null; };
+  let drag = null, ghost = null;
+  const start = (e, f, src) => { if (e.button !== 0) return; drag = { f, src, x: e.clientX, y: e.clientY, moved: 0 };
+    const mv = ev => { if (!drag) return; if (!drag.moved && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 6) return; if (!drag.moved) { drag.moved = 1; ghost = document.createElement('div'); ghost.className = 'ghost17'; ghost.textContent = FURN.find(q => q[0] === f)[1]; document.body.appendChild(ghost); }
+      ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; cells.forEach(c => c.classList.remove('drop17')); const c = cellAt(ev.clientX, ev.clientY); if (c) c.classList.add('drop17'); };
+    const up = ev => { document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); if (ghost) ghost.remove(); ghost = null; const d = drag; drag = null; if (!d || !d.moved) return;
+      ev.preventDefault(); const c = cellAt(ev.clientX, ev.clientY); const clear = () => cells.forEach(q => q.classList.remove('drop17')); clear(); if (!c) return; const i = +c.dataset.c, x = i % 10, y = Math.floor(i / 10);
+      const other = W.furn.find(q => q.x === x && q.y === y); if (d.src === 'room') { const item = W.furn.find(q => q.id === d.f && q.x === d.fx && q.y === d.fy); if (!item) return; if (other && other !== item) { other.x = item.x; other.y = item.y; } item.x = x; item.y = y; }
+      else { if (other || !(W.inv[d.f] > 0)) return; W.furn.push({ id: d.f, x, y }); W.inv[d.f]--; if (W.furn.length >= 5) unlock('decor'); }
+      SFX.pop(); unlock16('drag17'); save(); try { WS_T.room(el, W); } catch (_) {} };
+    document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up); };
+  cells.forEach(c => { const i = +c.dataset.c, x = i % 10, y = Math.floor(i / 10), f = W.furn.find(q => q.x === x && q.y === y); if (f) c.addEventListener('mousedown', e => { start(e, f.id, 'room'); if (drag) { drag.fx = x; drag.fy = y; } }); c.setAttribute('aria-label', f ? tr('Предмет: перетащи или щёлкни', 'Item: drag or click') : tr('Пустая клетка', 'Empty cell')); });
+  el.querySelectorAll('[data-fu]').forEach(b => { if ((W.inv[b.dataset.fu] || 0) > 0) b.addEventListener('mousedown', e => start(e, b.dataset.fu, 'inv')); });
+  const p = el.querySelector('p.dim'); if (p && !p.dataset.d17) { p.dataset.d17 = 1; p.insertAdjacentHTML('beforeend', ' ' + tr('Предметы можно перетаскивать мышью, а два предмета — менять местами.', 'You can drag items with the mouse, and swap two items by dropping one on the other.')); } }; }
+document.head.insertAdjacentHTML('beforeend', `<style id="shop17">.ghost17{position:fixed;z-index:999;pointer-events:none;font-size:34px;transform:translate(-50%,-50%) scale(1.15);filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}.wc.drop17{outline:3px solid #ff8a1f;outline-offset:-3px;background:rgba(255,138,31,.25)}.wc.f{cursor:grab}
+.alb17{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.alb17 .al{position:relative;border-radius:18px;padding:14px 8px;text-align:center;background:linear-gradient(#fffdf8,#fff1dc);box-shadow:0 3px 8px rgba(80,35,0,.14)}.alb17 .al b{display:block;font-size:14px}.alb17 .al i{font-style:normal;font-size:38px;display:block}.alb17 .al .ic17,.alb17 .al .ic17 svg{width:42px;height:42px}.alb17 .al.no{filter:grayscale(1);opacity:.5}.alb17 .al span{font-size:12px;color:var(--dim)}</style>`);
+// ---- tree: 2 new branches ----
+TB15.push(['sold', '🔥', '#ff6a0d', 'Пайка', 'Soldering'], ['team', '🧑‍🔧', '#4aa3c9', 'Команда', 'Team']);
+EFX15.app = ['ученик работает быстрее', 'the apprentice works faster', v => '+' + Math.round(v * 100) + '%'];
+TN15.push(
+  ['s1', 'sold', 1, 0, 3, 'pay', .02, '🔥', 'Ровная пайка', 'Even solder'], ['s2a', 'sold', 2, -1, 3, 'learn', 2, '🔎', 'Видит трещины', 'Sees cracks'], ['s2b', 'sold', 2, 1, 3, 'xp', .03, '📐', 'Чертежи плат', 'Board schematics'],
+  ['s3a', 'sold', 3, -1, 2, 'hidden', .08, '🔬', 'Микроскоп', 'Microscope'], ['s3b', 'sold', 3, 1, 2, 'pay', .02, '🧲', 'Хороший флюс', 'Good flux'], ['s4a', 'sold', 4, -1, 3, 'learn', 3, '📟', 'Тепловизор', 'Thermal camera'], ['s4b', 'sold', 4, 1, 3, 'disc', .03, '📦', 'Оптовый припой', 'Bulk solder'], ['s5', 'sold', 5, 0, 1, 'pay', .06, '🏅', 'Мастер микропайки', 'Micro-soldering master'],
+  ['t1', 'team', 1, 0, 3, 'app', .15, '🧑‍🔧', 'Хороший наставник', 'Good mentor'], ['t2a', 'team', 2, -1, 3, 'tip', .02, '😊', 'Командный дух', 'Team spirit'], ['t2b', 'team', 2, 1, 3, 'xp', .03, '📚', 'Обучение', 'Training'],
+  ['t3a', 'team', 3, -1, 2, 'app', .15, '⚡', 'Быстрые руки ученика', "Apprentice's fast hands"], ['t3b', 'team', 3, 1, 2, 'mood', .03, '🤝', 'Встреча гостей', 'Greeting guests'], ['t4a', 'team', 4, -1, 3, 'daily', 3, '🪙', 'Доля от заказов', 'Share of orders'], ['t4b', 'team', 4, 1, 3, 'app', .15, '🎓', 'Выпускник', 'Graduate'], ['t5', 'team', 5, 0, 1, 'tip', .06, '🌟', 'Дружная мастерская', 'Friendly workshop'].concat([]));
+if (typeof MI12 !== 'undefined' && MI12.bTree15) MI12.bTree15 = ['🌳', 'Древо мастера', 'Master tree', TN15.length + ' навыков в ' + TB15.length + ' ветках', TN15.length + ' skills in ' + TB15.length + ' branches'];
+// ---- album of rare parts and device types ----
+const AL17 = () => { const P = P8(); P.alb17 = P.alb17 || { seen: {}, bonus: 0 }; return P.alb17; };
+WS_T.album17 = function (el, W) { const P = P8(), A = AL17(); (P.rare || []).forEach(r => { if (!A.seen[r.id]) A.seen[r.id] = r.d || S.day; });
+  const n = RARE8.filter(r => A.seen[r[0]]).length; if (n === RARE8.length && !A.bonus) { A.bonus = 1; S.money += 500; updTop(); toast(tr('Альбом собран! +$500', 'Album complete! +$500')); unlock16('album17'); } save();
+  const types = Object.entries(S.stats.types || {});
+  el.innerHTML = `<p class="dim">${tr('Редкие детали попадаются после отличных ремонтов. Каждая находка остаётся в альбоме навсегда. Соберёшь все — получишь $500.', 'Rare parts drop after great repairs. Every find stays in the album for good. Collect them all for $500.')}</p><div class="crow"><b>${tr('Собрано', 'Collected')}: ${n}/${RARE8.length}</b><div class="calb" style="flex:1"><i style="width:${n / RARE8.length * 100}%;background:#ff8a1f"></i></div></div>
+   <div class="alb17">${RARE8.map(r => `<div class="al ${A.seen[r[0]] ? '' : 'no'}"><i>${A.seen[r[0]] ? r[1] : '❔'}</i><b>${A.seen[r[0]] ? esc(tr(...r[2])) : tr('Не найдено', 'Not found')}</b><span>${A.seen[r[0]] ? tr('день', 'day') + ' ' + A.seen[r[0]] + ' · $' + r[3] : '???'}</span></div>`).join('')}</div>
+   <h3>${tr('Типы устройств, которые ты чинил', 'Device types you fixed')}</h3><div class="alb17">${types.length ? types.map(([t, k]) => `<div class="al"><i>🔧</i><b>${esc(typeName8(t))}</b><span>×${k}</span></div>`).join('') : `<p class="dim">${tr('Пока пусто — почини что-нибудь.', 'Empty so far — fix something.')}</p>`}</div>`; };
+ACH.push(['album17', 'Полный альбом', 'Full album', 'Найди все редкие детали', 'Find every rare part'], ['drag17', 'Перестановка', 'Rearranged', 'Перетащи мебель мышью', 'Drag furniture with the mouse']);
+{ const _ow17 = openWorkshop; openWorkshop = function () { _ow17.apply(this, arguments); try { const nav = document.querySelector('.bnT'); if (nav && !nav.querySelector('[data-wt=album17]')) { nav.insertAdjacentHTML('beforeend', `<button class="btn ${UI.wsTab === 'album17' ? 'pri' : ''}" data-wt="album17">📖 ${tr('Альбом', 'Album')}</button>`); nav.querySelector('[data-wt=album17]').onclick = () => openWorkshop('album17'); } } catch (e) {} }; }
 
 // ===== v17.0: новый дизайн — сочный оранжевый, светлый кремовый фон, мягкие объёмные кнопки, свои иконки, тёмная тема, пружинящие кнопки =====
 const ICON17 = (() => {
