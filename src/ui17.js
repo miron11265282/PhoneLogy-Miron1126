@@ -157,6 +157,26 @@ body.dark17 #hint.tut,body.dark17 .g16{color:#3b2416}
 body.dark17 .calb{background:rgba(255,255,255,.12)}
 body.dark17 .mn12{color:#fff0de}body.dark17 .mn12 nav{background:#241b29}body.dark17 .mn12 nav button{color:#fff0de}body.dark17 .mn12 nav button:hover{background:#3c2f41}body.dark17 .mn12 nav button.on{background:#4b3b50;box-shadow:0 2px 0 #170f1a}body.dark17 .mn12 nav h2{color:#fff0de}
 body.dark17 input,body.dark17 textarea,body.dark17 select{background:#241b29;color:var(--ink);border-color:#4b3b50}
+
+/* ---- v17.1: dock arc, shelf cards, bubbles, title scene ---- */
+body.dock11 #rail{align-items:flex-start;padding:8px 10px 24px;border-radius:30px;background:rgba(255,243,226,.82);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(60,25,0,.35),inset 0 2px 0 rgba(255,255,255,.8);border:2px solid rgba(255,140,40,.35)}
+body.dock11 #rail .tool{position:relative}body.dock11 #rail .tool:nth-child(1){top:19px}body.dock11 #rail .tool:nth-child(2){top:12px}body.dock11 #rail .tool:nth-child(3){top:6px}body.dock11 #rail .tool:nth-child(4){top:2px}body.dock11 #rail .tool:nth-child(5){top:0px}body.dock11 #rail .tool:nth-child(6){top:0px}body.dock11 #rail .tool:nth-child(7){top:2px}body.dock11 #rail .tool:nth-child(8){top:6px}body.dock11 #rail .tool:nth-child(9){top:12px}body.dock11 #rail .tool:nth-child(10){top:19px}
+body.dark17.dock11 #rail{background:rgba(48,36,52,.85);border-color:rgba(255,140,40,.3)}
+body .mbox h2{margin-right:40px}
+body .mbox .grid{row-gap:26px}
+body .mbox .grid .card{position:relative;background:linear-gradient(#fffdf8,#fff3e0);box-shadow:0 2px 6px rgba(80,35,0,.12)}
+body .mbox .grid .card::after{content:'';position:absolute;left:-8px;right:-8px;bottom:-12px;height:12px;border-radius:6px;background:linear-gradient(#e2b077,#b97d3f);box-shadow:0 5px 8px rgba(80,35,0,.25),inset 0 2px 0 rgba(255,255,255,.35);pointer-events:none}
+body.dark17 .mbox .grid .card{background:linear-gradient(#4a3a4e,#3b2f40)}body.dark17 .mbox .grid .card::after{background:linear-gradient(#8a6040,#664428)}
+body .mbox .grid .card:hover{transform:translateY(-3px);transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+body #hint{position:absolute;overflow:visible}body #hint::after{content:'';position:absolute;left:46px;bottom:-9px;width:18px;height:18px;background:inherit;transform:rotate(45deg);border-radius:0 0 6px 0;box-shadow:3px 3px 4px rgba(80,35,0,.12)}
+body #pname{font:900 20px Nunito}
+body #pcard{border:3px solid #fff;box-shadow:0 10px 26px rgba(60,25,0,.28)}
+body #title .tcard h1{font:900 62px/1 Nunito!important;letter-spacing:-1px}
+body #title .tcard{border-radius:34px;overflow:hidden}body #title .tcard::before{content:'';position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,#ff9a3c,#ff6a0d,#ffb347)}
+body #title .tcard #tPlay{font-size:21px;padding:16px;animation:tp17 2.6s ease-in-out infinite}
+@keyframes tp17{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+@media (prefers-reduced-motion:reduce){body #title .tcard #tPlay{animation:none}}
+body[data-scr=title] .logo{opacity:.0}
 </style>`);
 if (typeof ACH !== 'undefined') ACH.push(['dark17', 'Ночная смена', 'Night shift', 'Включи тёмную тему', 'Turn on the dark theme']);
 { const _tg17 = toggleDark17; toggleDark17 = function () { _tg17.apply(this, arguments); if (S.set.dark17) unlock16('dark17'); }; }

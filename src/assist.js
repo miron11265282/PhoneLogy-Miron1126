@@ -76,8 +76,13 @@ closeBlockers = function (ph, cid) {
   return out;
 };
 // ---- what's new window ----
-const GAME_VER = '17.0';
+const GAME_VER = '17.1';
 const WHATS_NEW = [
+  ["🏹", "Панель инструментов изогнута дугой в мягкой стеклянной рамке — нужный инструмент всегда под рукой", "The tool dock curves in an arc inside a soft glass frame"],
+  ["🪵", "Магазин, барахолка и «Мои телефоны» — теперь витрины: товары стоят на деревянных полках", "Shop, flea market and My phones are display shelves: goods sit on wooden planks"],
+  ["💬", "Подсказка стала облачком с хвостиком, а карточка клиента — с белой рамкой и жирным именем", "The hint is a speech bubble with a tail, and the customer card has a white frame and a bold name"],
+  ["🏠", "Новая заставка: жирное название, оранжевая лента и мерцающая кнопка «Открыть мастерскую»", "A new title screen: bold name, orange ribbon and a softly glowing Open the workshop button"],
+  ["🪟", "Исправлены накладки: сумма в заголовке окна больше не прячется под крестиком", "Fixed overlaps: the amount in a window title no longer hides under the close button"],
   ["🎨", "Весь интерфейс переделан: сочный оранжевый, кремовый фон окон, мягкие объёмные кнопки-«таблетки» с пружинящим нажатием", "The whole interface is redone: juicier orange, cream windows, soft volumetric pill buttons with a springy press"],
   ["🖼", "Все значки нарисованы заново в одном стиле (около 75 штук) вместо смайликов — на кнопках, в меню и в окнах", "All icons are redrawn in one style (about 75) instead of emoji — on buttons, in menus and windows"],
   ["🔤", "Новый, более круглый и дружелюбный шрифт для текста и заголовков, читается лучше", "A new rounder, friendlier font for text and headings that reads better"],
