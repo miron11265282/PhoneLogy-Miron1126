@@ -96,7 +96,7 @@ SONGS2 = {
    A=['Fm7', 'Bbm7', 'Eb7', 'Abmaj7', 'Dbmaj7', 'Gm7', 'C7', 'Fm7'], B=['Bbm7', 'Eb7', 'Abmaj7', 'Dbmaj7', 'Gm7', 'C7', 'Fm7', 'C7']),
  'r13-home-again': G(t=('Снова дома', 'Home Again'), bpm=82, m=4, key='G', mode='maj', style='steel', feel='walk', prog={1: 25, 2: 0, 3: 32, 4: 48},
    A=['G', 'Em', 'C', 'D', 'G', 'Bm', 'C', 'D'], B=['C', 'D', 'Em', 'G', 'C', 'D', 'G', 'G']),
- 'r13-storm-and-tea': G(t=('Гроза и чай', 'Storm and Tea'), bpm=76, m=4, key='E', mode='min', style='piano', feel='walk', prog={1: 0, 2: 0, 3: 32, 4: 48},
+ 'r13-storm-outside': G(t=('Гроза и чай', 'Storm and Tea'), bpm=76, m=4, key='E', mode='min', style='piano', feel='walk', prog={1: 0, 2: 0, 3: 32, 4: 48},
    A=['Em', 'Am', 'D', 'G', 'C', 'Am', 'B7', 'Em'], B=['Am', 'D', 'G', 'C', 'Am', 'B7', 'Em', 'B7']),
  'r13-first-customer': G(t=('Первый клиент', 'First Customer'), bpm=96, m=4, key='F', mode='maj', style='bossa', feel='walk', prog={1: 24, 2: 11, 3: 32}, drums='shaker',
    A=['Fmaj7', 'Gm7', 'Am7', 'Gm7', 'Fmaj7', 'Dm7', 'Gm7', 'C7'], B=['Bbmaj7', 'C7', 'Am7', 'Dm7', 'Gm7', 'C7', 'Fmaj7', 'C7']),

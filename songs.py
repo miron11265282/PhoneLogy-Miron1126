@@ -171,7 +171,7 @@ SONGS = {
    A=['E', 'C#m', 'A', 'B', 'E', 'C#m', 'A', 'B'], B=['A', 'B', 'G#m', 'C#m', 'A', 'B', 'E', 'E'],
    mA='B4:1 E5:1 G#5:1.5 F#5:.5 | E5:2 C#5:2 | C#5:1 E5:1 A5:1.5 G#5:.5 | F#5:3 r:1 | G#5:1 B5:1 G#5:1 E5:1 | C#5:1.5 E5:.5 G#5:2 | A5:1 G#5:1 F#5:1 E5:1 | D#5:4',
    mB='C#6:1.5 B5:.5 A5:2 | B5:1.5 A5:.5 F#5:2 | G#5:1 B5:1 D#6:1 B5:1 | C#6:3 G#5:1 | A5:1 C#6:1 E6:1.5 C#6:.5 | B5:2 F#5:2 | G#5:1 E5:1 B4:1 E5:1 | E5:4'),
- 'tea-break': dict(title=('Чайный перерыв', 'Tea Break'), bpm=80, meter=4, swing=.12, seed=23, style='rhodes', bpc=4, drums=True, dv=30, prog={1: 4, 2: 73, 3: 33, 4: 4}, mv=78,
+ 'short-break': dict(title=('Чайный перерыв', 'Tea Break'), bpm=80, meter=4, swing=.12, seed=23, style='rhodes', bpc=4, drums=True, dv=30, prog={1: 4, 2: 73, 3: 33, 4: 4}, mv=78,
    A=['Fmaj7', 'Dm7', 'Gm7', 'C7', 'Fmaj7', 'Dm7', 'Gm7', 'C7'], B=['Bbmaj7', 'Am7', 'Dm7', 'G7', 'Gm7', 'C7', 'Fmaj7', 'C7'],
    mA='A4:1 C5:1 E5:1.5 D5:.5 | C5:1 A4:1 F4:2 | Bb4:1 D5:1 F5:1.5 E5:.5 | E5:3 r:1 | A4:1 C5:1 F5:1.5 E5:.5 | D5:1 C5:1 A4:2 | G4:1 Bb4:1 D5:1 C5:1 | C5:4',
    mB='D5:1.5 C5:.5 Bb4:1 F5:1 | E5:2 C5:2 | F5:1 A5:1 G5:1 F5:1 | B4:2 D5:2 | D5:1 F5:1 Bb5:1.5 A5:.5 | G5:1 E5:1 C5:2 | A4:1 C5:1 F5:1 E5:1 | G5:3 r:1'),

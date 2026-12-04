@@ -16,13 +16,15 @@ function render(dt) {
   if (ph) {
     X.save(); X.beginPath(); X.rect(CLIP.x, CLIP.y, CLIP.w, CLIP.h); X.clip();
     X.translate(PHC.x + VIEW.px, PHC.y + VIEW.py); X.scale(VIEW.z, VIEW.z); X.translate(-PHC.x, -PHC.y);
-    if (UI.flipAnim > 0) { UI.flipAnim -= dt * 4; const sx = Math.max(.04, Math.abs(Math.cos((1 - Math.max(0, UI.flipAnim)) * Math.PI))); X.translate(PHC.x, 0); X.scale(sx, 1); X.translate(-PHC.x, 0); }
+    if (VIEW.rot) { const c = rotC16(); X.translate(c.x, c.y); X.rotate(VIEW.rot); X.translate(-c.x, -c.y); }
+    if (typeof pre16 === 'function') pre16(ph, dt); else if (UI.flipAnim > 0) { UI.flipAnim -= dt * 4; const sx = Math.max(.04, Math.abs(Math.cos((1 - Math.max(0, UI.flipAnim)) * Math.PI))); X.translate(PHC.x, 0); X.scale(sx, 1); X.translate(-PHC.x, 0); }
     drawPhone(ph);
+    if (typeof post16 === 'function') post16(ph, dt);
     if (UI.drag && UI.drag.from === 'tray') { const it = ph.items[UI.drag.item]; if (it) { const c = compDef(ph, it.comp); if (inR(UI.mouse, CLIP) && inR(UI.pm || UI.mouse, phoneRect(ph), 10) && c.side === ph.side) { const ok = !installBlockers(ph, c.id).length; X.strokeStyle = ok ? '#9ff0b8' : '#ff8a8a'; X.lineWidth = 3; X.setLineDash([8, 6]); const gr = c.hinge ? hingeRect(ph) : compRect(ph, c); rr(gr.x, gr.y, gr.w, gr.h, 10); X.stroke(); X.setLineDash([]); } } }
     if (UI.tabPull && UI.tabPull.prog !== undefined) { const b = compRect(ph, compDef(ph, 'battery')); const tx = b.x + b.w * (.3 + UI.tabPull.i * .4); const q = UI.pm || UI.mouse; X.strokeStyle = 'rgba(240,240,240,.9)'; X.lineWidth = 6; X.beginPath(); X.moveTo(tx, b.y + b.h); X.lineTo(q.x, q.y); X.stroke(); }
     if (UI.spin) { const c = compDef(ph, UI.spin.c); const q = screwPos(ph, c, UI.spin.i); X.strokeStyle = 'rgba(0,0,0,.35)'; X.lineWidth = 4; X.beginPath(); X.arc(q.x, q.y, 15, 0, 7); X.stroke(); X.strokeStyle = UI.spin.dir === 'out' ? '#ffd27a' : '#9ff0b8'; X.lineWidth = 3.5; X.lineCap = 'round'; X.beginPath(); X.arc(q.x, q.y, 15, -Math.PI / 2, -Math.PI / 2 + UI.spin.p * Math.PI * 2); X.stroke(); X.lineCap = 'butt'; }
     X.restore();
-    if (VIEW.z > 1.01) { const zd = document.body.classList.contains('dock11'), zx = zd ? 158 : 800, zy = zd ? 748 : 846; X.fillStyle = 'rgba(0,0,0,.45)'; rr(zx, zy, 128, 26, 13); X.fill(); X.fillStyle = '#fff'; X.font = '800 12px Nunito'; X.textAlign = 'left'; X.fillText('🔍 ' + Math.round(VIEW.z * 100) + '%  ·  Z', zx + 12, zy + 17); }
+    if (VIEW.z > 1.01 && !document.getElementById('island17')) { const zd = document.body.classList.contains('dock11'), zx = zd ? 158 : 800, zy = zd ? 748 : 846; X.fillStyle = 'rgba(0,0,0,.45)'; rr(zx, zy, 128, 26, 13); X.fill(); X.fillStyle = '#fff'; X.font = '800 12px Nunito'; X.textAlign = 'left'; X.fillText('🔍 ' + Math.round(VIEW.z * 100) + '%  ·  Z', zx + 12, zy + 17); }
   } else {
     if (typeof drawEmpty12 === 'function') drawEmpty12();
   }
@@ -45,7 +47,7 @@ function render(dt) {
   drawFX(dt);
   drawCursor();
   // portrait
-  if (pctx) drawPortrait(pctx, panelChar(), curMood, performance.now() < talkUntil, ts0());
+  if (pctx) { const tk = performance.now() < talkUntil; if (tk || frame.n % 2 === 0) drawPortrait(pctx, panelChar(), curMood, tk, ts0()); } // v17.10: a quiet portrait is drawn every second frame
 }
 const ts0 = () => performance.now();
 let _demo = null;

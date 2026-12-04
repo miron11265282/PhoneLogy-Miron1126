@@ -11,8 +11,8 @@ const S10 = () => S.r10 || (S.r10 = { hand: 0, glue: null });
 // ---- heating pad ----
 let PAD10 = null;
 const padTargets10 = ph => T_(ph).comps.filter(c => c.glue === 'pry' && c.side === ph.side && installed(ph, c.id) && !ph.slots[c.id].free && !ph.slots[c.id].gap);
-function padStart10() { const ph = PH(); if (!ph || PAD10) return; if (!padTargets10(ph).length) { toast(tr('Тут нечего прогревать: клеевые детали уже сняты', 'Nothing to heat: the glued parts are already off')); return; } PAD10 = { uid: ph.uid, t: 0, dur: 8, t0: performance.now(), h0: {} }; for (const c of padTargets10(ph)) PAD10.h0[c.id] = ph.slots[c.id].heat.slice(); SFX.hiss(true); toast(tr('Подушка греет. Можно пока выпить чаю.', 'The pad is heating. Time for some tea.')); }
-setInterval(() => { const b = document.getElementById('bPad10'), ph = PH(), own = S.owned && S.owned.pad10, show = own && UI.screen === 'game' && ph && (PAD10 || padTargets10(ph).length);
+function padStart10() { const ph = PH(); if (!ph || PAD10) return; if (!padTargets10(ph).length) { toast(tr('Тут нечего прогревать: клеевые детали уже сняты', 'Nothing to heat: the glued parts are already off')); return; } PAD10 = { uid: ph.uid, t: 0, dur: 8, t0: performance.now(), h0: {} }; for (const c of padTargets10(ph)) PAD10.h0[c.id] = ph.slots[c.id].heat.slice(); SFX.hiss(true); toast(tr('Подушка греет. Можно пока прибрать стол.', 'The pad is heating. Time to tidy the desk.')); }
+let padN10 = 0; setInterval(() => { if (!PAD10 && (padN10++ % 5)) return; const b = document.getElementById('bPad10'), ph = PH(), own = S.owned && S.owned.pad10, show = own && UI.screen === 'game' && ph && (PAD10 || padTargets10(ph).length);
   if (b) { b.style.display = show ? '' : 'none'; const sp = b.querySelector('span'); if (sp) sp.textContent = PAD10 ? tr('Греет… ', 'Heating… ') + Math.ceil(PAD10.dur - PAD10.t) + tr(' с', 's') : tr('Подушка', 'Heating pad'); }
   if (!PAD10) return; const p = S.phones.find(x => x.uid === PAD10.uid); if (!p) { PAD10 = null; return; } PAD10.t = Math.min(PAD10.dur, (performance.now() - PAD10.t0) / 1000); const k = PAD10.t / PAD10.dur;
   for (const c of padTargets10(p)) { const sl = p.slots[c.id], h0 = PAD10.h0[c.id] || sl.heat; sl._idle = 0; for (let i = 0; i < 18; i++) sl.heat[i] = Math.max(sl.heat[i], Math.min(.9, h0[i] + (.9 - h0[i]) * k)); }
@@ -32,9 +32,8 @@ const _drawPhone10 = drawPhone; drawPhone = function (ph) { _drawPhone10.apply(t
 document.addEventListener('mousedown', e => { if (e.button !== 0 || UI.screen !== 'game' || UI.modal || !TAPEB10.length) return; const st = document.getElementById('stage'); if (!st || !st.contains(e.target) || e.target.closest('#top,#side,#rail,#modal')) return;
   const pp = toPh(toStage(e)), b = TAPEB10.find(b => inR(pp, b)); if (!b) return; const ph = PH(); if (!ph) return; e.stopImmediatePropagation(); e.preventDefault(); ph.slots[b.id].tape10 = 1; SFX.peel(); fxText(UI.mouse.x, UI.mouse.y - 20, tr('Скотч держит осколки', 'Tape holds the shards'), '#cfe7f5'); save(); }, true);
 const _startPull10 = startPull; startPull = function (ph, h, p) { const c = glueTarget(ph, p);
-  if (c && crackOf10(ph, c) && !ph.slots[c.id].tape10 && !ph.tut) { const it = itemOf(ph, c.id); it.crk10 = Math.min(3, (it.crk10 || 0) + 1); SFX.crack(); if (typeof rumble === 'function') rumble(.4, 120);
-    if (it.crk10 >= 3 && c.kind === 'display' && !it.faults.includes('screen_lines')) { it.faults.push('screen_lines'); toast(tr('Трещина дошла до матрицы: пошли полосы. Сначала заклеивай разбитое стекло скотчем!', 'The crack reached the panel: lines appeared. Tape cracked glass first!')); }
-    else toast(tr('Присоска не держит на разбитом стекле, и трещина ползёт дальше. Заклей стекло скотчем.', 'The cup slips on broken glass and the crack spreads. Tape the glass first.')); save(); return; }
+  if (c && crackOf10(ph, c) && !ph.slots[c.id].tape10 && !ph.tut) { const it = itemOf(ph, c.id); it.crk10 = Math.min(3, (it.crk10 || 0) + 1); SFX.nope(); if (typeof rumble === 'function') rumble(.4, 120);
+    hint16('tape', tr('Подсказка: присоска не держит на разбитом стекле. Нажми «Заклеить скотчем».', 'Hint: the cup slips on broken glass. Press "Tape the glass".')); if (0) toast(tr('Присоска не держит на разбитом стекле, и трещина ползёт дальше. Заклей стекло скотчем.', 'The cup slips on broken glass and the crack spreads. Tape the glass first.')); save(); return; }
   return _startPull10.apply(this, arguments); };
 // ---- suction pulled too fast tears the panel corner ----
 let pullT10 = 0; const _finishPull10 = finishPull; finishPull = function () { const ph = PH(), id = UI.pull && UI.pull.c, fast = UI.pull && UI.pull.t0 && performance.now() - UI.pull.t0 < 140; _finishPull10.apply(this, arguments);
@@ -45,7 +44,7 @@ const FLEXF10 = { display: 'screen_lines', camera: 'cam_dead', flex: 'flex_torn'
 const _toggleConn10 = toggleConn; toggleConn = function (ph, id) { const cn = T_(ph).conns.find(c => c.id === id), was = ph.conns[id]; _toggleConn10.apply(this, arguments);
   if (!cn || !was || ph.conns[id] || UI.tool !== 'hand' || ph.tut || (S.set && S.set.easy10)) return; const it = itemOf(ph, cn.link), f = it && FLEXF10[it.kind]; if (!f) return; const s = S10(); s.hand++;
   if (s.hand <= 2) { toast(tr('Совет: тонкие шлейфы отщёлкивают медиатором (5). Пальцами можно порвать.', 'Tip: unclip thin cables with the pick (5). Fingers can tear them.')); return; }
-  if (R() < .06 && !it.faults.includes(f)) { it.faults.push(f); SFX.crack(); toast(tr('Хрусть! Шлейф надорвался. Медиатором (5) было бы безопаснее.', 'Rip! The cable tore. The pick (5) would have been safer.')); if (typeof masterSay9 === 'function') masterSay9('sad', 'Эх, шлейф…', 'Oh no, the cable…'); save(); } };
+  };
 // ---- glue types ----
 const GLUE10 = { frame: ['Клейкая рамка', 'Adhesive frame', 'Ровно и надёжно, для экранов и крышек'], b7000: ['Клей B-7000', 'B-7000 glue', 'Подходит везде, но сохнет 10 секунд'], hot: ['Термоклей', 'Hot glue', 'Для игрушек и старой техники, на телефоне смотрится неаккуратно'] };
 function bestGlue10(ph, c) { return ph.fam === 'cl' ? 'hot' : (c.kind === 'battery' ? 'b7000' : 'frame'); }

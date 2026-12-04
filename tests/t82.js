@@ -1,0 +1,31 @@
+// v15.0 peripherals: new models render, every new model disassembles, plug-in test reveals faults, desk
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
+  const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message));
+  await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(600);
+  await p.evaluate(() => { S.lang = 'ru'; applyLang(); S.started = true; S.tut = 1; S.m9 = 1; S.name = 'Тест'; S.set.noEvt = true; S.set.greet12 = false; S.set.ev12 = false; S.set.tips12 = false; S.money = 5000; });
+  await p.click('#tPlay'); await p.waitForTimeout(1200); await p.evaluate(() => closeModal());
+  const r = await p.evaluate(() => { const ms = MODELS.filter(m => m.id.startsWith('p15_')); const out = []; for (const m of ms) { try { const ph = makePhone(m.id, [], { grime: 0 }); S.phones = [ph]; S.active = ph.uid; const fs = faultsFor(m); out.push(m.id + ':' + T_(ph).comps.length + ':' + fs.length); } catch (e) { out.push(m.id + ' ERR ' + e.message); } } return out; });
+  console.log('models', r.length, r.filter(s => s.includes('ERR')).join(' ') || 'ok'); console.log(r.slice(0, 12).join(' '));
+  const run = async (model, faults, cab) => {
+    await p.evaluate(([m, f]) => { closeModal(); const ph = makePhone(m, f, { grime: 0 }); S.phones = [ph]; S.active = ph.uid; }, [model, faults]);
+    await p.waitForTimeout(800); const vis = await p.evaluate(() => getComputedStyle(document.getElementById('bCon15')).display);
+    await p.click('#bCon15'); await p.waitForTimeout(200); await p.click(`[data-c=${cab}]`); await p.click('#cnGo15'); await p.waitForTimeout(2600);
+    return vis + ' | ' + await p.evaluate(() => document.getElementById('cnW15').textContent.slice(0, 120));
+  };
+  console.log('mic wrong cab:', await run('p15_mic0', ['cap_dead'], 'hdmi'));
+  console.log('mic dead:', await run('p15_mic0', ['cap_dead'], 'xlr'));
+  await p.screenshot({ path: 'shots/v150_mic.png' });
+  console.log('monitor ok:', await run('p15_monitor30', [], 'hdmi'));
+  await p.screenshot({ path: 'shots/v150_mon.png' });
+  console.log('headset:', await run('p15_headset3', ['drv_dead'], 'jack'));
+  console.log('kbd:', await run('p15_mkbd24', ['sw_chatter'], 'usbc'));
+  await p.screenshot({ path: 'shots/v150_kbd.png' });
+  console.log('webcam:', await run('p15_webcam6', ['sens_dust'], 'usba'));
+  await p.waitForTimeout(800); await p.screenshot({ path: 'shots/v150_cam.png' });
+  console.log('tested flag', await p.evaluate(() => { closeModal(); const ph = makePhone('p15_hub18', [], { grime: 0 }); S.phones = [ph]; S.active = ph.uid; return 1; }) && await run('p15_hub18', [], 'usbc'), await p.evaluate(() => PH().test15));
+  await p.evaluate(() => { closeModal(); openDesk15(); }); await p.waitForTimeout(300);
+  for (const k of ['monitor', 'kbd', 'mic', 'webcam', 'monitor', 'monitor']) await p.click(`#dkR15 [data-k=${k}]`);
+  await p.screenshot({ path: 'shots/v150_desk.png' });
+  console.log('desk', await p.evaluate(() => JSON.stringify(S.p15.desk) + ' bonus ' + desk15Bonus().toFixed(3)));
+  console.log(errs.length ? errs.slice(0, 5).join('\n') : 'no errors'); await b.close(); })();

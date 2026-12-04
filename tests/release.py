@@ -14,9 +14,9 @@ p = open('desktop/package.json').read(); p = re.sub(r'"version": "[^"]*"', f'"ve
 w = open('.github/workflows/windows.yml').read(); w = re.sub(r"default: 'v[^']*'", f"default: 'v{ver}.0'", w, 1); open('.github/workflows/windows.yml', 'w').write(w)
 notes = f"**PhoneLogy v{ver} — {rel['title']}** (установщик для Windows обновляется сам)\n\n" + ''.join(f"- {i[0]} {i[1]}\n" for i in items) + '\n'
 old = open('RELEASE_NOTES.md').read(); open('RELEASE_NOTES.md', 'w').write(notes + old)
-d = open('docs/index.html').read()
+d = open('docs/classic.html').read()
 lis = ''.join('<li data-ru="%s" data-en="%s"></li>' % (i[1].replace('"', '&quot;'), i[2].replace('"', '&quot;')) for i in items[:6])
-k = d.find('<h3>v'); d = d[:k] + f'<h3>v{ver}</h3><ul>{lis}</ul>' + d[k:]; open('docs/index.html', 'w').write(d)
+k = d.find('<h3>v'); d = d[:k] + f'<h3>v{ver}</h3><ul>{lis}</ul>' + d[k:]; open('docs/classic.html', 'w').write(d)
 subprocess.run(['node', 'tests/mkwiki.js', 'w.json'], check=True)
 subprocess.run(['python3', 'tests/mksite.py', 'w.json', 'docs', 'RELEASE_NOTES.md'], check=True)
 subprocess.run(['python3', 'tests/mkpages9.py', 'tests/people.json'], check=True)

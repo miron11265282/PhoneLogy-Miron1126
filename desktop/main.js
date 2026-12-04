@@ -1,19 +1,25 @@
-const { app, BrowserWindow, Menu, shell, dialog } = require('electron');
+const { app, BrowserWindow, Menu, shell, dialog, ipcMain } = require('electron');
+const fs = require('fs');
 const path = require('path');
 let autoUpdater = null;
 try { autoUpdater = require('electron-updater').autoUpdater; } catch (e) {}
 Menu.setApplicationMenu(null);
+// use the graphics card even if Chromium put it on its blocklist, and rasterize canvas on the GPU
+app.commandLine.appendSwitch('ignore-gpu-blocklist'); app.commandLine.appendSwitch('enable-gpu-rasterization'); app.commandLine.appendSwitch('enable-zero-copy');
 let win;
 function create() {
   win = new BrowserWindow({
-    width: 1600, height: 900, fullscreen: true, backgroundColor: '#2b1d16', title: 'PhoneLogy ' + app.getVersion(),
+    width: 1600, height: 900, fullscreen: true, show: false, backgroundColor: '#1d130d', title: 'PhoneLogy ' + app.getVersion(),
     icon: path.join(__dirname, 'app', 'icon-512.png'),
-    webPreferences: { contextIsolation: true, backgroundThrottling: false }
+    webPreferences: { contextIsolation: true, backgroundThrottling: false, preload: path.join(__dirname, 'preload.js') }
   });
   win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('before-input-event', (e, i) => {
     if (i.type === 'keyDown' && i.key === 'F11') { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); }
   });
+  // show the window only once the first frame (the boot logo) is painted: no white or half-drawn frame at start
+  win.once('ready-to-show', () => win.show());
+  setTimeout(() => { if (win && !win.isVisible()) win.show(); }, 4000);
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
 }
 function toast(text) {
@@ -39,5 +45,17 @@ function setupUpdates() {
   setTimeout(check, 4000);
   setInterval(check, 30 * 60 * 1000);
 }
+// Miron Hub читает этот файл и показывает достижения в оверлее (Shift+Tab)
+let hubT = null, hubData = null;
+ipcMain.on('hub-report', (_, d) => {
+  hubData = d; clearTimeout(hubT);
+  hubT = setTimeout(() => {
+    try {
+      const dir = path.join(app.getPath('appData'), 'MironHub', 'games');
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'phonelogy.json'), JSON.stringify(hubData));
+    } catch (e) {}
+  }, 500);
+});
 app.whenReady().then(() => { create(); setupUpdates(); });
 app.on('window-all-closed', () => app.quit());

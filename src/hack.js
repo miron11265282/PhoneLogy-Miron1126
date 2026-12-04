@@ -110,7 +110,7 @@ function cmd(c) {
   else if (lc === 'clear') $('#hLog').innerHTML = '';
   else if (lc === 'whoami') hlog(tr('мастер мастерской PhoneLogy', 'the PhoneLogy workshop master'));
   else if (lc === 'cat') hlog(' /\\_/\\\n( o.o )  meow\n > ^ <');
-  else if (lc === 'coffee') hlog('418 I\'m a teapot');
+  else if (lc === 'coffee') hlog('404 coffee not found');
   else if (lc === 'sudo') hlog(tr('хорошая попытка', 'nice try'));
   else if (lc === 'miron' || lc === 'miron1126') hlog('Miron1126PhoneLogy — ' + tr('привет создателю мастерской!', 'hello to the workshop creator!'), 'ok');
   else if (lc === 'matrix' || lc === 'neo') { unlock('matrix'); matrixRain(); }

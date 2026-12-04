@@ -168,3 +168,5 @@ footer{background:#2a2019;color:#d9c9b3;padding:54px 0 30px;margin-top:40px}foot
 @media (max-width:560px){.topin{gap:6px}.tr{gap:4px}.tr .ic{width:34px;height:34px}.top .btn.go{padding:8px 11px}.top .logo span{display:none}.strip,.grid3,.cork,.dlgrid,.road{grid-template-columns:1fr}.tr .hide-s{display:none}.sec{padding:52px 0}.logo span{display:none}}
 @media print{.top,#mini,#up,footer,.no-print{display:none!important}body{background:#fff}.sec{padding:10px 0;border:0}}
 body[data-print=keys] main>section:not(#keys-sec){display:none!important}@media print{body[data-print=keys] .hero{display:none}}
+
+.nav a.navdl{background:var(--rust);color:#fff}.nav a.navdl:hover{filter:brightness(1.08);color:#fff}

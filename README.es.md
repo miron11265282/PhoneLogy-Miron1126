@@ -31,13 +31,13 @@
 ## ✨ Características
 
 - 🛠 Reparación real: pistola de calor, ventosa, púa, tornillos, cables flex, multímetro, cámara térmica, microsoldadura
-- 📱 267 dispositivos: móviles, plegables, tabletas, relojes, portátiles, consolas, retro y 36 gadgets
+- 📱 553 dispositivos: móviles, plegables, tabletas, relojes, portátiles, consolas, retro y 36 gadgets
 - 🧭 Plan de reparación paso a paso para las 51 averías
 - 🙂 Cientos de clientes con caras, carácter y voces propias
 - 📖 Campaña de historia con 8 capítulos y 3 finales
 - 🏠 Tu propio taller: muebles, personal, sucursales, decoración
 - 🌐 Ranking en línea, torneo semanal, reparación cooperativa
-- 🏆 205 logros
+- 🏆 309 logros
 
 ## ⬇ Descargar
 

@@ -51,7 +51,7 @@ function drawEmpty12() { const x = PHC.x, y = PHC.y, t = performance.now() / 100
   X.fillStyle = '#d26a3a'; for (let i = 0; i < 6; i++) { X.beginPath(); X.arc(-150, -88 + i * 36, 5, 0, 7); X.fill(); }
   X.fillStyle = '#3a2a1e'; X.font = '700 21px "Comic Sans MS", Nunito'; X.textAlign = 'left'; X.fillText(tr('Сегодня:', 'Today:'), -96, -46); X.font = '600 17px "Comic Sans MS", Nunito';
   const C = typeof C12 === 'function' ? C12() : {}, bx = v => v ? '☑ ' : '☐ ';
-  X.fillText(bx(C.dayCall) + tr('позвать клиента (справа)', 'call a customer (right)'), -96, -16); X.fillText(bx(C.dayFix >= (C.goal || 3)) + tr('починить ', 'fix ') + Math.min(C.dayFix || 0, C.goal || 3) + '/' + (C.goal || 3), -96, 12); X.fillText(bx(C.dayTea) + tr('налить чаю ☕', 'pour some tea ☕'), -96, 40);
+  X.fillText(bx(C.dayCall) + tr('позвать клиента (справа)', 'call a customer (right)'), -96, -16); X.fillText(bx(C.dayFix >= (C.goal || 3)) + tr('починить ', 'fix ') + Math.min(C.dayFix || 0, C.goal || 3) + '/' + (C.goal || 3), -96, 12); X.fillText(bx(C.dayTea) + tr('сделать перерыв 🧘', 'take a break 🧘'), -96, 40);
   X.fillStyle = '#7a5a3e'; X.font = 'italic 600 14px "Comic Sans MS", Nunito'; const q = typeof QUOTE12 !== 'undefined' ? QUOTE12[(S ? S.day : 0) % QUOTE12.length] : null; if (q) { const w = tr(q[0], q[1]); X.fillText(w.length > 36 ? w.slice(0, 35) + '…' : w, -96, 76); } X.restore();
   // dust motes in the lamp light
   X.fillStyle = 'rgba(255,240,200,.5)'; for (let i = 0; i < 14; i++) { const a = i * 2.4 + t * .15, rx = x + Math.sin(a * 1.3 + i) * 220, ry = y - 40 + Math.cos(a + i * .7) * 200; X.beginPath(); X.arc(rx, ry, 1.5 + (i % 3) * .6, 0, 7); X.fill(); }

@@ -1,0 +1,30 @@
+/* PhoneLogy site v17.6 — workshop on paper: flat tags, ink outlines, hard shadows, Unbounded + Onest (same look as the game) */
+:root{--ink17:#1d2a22;--tag17:#ffc93c;--acc17:#f26b2a;--mat17:#2f6f57;--f17:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;--d17:Unbounded,Onest,system-ui,sans-serif;
+--paper:#f7f1e3;--paper2:#fbf7ec;--card:#fffdf6;--ink:#1d2a22;--ink2:#46503f;--line:#1d2a22;--rust:#f26b2a;--rust2:#b8480f;--r:14px;--sh:4px 4px 0 #1d2a22;--or:#f26b2a;--or2:#b8480f;--cream:#fffdf6;--mut:#6a6a58}
+html[data-theme=dark]{--paper:#1c2a22;--paper2:#243329;--card:#2b3c31;--ink:#f3ecd9;--ink2:#cfcbb4;--line:#0c120e;--sh:4px 4px 0 #0c120e}
+body{font-family:var(--f17)!important;background:var(--paper)!important;background-image:none!important;color:var(--ink)}
+h1,h2,h3,.logo{font-family:var(--d17)!important;font-weight:800!important;letter-spacing:-.025em}
+h1{line-height:1.05}h3{font-size:18px}
+.hand{font-family:var(--f17)!important;font-weight:700}
+.top,.bar{background:var(--acc17)!important;border-bottom:3px solid var(--ink17)!important;box-shadow:none!important;color:var(--ink17)!important;backdrop-filter:none!important}
+.top a,.bar a,.top .logo,.bar .logo{color:var(--ink17)!important;text-shadow:none}.logo b,.logo i{color:#fff7e6!important}
+.top nav a,.bar nav a{border-radius:8px!important;padding:7px 13px;font-weight:700;white-space:nowrap}
+.top nav a:hover,.bar nav a:hover,.bar nav a.on,.bar nav a.act,.bar nav a[aria-current]{background:var(--ink17)!important;color:#fff7e6!important}
+.bar .logo{margin-right:26px}.top .logo{margin-right:12px;flex:none}
+.btn{border-radius:10px!important;font-family:var(--f17)!important;font-weight:700!important;padding:11px 20px;background:#fffdf6!important;color:var(--ink17)!important;border:2px solid var(--ink17)!important;box-shadow:0 4px 0 var(--ink17)!important;text-shadow:none;white-space:nowrap;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink17)!important}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink17)!important}
+.btn.go,.btn.pri,.btn.big{background:var(--acc17)!important;color:var(--ink17)!important}
+.btn.ghost{background:transparent!important;box-shadow:none!important}
+.btn.sm{padding:6px 12px;border-radius:8px!important}
+.bar a.btn,.top a.btn{color:var(--ink17)!important}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--tag17);outline-offset:3px}
+.card,.plat,.tip{border-radius:var(--r)!important;border:2px solid var(--ink17)!important;background:var(--card)!important;box-shadow:var(--sh)!important}
+html[data-theme=dark] .btn{background:var(--card)!important;color:var(--ink)!important;border-color:#0c120e!important;box-shadow:0 4px 0 #0c120e!important}
+img{border-radius:12px}.logo img{border-radius:0}
+.kick{color:var(--rust2)!important;font-weight:800}
+.sec+.sec{border-top:2px solid var(--ink17)!important}
+a{color:var(--rust2)}a:hover{color:var(--ink17)}
+.hero h1 em,h1 em{font-style:normal;background:var(--tag17);padding:0 .12em;border-radius:6px;color:var(--ink17)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.btn.ghb{background:#1d2a22!important;color:#fff7e6!important}.btn.tgb{background:#2aa3df!important;color:#fff!important}
