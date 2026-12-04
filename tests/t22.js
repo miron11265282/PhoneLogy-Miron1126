@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1600, height: 900 }, serviceWorkers: 'block' })).newPage();
   const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !m.text().includes('Failed to load')) errs.push(m.text()); });
   const db = { profiles: [{ id: 'x1', name: 'Ашот', ava: '🦊', level: 7, earned: 9000, fixed: 80, tour_week: 0, tour_pts: 300, shop: { five: 40, ach: 30 } }], chat: [{ id: 1, name: 'Ашот', msg: 'привет', user_id: 'x1' }], trades: [], rooms: [] }; let n = 10;
-  await p.route('https://rkoezslxozormipeyutc.supabase.co/**', async r => {
+  await p.route('https://zzpppkjjajuexqupcvbw.supabase.co/**', async r => {
     const u = new URL(r.request().url()), m = r.request().method(), body = r.request().postData() ? JSON.parse(r.request().postData()) : null;
     if (u.pathname.startsWith('/auth/')) return r.fulfill({ json: { access_token: 't', refresh_token: 'r', expires_in: 3600, user: { id: 'me1' } } });
     const t = u.pathname.split('/').pop(); const tb = db[t];

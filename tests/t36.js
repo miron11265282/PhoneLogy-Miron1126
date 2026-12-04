@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1600, height: 900 }, serviceWorkers: 'block' })).newPage();
   const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/TUNNEL|fonts|404|Failed to load/.test(m.text())) errs.push(m.text()); });
   const db = { profiles: [{ id: 'x1', name: 'Ашот', ava: '🦊', level: 7, earned: 9000, fixed: 80, day: 30, updated_at: new Date().toISOString(), shop: { five: 40, ach: 30, title: '🔧 Мастер' } }], friends: [], clans: [{ id: 'FIX', name: 'Фиксики', owner: 'x1' }], clan_members: [{ user_id: 'x1', clan_id: 'FIX' }], mods: [{ id: 1, name: 'Тест-мод', author_name: 'Ашот', data: { models: [], clients: [], rules: [{ on: 'day', money: 10, msg: 'hi' }, { on: 'evil', code: 'alert(1)' }] } }], saves: [], daily: [{ day: new Date().toISOString().slice(0, 10), user_id: 'x1', name: 'Ашот', score: 400 }], global_ev: [{ week: 0, user_id: 'x1', amount: 100 }], bugs: [], events: [], chat: [] };
-  await p.route('https://rkoezslxozormipeyutc.supabase.co/**', async r => {
+  await p.route('https://zzpppkjjajuexqupcvbw.supabase.co/**', async r => {
     const u = new URL(r.request().url()), m = r.request().method(), body = r.request().postData() ? JSON.parse(r.request().postData()) : null;
     if (u.pathname.startsWith('/auth/')) return r.fulfill({ json: { access_token: 't', refresh_token: 'r', expires_in: 3600, user: { id: 'me1' } } });
     if (u.pathname.endsWith('/rpc/load_save')) { const s = db.saves.find(x => x.code === body.c); return r.fulfill({ json: s ? s.data : null }); }

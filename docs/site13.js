@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 let lang = localStorage.getItem('plSiteLang') || ((navigator.language || 'ru').startsWith('ru') ? 'ru' : 'en');
 const T = (ru, en) => lang === 'ru' ? ru : en;
 const REPO = 'miron11265282/PhoneLogy-Miron1126', DL = `https://github.com/${REPO}/releases/latest/download/`;
-const SB = { url: 'https://rkoezslxozormipeyutc.supabase.co', key: 'sb_publishable_uo17vCXdPHkBC8g2pm2ocg_XQwHXVcn' };
+const SB = { url: 'https://zzpppkjjajuexqupcvbw.supabase.co', key: 'sb_publishable_tH5659YT99mhzk0edJhu5w_YUxSiD9r' };
 
 /* ---------- data ---------- */
 const SONGS = [
