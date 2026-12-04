@@ -1,23 +1,25 @@
 // ===== v7.1 ONLINE (Supabase REST): account, live leaderboard, live tournament, chat, part trading, workshop visits, watch a friend's repair =====
 const SB = { url: 'https://rkoezslxozormipeyutc.supabase.co', key: 'sb_publishable_uo17vCXdPHkBC8g2pm2ocg_XQwHXVcn', tok: null, uid: null, ok: null };
 ACH.push(['online', 'В сети', 'Online', 'Зайди в онлайн', 'Go online'], ['trade', 'Обмен', 'Trade', 'Отправь деталь другу', 'Send a part to a friend'], ['chat', 'Болтун', 'Chatterbox', 'Напиши в общий чат', 'Write in the global chat']);
-function sbLoad() { try { const d = JSON.parse(localStorage.getItem('plSB') || 'null'); if (d) { SB.tok = d.tok; SB.ref = d.ref; SB.uid = d.uid; SB.exp = d.exp; } } catch (e) {} }
-function sbSave() { localStorage.setItem('plSB', JSON.stringify({ tok: SB.tok, ref: SB.ref, uid: SB.uid, exp: SB.exp })); }
+// v17.6: общий аккаунт всех игр Мирона (src/miron.js, копия MironHub/shared/miron.js). Старый вход plSB переезжает в него сам.
+MIRON.init({ game: 'phonelogy', legacy: [{ key: 'plSB', read: d => d && d.ref ? { access_token: d.tok, refresh_token: d.ref, expires_at: Math.floor((d.exp || 0) / 1000), user: d.uid ? { id: d.uid } : null } : null }] });
+function sbLoad() { const s = MIRON.user(); if (s) SB.uid = s.id; }
+function sbSave() {}
 async function sbFetch(path, opt = {}) {
   const h = Object.assign({ apikey: SB.key, 'Content-Type': 'application/json' }, opt.headers || {}); if (SB.tok) h.Authorization = 'Bearer ' + SB.tok;
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000);
   try { const r = await fetch(SB.url + path, Object.assign({}, opt, { headers: h, signal: ctl.signal })); clearTimeout(t); const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {} if (!r.ok) throw new Error((j && (j.message || j.msg || j.error_description)) || r.status); return j; } finally { clearTimeout(t); }
 }
-function sbTake(j) { SB.tok = j.access_token; SB.ref = j.refresh_token; SB.uid = j.user && j.user.id; SB.exp = Date.now() + (j.expires_in || 3600) * 1000 - 60000; sbSave(); }
+function sbTake() {}
 async function sbAuth() {
-  sbLoad();
-  if (SB.tok && SB.exp > Date.now()) return true;
-  try {
-    if (SB.ref) { const tk = SB.tok; SB.tok = null; try { sbTake(await sbFetch('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: JSON.stringify({ refresh_token: SB.ref }) })); return true; } catch (e) { SB.tok = tk; } }
-    SB.tok = null; sbTake(await sbFetch('/auth/v1/signup', { method: 'POST', body: JSON.stringify({ data: {} }) })); return true;
-  } catch (e) { SB.err = String(e.message || e); return false; }
+  const ses = await MIRON.session();
+  if (!ses) { SB.err = MIRON.error || 'offline'; return false; }
+  SB.tok = ses.access_token; SB.uid = ses.user && ses.user.id; SB.exp = ses.expires_at * 1000 - 60000; return true;
 }
-async function sbOnline() { if (SB.ok === true && SB.exp > Date.now()) return true; SB.ok = await sbAuth(); if (SB.ok) unlock('online'); return SB.ok; }
+// достижения уходят в общий профиль (miron_achievements)
+{ const _unlock = unlock; unlock = function (id) { const had = S.ach && S.ach[id]; _unlock(id); if (!had && S.ach && S.ach[id]) MIRON.ach('phonelogy', id); }; }
+const sbAchSync = () => Object.keys(S.ach || {}).forEach(id => MIRON.ach('phonelogy', id));
+async function sbOnline() { if (SB.ok === true && SB.exp > Date.now()) return true; SB.ok = await sbAuth(); if (SB.ok) { unlock('online'); sbAchSync(); } return SB.ok; }
 const offMsg = () => `<p class="dim">${tr('Нет связи с сервером. Проверь интернет. Если не помогает, значит, в Supabase не включён анонимный вход.', 'No connection to the server. Check the internet, or anonymous sign-in is off in Supabase.')} ${SB.err ? '(' + esc(SB.err) + ')' : ''}</p>`;
 // ---- profile sync (replaces artifact leaderboard) ----
 function myProfile() { return { id: SB.uid, name: (S.name || 'Мастер').slice(0, 24), ava: S.ava || '🧑‍🔧', earned: Math.round(S.earned || 0), fixed: S.stats.fixed, level: S.level, day: S.day, tour_week: S.tour ? S.tour.w : 0, tour_pts: S.tour ? S.tour.pts : 0, shop: { decor: S.decor, karma: S.karma || 0, fame: S.fame || 0, ach: Object.keys(S.ach || {}).length, five: S.stats.stars.filter(s => s === 5).length, model: (PH() && PH().model) || null }, updated_at: new Date().toISOString() }; }
@@ -27,7 +29,7 @@ setInterval(() => { if (UI.screen === 'game' && S.name && S.stats.fixed > 0) sub
 // ---- online hub ----
 function openOnline(tab) {
   tab = tab || 'board'; UI.onTab = tab;
-  const T = [['board', '🏅', tr('Рейтинг', 'Leaderboard')], ['tour', '🏆', tr('Турнир', 'Tournament')], ['chat', '💬', tr('Чат', 'Chat')], ['trade', '📦', tr('Обмен', 'Trade')], ['visit', '🏠', tr('Гости', 'Visits')], ['watch', '👀', tr('Смотреть ремонт', 'Watch a repair')]];
+  const T = [['board', '🏅', tr('Рейтинг', 'Leaderboard')], ['tour', '🏆', tr('Турнир', 'Tournament')], ['chat', '💬', tr('Чат', 'Chat')], ['trade', '📦', tr('Обмен', 'Trade')], ['visit', '🏠', tr('Гости', 'Visits')], ['watch', '👀', tr('Смотреть ремонт', 'Watch a repair')], ['all', '🎮', tr('Все игры', 'All games')]];
   modal(`<h2>🌐 ${tr('Онлайн', 'Online')} <small id="onSt">${tr('подключение…', 'connecting…')}</small></h2><div class="bnT">${T.map(t => `<button class="btn ${t[0] === tab ? 'pri' : ''}" data-ot="${t[0]}">${t[1]} ${t[2]}</button>`).join('')}</div><div id="onB" class="bnB"><p class="dim">…</p></div>`, async () => {
     document.querySelectorAll('[data-ot]').forEach(b => b.onclick = () => openOnline(b.dataset.ot));
     const ok = await sbOnline(), el = $('#onB'), st = $('#onSt'); if (!el) return;
@@ -39,6 +41,13 @@ function openOnline(tab) {
 }
 const rowsHtml = (rows, val) => rows.map((r, i) => `<div class="crow ${r.id === SB.uid ? 'me' : ''}"><b>${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'}</b><span>${esc(r.ava || '')} ${esc(r.name || '—')}</span><span class="dim">${tr('ур.', 'lv')} ${+r.level || 1}</span><b>${val(r)}</b></div>`).join('') || `<p class="dim">${tr('Пока пусто, будь первым!', 'Empty, be the first!')}</p>`;
 const ON_T = {
+  // общий зачёт всех игр Мирона и вход в общий аккаунт
+  async all(el) {
+    const rows = await MIRON.top('all', null, 30) || [];
+    el.innerHTML = `<p class="dim">${tr('Один аккаунт на все игры Мирона: PhoneLogy, Signal Lost, CookingMiron1126, Party и Miron Hub. 100 очков за каждую игру и 10 за каждое достижение.', 'One account for all of Miron’s games: PhoneLogy, Signal Lost, CookingMiron1126, Party and Miron Hub. 100 points per game and 10 per achievement.')}</p><p><button class="btn pri" id="onAcc">👤 ${tr('Аккаунт Miron', 'Miron account')}</button></p>` +
+      (rows.map(r => `<div class="crow ${r.user_id === SB.uid ? 'me' : ''}"><b>${['🥇', '🥈', '🥉'][r.place - 1] || r.place + '.'}</b><span>${esc(r.name || '—')}</span><span></span><b>${+r.score || 0}</b></div>`).join('') || `<p class="dim">${tr('Пока пусто, будь первым!', 'Empty, be the first!')}</p>`);
+    $('#onAcc').onclick = () => MIRON.panel(S.lang);
+  },
   async board(el) {
     const by = UI.onBy || 'earned';
     const rows = await sbFetch(`/rest/v1/profiles?select=id,name,ava,level,earned,fixed&order=${by}.desc&limit=50`);

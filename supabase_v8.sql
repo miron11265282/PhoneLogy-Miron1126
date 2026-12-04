@@ -1,3 +1,4 @@
+-- УСТАРЕЛО: вся схема теперь в одном месте, MironHub/supabase/migrations (применяется workflow Database). Этот файл оставлен для истории.
 -- PhoneLogy v8 online: run once in Supabase → SQL Editor → New query → Run (after supabase.sql)
 create table if not exists friends (user_id uuid references auth.users on delete cascade default auth.uid(), friend_id uuid references auth.users on delete cascade, created_at timestamptz default now(), primary key (user_id, friend_id));
 create table if not exists clans (id text primary key check (id ~ '^[A-ZА-Я0-9]{2,5}$'), name text not null check (char_length(name) between 1 and 24), owner uuid references auth.users on delete cascade default auth.uid(), created_at timestamptz default now());
