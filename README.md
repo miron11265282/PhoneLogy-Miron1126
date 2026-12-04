@@ -5,23 +5,23 @@
 <h3 align="center">Уютная мастерская по ремонту телефонов. Разбирай технику слой за слоем, болтай с клиентами и обустраивай своё место.</h3>
 
 <p align="center">
-<a href="https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest"><img src="https://img.shields.io/github/v/release/miron11265282/PhoneLogy-Miron1126?style=flat-square&color=e07a3c&label=release" alt="release"></a>
-<a href="https://github.com/miron11265282/PhoneLogy-Miron1126/releases"><img src="https://img.shields.io/github/downloads/miron11265282/PhoneLogy-Miron1126/total?style=flat-square&color=2f7d6d" alt="downloads"></a>
-<img src="https://img.shields.io/badge/Windows%20·%20Web%20·%20Android%20·%20Mac%20·%20Linux-8a5a3b?style=flat-square" alt="platforms">
-<img src="https://img.shields.io/badge/RU%20·%20EN-f2c14e?style=flat-square" alt="languages">
-<a href="https://github.com/miron11265282/PhoneLogy-Miron1126/commits/main"><img src="https://img.shields.io/github/last-commit/miron11265282/PhoneLogy-Miron1126?style=flat-square&color=6b8f71" alt="last commit"></a>
-<img src="https://img.shields.io/github/repo-size/miron11265282/PhoneLogy-Miron1126?style=flat-square&color=b08968" alt="size">
+<a href="https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest"><img src="https://img.shields.io/github/v/release/miron11265282/PhoneLogy-Miron1126?labelColor=15171B&style=flat-square&color=F2700C&label=release" alt="release"></a>
+<a href="https://github.com/miron11265282/PhoneLogy-Miron1126/releases"><img src="https://img.shields.io/github/downloads/miron11265282/PhoneLogy-Miron1126/total?labelColor=15171B&style=flat-square&color=F2700C" alt="downloads"></a>
+<img src="https://img.shields.io/badge/Windows%20·%20Web%20·%20Android%20·%20Mac%20·%20Linux-15171B?style=flat-square" alt="platforms">
+<img src="https://img.shields.io/badge/RU%20·%20EN-15171B?style=flat-square" alt="languages">
+<a href="https://github.com/miron11265282/PhoneLogy-Miron1126/commits/main"><img src="https://img.shields.io/github/last-commit/miron11265282/PhoneLogy-Miron1126?labelColor=15171B&style=flat-square&color=F2700C" alt="last commit"></a>
+<img src="https://img.shields.io/github/repo-size/miron11265282/PhoneLogy-Miron1126?labelColor=15171B&style=flat-square&color=F2700C" alt="size">
 </p>
 <p align="center">
-<a href="https://t.me/miron1126"><img src="https://img.shields.io/badge/Telegram-@miron1126-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
-<a href="https://github.com/miron11265282"><img src="https://img.shields.io/badge/GitHub-miron11265282-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
-<a href="https://github.com/miron11265282/PhoneLogy-Miron1126/stargazers"><img src="https://img.shields.io/github/stars/miron11265282/PhoneLogy-Miron1126?style=flat-square&color=f2c14e&label=⭐" alt="stars"></a>
+<a href="https://t.me/miron1126"><img src="https://img.shields.io/badge/Telegram-@miron1126-15171B?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
+<a href="https://github.com/miron11265282"><img src="https://img.shields.io/badge/GitHub-miron11265282-15171B?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
+<a href="https://github.com/miron11265282/PhoneLogy-Miron1126/stargazers"><img src="https://img.shields.io/github/stars/miron11265282/PhoneLogy-Miron1126?labelColor=15171B&style=flat-square&color=F2700C&label=⭐" alt="stars"></a>
 </p>
 
 <p align="center">
-<a href="https://miron11265282.github.io/PhoneLogy-Miron1126/play/"><img src="https://img.shields.io/badge/▶_Играть_в_браузере-2f7d6d?style=for-the-badge" alt="Play" height="38"></a>
-<a href="https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest/download/PhoneLogy-Setup.exe"><img src="https://img.shields.io/badge/⬇_Скачать_для_Windows-e07a3c?style=for-the-badge" alt="Download" height="38"></a>
-<a href="https://miron11265282.github.io/PhoneLogy-Miron1126/"><img src="https://img.shields.io/badge/🌐_Сайт_игры-8a5a3b?style=for-the-badge" alt="Site" height="38"></a>
+<a href="https://miron11265282.github.io/PhoneLogy-Miron1126/play/"><img src="https://img.shields.io/badge/▶_Играть_в_браузере-15171B?style=for-the-badge" alt="Play" height="38"></a>
+<a href="https://github.com/miron11265282/PhoneLogy-Miron1126/releases/latest/download/PhoneLogy-Setup.exe"><img src="https://img.shields.io/badge/⬇_Скачать_для_Windows-15171B?style=for-the-badge" alt="Download" height="38"></a>
+<a href="https://miron11265282.github.io/PhoneLogy-Miron1126/"><img src="https://img.shields.io/badge/🌐_Сайт_игры-15171B?style=for-the-badge" alt="Site" height="38"></a>
 </p>
 
 > ☕ **Без таймеров и спешки.** За окном дождь, по радио тёплая музыка, на коврике разобранный телефон. Ты мастер маленькой мастерской: найди поломку, замени деталь, собери обратно и отдай довольному клиенту.
