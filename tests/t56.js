@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
       let list = Object.values(rooms); for (const [k, v] of q.entries()) { if (k === 'select' || k === 'limit' || k === 'updated_at') continue; const val = v.replace(/^eq\./, ''); if (k === 'id') list = list.filter(x => x.id === val); const mm = k.match(/^state->>(\w+)$/); if (mm) list = list.filter(x => x.state && String(x.state[mm[1]]) === val); }
       return r.fulfill({ json: list }); }
     return r.fulfill({ json: [] }); };
-  const mk = async name => { const ctx = await b.newContext({ viewport: { width: 1600, height: 900 } }); await ctx.route('https://rkoezslxozormipeyutc.supabase.co/**', stub); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message)); p.errs = errs;
+  const mk = async name => { const ctx = await b.newContext({ viewport: { width: 1600, height: 900 } }); await ctx.route('https://zzpppkjjajuexqupcvbw.supabase.co/**', stub); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message)); p.errs = errs;
     await p.goto('http://localhost:8765/play.html'); await p.waitForTimeout(600); await p.evaluate(n => { S.name = n; S.tut = 1; S.m9 = 1; S.started = true; S.set.voice = false; S.set.noEvt = true; S.lang = 'ru'; applyLang(); S.level = 6; }, name); await p.click('#tPlay'); await p.waitForTimeout(900); await p.evaluate(() => closeModal()); return p; };
   const h = await mk('Хозяин'), g = await mk('Помощник');
   await h.evaluate(() => { const ph = makePhone('k33', [], { owner: 'me', grime: 0 }); S.phones.push(ph); S.active = ph.uid; ph.side = T_(ph).view; resetView(); refreshPanel(); });

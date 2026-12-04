@@ -1,5 +1,5 @@
 // ===== v7.1 ONLINE (Supabase REST): account, live leaderboard, live tournament, chat, part trading, workshop visits, watch a friend's repair =====
-const SB = { url: 'https://rkoezslxozormipeyutc.supabase.co', key: 'sb_publishable_uo17vCXdPHkBC8g2pm2ocg_XQwHXVcn', tok: null, uid: null, ok: null };
+const SB = { url: 'https://zzpppkjjajuexqupcvbw.supabase.co', key: 'sb_publishable_tH5659YT99mhzk0edJhu5w_YUxSiD9r', tok: null, uid: null, ok: null };
 ACH.push(['online', 'В сети', 'Online', 'Зайди в онлайн', 'Go online'], ['trade', 'Обмен', 'Trade', 'Отправь деталь другу', 'Send a part to a friend'], ['chat', 'Болтун', 'Chatterbox', 'Напиши в общий чат', 'Write in the global chat']);
 // v17.6: общий аккаунт всех игр Мирона (src/miron.js, копия MironHub/shared/miron.js). Старый вход plSB переезжает в него сам.
 MIRON.init({ game: 'phonelogy', legacy: [{ key: 'plSB', read: d => d && d.ref ? { access_token: d.tok, refresh_token: d.ref, expires_at: Math.floor((d.exp || 0) / 1000), user: d.uid ? { id: d.uid } : null } : null }] });

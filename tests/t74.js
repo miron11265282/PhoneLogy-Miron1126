@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
   const db = { profiles: [{ id: 'a1', name: 'Аня', ava: '🦊', level: 5, earned: 3200, fixed: 80, day: 30, shop: { status13: 'Чиню с любовью', show13: ['five'], wk13: { w: wk, n: 40 } }, updated_at: now }, { id: 'b2', name: 'Борис', ava: '🐻', level: 3, earned: 900, fixed: 20, day: 10, shop: { wk13: { w: wk, n: 60 } }, updated_at: '2020-01-01T00:00:00Z' }],
     trades: [{ id: 1, to_name: '✉Тест', taken: false, item: { t: 'gift13', v: 20, from: 'Аня', ava: '🦊' } }, { id: 2, to_name: '✉Тест', taken: false, item: { t: 'note13', msg: 'Привет, мастер!', from: 'Борис' } }], chat: [{ id: 1, name: 'Вика', msg: 'hi' }, { id: 2, name: 'Аня', msg: 'yo' }], rooms: [] };
   let n = 100;
-  await p.route('https://rkoezslxozormipeyutc.supabase.co/**', async r => {
+  await p.route('https://zzpppkjjajuexqupcvbw.supabase.co/**', async r => {
     const u = new URL(r.request().url()), m = r.request().method(), body = r.request().postData() ? JSON.parse(r.request().postData()) : null;
     if (u.pathname.startsWith('/auth/')) return r.fulfill({ json: { access_token: 't', refresh_token: 'r', expires_in: 3600, user: { id: 'me1' } } });
     const tb = db[u.pathname.split('/').pop()];
